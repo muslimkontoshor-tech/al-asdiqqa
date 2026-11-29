@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>আল আছদিক্বা — Al Asdiqqa | বাংলা সাবটাইটেল, কিতাব অনুবাদ, ফতোয়া ও লেখালেখি</title>
+    <meta name="description" content="আল আছদিক্বা (Al Asdiqqa / الأصدقاء) — উর্দু, আরবি ও ইংরেজি ভিডিওতে নির্ভুল বাংলা সাবটাইটেল, আরবি/উর্দু কিতাবের বাংলা অনুবাদ, ফতোয়া বিভাগ ও ইসলামি লেখালেখি।" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3f7f1;
+        --surface: #ffffff;
+        --surface-2: #e9f2e7;
+        --ink: #12241a;
+        --ink-soft: #3f5245;
+        --line: #d3e0d0;
+        --green: #0e4d2e;
+        --green-2: #177a47;
+        --green-deep: #093a22;
+        --gold: #a97b12;
+        --gold-bright: #d4a017;
+        --gold-soft: #f6ecd2;
+        --chip: #e2efe0;
+        --shadow: 0 1px 3px rgba(9, 58, 34, .09), 0 10px 28px rgba(9, 58, 34, .07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b140e;
+          --surface: #152219;
+          --surface-2: #1a2c20;
+          --ink: #eef5ec;
+          --ink-soft: #aebfae;
+          --line: #2a4030;
+          --green: #7cc894;
+          --green-2: #9fd8ae;
+          --green-deep: #0d1f15;
+          --gold: #e3b84e;
+          --gold-bright: #e9c45e;
+          --gold-soft: #2e2a16;
+          --chip: #1d3123;
+          --shadow: 0 1px 3px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans Bengali", system-ui, sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .ar { font-family: "Noto Naskh Arabic", "Noto Sans Bengali", serif; }
+      a { color: var(--green-2); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), .btn, .navlink, .linkbtn { min-height: 2.25rem; }
+
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.1rem; }
+
+      /* Header */
+      header.site {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 0; flex-wrap: wrap; }
+      .brand { display: flex; flex-direction: column; line-height: 1.3; text-decoration: none; color: var(--ink); }
+      .brand .bn { font-size: 1.35rem; font-weight: 800; color: var(--green); }
+      .brand .sub { font-size: .8rem; color: var(--ink-soft); letter-spacing: .02em; }
+      nav.main { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+      nav.main a {
+        display: inline-flex; align-items: center;
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem;
+        padding: .3rem .2rem;
+      }
+      nav.main a:hover { color: var(--green-2); text-decoration: underline; text-underline-offset: 4px; }
+
+      /* Hero */
+      .hero {
+        padding: 2.8rem 1.4rem 2.3rem; text-align: center; margin-top: 1.4rem;
+        background: linear-gradient(160deg, var(--green-deep), var(--green) 130%);
+        border-radius: 20px; color: #f2f7f0;
+        box-shadow: var(--shadow);
+      }
+      .hero .ar-big { font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; color: var(--gold-bright); line-height: 1.5; }
+      .hero h1 { font-size: clamp(1.7rem, 5.5vw, 2.4rem); margin: .35rem 0 .2rem; font-weight: 800; color: #ffffff; }
+      .hero .en { font-size: 1rem; color: #cfe3d2; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+      .hero p.lead { max-width: 40rem; margin: 1rem auto 0; color: #dceadd; font-size: 1.06rem; }
+      .hero .btn.solid { background: var(--gold-bright); border-color: var(--gold-bright); color: #1c1503; }
+      .hero .btn.ghost { background: transparent; color: #f2f7f0; border-color: rgba(242, 247, 240, .55); }
+      .hero .btn:hover { filter: brightness(1.1); }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: linear-gradient(160deg, #08130c, #123524 130%); }
+        .ask-panel { background: linear-gradient(150deg, #08130c, #123524 135%); }
+      }
+      .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.5rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+        padding: .55rem 1.25rem; border-radius: 10px; text-decoration: none; font-weight: 700;
+        border: 1px solid var(--green); font-size: 1rem;
+      }
+      .btn.solid { background: var(--green); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.solid { color: #0e1511; } }
+      .btn.ghost { background: transparent; color: var(--green); }
+      .btn:hover { filter: brightness(1.08); }
+
+      section { padding: 2.2rem 0 .6rem; }
+      .sec-head { margin-bottom: 1.2rem; }
+      .sec-head .rule { width: 44px; height: 4px; border-radius: 2px; background: var(--gold); margin-bottom: .55rem; }
+      .sec-head h2 { margin: 0; font-size: clamp(1.45rem, 4.5vw, 1.9rem); font-weight: 800; }
+      .sec-head p { margin: .35rem 0 0; color: var(--ink-soft); max-width: 44rem; }
+
+      .grid { display: grid; gap: 1rem; }
+      @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.three { grid-template-columns: repeat(3, 1fr); } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 1.25rem 1.3rem; box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 .45rem; font-size: 1.18rem; font-weight: 700; line-height: 1.55; }
+      .card p { margin: 0; color: var(--ink-soft); font-size: .99rem; }
+      .card ul { margin: .55rem 0 0; padding-left: 1.15rem; color: var(--ink-soft); }
+      .card ul li { margin: .2rem 0; }
+
+      .chip {
+        display: inline-block; background: var(--chip); color: var(--green);
+        font-size: .82rem; font-weight: 700; padding: .18rem .7rem; border-radius: 999px;
+        white-space: nowrap;
+      }
+      .price { font-size: 1.9rem; font-weight: 800; color: var(--green); margin: .3rem 0; }
+      .price small { font-size: .9rem; color: var(--ink-soft); font-weight: 600; }
+      .featured { border: 2px solid var(--gold); }
+      .featured .tag { background: var(--gold-soft); color: var(--gold); }
+
+      /* Video list: title + links only, no embeds */
+      .video-list { display: grid; gap: 1rem; }
+      .video-card .meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .95rem; }
+      .linkbtn {
+        display: inline-flex; align-items: center; gap: .4rem;
+        padding: .42rem .95rem; border-radius: 9px; text-decoration: none; font-weight: 700; font-size: .94rem;
+        border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      }
+      .linkbtn:hover { border-color: var(--green); color: var(--green-2); }
+      .linkbtn svg { width: 17px; height: 17px; flex: none; }
+      .note { font-size: .9rem; color: var(--ink-soft); margin-top: .6rem; }
+
+      /* Fatwa & writing sections */
+      .ask-panel {
+        background: linear-gradient(150deg, var(--green-deep), var(--green) 135%);
+        border-radius: 16px; padding: 1.5rem 1.5rem 1.35rem; color: #eef5ec;
+        box-shadow: var(--shadow); margin-bottom: 1.2rem;
+      }
+      .ask-panel h3 { margin: 0 0 .4rem; font-size: 1.3rem; font-weight: 800; color: #ffffff; }
+      .ask-panel p { margin: 0; color: #d7e8d7; max-width: 42rem; }
+      .ask-panel .btn { margin-top: 1rem; background: var(--gold-bright); border-color: var(--gold-bright); color: #1c1503; }
+      .ask-panel .btn:hover { filter: brightness(1.1); }
+      .ask-panel svg { width: 19px; height: 19px; flex: none; }
+
+      .qa-list { display: grid; gap: 1rem; }
+      .qa-card .q { display: flex; gap: .6rem; align-items: flex-start; }
+      .qa-card .q .mark {
+        flex: none; width: 1.9rem; height: 1.9rem; border-radius: 8px; margin-top: .15rem;
+        background: var(--gold-soft); color: var(--gold); font-weight: 800;
+        display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+      }
+      .qa-card h3 { margin: 0; }
+      .qa-card .a { margin-top: .7rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
+      .qa-card .a .lbl { font-weight: 800; color: var(--green); margin-bottom: .2rem; }
+      .qa-card .src { font-size: .88rem; color: var(--ink-soft); margin-top: .55rem; }
+
+      .empty-state {
+        border: 1.5px dashed var(--line); border-radius: 14px; background: var(--surface-2);
+        padding: 1.6rem 1.4rem; text-align: center; color: var(--ink-soft);
+      }
+      .empty-state .big { font-size: 1.12rem; font-weight: 700; color: var(--ink); margin: 0 0 .3rem; }
+      .empty-state p { margin: 0; }
+
+      .post-list { display: grid; gap: 1rem; }
+      @media (min-width: 720px) { .post-list { grid-template-columns: 1fr 1fr; } }
+      .post-card .topic { margin-bottom: .5rem; }
+      .post-card .excerpt { margin: 0; color: var(--ink-soft); }
+      .post-card .read { margin-top: .8rem; }
+
+      details.faq {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: .4rem 1.2rem; margin-bottom: .8rem; box-shadow: var(--shadow);
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; padding: .6rem 0; display: flex; align-items: center; }
+      details.faq p { color: var(--ink-soft); margin: 0 0 .9rem; }
+
+      .contact-grid { display: grid; gap: .8rem; }
+      @media (min-width: 640px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+      .contact-item {
+        display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: .9rem 1.1rem; box-shadow: var(--shadow); font-weight: 700; min-height: 3.4rem;
+      }
+      .contact-item:hover { border-color: var(--green); }
+      .contact-item svg { width: 22px; height: 22px; flex: none; color: var(--green); }
+      .contact-item small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .85rem; }
+
+      footer { margin-top: 3rem; border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+      footer .names { font-weight: 700; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="আল আছদিক্বা — Al Asdiqqa">
+          <span class="bn">আল আছদিক্বা</span>
+          <span class="sub">Al Asdiqqa · <span class="ar">الأصدقاء</span></span>
+        </a>
+        <nav class="main" aria-label="প্রধান মেনু">
+          <a href="#services">সেবা</a>
+          <a href="#packages">প্যাকেজ</a>
+          <a href="#mobile-fitnah">Mobile Fitnah সিরিজ</a>
+          <a href="#samples">কাজের নমুনা</a>
+          <a href="#fatwa">ফতোয়া</a>
+          <a href="#writing">লেখালেখি</a>
+          <a href="#contact">যোগাযোগ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="ar ar-big">الأصدقاء</div>
+        <h1>আল আছদিক্বা</h1>
+        <div class="en">Al Asdiqqa</div>
+        <p class="lead">উর্দু, আরবি ও ইংরেজি ভিডিওতে নির্ভুল ও বড় হরফের বাংলা সাবটাইটেল — আর আরবি ও উর্দু কিতাবের বাংলা অনুবাদ। বয়ান, লেকচার, নাশিদ ও ইসলামি কনটেন্টের জন্য যত্নে তৈরি সাবটাইটেল, যাতে প্রতিটি কথা পৌঁছে যায় প্রতিটি দর্শকের কাছে।</p>
+        <div class="cta-row">
+          <a class="btn solid" href="#packages">প্যাকেজ দেখুন</a>
+          <a class="btn ghost" href="#fatwa">ফতোয়া জিজ্ঞাসা</a>
+          <a class="btn ghost" href="#writing">লেখালেখি পড়ুন</a>
+          <a class="btn ghost" href="https://m.me/muslim.kontoshor" target="_blank" rel="noopener">Messenger-এ মেসেজ করুন</a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <section id="services">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>সেবা</h2>
+          <p>দুটি মূল সেবা — ভিডিও সাবটাইটেল ও কিতাব অনুবাদ। দুটোতেই মূল ভাষার ভাব ও পরিভাষা অক্ষুণ্ণ রেখে সহজ, সুন্দর বাংলা।</p>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <h3>বাংলা সাবটাইটেল সেবা</h3>
+            <p>উর্দু, আরবি বা ইংরেজি ভিডিও থেকে বাংলা সাবটাইটেল — বক্তার নামসহ, বড় ও স্পষ্ট হরফে, যাতে মোবাইলেও সহজে পড়া যায়।</p>
+            <ul>
+              <li>উর্দু বয়ান ও লেকচার → বাংলা সাবটাইটেল</li>
+              <li>আরবি ভিডিও ও নাশিদ → বাংলা অর্থসহ সাবটাইটেল</li>
+              <li>ইংরেজি ভিডিও → বাংলা সাবটাইটেল</li>
+              <li>ভিডিওতে বসানো (burned-in) অথবা .SRT ফাইল</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>কিতাব অনুবাদ</h3>
+            <p>আরবি ও উর্দু কিতাবের বাংলা অনুবাদ — ইলমি পরিভাষা ও মূল ভাব ঠিক রেখে পাঠকের জন্য সাবলীল ভাষায়।</p>
+            <ul>
+              <li>আরবি কিতাব → বাংলা অনুবাদ</li>
+              <li>উর্দু কিতাব → বাংলা অনুবাদ</li>
+              <li>অধ্যায় ধরে ধরে ধারাবাহিক ডেলিভারি</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Packages -->
+      <section id="packages">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>প্যাকেজ</h2>
+          <p>Fiverr-এ অর্ডার করলে নিরাপদ পেমেন্ট ও নিশ্চিত ডেলিভারি। সরাসরি যোগাযোগের জন্যও Messenger খোলা আছে।</p>
+        </div>
+        <div class="grid three">
+          <div class="card">
+            <span class="chip">Basic</span>
+            <div class="price">$10 <small>থেকে</small></div>
+            <p>ছোট ভিডিওর জন্য — সর্বোচ্চ ৫ মিনিটের ভিডিওতে বাংলা সাবটাইটেল, ভিডিওতে বসিয়ে ডেলিভারি।</p>
+            <div class="links">
+              <a class="linkbtn" href="https://www.fiverr.com/muslim24434/add-accurate-bengali-subtitles-to-your-urdu-arabic-or-english-video" target="_blank" rel="noopener">Fiverr-এ অর্ডার করুন</a>
+            </div>
+          </div>
+          <div class="card featured">
+            <span class="chip tag">জনপ্রিয়</span>
+            <div class="price">$25 <small>থেকে</small></div>
+            <p>মাঝারি দৈর্ঘ্যের বয়ান ও লেকচারের জন্য — সাবটাইটেলসহ ভিডিও এবং আলাদা .SRT ফাইল।</p>
+            <div class="links">
+              <a class="linkbtn" href="https://www.fiverr.com/muslim24434/add-accurate-bengali-subtitles-to-your-urdu-arabic-or-english-video" target="_blank" rel="noopener">Fiverr-এ অর্ডার করুন</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="chip">Premium</span>
+            <div class="price">$50 <small>থেকে</small></div>
+            <p>লম্বা লেকচার ও সিরিজের জন্য — .SRT ফাইলসহ পূর্ণাঙ্গ সাবটাইটেল প্যাকেজ, অগ্রাধিকার ডেলিভারি।</p>
+            <div class="links">
+              <a class="linkbtn" href="https://www.fiverr.com/muslim24434/add-accurate-bengali-subtitles-to-your-urdu-arabic-or-english-video" target="_blank" rel="noopener">Fiverr-এ অর্ডার করুন</a>
+            </div>
+          </div>
+        </div>
+        <div class="grid two" style="margin-top:1rem">
+          <div class="card">
+            <h3>আলাদা Gig — ভাষা অনুযায়ী</h3>
+            <div class="links" style="margin-top:.4rem">
+              <a class="linkbtn" href="http://www.fiverr.com/s/WeoZ1dE" target="_blank" rel="noopener">উর্দু ভিডিও → বাংলা সাবটাইটেল</a>
+              <a class="linkbtn" href="http://www.fiverr.com/s/43bG55y" target="_blank" rel="noopener">ইংরেজি ভিডিও → বাংলা সাবটাইটেল</a>
+              <a class="linkbtn" href="http://www.fiverr.com/s/BbwBLdl" target="_blank" rel="noopener">আরবি/উর্দু কিতাব → বাংলা অনুবাদ</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>কীভাবে অর্ডার করবেন</h3>
+            <p>Fiverr Gig থেকে অর্ডার করুন, অথবা Messenger-এ ভিডিওর লিংক পাঠিয়ে দিন — ভাষা ও দৈর্ঘ্য দেখে সময় ও মূল্য জানিয়ে দেওয়া হবে।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Fitnah series -->
+      <section id="mobile-fitnah">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>Mobile Fitnah সিরিজ</h2>
+          <p>মোবাইল ও সোশ্যাল মিডিয়ার ফিতনা নিয়ে উর্দু বয়ানগুলোর বাংলা সাবটাইটেল সংস্করণ। প্রতিটি ভিডিওর শিরোনামের নিচে YouTube, ফেসবুক পেজ ও গ্রুপের লিংক — যেখানে খুশি সেখান থেকে দেখুন।</p>
+        </div>
+        <div class="video-list">
+          <div class="card video-card">
+            <div class="meta">
+              <div>
+                <h3>মেভলান কুরতিশির কণ্ঠে আজান — বাংলা অর্থসহ</h3>
+                <p>সিরিজের প্রথম ভিডিও। আজানের প্রতিটি বাক্যের বাংলা অর্থ সাবটাইটেলে।</p>
+              </div>
+              <span class="chip">ভিডিও ১</span>
+            </div>
+            <div class="links">
+              <a class="linkbtn" href="https://facebook.com/reel/1693374582159278/" target="_blank" rel="noopener">ফেসবুক পেজে দেখুন</a>
+              <a class="linkbtn" href="https://facebook.com/groups/1497885591325941/permalink/1818969389217558/" target="_blank" rel="noopener">গ্রুপে দেখুন</a>
+            </div>
+            <p class="note">দ্রষ্টব্য: কপিরাইটের কারণে এই ভিডিওটি YouTube-এ দেওয়া যায়নি — ফেসবুক পেজ ও গ্রুপেই দেখুন।</p>
+          </div>
+
+          <div class="card video-card">
+            <div class="meta">
+              <div>
+                <h3>স্মার্টফোনে সময় নষ্ট — হযরত শাহ ফিরোজ আবদুল্লাহ মেমন সাহেবের বয়ান</h3>
+                <p>স্মার্টফোনে অযথা সময় নষ্টের ক্ষতি নিয়ে বয়ান, বাংলা সাবটাইটেলসহ।</p>
+              </div>
+              <span class="chip">ভিডিও ৩</span>
+            </div>
+            <div class="links">
+              <a class="linkbtn" href="https://youtu.be/XKP7juMgdyI" target="_blank" rel="noopener">YouTube-এ দেখুন</a>
+              <a class="linkbtn" href="https://facebook.com/reel/3700991816735953/" target="_blank" rel="noopener">ফেসবুক পেজে দেখুন</a>
+              <a class="linkbtn" href="https://facebook.com/groups/1497885591325941/permalink/1819000815881082/" target="_blank" rel="noopener">গ্রুপে দেখুন</a>
+            </div>
+          </div>
+
+          <div class="card video-card">
+            <div class="meta">
+              <div>
+                <h3>তরুণ ভ্লগার আসাদের তওবা — মুফতি খুবাইব শহীদ দেহলভী সাহেবের বয়ান</h3>
+                <p>সোশ্যাল মিডিয়ার জগৎ থেকে ফিরে আসা এক তরুণ ভ্লগারের তওবার ঘটনা, বাংলা সাবটাইটেলসহ।</p>
+              </div>
+              <span class="chip">ভিডিও ৪</span>
+            </div>
+            <div class="links">
+              <a class="linkbtn" href="https://youtube.com/shorts/oC-OGRBjSkM" target="_blank" rel="noopener">YouTube-এ দেখুন</a>
+              <a class="linkbtn" href="https://facebook.com/61588042509139" target="_blank" rel="noopener">ফেসবুক পেজ</a>
+              <a class="linkbtn" href="https://facebook.com/groups/1497885591325941/" target="_blank" rel="noopener">ফেসবুক গ্রুপ</a>
+            </div>
+          </div>
+        </div>
+        <p class="note">সিরিজের বাকি ভিডিওগুলোর সাবটাইটেলের কাজ চলমান — তৈরি হলেই এখানে শিরোনাম ও লিংক যোগ করা হবে।</p>
+      </section>
+
+      <!-- Work samples -->
+      <section id="samples">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>কাজের নমুনা</h2>
+          <p>সম্পন্ন কিছু কাজ — প্রতিটির শিরোনামের নিচে দেখার লিংক দেওয়া আছে।</p>
+        </div>
+        <div class="video-list">
+          <div class="card video-card">
+            <div class="meta">
+              <div>
+                <h3>নাশিদ: “কাহাঁ ঢুঁড়ুঁ তুঝে” — বাংলা অর্থসহ</h3>
+                <p>কলাম: মুফতি মুহাম্মদ তাকি উসমানী; কণ্ঠ: মুফতি আবদুল্লাহ বিন আব্বাস। পুরো নাশিদে বাংলা অর্থের সাবটাইটেল।</p>
+              </div>
+              <span class="chip">নাশিদ</span>
+            </div>
+            <div class="links">
+              <a class="linkbtn" href="https://facebook.com/reel/1495151289191658/" target="_blank" rel="noopener">ফেসবুক পেজে দেখুন</a>
+              <a class="linkbtn" href="https://facebook.com/groups/1497885591325941/permalink/1819541359160361/" target="_blank" rel="noopener">গ্রুপে দেখুন</a>
+              <a class="linkbtn" href="https://www.youtube.com/@الأصدقاءمسلمون" target="_blank" rel="noopener">YouTube চ্যানেল</a>
+            </div>
+          </div>
+
+          <div class="card video-card">
+            <div class="meta">
+              <div>
+                <h3>মুফতি তাকি উসমানীর উর্দু লেকচার — বাংলা সাবটাইটেল</h3>
+                <p>“নফস ও শয়তানের সঙ্গে লড়াইয়ে খাহেশাত কীভাবে দমন করবেন” — পুরো লেকচারে বাংলা সাবটাইটেল।</p>
+              </div>
+              <span class="chip">সাবটাইটেল কাজ</span>
+            </div>
+            <div class="links">
+              <a class="linkbtn" href="https://www.youtube.com/@الأصدقاءمسلمون" target="_blank" rel="noopener">YouTube চ্যানেলে দেখুন</a>
+              <a class="linkbtn" href="https://facebook.com/61588042509139" target="_blank" rel="noopener">ফেসবুক পেজ</a>
+              <a class="linkbtn" href="https://facebook.com/groups/1497885591325941/" target="_blank" rel="noopener">ফেসবুক গ্রুপ</a>
+            </div>
+          </div>
+
+          <div class="card video-card">
+            <div class="meta">
+              <div>
+                <h3>জুমআর বয়ান — আব্দুল মালিক সাহেব হাফিজাহুল্লাহ</h3>
+                <p>জুমআর বয়ান সিরিজের বাংলা সাবটাইটেল সংস্করণ — অডিওতে ওয়েভফর্ম ও বড় হরফের সাবটাইটেলসহ।</p>
+              </div>
+              <span class="chip">বয়ান সিরিজ</span>
+            </div>
+            <div class="links">
+              <a class="linkbtn" href="https://youtu.be/-kK9D48I49A" target="_blank" rel="noopener">বয়ান ১ — YouTube</a>
+              <a class="linkbtn" href="https://youtu.be/FJapWk-7yws" target="_blank" rel="noopener">বয়ান ২ — YouTube</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fatwa -->
+      <section id="fatwa">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>ফতোয়া বিভাগ</h2>
+          <p>দ্বীনি যেকোনো মাসআলা নিয়ে প্রশ্ন পাঠান — উত্তর এখানেই প্রকাশ করা হবে, যাতে অন্যরাও উপকৃত হতে পারেন। ব্যক্তিগত ও সংবেদনশীল প্রশ্নের উত্তর শুধু Messenger-এই দেওয়া হবে, ওয়েবসাইটে প্রকাশ করা হবে না।</p>
+        </div>
+        <div class="ask-panel">
+          <h3>আপনার প্রশ্নটি পাঠান</h3>
+          <p>নিচের বাটনে চাপ দিলে Messenger খুলবে — সেখানে আপনার মাসআলা বা প্রশ্নটি লিখে পাঠিয়ে দিন। চাইলে নাম গোপন রেখেও প্রশ্ন করতে পারেন।</p>
+          <a class="btn" href="https://m.me/muslim.kontoshor" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1.1 12.5-2.6-2.8-5 2.8 5.5-5.9 2.7 2.8 4.9-2.8-5.5 5.9z"/></svg>
+            Messenger-এ প্রশ্ন পাঠান
+          </a>
+        </div>
+        <div class="qa-list">
+          <!-- নতুন প্রশ্নোত্তর যোগ হলে এখানে .qa-card হিসেবে বসবে -->
+        </div>
+        <div class="empty-state">
+          <p class="big">এখনো কোনো প্রশ্নোত্তর প্রকাশিত হয়নি</p>
+          <p>প্রথম প্রশ্নটি আপনিই পাঠান — উত্তর তৈরি হলে এখানেই সাজিয়ে দেওয়া হবে।</p>
+        </div>
+      </section>
+
+      <!-- Writing -->
+      <section id="writing">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>লেখালেখি</h2>
+          <p>বিভিন্ন দ্বীনি বিষয়ে লেখা — আকীদা, সীরাত, আত্মশুদ্ধি, পরিবার ও সমাজ নিয়ে ভাবনা ও দলিলভিত্তিক আলোচনা। নতুন লেখা প্রকাশ হলেই এখানে যোগ হবে।</p>
+        </div>
+        <div class="post-list">
+          <!-- নতুন লেখা যোগ হলে এখানে .post-card হিসেবে বসবে -->
+        </div>
+        <div class="empty-state">
+          <p class="big">প্রথম লেখাটি শীঘ্রই আসছে</p>
+          <p>এই অংশে নিয়মিত লেখা প্রকাশিত হবে — নতুন লেখার খবর সবার আগে পেতে ফেসবুক পেজ ও গ্রুপে যুক্ত থাকুন।</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>সাধারণ জিজ্ঞাসা</h2>
+        </div>
+        <details class="faq">
+          <summary>.SRT ফাইল কি পাওয়া যাবে?</summary>
+          <p>হ্যাঁ — Standard ও Premium প্যাকেজে ভিডিওর পাশাপাশি আলাদা .SRT সাবটাইটেল ফাইলও দেওয়া হয়, যাতে নিজের চ্যানেলে আপলোড করে ব্যবহার করতে পারেন।</p>
+        </details>
+        <details class="faq">
+          <summary>কোন কোন ভাষা থেকে সাবটাইটেল করা হয়?</summary>
+          <p>উর্দু, আরবি ও ইংরেজি — এই তিন ভাষার ভিডিও থেকে বাংলা সাবটাইটেল করা হয়। কিতাব অনুবাদ করা হয় আরবি ও উর্দু থেকে বাংলায়।</p>
+        </details>
+        <details class="faq">
+          <summary>সাবটাইটেলের হরফ কেমন হবে?</summary>
+          <p>সব সাবটাইটেল বড় ও স্পষ্ট বাংলা হরফে তৈরি করা হয়, যাতে মোবাইলের ছোট পর্দাতেও আরামে পড়া যায় এবং বাংলা যুক্তাক্ষর ঠিকঠাক দেখায়।</p>
+        </details>
+        <details class="faq">
+          <summary>কীভাবে যোগাযোগ করব?</summary>
+          <p>সবচেয়ে দ্রুত উপায় Messenger — নিচের যোগাযোগ অংশে লিংক দেওয়া আছে। এছাড়া Fiverr Gig থেকেও সরাসরি অর্ডার করা যায়।</p>
+        </details>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2>যোগাযোগ</h2>
+          <p>সাবটাইটেল বা অনুবাদের কাজের জন্য যেকোনো মাধ্যমে যোগাযোগ করুন। নতুন ভিডিও সবার আগে পেতে পেজ, গ্রুপ ও চ্যানেলে যুক্ত থাকুন।</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-item" href="https://m.me/muslim.kontoshor" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1.1 12.5-2.6-2.8-5 2.8 5.5-5.9 2.7 2.8 4.9-2.8-5.5 5.9z"/></svg>
+            <span>Messenger<small>সরাসরি মেসেজ করুন</small></span>
+          </a>
+          <a class="contact-item" href="https://facebook.com/61588042509139" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+            <span>ফেসবুক পেজ<small>আল আছদিক্বা — নতুন ভিডিও ও আপডেট</small></span>
+          </a>
+          <a class="contact-item" href="https://facebook.com/groups/1497885591325941/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-8 1.7-8 5v2h16v-2c0-3.3-4.7-5-8-5z"/></svg>
+            <span>ফেসবুক গ্রুপ<small>আল আছদিক্বা / <span class="ar">الأصدقاء</span> — কমিউনিটি</small></span>
+          </a>
+          <a class="contact-item" href="https://www.youtube.com/@الأصدقاءمسلمون" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a2.8 2.8 0 0 0-2-2C18.3 5.8 12 5.8 12 5.8s-6.3 0-8 .4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1.6 12 29 29 0 0 0 2 15.8a2.8 2.8 0 0 0 2 2c1.7.4 8 .4 8 .4s6.3 0 8-.4a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .4-3.8A29 29 0 0 0 22 8.2zM9.8 15.1V8.9L15.5 12z"/></svg>
+            <span>YouTube চ্যানেল<small><span class="ar">الأصدقاء</span> আল আছদিক্বা — সাবস্ক্রাইব করুন</small></span>
+          </a>
+          <a class="contact-item" href="https://www.fiverr.com/muslim24434/add-accurate-bengali-subtitles-to-your-urdu-arabic-or-english-video" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm3.7 7.3h-1.9a.6.6 0 0 0-.6.6v5.9a.6.6 0 0 1-.6.6h-1.3a.6.6 0 0 1-.6-.6V9.9a.6.6 0 0 0-.6-.6h-.9a.6.6 0 0 1-.6-.6V7.5a.6.6 0 0 1 .6-.6h1a1.9 1.9 0 0 1 1.9-1.9h2.2a.6.6 0 0 1 .6.6v1.2a.6.6 0 0 1-.6.6zm.3 6.5a1.3 1.3 0 1 1 1.3-1.3 1.3 1.3 0 0 1-1.3 1.3z" transform="scale(.92) translate(1 1)"/></svg>
+            <span>Fiverr<small>সাবটাইটেল ও অনুবাদ Gig — অর্ডার করুন</small></span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="names">আল আছদিক্বা · Al Asdiqqa · <span class="ar">الأصدقاء</span></div>
+        <div>বাংলা সাবটাইটেল ও কিতাব অনুবাদ সেবা — বয়ান, লেকচার ও নাশিদের বাংলা রূপান্তর, ফতোয়া ও ইসলামি লেখালেখি।</div>
+      </footer>
+    </main>
+  </body>
+</html>
