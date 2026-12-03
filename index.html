@@ -161,6 +161,14 @@
       .masthead .tagline { font-size: 1.08rem; font-weight: 700; color: var(--gold); margin-top: .25rem; }
       .masthead p { margin: .6rem auto 0; color: var(--ink-soft); max-width: 42rem; }
       .cat-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1rem; }
+      .cat-row .chip-filter { cursor: pointer; font-family: inherit; border: 1px solid transparent; }
+      .cat-row .chip-filter:hover { border-color: var(--green); }
+      .cat-row .chip-filter:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      .cat-row .chip-filter.active { background: var(--green); color: #fff; }
+      @media (prefers-color-scheme: dark) { .cat-row .chip-filter.active { color: #0e1511; } }
+      .news-filter-status { text-align: center; color: var(--ink-soft); font-size: .95rem; font-weight: 600; margin: 0 0 1rem; }
+      #world-news .video-card[hidden] { display: none; }
+      .news-empty .links { justify-content: center; }
 
       /* Fatwa & writing sections */
       .ask-panel {
@@ -676,16 +684,25 @@
           <div class="names">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></div>
           <div class="tagline">সত্য সংবাদ, সারা বিশ্ব থেকে</div>
           <p>প্রত্যেক দেশের উল্লেখযোগ্য পত্রিকা থেকে যাচাই করা খবর বাংলায় অনুবাদ করে প্রকাশ করা হয়, প্রতিটি খবরে সোর্স লিংক থাকে।</p>
-          <div class="cat-row">
-            <span class="chip">মুসলিম বিশ্ব</span>
-            <span class="chip">বাংলাদেশ</span>
-            <span class="chip">মাদরাসা ও শিক্ষা</span>
-            <span class="chip">প্রযুক্তি ও মোবাইল ফিতনা</span>
-            <span class="chip">মানবিক ও দোয়া</span>
+          <div class="cat-row" role="group" aria-label="খবরের ক্যাটাগরি বাছাই করুন">
+            <button type="button" class="chip chip-filter active" data-filter="all" aria-pressed="true">সব</button>
+            <button type="button" class="chip chip-filter" data-filter="muslim-world" aria-pressed="false">মুসলিম বিশ্ব</button>
+            <button type="button" class="chip chip-filter" data-filter="bangladesh" aria-pressed="false">বাংলাদেশ</button>
+            <button type="button" class="chip chip-filter" data-filter="madrasa-education" aria-pressed="false">মাদরাসা ও শিক্ষা</button>
+            <button type="button" class="chip chip-filter" data-filter="tech-fitnah" aria-pressed="false">প্রযুক্তি ও মোবাইল ফিতনা</button>
+            <button type="button" class="chip chip-filter" data-filter="humanitarian-dua" aria-pressed="false">মানবিক ও দোয়া</button>
           </div>
         </div>
-        <div class="video-list">
-          <div class="card video-card">
+        <p class="news-filter-status" id="newsFilterStatus" aria-live="polite">সব ক্যাটাগরির খবর দেখানো হচ্ছে — মোট ৩টি খবর</p>
+        <div class="empty-state news-empty" id="newsEmpty" hidden>
+          <p class="big">এই ক্যাটাগরিতে এখনো কোনো খবর প্রকাশিত হয়নি</p>
+          <p>নতুন খবর প্রকাশ হলেই তা এখানে এই ক্যাটাগরির ভিতরে দেখা যাবে।</p>
+          <div class="links">
+            <button type="button" class="linkbtn" id="newsShowAll">সব খবর দেখুন</button>
+          </div>
+        </div>
+        <div class="video-list" id="newsList">
+          <div class="card video-card" data-category="tech-fitnah">
             <div class="meta">
               <div>
                 <h3>এআই দিয়ে যেভাবে নারীদের নগ্ন ছবি বানাতে শেখাচ্ছে বেনামী গোষ্ঠী</h3>
@@ -705,7 +722,7 @@
             </div>
           </div>
 
-          <div class="card video-card">
+          <div class="card video-card" data-category="tech-fitnah">
             <div class="meta">
               <div>
                 <h3>নতুন 'রূপান্তরমূলক' আকাশ জরিপে ৫ বছরে বিলিয়ন বিলিয়ন তারার মানচিত্র তৈরি</h3>
@@ -725,7 +742,7 @@
             </div>
           </div>
 
-          <div class="card video-card">
+          <div class="card video-card" data-category="humanitarian-dua">
             <div class="meta">
               <div>
                 <h3>নাইজেরিয়ায় দূর থেকে অস্ত্রোপচার কীভাবে স্বাস্থ্যসেবা বদলে দিতে পারে</h3>
@@ -867,5 +884,58 @@
         <div>বাংলা সাবটাইটেল ও কিতাব অনুবাদ সেবা — বয়ান, লেকচার ও নাশিদের বাংলা রূপান্তর, ফতোয়া ও ইসলামি লেখালেখি।</div>
       </footer>
     </main>
+    <script>
+      (function () {
+        var section = document.getElementById('world-news');
+        if (!section) return;
+        var buttons = section.querySelectorAll('.chip-filter');
+        var cards = section.querySelectorAll('.video-card[data-category]');
+        var status = document.getElementById('newsFilterStatus');
+        var empty = document.getElementById('newsEmpty');
+        var showAllBtn = document.getElementById('newsShowAll');
+        var labels = {
+          'all': 'সব',
+          'muslim-world': 'মুসলিম বিশ্ব',
+          'bangladesh': 'বাংলাদেশ',
+          'madrasa-education': 'মাদরাসা ও শিক্ষা',
+          'tech-fitnah': 'প্রযুক্তি ও মোবাইল ফিতনা',
+          'humanitarian-dua': 'মানবিক ও দোয়া'
+        };
+        var current = 'all';
+        function toBn(n) {
+          return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[Number(d)]; });
+        }
+        function apply(filter) {
+          current = filter;
+          var shown = 0;
+          for (var i = 0; i < cards.length; i++) {
+            var match = filter === 'all' || cards[i].getAttribute('data-category') === filter;
+            cards[i].hidden = !match;
+            if (match) shown++;
+          }
+          for (var j = 0; j < buttons.length; j++) {
+            var isActive = buttons[j].getAttribute('data-filter') === filter;
+            buttons[j].classList.toggle('active', isActive);
+            buttons[j].setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          }
+          if (empty) empty.hidden = shown !== 0;
+          if (status) {
+            status.textContent = filter === 'all'
+              ? 'সব ক্যাটাগরির খবর দেখানো হচ্ছে — মোট ' + toBn(cards.length) + 'টি খবর'
+              : '“' + (labels[filter] || '') + '” ক্যাটাগরির ' + toBn(shown) + 'টি খবর দেখানো হচ্ছে';
+          }
+        }
+        for (var k = 0; k < buttons.length; k++) {
+          buttons[k].addEventListener('click', function () {
+            var f = this.getAttribute('data-filter');
+            if (f === current && f !== 'all') { apply('all'); } else { apply(f); }
+          });
+        }
+        if (showAllBtn) {
+          showAllBtn.addEventListener('click', function () { apply('all'); });
+        }
+        apply('all');
+      })();
+    </script>
   </body>
 </html>
