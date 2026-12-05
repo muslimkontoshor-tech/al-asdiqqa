@@ -76,6 +76,8 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 .checkline{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
 .checkline input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--accent)}
 .key-row{display:flex;gap:8px}.key-row input{flex:1}.eye-btn{flex:none;width:52px}
+.keys-masked{-webkit-text-security:disc;text-security:disc}
+#keyList li{margin-bottom:4px}
 .file-list{margin:8px 0 0;padding-left:20px}
 .empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;color:var(--muted)}
 .empty strong{color:var(--text);display:block;font-size:1.05rem;margin-bottom:6px}
@@ -104,18 +106,19 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
   <h2>সেটিংস · আপনার Gemini API Key, ভাষা ও ফন্ট</h2>
   <p class="hint">এই key শুধু এই ডিভাইসের ব্রাউজারেই থাকে। অনুবাদের লেখা/পেজের ছবি সরাসরি আপনার ব্রাউজার থেকে Google-এর কাছে যায় — অন্য কোনো সার্ভারে কিছু আপলোড হয় না। Key না বসালে অনুবাদ শুরু হবে না।</p>
 
-  <label for="apiKey">Gemini API Key (নিজের key পেস্ট করুন)</label>
-  <div class="key-row">
-    <input type="password" id="apiKey" placeholder="AIza… দিয়ে শুরু হওয়া আপনার key" autocomplete="off">
-    <button type="button" class="btn btn-ghost eye-btn" id="toggleKey" aria-label="Key দেখুন বা লুকান">👁</button>
-  </div>
+  <label for="apiKeys">Gemini API Key — একাধিক key দেওয়া যায় (প্রতি লাইনে একটি করে)</label>
+  <textarea id="apiKeys" rows="3" class="keys-masked" placeholder="AIza… দিয়ে শুরু হওয়া key — প্রতি লাইনে একটি করে বসান" autocomplete="off" spellcheck="false"></textarea>
   <div class="row" style="margin-top:6px">
+    <button type="button" class="btn btn-ghost btn-sm" id="toggleKeys">👁 Key দেখুন</button>
     <button type="button" class="btn btn-ghost btn-sm" id="pasteKey">📋 পেস্ট করুন</button>
     <button type="button" class="btn btn-primary btn-sm" id="testKey">✓ Key টেস্ট করুন</button>
     <button type="button" class="btn btn-ghost btn-sm" id="clearKey">মুছে ফেলুন</button>
   </div>
+  <p id="keyActiveStatus" class="small" role="status" aria-live="polite" style="margin-top:8px;font-weight:700"></p>
+  <ul id="keyList" class="file-list" style="margin-top:2px"></ul>
   <p id="keyTestResult" class="small" role="status" aria-live="polite" style="margin-top:6px;font-weight:700"></p>
-  <p class="small">Key পাবেন: Google AI Studio (aistudio.google.com) → Get API key। অনুবাদ শুরুর আগে “Key টেস্ট করুন” চাপলে ছোট্ট একটি পরীক্ষা-অনুরোধ পাঠিয়ে Key ও মডেল ঠিক আছে কি না জানিয়ে দেবে।</p>
+  <p class="small">একটা key-তে দিনে ৫০০ পৃষ্ঠা। বেশি কাজের জন্য আলাদা Google অ্যাকাউন্ট থেকে আরেকটা key বানিয়ে এখানে যোগ করুন — একটা শেষ হলে অ্যাপ নিজে নিজে পরেরটায় চলে যাবে।</p>
+  <p class="small">Key পাবেন: Google AI Studio (aistudio.google.com) → Get API key। অনুবাদ শুরুর আগে “Key টেস্ট করুন” চাপলে ছোট্ট একটি পরীক্ষা-অনুরোধ পাঠিয়ে বর্তমান সক্রিয় Key ও মডেল ঠিক আছে কি না জানিয়ে দেবে। প্রতিটি key-র পাশের “টেস্ট” বাটন দিয়ে আলাদাভাবেও যাচাই করা যায়।</p>
 
   <div class="row">
     <div>
@@ -536,7 +539,12 @@ $("clearSavedBtn").addEventListener("click",function(){
 /* ================= settings persistence ================= */
 function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-if(load("kitab_key")) $("apiKey").value = load("kitab_key");
+/* keyEntries must be declared and loaded BEFORE the key-management block below
+   runs its own code; the block only defines functions and must not reset it. */
+var keyEntries=[];
+loadKeyEntries();
+$("apiKeys").value = keyEntries.map(function(e){ return e.k; }).join("\n");
+renderKeyStatus();
 if(load("kitab_model")){ var savedModel=load("kitab_model"); if(savedModel==="gemini-2.5-flash-preview-09-2025"||savedModel==="gemini-2.5-flash"){ savedModel="gemini-3.5-flash-lite"; save("kitab_model",savedModel); } $("modelName").value = savedModel; }
 if(load("kitab_threads")) $("threadCount").value = load("kitab_threads");
 if(load("kitab_src")) $("sourceLang").value = load("kitab_src");
@@ -544,7 +552,6 @@ if(load("kitab_tgt")) $("targetLang").value = load("kitab_tgt");
 if(load("kitab_bnfont")) $("bnFont").value = load("kitab_bnfont");
 if(load("kitab_arfont")) $("arFont").value = load("kitab_arfont");
 $("promptText").value = load("kitab_prompt") || DEFAULT_PROMPT;
-$("apiKey").addEventListener("input",function(){ save("kitab_key",$("apiKey").value.trim()); });
 $("modelName").addEventListener("input",function(){ save("kitab_model",$("modelName").value.trim()); });
 $("threadCount").addEventListener("change",function(){ save("kitab_threads",$("threadCount").value); });
 $("promptText").addEventListener("input",function(){ save("kitab_prompt",$("promptText").value); });
@@ -558,15 +565,89 @@ function setPromptOpen(open){
 }
 $("promptToggleBtn").addEventListener("click",function(){ setPromptOpen($("promptSection").classList.contains("hidden")); });
 setPromptOpen(load("kitab_prompt_open")==="1");
-$("toggleKey").addEventListener("click",function(){ var i=$("apiKey"); i.type = i.type==="password"?"text":"password"; });
-$("clearKey").addEventListener("click",function(){ $("apiKey").value=""; save("kitab_key",""); var kr=$("keyTestResult"); if(kr) kr.textContent=""; showNotice("API key মুছে ফেলা হয়েছে।","info"); });
+/* ================= multiple API keys: rotation on daily quota ================= */
+/* NOTE: keyEntries is declared and loaded in the settings block above, BEFORE this
+   block — do not re-initialize it here or saved keys would be wiped on page load. */
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function bnNum(n){ return String(n).replace(/[0-9]/g,function(d){ return "০১২৩৪৫৬৭৮৯"[parseInt(d,10)]; }); }
+function saveKeyEntries(){ try{ localStorage.setItem("kitab_keys_v2", JSON.stringify(keyEntries)); }catch(e){} }
+function loadKeyEntries(){
+  keyEntries=[];
+  var raw=load("kitab_keys_v2");
+  if(raw){ try{ var arr=JSON.parse(raw); if(arr&&arr.length) keyEntries=arr.filter(function(e){ return e&&e.k; }).map(function(e){ return { k:String(e.k).trim(), ex:e.ex||null, test:e.test||"" }; }); }catch(e){} }
+  if(!keyEntries.length){
+    var old=load("kitab_key");
+    if(old&&old.trim()){ keyEntries=[{k:old.trim(), ex:null, test:""}]; saveKeyEntries(); }
+  }
+}
+function keyUsable(i){ var e=keyEntries[i]; return !!e && e.ex!==todayStr(); }
+function activeKeyIndex(){ for(var i=0;i<keyEntries.length;i++) if(keyUsable(i)) return i; return -1; }
+function allKeysExhausted(){ return keyEntries.length>0 && activeKeyIndex()<0; }
+function getKey(){ var i=activeKeyIndex(); return i>=0?keyEntries[i].k:""; }
+function markKeyExhausted(i){ if(keyEntries[i]){ keyEntries[i].ex=todayStr(); keyEntries[i].test=""; saveKeyEntries(); renderKeyStatus(); } }
+function renderKeyStatus(){
+  var st=$("keyActiveStatus"), ul=$("keyList"); if(!st||!ul) return;
+  if(!keyEntries.length){ st.textContent="কোনো key বসানো হয়নি — উপরের ঘরে key বসান।"; ul.innerHTML=""; return; }
+  var ai=activeKeyIndex();
+  st.textContent = ai>=0 ? ("ব্যবহার হচ্ছে: Key "+bnNum(ai+1)+" / "+bnNum(keyEntries.length)) : "⚠ সব key-এর আজকের কোটা শেষ — আগামীকাল আবার চলবে, অথবা নতুন key যোগ করুন।";
+  ul.innerHTML=keyEntries.map(function(e,i){
+    var stat;
+    if(e.ex===todayStr()) stat="আজকের কোটা শেষ (আগামীকাল আবার চলবে)";
+    else if(i===ai) stat="সক্রিয় — এখন এটি ব্যবহার হচ্ছে";
+    else stat="অপেক্ষমাণ";
+    if(e.test==="ok") stat+=" · টেস্ট: ✓ ঠিক আছে";
+    if(e.test==="bad") stat+=" · টেস্ট: ✕ সমস্যা";
+    return "<li>Key "+bnNum(i+1)+" — "+stat+' <button type="button" class="btn btn-ghost btn-sm" data-ktest="'+i+'" style="min-height:34px;padding:3px 10px">টেস্ট</button></li>';
+  }).join("");
+}
+function syncKeysFromTextarea(){
+  var lines=$("apiKeys").value.split(/\n/).map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+  var prev={}; keyEntries.forEach(function(e){ prev[e.k]=e; });
+  keyEntries=lines.map(function(k){ return prev[k]||{k:k, ex:null, test:""}; });
+  saveKeyEntries(); renderKeyStatus();
+}
+$("apiKeys").addEventListener("input", syncKeysFromTextarea);
+$("toggleKeys").addEventListener("click",function(){
+  var masked=$("apiKeys").classList.toggle("keys-masked");
+  $("toggleKeys").textContent = masked ? "👁 Key দেখুন" : "🙈 Key লুকান";
+});
+$("clearKey").addEventListener("click",function(){ $("apiKeys").value=""; keyEntries=[]; saveKeyEntries(); save("kitab_key",""); renderKeyStatus(); var kr=$("keyTestResult"); if(kr) kr.textContent=""; showNotice("সব API key মুছে ফেলা হয়েছে।","info"); });
 $("pasteKey").addEventListener("click",function(){
-  if(navigator.clipboard&&navigator.clipboard.readText){ navigator.clipboard.readText().then(function(t){ if(t){ $("apiKey").value=t.trim(); save("kitab_key",t.trim()); showNotice("Key পেস্ট হয়েছে।","success"); } }).catch(function(){ showNotice("পেস্ট করা যায়নি — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error"); }); }
+  if(navigator.clipboard&&navigator.clipboard.readText){ navigator.clipboard.readText().then(function(t){ if(t&&t.trim()){ var ta=$("apiKeys"); var cur=ta.value.replace(/\s+$/,""); ta.value=(cur?cur+"\n":"")+t.trim(); syncKeysFromTextarea(); showNotice("Key পেস্ট হয়েছে — মোট "+bnNum(keyEntries.length)+"টি key আছে।","success"); } }).catch(function(){ showNotice("পেস্ট করা যায়নি — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error"); }); }
   else showNotice("এই ব্রাউজারে সরাসরি পেস্ট হয় না — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error");
 });
-function getKey(){ return $("apiKey").value.trim(); }
+async function testSingleKey(i){
+  var e=keyEntries[i]; if(!e) return { ok:false, msg:"Key পাওয়া যায়নি।" };
+  try{
+    var res=await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "x-goog-api-key": e.k },
+      body: JSON.stringify({ contents:[{ role:"user", parts:[{ text:"Reply with the single word: OK" }] }], generationConfig:{ maxOutputTokens:10 } })
+    }, 30000);
+    if(res.ok){ e.test="ok"; saveKeyEntries(); renderKeyStatus(); return { ok:true, msg:"✓ Key "+bnNum(i+1)+" ঠিক আছে — মডেল “"+getModel()+"” সাড়া দিয়েছে (HTTP "+res.status+")।" }; }
+    var ge=await readGoogleError(res);
+    e.test="bad"; saveKeyEntries(); renderKeyStatus();
+    if(res.status===429 && isDailyQuota(ge.message)) markKeyExhausted(i);
+    return { ok:false, msg:"✕ Key "+bnNum(i+1)+" টেস্ট ব্যর্থ — "+googleErrorBn(res.status, ge.message, ge.status) };
+  }catch(err){
+    e.test="bad"; saveKeyEntries(); renderKeyStatus();
+    var isTimeout = err && (err.name==="AbortError");
+    return { ok:false, msg:"✕ Key "+bnNum(i+1)+" টেস্ট ব্যর্থ — "+(isTimeout ? "সময় শেষ: ৩০ সেকেন্ডেও Google সাড়া দেয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।" : "সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট সংযোগ চেক করুন।") };
+  }
+}
+$("keyList").addEventListener("click", async function(ev){
+  var btn=ev.target.closest("button[data-ktest]"); if(!btn) return;
+  var i=parseInt(btn.getAttribute("data-ktest"),10);
+  btn.disabled=true; btn.textContent="⏳";
+  var r=await testSingleKey(i);
+  setKeyTestResult(r.msg, r.ok?"success":"error"); showNotice(r.msg, r.ok?"success":"error");
+});
 function getModel(){ return $("modelName").value.trim() || "gemini-3.5-flash-lite"; }
-function requireKey(){ if(!getKey()){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; } return true; }
+function requireKey(){
+  if(!keyEntries.length){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
+  if(allKeysExhausted()){ showNotice("সব key-এর আজকের কোটা শেষ — আগামীকাল আবার চেষ্টা করুন, অথবা সেটিংসে অন্য Google অ্যাকাউন্টের নতুন key যোগ করুন।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
+  return true;
+}
 function setKeyTestResult(msg, kind){
   var el=$("keyTestResult"); if(!el) return;
   el.textContent=msg;
@@ -574,28 +655,14 @@ function setKeyTestResult(msg, kind){
 }
 $("testKey").addEventListener("click", async function(){
   var btn=$("testKey");
-  if(!getKey()){ setKeyTestResult("✕ আগে Gemini API Key বসান — Key ছাড়া টেস্ট হবে না।","error"); showNotice("আগে নিজের Gemini API Key বসান।","error"); return; }
+  if(!keyEntries.length){ setKeyTestResult("✕ আগে Gemini API Key বসান — Key ছাড়া টেস্ট হবে না।","error"); showNotice("আগে নিজের Gemini API Key বসান।","error"); return; }
+  var idx=activeKeyIndex(); if(idx<0) idx=0;
   btn.disabled=true; var oldTxt=btn.textContent; btn.textContent="⏳ টেস্ট চলছে…";
-  setKeyTestResult("টেস্ট চলছে — Google-এ ছোট্ট একটি অনুরোধ পাঠানো হচ্ছে…","info");
-  try{
-    var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
-      method:"POST",
-      headers:{ "Content-Type":"application/json", "x-goog-api-key": getKey() },
-      body: JSON.stringify({ contents:[{ role:"user", parts:[{ text:"Reply with the single word: OK" }] }], generationConfig:{ maxOutputTokens:10 } })
-    }, 30000);
-    if(res.ok){
-      var okMsg="✓ Key ঠিক আছে — মডেল “"+getModel()+"” সাড়া দিয়েছে (HTTP "+res.status+")। এখন অনুবাদ শুরু করতে পারবেন।";
-      setKeyTestResult(okMsg,"success"); showNotice(okMsg,"success");
-    } else {
-      var ge = await readGoogleError(res);
-      var failMsg="✕ Key টেস্ট ব্যর্থ — "+googleErrorBn(res.status, ge.message, ge.status);
-      setKeyTestResult(failMsg,"error"); showNotice(failMsg,"error");
-    }
-  }catch(err){
-    var isTimeout = err && (err.name==="AbortError");
-    var netMsg = isTimeout ? "✕ Key টেস্ট ব্যর্থ — সময় শেষ: ৩০ সেকেন্ডেও Google সাড়া দেয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।" : ("✕ Key টেস্ট ব্যর্থ — সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট সংযোগ চেক করুন।"+((err&&err.message)?(" বিস্তারিত: "+err.message):""));
-    setKeyTestResult(netMsg,"error"); showNotice(netMsg,"error");
-  }finally{ btn.disabled=false; btn.textContent=oldTxt; }
+  setKeyTestResult("Key "+bnNum(idx+1)+" টেস্ট চলছে — Google-এ ছোট্ট একটি অনুরোধ পাঠানো হচ্ছে…","info");
+  var r=await testSingleKey(idx);
+  var msg=r.ok?(r.msg+" এখন অনুবাদ শুরু করতে পারবেন।"):r.msg;
+  setKeyTestResult(msg, r.ok?"success":"error"); showNotice(msg, r.ok?"success":"error");
+  btn.disabled=false; btn.textContent=oldTxt;
 });
 
 /* export button labels */
@@ -643,14 +710,20 @@ function fetchWithTimeout(url, options, timeoutMs){
   if(ctrl) opts.signal=ctrl.signal;
   return fetch(url, opts).then(function(r){ if(timer) clearTimeout(timer); return r; }, function(err){ if(timer) clearTimeout(timer); throw err; });
 }
-async function geminiCall(parts){
+var lastRetryHint="";
+function parseRetryHint(msg){ var m=String(msg||"").match(/retry in\s+([0-9]+(?:\.[0-9]+)?\s*[hms](?:\s*[0-9]+(?:\.[0-9]+)?\s*[hms])?)/i); if(m) lastRetryHint=m[1].replace(/\s+/g," ").trim(); }
+function isDailyQuota(msg){ return /per day|daily/i.test(msg||""); }
+function allExhaustedError(){
+  return "সব key-এর আজকের ফ্রি কোটা শেষ হয়ে গেছে (প্রতিটি key-তে দিনে ৫০০টি অনুরোধ)।"+(lastRetryHint?(" Google বলছে প্রায় "+lastRetryHint+" পরে আবার চেষ্টা করা যাবে।"):"")+" কোটা প্রতিদিন নতুন করে শুরু হয় — আগামীকাল আবার চেষ্টা করুন। এখনই চালাতে চাইলে সেটিংসে অন্য Google অ্যাকাউন্টের আরেকটি key যোগ করুন — অ্যাপ নিজে নিজে সেটায় চলে যাবে।";
+}
+async function geminiCallWithKey(parts, key){
   var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
   var lastStatus=0, lastError=null;
   for(var attempt=0; attempt<4; attempt++){
     try{
       var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
         method:"POST",
-        headers:{ "Content-Type":"application/json", "x-goog-api-key": getKey() },
+        headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
         body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
       }, 90000);
       lastStatus = res.status;
@@ -669,6 +742,10 @@ async function geminiCall(parts){
       var ge = await readGoogleError(res);
       lastError = { status:res.status, message:ge.message, gstatus:ge.status };
       if(res.status===429){
+        parseRetryHint(ge.message);
+        if(isDailyQuota(ge.message)){
+          return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, dailyQuota:true };
+        }
         if(attempt<quotaWaits.length){
           showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(quotaWaits[attempt]/1000)+" সেকেন্ড)…","info");
           await sleep(quotaWaits[attempt]);
@@ -691,6 +768,29 @@ async function geminiCall(parts){
   if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
   return { error:"অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
+/* key rotation wrapper: on a key's daily-quota 429, mark that key exhausted
+   for today and retry the same request with the next key automatically */
+async function geminiCall(parts){
+  if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।", status:0 };
+  var tried={}, lastQuotaResult=null;
+  while(true){
+    var idx=-1;
+    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
+    if(idx<0){
+      if(lastQuotaResult && !allKeysExhausted()) return lastQuotaResult;
+      return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
+    }
+    tried[idx]=true;
+    var r=await geminiCallWithKey(parts, keyEntries[idx].k);
+    if(r&&r.dailyQuota){
+      markKeyExhausted(idx);
+      if(activeKeyIndex()>=0) showNotice("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — পরের key দিয়ে আবার চেষ্টা হচ্ছে…","info");
+      continue;
+    }
+    if(r&&r.quota){ lastQuotaResult=r; continue; }
+    return r;
+  }
+}
 
 /* adaptive bulk runner: items -> translateFn(item) returns {ok, quota} */
 async function runAdaptive(items, translateFn, hooks){
@@ -707,8 +807,10 @@ async function runAdaptive(items, translateFn, hooks){
       var batch = pending.slice(i,i+concurrency);
       hooks.batch(batch.length+"টি চলছে (একসাথে "+concurrency+"টি)");
       var results = await Promise.all(batch.map(function(it){ return translateFn(it); }));
-      results.forEach(function(r){ if(r&&(r.quota||r.status===429)) hitQuota=true; });
+      var fatalHit=false;
+      results.forEach(function(r){ if(r&&(r.quota||r.status===429)) hitQuota=true; if(r&&r.fatal) fatalHit=true; });
       hooks.progress();
+      if(fatalHit){ showNotice("সব key-এর আজকের কোটা শেষ — অনুবাদ থামানো হলো। হয়ে-যাওয়া পেজ সংরক্ষিত আছে; আগামীকাল অথবা নতুন key যোগ করে বাকিটা আবার শুরু করুন।","error"); return; }
       if(hitQuota){
         if(concurrency>5) concurrency = concurrency>15?15:(concurrency>8?8:5);
         hooks.batch("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (একসাথে "+concurrency+"টি)");
@@ -892,7 +994,7 @@ async function translatePdfSection(sec){
     sec.translation.elapsed=(performance.now()-started)/1000;
     if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:result.source, translation:result.translation, fileName:sec.fileName, page:sec.pageNumber}); return { ok:true }; }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
-    return { ok:false, quota:!!(result&&result.quota), status:result&&result.status };
+    return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
     sec.translation.status="error"; sec.translation.errorMsg="পেজের ছবি তৈরি ব্যর্থ হয়েছে।";
@@ -1090,7 +1192,7 @@ async function translateTextSection(sec){
       return { ok:true };
     }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
-    return { ok:false, quota:!!(result&&result.quota), status:result&&result.status };
+    return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
     sec.translation.status="error"; sec.translation.errorMsg="অনুবাদ ব্যর্থ হয়েছে।";
