@@ -165,11 +165,16 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     </div>
   </div>
 
-  <h3>অনুবাদের প্রম্পট (Prompt) — সরাসরি দেখা ও বদলানো যায়</h3>
-  <p class="hint">{SOURCE} ও {TARGET} জায়গায় উপরে বেছে নেওয়া ভাষা নিজে নিজে বসে যাবে।</p>
-  <label for="promptText">Gemini-কে পাঠানো নির্দেশনা</label>
-  <textarea id="promptText" rows="11"></textarea>
-  <button type="button" class="btn btn-ghost btn-sm" id="resetPrompt" style="margin-top:8px">আসল প্রম্পট ফিরিয়ে আনুন</button>
+  <div style="margin-top:14px">
+    <button type="button" class="btn btn-ghost btn-sm" id="promptToggleBtn" aria-expanded="false" aria-controls="promptSection">প্রম্পট দেখুন</button>
+  </div>
+  <div id="promptSection" class="hidden">
+    <h3>অনুবাদের প্রম্পট (Prompt) — সরাসরি দেখা ও বদলানো যায়</h3>
+    <p class="hint">{SOURCE} ও {TARGET} জায়গায় উপরে বেছে নেওয়া ভাষা নিজে নিজে বসে যাবে।</p>
+    <label for="promptText">Gemini-কে পাঠানো নির্দেশনা</label>
+    <textarea id="promptText" rows="11"></textarea>
+    <button type="button" class="btn btn-ghost btn-sm" id="resetPrompt" style="margin-top:8px">আসল প্রম্পট ফিরিয়ে আনুন</button>
+  </div>
 
   <h3>ফন্ট পরীক্ষা — যুক্তাক্ষর ঠিক আছে কি না দেখুন</h3>
   <div class="sample" id="fontSample" lang="bn">ক্ষত্রিয়, যুক্তাক্ষর, স্ত্রী, হৃদয়, কৃষ্ণ, জ্ঞান, স্রষ্টা, উল্লেখ, সম্মান — আলহামদুলিল্লাহ।</div>
@@ -438,6 +443,7 @@ $("modelName").addEventListener("input",function(){ save("kitab_model",$("modelN
 $("threadCount").addEventListener("change",function(){ save("kitab_threads",$("threadCount").value); });
 $("promptText").addEventListener("input",function(){ save("kitab_prompt",$("promptText").value); });
 $("resetPrompt").addEventListener("click",function(){ $("promptText").value=DEFAULT_PROMPT; save("kitab_prompt",DEFAULT_PROMPT); showNotice("আসল প্রম্পট ফিরিয়ে আনা হয়েছে।","success"); });
+$("promptToggleBtn").addEventListener("click",function(){ var sec=$("promptSection"); var btn=$("promptToggleBtn"); var isHidden=sec.classList.contains("hidden"); if(isHidden){ sec.classList.remove("hidden"); btn.textContent="প্রম্পট লুকান"; btn.setAttribute("aria-expanded","true"); } else { sec.classList.add("hidden"); btn.textContent="প্রম্পট দেখুন"; btn.setAttribute("aria-expanded","false"); } });
 $("toggleKey").addEventListener("click",function(){ var i=$("apiKey"); i.type = i.type==="password"?"text":"password"; });
 $("clearKey").addEventListener("click",function(){ $("apiKey").value=""; save("kitab_key",""); var kr=$("keyTestResult"); if(kr) kr.textContent=""; showNotice("API key মুছে ফেলা হয়েছে।","info"); });
 $("pasteKey").addEventListener("click",function(){
