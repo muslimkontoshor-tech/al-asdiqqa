@@ -126,8 +126,8 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
   <div class="row">
     <div>
       <label for="modelName">মডেলের নাম</label>
-      <input type="text" id="modelName" value="gemini-2.5-flash">
-      <p class="small">ডিফল্ট স্থিতিশীল মডেল <b>gemini-2.5-flash</b>। সমস্যা হলে <b>gemini-2.0-flash</b> লিখে দেখুন। Preview মডেল (যেমন gemini-2.5-flash-preview-09-2025) অনেক সময় পাওয়া যায় না (404) — তাই সেটি আর ডিফল্ট নয়।</p>
+      <input type="text" id="modelName" value="gemini-3.5-flash-lite">
+      <p class="small">ডিফল্ট মডেল <b>gemini-3.5-flash-lite</b>। আগের ডিফল্ট মডেলটি এখন নতুন ব্যবহারকারীদের জন্য আর পাওয়া যায় না (404) — তাই নতুন ডিফল্ট হিসেবে এটি দেওয়া হয়েছে।</p>
     </div>
     <div>
       <label for="threadCount">একসাথে কয়টি পেজ/অংশ (গতি)</label>
@@ -426,7 +426,7 @@ function badge(st){
 function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 if(load("kitab_key")) $("apiKey").value = load("kitab_key");
-if(load("kitab_model")){ var savedModel=load("kitab_model"); if(savedModel==="gemini-2.5-flash-preview-09-2025"){ savedModel="gemini-2.5-flash"; save("kitab_model",savedModel); } $("modelName").value = savedModel; }
+if(load("kitab_model")){ var savedModel=load("kitab_model"); if(savedModel==="gemini-2.5-flash-preview-09-2025"||savedModel==="gemini-2.5-flash"){ savedModel="gemini-3.5-flash-lite"; save("kitab_model",savedModel); } $("modelName").value = savedModel; }
 if(load("kitab_threads")) $("threadCount").value = load("kitab_threads");
 if(load("kitab_src")) $("sourceLang").value = load("kitab_src");
 if(load("kitab_tgt")) $("targetLang").value = load("kitab_tgt");
@@ -445,7 +445,7 @@ $("pasteKey").addEventListener("click",function(){
   else showNotice("এই ব্রাউজারে সরাসরি পেস্ট হয় না — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error");
 });
 function getKey(){ return $("apiKey").value.trim(); }
-function getModel(){ return $("modelName").value.trim() || "gemini-2.5-flash"; }
+function getModel(){ return $("modelName").value.trim() || "gemini-3.5-flash-lite"; }
 function requireKey(){ if(!getKey()){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; } return true; }
 function setKeyTestResult(msg, kind){
   var el=$("keyTestResult"); if(!el) return;
@@ -501,10 +501,10 @@ $("tabTextBtn").addEventListener("click",function(){ $("tabTextBtn").classList.a
 /* ================= Gemini call ================= */
 function googleErrorBn(status, gMsg, gStatus){
   var detail = gMsg ? (": "+gMsg) : (gStatus ? " ("+gStatus+")" : "");
-  if(status===400) return "অনুরোধে সমস্যা (HTTP 400)"+detail+" — সম্ভাব্য কারণ: Key ভুল/অকার্যকর, অথবা পাঠানো লেখা/ছবিতে সমস্যা। সঠিক Key ও মডেলের নাম (gemini-2.5-flash) যাচাই করে আবার চেষ্টা করুন।";
+  if(status===400) return "অনুরোধে সমস্যা (HTTP 400)"+detail+" — সম্ভাব্য কারণ: Key ভুল/অকার্যকর, অথবা পাঠানো লেখা/ছবিতে সমস্যা। সঠিক Key ও মডেলের নাম (gemini-3.5-flash-lite) যাচাই করে আবার চেষ্টা করুন।";
   if(status===401) return "API Key গ্রহণ হয়নি (HTTP 401)"+detail+" — সঠিক Key বসিয়েছেন কি না দেখুন, প্রয়োজনে AI Studio থেকে নতুন Key নিন।";
   if(status===403) return "অনুমতি নেই (HTTP 403)"+detail+" — এই Key দিয়ে Gemini API ব্যবহারের অনুমতি নেই, বা প্রকল্পে Gemini API চালু নেই। Key ও প্রকল্প যাচাই করুন।";
-  if(status===404) return "মডেল পাওয়া যায়নি (HTTP 404)"+detail+" — মডেলের নাম ঠিক নেই। সেটিংসে gemini-2.5-flash লিখে আবার চেষ্টা করুন।";
+  if(status===404) return "মডেল পাওয়া যায়নি (HTTP 404)"+detail+" — মডেলের নাম ঠিক নেই। সেটিংসে gemini-3.5-flash-lite লিখে আবার চেষ্টা করুন।";
   if(status===429) return "কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (HTTP 429)"+detail+" — ফ্রি কোটা শেষ হয়ে গেছে বা একসাথে বেশি অনুরোধ গেছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।";
   if(status>=500) return "Google সার্ভারে সাময়িক সমস্যা (HTTP "+status+")"+detail+" — কিছুক্ষণ পর আবার চেষ্টা করুন।";
   if(status) return "সার্ভার ত্রুটি (HTTP "+status+")"+detail;
