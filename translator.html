@@ -92,6 +92,13 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
+<div id="savedBar" class="card hidden" style="border-color:var(--accent)">
+  <h2>💾 আগের কাজ সংরক্ষিত আছে</h2>
+  <p class="hint" id="savedInfo"></p>
+  <p class="hint">একই PDF আবার বেছে নিলে হয়ে-যাওয়া পেজগুলো নিজে নিজে ফিরে আসবে — অনুবাদ বাকি পেজ থেকে আবার শুরু হবে, গোড়া থেকে নয়।</p>
+  <button type="button" class="btn btn-danger btn-sm" id="clearSavedBtn">সব মুছে নতুন করে শুরু</button>
+</div>
+
 <!-- ============ shared settings ============ -->
 <section class="card" aria-label="সেটিংস">
   <h2>সেটিংস · আপনার Gemini API Key, ভাষা ও ফন্ট</h2>
@@ -165,8 +172,8 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     </div>
   </div>
 
-  <div style="margin-top:14px">
-    <button type="button" class="btn btn-ghost btn-sm" id="promptToggleBtn" aria-expanded="false" aria-controls="promptSection">প্রম্পট দেখুন</button>
+  <div style="margin-top:16px">
+    <button type="button" class="btn btn-primary" id="promptToggleBtn" aria-expanded="false" aria-controls="promptSection" style="width:100%;min-height:54px;font-size:1.05rem">👁 প্রম্পট দেখুন — নির্দেশনা দেখতে / বদলাতে চাপুন</button>
   </div>
   <div id="promptSection" class="hidden">
     <h3>অনুবাদের প্রম্পট (Prompt) — সরাসরি দেখা ও বদলানো যায়</h3>
@@ -191,10 +198,10 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 <div id="panelPdf">
 <section class="card" aria-label="PDF আপলোড">
   <h2>PDF বেছে নিন — যেকোনো কিতাব</h2>
-  <p class="hint">একসাথে সর্বোচ্চ ৫টি PDF (যেকোনো ভাষার)। আগেরবার ডাউনলোড করা HTML ফাইল সাথে দিলে হয়ে-যাওয়া পেজ আবার অনুবাদ হবে না। স্ক্যান করা কিতাবেও কাজ করে — প্রতিটি পেজ ছবি (JPEG) হিসেবে পড়া হয়।</p>
+  <p class="hint">একসাথে সর্বোচ্চ ৫টি PDF (যেকোনো ভাষার)। আগেরবার ডাউনলোড করা HTML ফাইল সাথে দিলে হয়ে-যাওয়া পেজ আবার অনুবাদ হবে না। স্ক্যান করা কিতাবেও কাজ করে — প্রতিটি পেজ ছবি (JPEG) হিসেবে পড়া হয়। <b>হয়ে-যাওয়া প্রতিটি পেজ নিজে নিজে এই ডিভাইসে সংরক্ষিত থাকে</b> — পেজ বন্ধ বা রিলোড হলেও কাজ হারাবে না; একই PDF আবার বেছে নিলে বাকি পেজ থেকে আবার শুরু হবে। পেজের ছবি শুধু অনুবাদের সময়ই তৈরি হয়, তাই বড় PDF-তেও পেজ আটকায় না।</p>
   <div class="drop">
     <strong>PDF (ও চাইলে আগের HTML) সিলেক্ট করুন</strong>
-    <div style="margin-top:12px;text-align:left"><input type="file" id="fileInput" accept=".pdf,.html,.htm" multiple></div>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="fileInput" accept=".pdf,.html,.htm,.txt" multiple></div>
   </div>
   <div id="fileSummary"></div>
   <p id="htmlLog" class="small" style="margin-top:8px"></p>
@@ -238,10 +245,10 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 <div id="panelText" class="hidden">
 <section class="card" aria-label="HTML ও লেখা ইনপুট">
   <h2>HTML ফাইল দিন — অথবা লেখা পেস্ট করুন</h2>
-  <p class="hint">শামেলা থেকে এক্সপোর্ট করা HTML-সহ <b>যেকোনো</b> HTML/HTM কিতাব চলবে — কোনো নির্দিষ্ট সাইটের ফাইল হতে হবে না। ফাইল দিলে লেখা নিজে নিজে অংশে অংশে ভাগ হয়ে যাবে (প্রতি অংশে প্রায় ১২০০ অক্ষর)। আগের ডাউনলোড করা অনুবাদ-HTML দিলে হয়ে-যাওয়া অংশ ফিরে আসবে।</p>
+  <p class="hint">শামেলা থেকে এক্সপোর্ট করা HTML-সহ <b>যেকোনো</b> HTML/HTM/TXT কিতাব চলবে — কোনো নির্দিষ্ট সাইটের ফাইল হতে হবে না। ফাইল দিলে লেখা নিজে নিজে অংশে অংশে ভাগ হয়ে যাবে (প্রতি অংশে প্রায় ১২০০ অক্ষর)। আগের ডাউনলোড করা অনুবাদ-HTML দিলে হয়ে-যাওয়া অংশ ফিরে আসবে। হয়ে-যাওয়া অংশ এই ডিভাইসে সংরক্ষিত থাকে — রিলোড হলেও তালিকা ও অনুবাদ ফিরে আসে।</p>
   <div class="drop">
-    <strong>HTML / HTM ফাইল সিলেক্ট করুন</strong>
-    <div style="margin-top:12px;text-align:left"><input type="file" id="htmlFileInput" accept=".html,.htm" multiple></div>
+    <strong>HTML / HTM / TXT ফাইল সিলেক্ট করুন</strong>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="htmlFileInput" accept=".html,.htm,.txt" multiple></div>
   </div>
   <p id="textFileLog" class="small" style="margin-top:8px"></p>
   <label for="pasteText">অথবা এখানে মূল লেখা পেস্ট করুন (আরবি/উর্দূ/যেকোনো ভাষা)</label>
@@ -427,6 +434,105 @@ function badge(st){
   return '<span class="badge b-idle">বাকি</span>';
 }
 
+/* ================= saved work store (IndexedDB, localStorage fallback) ================= */
+var savedMap={}, savedReady=null;
+function hashStr(s){ var h=5381; s=String(s||""); for(var i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))|0; } return "h"+(h>>>0).toString(36)+"x"+s.length; }
+function pdfSaveKey(fileName, page){ return "pdf|"+normalizeFileName(fileName)+"|"+page; }
+function txtSaveKey(sourceText){ return "txt|"+hashStr(sourceText); }
+var idbDb=null;
+function idbOpen(){
+  return new Promise(function(resolve){
+    if(!("indexedDB" in window)){ resolve(null); return; }
+    try{
+      var req=indexedDB.open("kitab-translator",1);
+      req.onupgradeneeded=function(){ try{ req.result.createObjectStore("results",{keyPath:"key"}); }catch(e){} };
+      req.onsuccess=function(){ idbDb=req.result; resolve(idbDb); };
+      req.onerror=function(){ resolve(null); };
+    }catch(e){ resolve(null); }
+  });
+}
+function storePut(key, rec){
+  rec.key=key;
+  savedMap[key]={source:rec.source, translation:rec.translation, fileName:rec.fileName||"", page:rec.page||0};
+  refreshSavedBar();
+  if(idbDb){ try{ idbDb.transaction("results","readwrite").objectStore("results").put(rec); }catch(e){} }
+  else { try{ localStorage.setItem("kitab_res_"+key, JSON.stringify(rec)); }catch(e){} }
+}
+function storeClearAll(){
+  savedMap={};
+  if(idbDb){ try{ idbDb.transaction("results","readwrite").objectStore("results").clear(); }catch(e){} }
+  try{
+    var rm=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf("kitab_res_")===0) rm.push(k); }
+    rm.forEach(function(k){ localStorage.removeItem(k); });
+    localStorage.removeItem("kitab_text_session");
+  }catch(e){}
+  refreshSavedBar();
+}
+function refreshSavedBar(){
+  var bar=$("savedBar"); if(!bar) return;
+  var keys=Object.keys(savedMap);
+  if(!keys.length){ bar.classList.add("hidden"); return; }
+  var byFile={}, txtCount=0;
+  keys.forEach(function(k){ var r=savedMap[k]; if(k.indexOf("pdf|")===0){ var nm=r.fileName||"PDF"; byFile[nm]=(byFile[nm]||0)+1; } else if(k.indexOf("txt|")===0) txtCount++; });
+  var parts=Object.keys(byFile).map(function(nm){ return esc(nm)+": "+byFile[nm]+"টি পেজ"; });
+  if(txtCount) parts.push("লেখা অনুবাদক: "+txtCount+"টি অংশ");
+  $("savedInfo").innerHTML="মোট <b>"+keys.length+"</b>টি পেজ/অংশ এই ডিভাইসে সংরক্ষিত আছে"+(parts.length?(" — "+parts.join(" · ")):"")+"।";
+  bar.classList.remove("hidden");
+}
+function saveTextSession(){
+  try{
+    if(typeof textSections==="undefined" || !textSections.length){ localStorage.removeItem("kitab_text_session"); return; }
+    var data={ title:textTitle, sections:textSections.map(function(sec){ var done=sec.translation.status==="done"; return { sourceText:sec.sourceText, status:done?"done":"idle", source:done?sec.translation.source:"", translation:done?sec.translation.translation:"" }; }) };
+    localStorage.setItem("kitab_text_session", JSON.stringify(data));
+  }catch(e){}
+}
+function restoreTextSession(){
+  try{
+    var raw=localStorage.getItem("kitab_text_session"); if(!raw) return;
+    var data=JSON.parse(raw); if(!data||!data.sections||!data.sections.length) return;
+    if(typeof textSections==="undefined" || textSections.length) return;
+    textTitle=data.title||"অনুবাদ";
+    textSections=data.sections.map(function(s,i){
+      var rec=savedMap[txtSaveKey(s.sourceText)];
+      var done = s.status==="done" || !!rec;
+      return { id:textNextId++, title:"অংশ "+(i+1), sourceText:s.sourceText, open:false,
+        translation: done?{source:(rec?rec.source:s.source)||plainToHtml(s.sourceText), translation:rec?rec.translation:(s.translation||""), status:"done", errorMsg:"", elapsed:null}:{source:"", translation:"", status:"idle", errorMsg:"", elapsed:null} };
+    });
+    renderTextList(); renderTextStats();
+    var doneCount=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
+    if(doneCount) showNotice("লেখা অনুবাদকের আগের কাজ ফিরে এসেছে — "+textSections.length+"টি অংশের মধ্যে "+doneCount+"টি হয়ে গেছে। বাকিগুলো অনুবাদ করুন।","success");
+  }catch(e){}
+}
+function loadSavedResults(){
+  return idbOpen().then(function(db){
+    return new Promise(function(resolve){
+      if(db){
+        try{
+          var req=db.transaction("results","readonly").objectStore("results").getAll();
+          req.onsuccess=function(){ (req.result||[]).forEach(function(r){ if(r&&r.key) savedMap[r.key]={source:r.source, translation:r.translation, fileName:r.fileName||"", page:r.page||0}; }); resolve(); };
+          req.onerror=function(){ resolve(); };
+        }catch(e){ resolve(); }
+      } else {
+        try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf("kitab_res_")===0){ try{ var r=JSON.parse(localStorage.getItem(k)); if(r&&r.key) savedMap[r.key]={source:r.source, translation:r.translation, fileName:r.fileName||"", page:r.page||0}; }catch(e){} } } }catch(e){}
+        resolve();
+      }
+    });
+  }).then(function(){
+    refreshSavedBar();
+    var n=Object.keys(savedMap).length;
+    if(n>0) showNotice("আগের কাজ ফিরে এসেছে — "+n+"টি পেজ/অংশ সংরক্ষিত আছে। একই PDF আবার বেছে নিলে হয়ে-যাওয়া পেজ নিজে নিজে ফিরে আসবে, বাকিগুলো থেকে আবার শুরু হবে।","success");
+    restoreTextSession();
+  });
+}
+savedReady=loadSavedResults();
+$("clearSavedBtn").addEventListener("click",function(){
+  storeClearAll();
+  pdfSections=[]; pdfFiles=[]; textSections=[];
+  $("fileSummary").innerHTML=""; $("htmlLog").textContent=""; $("matchInfo").textContent=""; $("textFileLog").textContent="";
+  renderPdfList(); renderPdfStats(); renderTextList(); renderTextStats();
+  showNotice("সব সংরক্ষিত কাজ মুছে ফেলা হয়েছে — এবার নতুন করে শুরু করতে পারবেন।","info");
+});
+
 /* ================= settings persistence ================= */
 function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -443,7 +549,15 @@ $("modelName").addEventListener("input",function(){ save("kitab_model",$("modelN
 $("threadCount").addEventListener("change",function(){ save("kitab_threads",$("threadCount").value); });
 $("promptText").addEventListener("input",function(){ save("kitab_prompt",$("promptText").value); });
 $("resetPrompt").addEventListener("click",function(){ $("promptText").value=DEFAULT_PROMPT; save("kitab_prompt",DEFAULT_PROMPT); showNotice("আসল প্রম্পট ফিরিয়ে আনা হয়েছে।","success"); });
-$("promptToggleBtn").addEventListener("click",function(){ var sec=$("promptSection"); var btn=$("promptToggleBtn"); var isHidden=sec.classList.contains("hidden"); if(isHidden){ sec.classList.remove("hidden"); btn.textContent="প্রম্পট লুকান"; btn.setAttribute("aria-expanded","true"); } else { sec.classList.add("hidden"); btn.textContent="প্রম্পট দেখুন"; btn.setAttribute("aria-expanded","false"); } });
+function setPromptOpen(open){
+  var sec=$("promptSection"), btn=$("promptToggleBtn");
+  sec.classList.toggle("hidden", !open);
+  btn.textContent = open ? "🙈 প্রম্পট লুকান" : "👁 প্রম্পট দেখুন — নির্দেশনা দেখতে / বদলাতে চাপুন";
+  btn.setAttribute("aria-expanded", open?"true":"false");
+  save("kitab_prompt_open", open?"1":"0");
+}
+$("promptToggleBtn").addEventListener("click",function(){ setPromptOpen($("promptSection").classList.contains("hidden")); });
+setPromptOpen(load("kitab_prompt_open")==="1");
 $("toggleKey").addEventListener("click",function(){ var i=$("apiKey"); i.type = i.type==="password"?"text":"password"; });
 $("clearKey").addEventListener("click",function(){ $("apiKey").value=""; save("kitab_key",""); var kr=$("keyTestResult"); if(kr) kr.textContent=""; showNotice("API key মুছে ফেলা হয়েছে।","info"); });
 $("pasteKey").addEventListener("click",function(){
@@ -652,12 +766,16 @@ function isPageInRange(n){ if(!$("useRange").checked) return true; var s=parseIn
 
 $("fileInput").addEventListener("change", handlePdfUpload);
 async function handlePdfUpload(ev){
+  var selected=Array.from(ev.target.files||[]);
+  ev.target.value=""; /* reset: the same file can be chosen again and 'change' fires every time */
+  if(!selected.length) return;
   if(!pdfReady){ showNotice("PDF.js এখনো লোড হয়নি — একটু অপেক্ষা করে আবার চেষ্টা করুন।","error"); return; }
-  var selected=Array.from(ev.target.files||[]); if(!selected.length) return;
   var pdfs=selected.filter(function(f){ return f.name.toLowerCase().endsWith(".pdf"); }).slice(0,5);
-  var htmls=selected.filter(function(f){ return /\.html?$/i.test(f.name); });
+  var htmls=selected.filter(function(f){ return /\.(html?|txt)$/i.test(f.name); });
   if(!pdfs.length){ showNotice("দয়া করে অন্তত একটি PDF ফাইল সিলেক্ট করুন।","error"); return; }
+  $("fileSummary").innerHTML='<p class="small" style="font-weight:700">⏳ লোড হচ্ছে… বেছে নেওয়া ফাইল: '+selected.map(function(f){ return esc(f.name); }).join(", ")+'</p>';
   showNotice("ফাইল পড়া হচ্ছে…","info");
+  if(savedReady){ try{ await savedReady; }catch(e){} }
   var recovered={}, totalRecovered=0, isSinglePair=(pdfs.length===1&&htmls.length===1), matchMethod="";
   function collect(doc, keyFn){
     var pages=[], divs=doc.querySelectorAll(".page");
@@ -698,10 +816,27 @@ async function handlePdfUpload(ev){
       }
     }catch(err){ console.error(err); showNotice("PDF লোড করতে সমস্যা হয়েছে: "+file.name,"error"); }
   }
-  pdfFiles=newFiles; pdfSections=newSections;
-  $("fileSummary").innerHTML = pdfFiles.length ? '<ul class="file-list">'+pdfFiles.map(function(f){ return "<li><b>"+esc(f.name)+"</b> — "+f.numPages+" পৃষ্ঠা</li>"; }).join("")+"</ul>" : "";
+  /* resume: reattach results saved on this device (survives reload / going back) */
+  var restoredSaved=0;
+  newSections.forEach(function(sec){
+    if(sec.translation.status!=="done"){
+      var sv=savedMap[pdfSaveKey(sec.fileName, sec.pageNumber)];
+      if(sv && sv.translation){ sec.translation={source:sv.source, translation:sv.translation, status:"done", errorMsg:"", elapsed:null}; restoredSaved++; }
+    }
+  });
+  /* also persist pages recovered from an HTML file, so they survive reload too */
+  newSections.forEach(function(sec){ if(sec.translation.status==="done") storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:sec.translation.source, translation:sec.translation.translation, fileName:sec.fileName, page:sec.pageNumber}); });
+  /* append: re-choosing the same file replaces only that file's pages; other files' work stays */
+  newFiles.forEach(function(nf){
+    var norm=normalizeFileName(nf.name);
+    pdfFiles=pdfFiles.filter(function(f){ return normalizeFileName(f.name)!==norm; });
+    pdfSections=pdfSections.filter(function(x){ return normalizeFileName(x.fileName)!==norm; });
+    pdfFiles.push(nf);
+  });
+  pdfSections=pdfSections.concat(newSections);
+  $("fileSummary").innerHTML = pdfFiles.length ? '<ul class="file-list">'+pdfFiles.map(function(f){ return "<li>✓ <b>"+esc(f.name)+"</b> — "+f.numPages+" পৃষ্ঠা (ফাইল গৃহীত হয়েছে)</li>"; }).join("")+"</ul>" : "";
   renderPdfList(); renderPdfStats();
-  if(pdfSections.length) showNotice(pdfSections.length+"টি পেজ তৈরি"+(totalRecovered?(" — "+totalRecovered+"টি আগের অনুবাদ ফিরে এসেছে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
+  if(newSections.length) showNotice(newSections.length+"টি পেজ তৈরি"+(totalRecovered?(" — "+totalRecovered+"টি আগের HTML থেকে ফিরে এসেছে।"):"")+(restoredSaved?(" — "+restoredSaved+"টি পেজ সংরক্ষিত কাজ থেকে ফিরে এসেছে; অনুবাদ বাকি পেজ থেকে আবার শুরু হবে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
 }
 
 function renderPdfList(){
@@ -755,7 +890,7 @@ async function translatePdfSection(sec){
     var img=await extractPageImage(sec.doc, sec.pageNumber);
     var result=await geminiCall([ { text: buildPrompt() }, { inlineData:{ mimeType:img.mime, data:img.data } } ]);
     sec.translation.elapsed=(performance.now()-started)/1000;
-    if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; return { ok:true }; }
+    if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:result.source, translation:result.translation, fileName:sec.fileName, page:sec.pageNumber}); return { ok:true }; }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status };
   }catch(e){
@@ -833,7 +968,7 @@ function chunkParagraphs(paras){
 }
 function sectionsFromChunks(chunks, recoveredList){
   return chunks.map(function(c, i){
-    var rec = recoveredList && recoveredList[i];
+    var rec = (recoveredList && recoveredList[i]) || (function(){ var sv=savedMap[txtSaveKey(c)]; return (sv&&sv.translation)?{source:sv.source, translation:sv.translation}:null; })();
     return { id:textNextId++, title:"অংশ "+(i+1), sourceText:c, open:false,
       translation: rec?{source:rec.source, translation:rec.translation, status:"done", errorMsg:"", elapsed:null}:{source:"", translation:"", status:"idle", errorMsg:"", elapsed:null} };
   });
@@ -842,6 +977,13 @@ async function buildFromHtmlFiles(fileList){
   var allSections=[], logs=[];
   for(var f=0; f<fileList.length; f++){
     var file=fileList[f];
+    if(/\.txt$/i.test(file.name)){
+      var plainTxt=await file.text();
+      chunkParagraphs(plainTxt.split(/\n\s*\n/)).forEach(function(c){ allSections.push({ chunk:c, rec:null }); });
+      logs.push(file.name+": লেখা থেকে অংশে ভাগ হয়েছে");
+      if(f===0) textTitle=file.name.replace(/\.txt$/i,"");
+      continue;
+    }
     var doc=new DOMParser().parseFromString(await file.text(),"text/html");
     var pageDivs=doc.querySelectorAll(".page");
     if(pageDivs.length){
@@ -874,12 +1016,15 @@ async function buildFromHtmlFiles(fileList){
 $("buildTextBtn").addEventListener("click", async function(){
   var htmlFiles = Array.from(($("htmlFileInput").files||[]));
   var pasted = $("pasteText").value.trim();
+  if(savedReady){ try{ await savedReady; }catch(e){} }
   if(htmlFiles.length){
     showNotice("HTML পড়ে অংশে ভাগ করা হচ্ছে…","info");
     var res=await buildFromHtmlFiles(htmlFiles);
     textSections = res.items.map(function(r,i){
+      var rec=r.rec || (function(){ var sv=savedMap[txtSaveKey(r.chunk)]; return (sv&&sv.translation)?{source:sv.source, translation:sv.translation}:null; })();
+      if(r.rec) storePut(txtSaveKey(r.chunk), {source:r.rec.source, translation:r.rec.translation, fileName:textTitle, page:0});
       return { id:textNextId++, title:"অংশ "+(i+1), sourceText:r.chunk, open:false,
-        translation: r.rec?{source:r.rec.source, translation:r.rec.translation, status:"done", errorMsg:"", elapsed:null}:{source:"", translation:"", status:"idle", errorMsg:"", elapsed:null} };
+        translation: rec?{source:rec.source, translation:rec.translation, status:"done", errorMsg:"", elapsed:null}:{source:"", translation:"", status:"idle", errorMsg:"", elapsed:null} };
     });
     $("textFileLog").textContent = res.logs.join(" · ");
     if($("pasteTitle").value.trim()) textTitle=$("pasteTitle").value.trim();
@@ -892,7 +1037,8 @@ $("buildTextBtn").addEventListener("click", async function(){
   } else {
     showNotice("আগে HTML ফাইল দিন অথবা লেখা পেস্ট করুন।","error"); return;
   }
-  renderTextList(); renderTextStats();
+  $("htmlFileInput").value=""; /* reset so the same file can be chosen again */
+  renderTextList(); renderTextStats(); saveTextSession();
   var doneCount=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
   showNotice(textSections.length+"টি অংশ তৈরি"+(doneCount?(" — "+doneCount+"টি আগের অনুবাদ ফিরে এসেছে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
 });
@@ -939,6 +1085,8 @@ async function translateTextSection(sec){
       sec.translation.source = result.source || plainToHtml(sec.sourceText);
       sec.translation.translation = result.translation;
       sec.translation.status="done";
+      storePut(txtSaveKey(sec.sourceText), {source:sec.translation.source, translation:sec.translation.translation, fileName:textTitle, page:0});
+      saveTextSession();
       return { ok:true };
     }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
@@ -988,6 +1136,9 @@ function exportText(includeSource){
 }
 $("exportTextBothBtn").addEventListener("click",function(){ exportText(true); });
 $("exportTextTargetBtn").addEventListener("click",function(){ exportText(false); });
+
+/* warn only while a batch is actively running; saved work itself survives reload */
+window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating){ e.preventDefault(); e.returnValue=""; } });
 
 renderPdfStats(); renderTextStats();
 })();
