@@ -104,9 +104,11 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
   </div>
   <div class="row" style="margin-top:6px">
     <button type="button" class="btn btn-ghost btn-sm" id="pasteKey">📋 পেস্ট করুন</button>
+    <button type="button" class="btn btn-primary btn-sm" id="testKey">✓ Key টেস্ট করুন</button>
     <button type="button" class="btn btn-ghost btn-sm" id="clearKey">মুছে ফেলুন</button>
   </div>
-  <p class="small">Key পাবেন: Google AI Studio (aistudio.google.com) → Get API key।</p>
+  <p id="keyTestResult" class="small" role="status" aria-live="polite" style="margin-top:6px;font-weight:700"></p>
+  <p class="small">Key পাবেন: Google AI Studio (aistudio.google.com) → Get API key। অনুবাদ শুরুর আগে “Key টেস্ট করুন” চাপলে ছোট্ট একটি পরীক্ষা-অনুরোধ পাঠিয়ে Key ও মডেল ঠিক আছে কি না জানিয়ে দেবে।</p>
 
   <div class="row">
     <div>
@@ -124,8 +126,8 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
   <div class="row">
     <div>
       <label for="modelName">মডেলের নাম</label>
-      <input type="text" id="modelName" value="gemini-2.5-flash-preview-09-2025">
-      <p class="small">Preview মডেল না পেলে <b>gemini-2.5-flash</b> বা <b>gemini-2.0-flash</b> লিখুন।</p>
+      <input type="text" id="modelName" value="gemini-2.5-flash">
+      <p class="small">ডিফল্ট স্থিতিশীল মডেল <b>gemini-2.5-flash</b>। সমস্যা হলে <b>gemini-2.0-flash</b> লিখে দেখুন। Preview মডেল (যেমন gemini-2.5-flash-preview-09-2025) অনেক সময় পাওয়া যায় না (404) — তাই সেটি আর ডিফল্ট নয়।</p>
     </div>
     <div>
       <label for="threadCount">একসাথে কয়টি পেজ/অংশ (গতি)</label>
@@ -135,7 +137,7 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
         <option value="20">২০টি করে</option>
         <option value="30" selected>৩০টি করে — সবচেয়ে দ্রুত</option>
       </select>
-      <p class="small">Google 429 (কোটা) দিলে নিজে নিজে ৩০ → ১৫ → ৮ → ৫-এ নেমে অপেক্ষা করে শুধু ব্যর্থগুলো আবার চেষ্টা করবে।</p>
+      <p class="small">Google 429 (কোটা/গতি সীমা) দিলে নিজে নিজে ৩০ → ১৫ → ৮ → ৫-এ নেমে যাবে, আর প্রতিটি অনুরোধে ৫ / ১৫ / ৩০ সেকেন্ড অপেক্ষা করে আবার চেষ্টা করবে — তখন অবস্থায় দেখাবে “কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে”।</p>
     </div>
   </div>
 
@@ -424,7 +426,7 @@ function badge(st){
 function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 if(load("kitab_key")) $("apiKey").value = load("kitab_key");
-if(load("kitab_model")) $("modelName").value = load("kitab_model");
+if(load("kitab_model")){ var savedModel=load("kitab_model"); if(savedModel==="gemini-2.5-flash-preview-09-2025"){ savedModel="gemini-2.5-flash"; save("kitab_model",savedModel); } $("modelName").value = savedModel; }
 if(load("kitab_threads")) $("threadCount").value = load("kitab_threads");
 if(load("kitab_src")) $("sourceLang").value = load("kitab_src");
 if(load("kitab_tgt")) $("targetLang").value = load("kitab_tgt");
@@ -437,14 +439,44 @@ $("threadCount").addEventListener("change",function(){ save("kitab_threads",$("t
 $("promptText").addEventListener("input",function(){ save("kitab_prompt",$("promptText").value); });
 $("resetPrompt").addEventListener("click",function(){ $("promptText").value=DEFAULT_PROMPT; save("kitab_prompt",DEFAULT_PROMPT); showNotice("আসল প্রম্পট ফিরিয়ে আনা হয়েছে।","success"); });
 $("toggleKey").addEventListener("click",function(){ var i=$("apiKey"); i.type = i.type==="password"?"text":"password"; });
-$("clearKey").addEventListener("click",function(){ $("apiKey").value=""; save("kitab_key",""); showNotice("API key মুছে ফেলা হয়েছে।","info"); });
+$("clearKey").addEventListener("click",function(){ $("apiKey").value=""; save("kitab_key",""); var kr=$("keyTestResult"); if(kr) kr.textContent=""; showNotice("API key মুছে ফেলা হয়েছে।","info"); });
 $("pasteKey").addEventListener("click",function(){
   if(navigator.clipboard&&navigator.clipboard.readText){ navigator.clipboard.readText().then(function(t){ if(t){ $("apiKey").value=t.trim(); save("kitab_key",t.trim()); showNotice("Key পেস্ট হয়েছে।","success"); } }).catch(function(){ showNotice("পেস্ট করা যায়নি — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error"); }); }
   else showNotice("এই ব্রাউজারে সরাসরি পেস্ট হয় না — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error");
 });
 function getKey(){ return $("apiKey").value.trim(); }
-function getModel(){ return $("modelName").value.trim() || "gemini-2.5-flash-preview-09-2025"; }
+function getModel(){ return $("modelName").value.trim() || "gemini-2.5-flash"; }
 function requireKey(){ if(!getKey()){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; } return true; }
+function setKeyTestResult(msg, kind){
+  var el=$("keyTestResult"); if(!el) return;
+  el.textContent=msg;
+  el.style.color = kind==="success" ? "var(--ok)" : (kind==="error" ? "var(--err)" : "var(--muted)");
+}
+$("testKey").addEventListener("click", async function(){
+  var btn=$("testKey");
+  if(!getKey()){ setKeyTestResult("✕ আগে Gemini API Key বসান — Key ছাড়া টেস্ট হবে না।","error"); showNotice("আগে নিজের Gemini API Key বসান।","error"); return; }
+  btn.disabled=true; var oldTxt=btn.textContent; btn.textContent="⏳ টেস্ট চলছে…";
+  setKeyTestResult("টেস্ট চলছে — Google-এ ছোট্ট একটি অনুরোধ পাঠানো হচ্ছে…","info");
+  try{
+    var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "x-goog-api-key": getKey() },
+      body: JSON.stringify({ contents:[{ role:"user", parts:[{ text:"Reply with the single word: OK" }] }], generationConfig:{ maxOutputTokens:10 } })
+    }, 30000);
+    if(res.ok){
+      var okMsg="✓ Key ঠিক আছে — মডেল “"+getModel()+"” সাড়া দিয়েছে (HTTP "+res.status+")। এখন অনুবাদ শুরু করতে পারবেন।";
+      setKeyTestResult(okMsg,"success"); showNotice(okMsg,"success");
+    } else {
+      var ge = await readGoogleError(res);
+      var failMsg="✕ Key টেস্ট ব্যর্থ — "+googleErrorBn(res.status, ge.message, ge.status);
+      setKeyTestResult(failMsg,"error"); showNotice(failMsg,"error");
+    }
+  }catch(err){
+    var isTimeout = err && (err.name==="AbortError");
+    var netMsg = isTimeout ? "✕ Key টেস্ট ব্যর্থ — সময় শেষ: ৩০ সেকেন্ডেও Google সাড়া দেয়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।" : ("✕ Key টেস্ট ব্যর্থ — সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট সংযোগ চেক করুন।"+((err&&err.message)?(" বিস্তারিত: "+err.message):""));
+    setKeyTestResult(netMsg,"error"); showNotice(netMsg,"error");
+  }finally{ btn.disabled=false; btn.textContent=oldTxt; }
+});
 
 /* export button labels */
 function refreshExportLabels(){
@@ -467,15 +499,40 @@ $("tabPdfBtn").addEventListener("click",function(){ $("tabPdfBtn").classList.add
 $("tabTextBtn").addEventListener("click",function(){ $("tabTextBtn").classList.add("active"); $("tabPdfBtn").classList.remove("active"); $("panelText").classList.remove("hidden"); $("panelPdf").classList.add("hidden"); });
 
 /* ================= Gemini call ================= */
+function googleErrorBn(status, gMsg, gStatus){
+  var detail = gMsg ? (": "+gMsg) : (gStatus ? " ("+gStatus+")" : "");
+  if(status===400) return "অনুরোধে সমস্যা (HTTP 400)"+detail+" — সম্ভাব্য কারণ: Key ভুল/অকার্যকর, অথবা পাঠানো লেখা/ছবিতে সমস্যা। সঠিক Key ও মডেলের নাম (gemini-2.5-flash) যাচাই করে আবার চেষ্টা করুন।";
+  if(status===401) return "API Key গ্রহণ হয়নি (HTTP 401)"+detail+" — সঠিক Key বসিয়েছেন কি না দেখুন, প্রয়োজনে AI Studio থেকে নতুন Key নিন।";
+  if(status===403) return "অনুমতি নেই (HTTP 403)"+detail+" — এই Key দিয়ে Gemini API ব্যবহারের অনুমতি নেই, বা প্রকল্পে Gemini API চালু নেই। Key ও প্রকল্প যাচাই করুন।";
+  if(status===404) return "মডেল পাওয়া যায়নি (HTTP 404)"+detail+" — মডেলের নাম ঠিক নেই। সেটিংসে gemini-2.5-flash লিখে আবার চেষ্টা করুন।";
+  if(status===429) return "কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (HTTP 429)"+detail+" — ফ্রি কোটা শেষ হয়ে গেছে বা একসাথে বেশি অনুরোধ গেছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(status>=500) return "Google সার্ভারে সাময়িক সমস্যা (HTTP "+status+")"+detail+" — কিছুক্ষণ পর আবার চেষ্টা করুন।";
+  if(status) return "সার্ভার ত্রুটি (HTTP "+status+")"+detail;
+  return "অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।";
+}
+async function readGoogleError(res){
+  var msg="", st="";
+  try{ var ej=await res.json(); if(ej&&ej.error){ msg=ej.error.message||""; st=ej.error.status||""; } }catch(e){}
+  return { message:msg, status:st };
+}
+function fetchWithTimeout(url, options, timeoutMs){
+  var ctrl = (typeof AbortController!=="undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, timeoutMs||90000) : null;
+  var opts = {};
+  for(var k in options) opts[k]=options[k];
+  if(ctrl) opts.signal=ctrl.signal;
+  return fetch(url, opts).then(function(r){ if(timer) clearTimeout(timer); return r; }, function(err){ if(timer) clearTimeout(timer); throw err; });
+}
 async function geminiCall(parts){
-  var delays=[1000,2000,4000,8000,16000], lastStatus=0;
-  for(var i=0;i<delays.length;i++){
+  var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
+  var lastStatus=0, lastError=null;
+  for(var attempt=0; attempt<4; attempt++){
     try{
-      var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
+      var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": getKey() },
         body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
-      });
+      }, 90000);
       lastStatus = res.status;
       if(res.ok){
         var data = await res.json();
@@ -487,15 +544,32 @@ async function geminiCall(parts){
             return { source: sanitizeHtml(parsed.source||parsed.arabic||""), translation: sanitizeHtml(parsed.translation||parsed.bangla||"") };
           }
         }
-        return { error:"সার্ভার খালি উত্তর দিয়েছে।", status:res.status };
+        return { error:"সার্ভার খালি উত্তর দিয়েছে (HTTP "+res.status+") — আবার চেষ্টা করুন।", status:res.status };
       }
-      if(res.status===400){ var eb=""; try{ var ej=await res.json(); eb=(ej.error&&ej.error.message)||""; }catch(e){} return { error:"অনুরোধে সমস্যা (400)"+(eb?(": "+eb):"")+" — মডেলের নাম ঠিক আছে কি না দেখুন।", status:400 }; }
-      if(res.status===401||res.status===403) return { error:"API Key গ্রহণ হয়নি ("+res.status+") — সঠিক key বসিয়েছেন কি না দেখুন।", status:res.status };
-      await sleep(delays[i]);
-    }catch(err){ await sleep(delays[i]); }
+      var ge = await readGoogleError(res);
+      lastError = { status:res.status, message:ge.message, gstatus:ge.status };
+      if(res.status===429){
+        if(attempt<quotaWaits.length){
+          showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(quotaWaits[attempt]/1000)+" সেকেন্ড)…","info");
+          await sleep(quotaWaits[attempt]);
+          continue;
+        }
+        return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true };
+      }
+      if(res.status===400||res.status===401||res.status===403||res.status===404){
+        return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
+      }
+      if(res.status>=500 && attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
+    }catch(err){
+      lastError = { status:0, message:(err&&err.message)||"", gstatus:(err&&err.name)||"" };
+      if(attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      var isTimeout = err && (err.name==="AbortError");
+      return { error: isTimeout ? "সময় শেষ — ৯০ সেকেন্ডেও Google সার্ভার সাড়া দেয়নি। ইন্টারনেট ধীর হতে পারে; আবার চেষ্টা করুন।" : ("অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।"+((err&&err.message)?(" বিস্তারিত: "+err.message):"")), status:0 };
+    }
   }
-  if(lastStatus===429) return { error:"কোটা শেষ / একসাথে বেশি অনুরোধ (429) — কিছুক্ষণ পর আবার চেষ্টা করুন।", status:429, quota:true };
-  return { error:"অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট বা কোটা চেক করুন।", status:lastStatus };
+  if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
+  return { error:"অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
 
 /* adaptive bulk runner: items -> translateFn(item) returns {ok, quota} */
@@ -515,11 +589,11 @@ async function runAdaptive(items, translateFn, hooks){
       var results = await Promise.all(batch.map(function(it){ return translateFn(it); }));
       results.forEach(function(r){ if(r&&(r.quota||r.status===429)) hitQuota=true; });
       hooks.progress();
-      if(hitQuota && concurrency>5){
-        concurrency = concurrency>15?15:(concurrency>8?8:5);
-        hooks.batch("কোটার কারণে ধীর — এখন একসাথে "+concurrency+"টি");
-        showNotice("Google কোটা (429) দিয়েছে — গতি কমিয়ে একসাথে "+concurrency+"টি করে আবার চেষ্টা হচ্ছে। কাজ নষ্ট হয়নি।","info");
-        await sleep(4000);
+      if(hitQuota){
+        if(concurrency>5) concurrency = concurrency>15?15:(concurrency>8?8:5);
+        hooks.batch("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (একসাথে "+concurrency+"টি)");
+        showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে। গতি কমিয়ে একসাথে "+concurrency+"টি করে চলবে — কাজ নষ্ট হয়নি।","info");
+        await sleep(5000);
       }
     }
     var remaining = items.filter(function(it){ return it.translation.status!=="done" && it.translation.status!=="loading"; });
