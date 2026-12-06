@@ -67,8 +67,9 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 .page-item-head .ttl{font-weight:700;flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .page-item-head .meta{color:var(--muted);font-size:.85rem}
 .page-body{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
-.src-text{font-size:1.3rem;line-height:2.05}
-.tgt-text{font-size:1.02rem;line-height:1.9}
+.src-text{font-size:1.3rem;line-height:2.05;text-align:justify}
+.tgt-text{font-size:1.02rem;line-height:1.9;text-align:justify}
+.src-text h1,.src-text h2,.src-text h3,.src-text h4,.tgt-text h1,.tgt-text h2,.tgt-text h3,.tgt-text h4{text-align:center;line-height:1.5}
 .src-text p,.tgt-text p{margin:0 0 .7em}
 .src-plain{white-space:pre-wrap;font-size:1.12rem;line-height:2}
 .divider{border:0;border-top:1.5px solid var(--line);margin:14px 0}
@@ -256,7 +257,7 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     <span class="chip" id="statBatch">বর্তমান ব্যাচ: —</span>
     <span class="chip" id="statPdf">PDF.js: লোড হচ্ছে…</span>
   </div>
-  <p class="small">সব পেজ শেষ হলে মূলসহ HTML নিজে নিজে ডাউনলোড হবে। মাঝপথে থামালেও হয়ে-যাওয়া পেজ ডাউনলোড করা যাবে।</p>
+  <p class="small">সব পেজ শেষ হলে মূলসহ HTML নিজে নিজে ডাউনলোড হবে। মাঝপথে থামালেও হয়ে-যাওয়া পেজ ডাউনলোড করা যাবে। ডাউনলোড করা ফাইল <b>বইয়ের ছাঁদে</b> সাজানো: প্রতিটি পৃষ্ঠা <b>A4 সাইজের</b>, শিরোনাম ও হেডলাইন <b>মাঝখানে</b>, মূল লেখা দুই পাশে মেলানো (justify) — প্রিন্ট করলে বা PDF হিসেবে সেভ করলে হুবহু A4 পেজ আসবে, বাংলা হোক বা উর্দূ/আরবি।</p>
 </section>
 
 <section aria-label="PDF পেজের তালিকা">
@@ -301,7 +302,7 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     <span class="chip" id="statDoneText">সম্পন্ন: ০ / ০ অংশ</span>
     <span class="chip" id="statBatchText">বর্তমান ব্যাচ: —</span>
   </div>
-  <p class="small">ডাউনলোড করা ফাইলের গঠন PDF মোডের মতোই (.page / .page-header / .arabic-text / .bangla-text) — তাই সেই ফাইল PDF মোডে রিকভারি হিসেবেও ব্যবহার করা যায়।</p>
+  <p class="small">ডাউনলোড করা ফাইলের গঠন PDF মোডের মতোই (.page / .page-header / .arabic-text / .bangla-text) — তাই সেই ফাইল PDF মোডে রিকভারি হিসেবেও ব্যবহার করা যায়। এটাও <b>বইয়ের ছাঁদে A4 সাইজে</b> সাজানো — শিরোনাম মাঝখানে, লেখা দুই পাশে মেলানো (justify)।</p>
 </section>
 
 <section aria-label="অংশের তালিকা">
@@ -996,21 +997,30 @@ function exportHtmlDoc(title, pages, includeSource){
   families.push(bnFont().g);
   if(includeSource && s.script==="bengali" && families.indexOf(bnFont().g)===-1) families.push(bnFont().g);
   var srcStack = fontForLang(s), tgtStack = fontForLang(t);
-  var body = pages.map(function(p){
-    var inner = '<div class="page-header">'+esc(p.header)+'</div>';
+  var body = pages.map(function(p, idx){
+    var inner = "";
+    if(idx===0) inner += '<h1>'+esc(title)+'</h1>\n';
+    inner += '<div class="page-header">'+esc(p.header)+'</div>';
     if(includeSource) inner += '\n<div class="arabic-text" '+(s.script==="arabic"?'dir="rtl" ':'')+'style="font-family:'+srcStack+'">'+p.sourceHtml+'</div>\n<hr class="divider">';
     inner += '\n<div class="bangla-text" '+(t.script==="arabic"?'dir="rtl" ':'')+'style="font-family:'+tgtStack+'">'+p.translationHtml+'</div>';
+    var numMatch = String(p.header||"").match(/(\d+|[০-৯]+)\s*$/);
+    if(numMatch) inner += '\n<div class="page-footer">— '+esc(numMatch[1])+' —</div>';
     return '<div class="page">\n'+inner+'\n</div>';
   }).join("\n");
   return '<!DOCTYPE html>\n<html lang="bn">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(title)+'</title>\n'
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     + '<link href="https://fonts.googleapis.com/css2?family='+families.join("&family=")+'&display=swap" rel="stylesheet">\n'
-    + '<style>\nbody{font-family:'+bnFont().stack+';max-width:820px;margin:0 auto;padding:24px 18px 48px;color:#14201c;line-height:1.9;background:#fff}\n'
-    + 'h1{font-size:1.35rem;line-height:1.4}\n.page{border-bottom:2px solid #e2e8f0;padding:22px 0 28px;page-break-inside:avoid}\n'
-    + '.page-header{font-weight:700;color:#0f766e;margin-bottom:12px;font-size:.95rem}\n'
-    + '.arabic-text{font-size:1.4rem;line-height:2.1}\n.bangla-text{font-size:1.05rem;line-height:1.95}\n'
+    + '<style>\n@page{size:A4;margin:2cm}\n'
+    + 'body{font-family:'+bnFont().stack+';margin:0;padding:24px 10px 48px;color:#14201c;line-height:1.9;background:#e9edeb}\n'
+    + 'h1{font-size:1.4rem;line-height:1.45;text-align:center;margin:0 0 14px}\n'
+    + '.page{background:#fff;width:21cm;max-width:100%;margin:0 auto 18px;padding:28px 20px;box-sizing:border-box;box-shadow:0 1px 6px rgba(0,0,0,.14)}\n'
+    + '.page-header{font-weight:700;color:#0f766e;margin-bottom:14px;font-size:.95rem;text-align:center}\n'
+    + '.page-footer{text-align:center;color:#64748b;font-size:.9rem;margin-top:24px}\n'
+    + '.arabic-text{font-size:1.4rem;line-height:2.1;text-align:justify}\n.bangla-text{font-size:1.05rem;line-height:1.95;text-align:justify}\n'
+    + '.arabic-text h1,.arabic-text h2,.arabic-text h3,.arabic-text h4,.bangla-text h1,.bangla-text h2,.bangla-text h3,.bangla-text h4{text-align:center;line-height:1.5}\n'
     + '.arabic-text p,.bangla-text p{margin:0 0 .7em}\n.divider{border:0;border-top:1.5px solid #cbd5e1;margin:16px 0}\n'
-    + '@media print{body{padding:0}.page{border-bottom:1px solid #ccc}}\n</style>\n</head>\n<body>\n<h1>'+esc(title)+'</h1>\n'+body+'\n</body>\n</html>';
+    + '@media(min-width:700px){.page{min-height:29.7cm;padding:2cm}}\n'
+    + '@media print{body{background:#fff;padding:0}.page{width:21cm;min-height:29.7cm;margin:-2cm;padding:2cm;box-shadow:none;page-break-after:always;page-break-inside:avoid}.page:last-of-type{page-break-after:auto}}\n</style>\n</head>\n<body>\n'+body+'\n</body>\n</html>';
 }
 function downloadFile(name, content){
   var blob=new Blob([content],{type:"text/html;charset=utf-8"});
