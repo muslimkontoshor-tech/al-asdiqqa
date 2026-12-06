@@ -45,8 +45,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
 .btn-danger{background:var(--err);color:#fff}
 .btn-sm{min-height:40px;padding:7px 12px;font-size:.9rem;border-radius:8px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{flex:1;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font-weight:800;cursor:pointer;min-height:52px;font-size:1.02rem}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{flex:1 1 150px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font-weight:800;cursor:pointer;min-height:52px;font-size:1.02rem}
 .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 @media (prefers-color-scheme: dark){.tab.active{color:#06231f}}
 .drop{border:2px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:18px 14px;text-align:center}
@@ -90,7 +90,7 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 <div class="wrap">
 
 <h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
-<p class="lead">এক জায়গাতেই দুটি অনুবাদক: <b>PDF অনুবাদক</b> ও <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML)। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
+<p class="lead">এক জায়গাতেই তিনটি সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML) ও <b>YouTube বয়ান</b> — YouTube লিংক দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
 
 <!-- ============ key-less translators (inside Gemini) ============ -->
 <section class="card" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
@@ -215,6 +215,7 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 <div class="tabs" role="tablist">
   <button type="button" class="tab active" id="tabPdfBtn" role="tab">📄 PDF অনুবাদক</button>
   <button type="button" class="tab" id="tabTextBtn" role="tab">📖 HTML / লেখা অনুবাদক</button>
+  <button type="button" class="tab" id="tabYtBtn" role="tab">▶️ YouTube বয়ান</button>
 </div>
 
 <!-- ============ MODE 1: PDF ============ -->
@@ -306,6 +307,67 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 <section aria-label="অংশের তালিকা">
   <div id="emptyStateText" class="empty"><strong>এখনো কোনো অংশ তৈরি হয়নি</strong>HTML ফাইল দিন অথবা লেখা পেস্ট করে “অংশে ভাগ করুন” চাপুন।</div>
   <div id="textList"></div>
+</section>
+</div>
+
+<!-- ============ MODE 3: YouTube ============ -->
+<div id="panelYt" class="hidden">
+<section class="card" aria-label="YouTube লিংক">
+  <h2>YouTube বয়ান — লিংক দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
+  <p class="hint">যেকোনো YouTube বয়ান/ওয়াজ/লেকচারের লিংক দিলে Gemini ভিডিওটা <b>শুনে</b> পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। তারপর চাইলে যেকোনো ভাষায় <b>অনুবাদ</b>, আর দুটো থেকেই <b>SRT সাবটাইটেল</b> ফাইল ডাউনলোড করা যাবে। উপরের সেটিংসের নিজের Gemini API key-তেই চলবে।</p>
+  <label for="ytUrl">YouTube ভিডিওর লিংক</label>
+  <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=… অথবা https://youtu.be/…" autocomplete="off" spellcheck="false">
+  <div class="row">
+    <div>
+      <label for="ytTargetLang">অনুবাদের ভাষা</label>
+      <select id="ytTargetLang"></select>
+      <input type="text" id="ytTargetCustom" class="hidden" placeholder="অন্য ভাষার নাম লিখুন (English-এ)" style="margin-top:8px">
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:14px">
+    <button type="button" class="btn btn-primary" id="ytTranscriptBtn">🎧 শুনে লেখা বের করুন</button>
+    <button type="button" class="btn btn-primary" id="ytTranslateBtn" disabled>🌐 অনুবাদ করুন</button>
+  </div>
+  <p id="ytStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <p class="small" style="margin-top:8px">⚠ <b>লম্বা ভিডিওর সতর্কতা:</b> খুব লম্বা ভিডিও (যেমন ১ ঘণ্টার বেশি) হলে একবারে পুরোটা নাও আসতে পারে বা অনেক সময় লাগতে পারে — সেক্ষেত্রে ভিডিওটা ভাগ করে ছোট অংশের লিংক দিয়ে আলাদা আলাদা করে চেষ্টা করুন। প্রতিটি কাজে একটি করেই অনুরোধ যায়।</p>
+  <p class="small">📌 <b>মনে রাখুন:</b> ভিডিওর গায়ে সাবটাইটেল পোড়ানো (burn-in) এখানে হবে না — SRT ফাইল পাবেন, সেটা ভিডিও প্লেয়ার বা এডিটরে লাগিয়ে নিতে পারবেন।</p>
+
+  <div style="margin-top:14px">
+    <button type="button" class="btn btn-ghost" id="ytPromptToggleBtn" aria-expanded="false" aria-controls="ytPromptSection" style="width:100%">👁 YouTube প্রম্পট দেখুন — নির্দেশনা দেখতে / বদলাতে চাপুন</button>
+  </div>
+  <div id="ytPromptSection" class="hidden">
+    <label for="ytTranscriptPrompt">ট্রান্সক্রিপ্টের প্রম্পট (শুনে লেখার নির্দেশনা)</label>
+    <textarea id="ytTranscriptPrompt" rows="8"></textarea>
+    <button type="button" class="btn btn-ghost btn-sm" id="ytResetTranscriptPrompt" style="margin-top:6px">আসল প্রম্পট ফিরিয়ে আনুন</button>
+    <label for="ytTranslatePrompt">অনুবাদের প্রম্পট — {TARGET} জায়গায় উপরে বেছে নেওয়া ভাষা বসবে</label>
+    <textarea id="ytTranslatePrompt" rows="8"></textarea>
+    <button type="button" class="btn btn-ghost btn-sm" id="ytResetTranslatePrompt" style="margin-top:6px">আসল প্রম্পট ফিরিয়ে আনুন</button>
+  </div>
+</section>
+
+<section class="card" aria-label="YouTube ডাউনলোড">
+  <h2>ডাউনলোড</h2>
+  <div class="toolbar">
+    <button type="button" class="btn btn-ghost" id="ytDlTranscriptTxt" disabled>⬇ ট্রান্সক্রিপ্ট (.txt)</button>
+    <button type="button" class="btn btn-ghost" id="ytDlTranslationTxt" disabled>⬇ অনুবাদ (.txt)</button>
+  </div>
+  <div class="toolbar" style="margin-top:8px">
+    <button type="button" class="btn btn-primary" id="ytDlSrtOrig" disabled>⬇ মূল ভাষার সাবটাইটেল (.srt)</button>
+    <button type="button" class="btn btn-primary" id="ytDlSrtTrans" disabled>⬇ অনুবাদের সাবটাইটেল (.srt)</button>
+  </div>
+  <p class="small">ট্রান্সক্রিপ্ট/অনুবাদ .txt-তে সময়সহ লেখা থাকে; .srt ফাইল যেকোনো ভিডিও প্লেয়ার (VLC, MX Player) বা এডিটরে সরাসরি লাগানো যায়।</p>
+</section>
+
+<section aria-label="ট্রান্সক্রিপ্ট ফলাফল">
+  <div id="ytTranscriptBox" class="hidden">
+    <h3 style="margin:4px 0 8px">🎧 ট্রান্সক্রিপ্ট (মূল ভাষায়) <span class="small" id="ytTranscriptCount" style="color:var(--muted)"></span></h3>
+    <div id="ytTranscriptList"></div>
+  </div>
+  <div id="ytTranslationBox" class="hidden">
+    <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="ytTranslationCount" style="color:var(--muted)"></span></h3>
+    <div id="ytTranslationList"></div>
+  </div>
+  <div id="ytEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে সেটিংসে নিজের Gemini API key বসান · ২) YouTube লিংক দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
 </section>
 </div>
 
@@ -702,8 +764,17 @@ function refreshExportLabels(){
 toggleCustom(); applyFontVars(); refreshExportLabels();
 
 /* ================= tabs ================= */
-$("tabPdfBtn").addEventListener("click",function(){ $("tabPdfBtn").classList.add("active"); $("tabTextBtn").classList.remove("active"); $("panelPdf").classList.remove("hidden"); $("panelText").classList.add("hidden"); });
-$("tabTextBtn").addEventListener("click",function(){ $("tabTextBtn").classList.add("active"); $("tabPdfBtn").classList.remove("active"); $("panelText").classList.remove("hidden"); $("panelPdf").classList.add("hidden"); });
+function showTab(which){
+  var map={ pdf:[$("tabPdfBtn"),$("panelPdf")], text:[$("tabTextBtn"),$("panelText")], yt:[$("tabYtBtn"),$("panelYt")] };
+  Object.keys(map).forEach(function(k){
+    var on = k===which;
+    map[k][0].classList.toggle("active", on);
+    map[k][1].classList.toggle("hidden", !on);
+  });
+}
+$("tabPdfBtn").addEventListener("click",function(){ showTab("pdf"); });
+$("tabTextBtn").addEventListener("click",function(){ showTab("text"); });
+$("tabYtBtn").addEventListener("click",function(){ showTab("yt"); });
 
 /* ================= Gemini call ================= */
 function googleErrorBn(status, gMsg, gStatus){
@@ -802,6 +873,79 @@ async function geminiCall(parts){
     }
     tried[idx]=true;
     var r=await geminiCallWithKey(parts, keyEntries[idx].k);
+    if(r&&r.dailyQuota){
+      markKeyExhausted(idx);
+      if(activeKeyIndex()>=0) showNotice("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — পরের key দিয়ে আবার চেষ্টা হচ্ছে…","info");
+      continue;
+    }
+    if(r&&r.quota){ lastQuotaResult=r; continue; }
+    return r;
+  }
+}
+
+/* raw-text variant of geminiCall: same key rotation, quota waits and Bengali
+   error messages, but returns the model's raw text (used by YouTube mode,
+   which asks for a JSON array rather than the {source,translation} object) */
+async function geminiRawCallWithKey(parts, key, timeoutMs){
+  var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
+  var lastStatus=0, lastError=null;
+  for(var attempt=0; attempt<4; attempt++){
+    try{
+      var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
+      }, timeoutMs||240000);
+      lastStatus = res.status;
+      if(res.ok){
+        var data = await res.json();
+        var respParts = data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
+        var text="";
+        if(respParts) respParts.forEach(function(p){ if(p&&p.text) text+=p.text; });
+        if(text) return { text:text };
+        return { error:"সার্ভার খালি উত্তর দিয়েছে (HTTP "+res.status+") — আবার চেষ্টা করুন।", status:res.status };
+      }
+      var ge = await readGoogleError(res);
+      lastError = { status:res.status, message:ge.message, gstatus:ge.status };
+      if(res.status===429){
+        parseRetryHint(ge.message);
+        if(isDailyQuota(ge.message)){
+          return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, dailyQuota:true };
+        }
+        if(attempt<quotaWaits.length){
+          showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(quotaWaits[attempt]/1000)+" সেকেন্ড)…","info");
+          await sleep(quotaWaits[attempt]);
+          continue;
+        }
+        return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true };
+      }
+      if(res.status===400||res.status===401||res.status===403||res.status===404){
+        return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
+      }
+      if(res.status>=500 && attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
+    }catch(err){
+      lastError = { status:0, message:(err&&err.message)||"", gstatus:(err&&err.name)||"" };
+      if(attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      var isTimeout = err && (err.name==="AbortError");
+      return { error: isTimeout ? "সময় শেষ — অনেকক্ষণ অপেক্ষা করেও Google সার্ভার সাড়া দেয়নি। ভিডিও লম্বা হলে এমন হতে পারে; আবার চেষ্টা করুন।" : ("সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।"+((err&&err.message)?(" বিস্তারিত: "+err.message):"")), status:0 };
+    }
+  }
+  if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
+  return { error:"সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
+}
+async function geminiRawCall(parts, timeoutMs){
+  if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
+  var tried={}, lastQuotaResult=null;
+  while(true){
+    var idx=-1;
+    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
+    if(idx<0){
+      if(lastQuotaResult && !allKeysExhausted()) return lastQuotaResult;
+      return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
+    }
+    tried[idx]=true;
+    var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs);
     if(r&&r.dailyQuota){
       markKeyExhausted(idx);
       if(activeKeyIndex()>=0) showNotice("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — পরের key দিয়ে আবার চেষ্টা হচ্ছে…","info");
@@ -1259,8 +1403,186 @@ function exportText(includeSource){
 $("exportTextBothBtn").addEventListener("click",function(){ exportText(true); });
 $("exportTextTargetBtn").addEventListener("click",function(){ exportText(false); });
 
+/* ============================================================= */
+/* ================= MODE 3: YouTube =========================== */
+/* ============================================================= */
+var ytSegments=[], ytTranslated=[], ytBusy=false;
+var YT_DEFAULT_TRANSCRIPT_PROMPT = [
+"You are an expert transcriber. Listen to the speech in this YouTube video carefully and transcribe EVERYTHING that is spoken, word for word, in the ORIGINAL spoken language of the video. Do NOT translate.",
+"",
+"OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary.",
+"Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken (use HH:MM:SS format if the video is longer than one hour).",
+"Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment.",
+"Cover the WHOLE video from beginning to end. Do not summarize, do not skip anything, do not add speaker names or descriptions."
+].join("\n");
+var YT_DEFAULT_TRANSLATE_PROMPT = [
+"You are a professional translator. Translate the \"text\" of each segment in the JSON array below into {TARGET}.",
+"Keep the EXACT same \"start\" and \"end\" timestamps, and the EXACT same number and order of segments.",
+"Translate faithfully and completely — no summarizing, no commentary, no skipped segments, no added text.",
+"",
+"OUTPUT FORMAT: Return ONLY a valid JSON array of {\"start\":\"...\",\"end\":\"...\",\"text\":\"...\"} objects, nothing else — no markdown fences."
+].join("\n");
+fillLangSelect($("ytTargetLang"), false, load("kitab_yt_tgt")||"bangla");
+$("ytTranscriptPrompt").value = load("kitab_yt_prompt_t") || YT_DEFAULT_TRANSCRIPT_PROMPT;
+$("ytTranslatePrompt").value = load("kitab_yt_prompt_tr") || YT_DEFAULT_TRANSLATE_PROMPT;
+function ytToggleCustom(){ $("ytTargetCustom").classList.toggle("hidden", $("ytTargetLang").value!=="custom"); }
+$("ytTargetLang").addEventListener("change",function(){ ytToggleCustom(); save("kitab_yt_tgt",$("ytTargetLang").value); });
+ytToggleCustom();
+$("ytTranscriptPrompt").addEventListener("input",function(){ save("kitab_yt_prompt_t",$("ytTranscriptPrompt").value); });
+$("ytTranslatePrompt").addEventListener("input",function(){ save("kitab_yt_prompt_tr",$("ytTranslatePrompt").value); });
+$("ytResetTranscriptPrompt").addEventListener("click",function(){ $("ytTranscriptPrompt").value=YT_DEFAULT_TRANSCRIPT_PROMPT; save("kitab_yt_prompt_t",YT_DEFAULT_TRANSCRIPT_PROMPT); showNotice("ট্রান্সক্রিপ্টের আসল প্রম্পট ফিরিয়ে আনা হয়েছে।","success"); });
+$("ytResetTranslatePrompt").addEventListener("click",function(){ $("ytTranslatePrompt").value=YT_DEFAULT_TRANSLATE_PROMPT; save("kitab_yt_prompt_tr",YT_DEFAULT_TRANSLATE_PROMPT); showNotice("অনুবাদের আসল প্রম্পট ফিরিয়ে আনা হয়েছে।","success"); });
+function setYtPromptOpen(open){
+  var sec=$("ytPromptSection"), btn=$("ytPromptToggleBtn");
+  sec.classList.toggle("hidden", !open);
+  btn.textContent = open ? "🙈 YouTube প্রম্পট লুকান" : "👁 YouTube প্রম্পট দেখুন — নির্দেশনা দেখতে / বদলাতে চাপুন";
+  btn.setAttribute("aria-expanded", open?"true":"false");
+  save("kitab_yt_prompt_open", open?"1":"0");
+}
+$("ytPromptToggleBtn").addEventListener("click",function(){ setYtPromptOpen($("ytPromptSection").classList.contains("hidden")); });
+setYtPromptOpen(load("kitab_yt_prompt_open")==="1");
+
+function ytTgtLang(){
+  var sel=$("ytTargetLang");
+  if(sel.value==="custom"){ var c=$("ytTargetCustom").value.trim(); return { en:c||"Bengali (Bangla)", bn:c||"বাংলা" }; }
+  var l=langByVal(sel.value);
+  return l ? { en:l.en, bn:l.bn } : { en:"Bengali (Bangla)", bn:"বাংলা" };
+}
+function ytVideoId(url){
+  var m=String(url||"").trim().match(/(?:youtube\.com\/(?:watch\?[^#\s]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function ytSetStatus(msg, kind){
+  var el=$("ytStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color = kind==="success" ? "var(--ok)" : (kind==="error" ? "var(--err)" : (kind==="info" ? "var(--accent2)" : "var(--muted)"));
+}
+function ytSetBusy(busy){
+  $("ytTranscriptBtn").disabled=busy;
+  $("ytUrl").disabled=busy;
+  renderYtResults();
+}
+function parseSegmentsJson(text){
+  var t=String(text||"").trim().replace(/```json/gi,"").replace(/```/g,"").trim();
+  var arr=null;
+  try{ arr=JSON.parse(t); }catch(e){ var m=t.match(/\[[\s\S]*\]/); if(m){ try{ arr=JSON.parse(m[0]); }catch(e2){} } }
+  if(!arr || !arr.length) return null;
+  var segs=[];
+  arr.forEach(function(it){
+    if(!it) return;
+    var st=String(it.start||"").trim(), en=String(it.end||"").trim(), tx=String(it.text||"").trim();
+    if(tx) segs.push({ start:st||"00:00", end:en||st||"00:00", text:tx });
+  });
+  return segs.length ? segs : null;
+}
+function timeToSeconds(t){
+  var parts=String(t||"").trim().split(":").map(function(x){ return parseFloat(x)||0; });
+  if(parts.length===3) return parts[0]*3600+parts[1]*60+parts[2];
+  if(parts.length===2) return parts[0]*60+parts[1];
+  if(parts.length===1) return parts[0];
+  return 0;
+}
+function srtTime(sec){
+  if(isNaN(sec)||sec<0) sec=0;
+  var total=Math.floor(sec), ms=Math.round((sec-total)*1000);
+  if(ms===1000){ ms=0; total++; }
+  var h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60;
+  function p(n,l){ var x=String(n); while(x.length<(l||2)) x="0"+x; return x; }
+  return p(h)+":"+p(m)+":"+p(s)+","+p(ms,3);
+}
+function buildSrt(segs){
+  return segs.map(function(sg,i){
+    var st=timeToSeconds(sg.start), en=timeToSeconds(sg.end);
+    if(en<=st) en=st+2;
+    return (i+1)+"\n"+srtTime(st)+" --> "+srtTime(en)+"\n"+sg.text;
+  }).join("\n\n")+"\n";
+}
+function buildSegTxt(segs){
+  return segs.map(function(sg){ return "["+sg.start+" – "+sg.end+"] "+sg.text; }).join("\n")+"\n";
+}
+function downloadBlob(name, content, mime){
+  var blob=new Blob(["\ufeff"+content],{type:(mime||"text/plain")+";charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+}
+function ytFileBase(){
+  var vid=ytVideoId($("ytUrl").value);
+  return "youtube_"+(vid||"bayan");
+}
+function renderYtResults(){
+  var hasT=ytSegments.length>0, hasTr=ytTranslated.length>0;
+  $("ytTranscriptBox").classList.toggle("hidden", !hasT);
+  $("ytTranslationBox").classList.toggle("hidden", !hasTr);
+  $("ytEmptyState").style.display = (hasT||hasTr) ? "none" : "block";
+  $("ytTranslateBtn").disabled = !hasT || ytBusy;
+  $("ytDlTranscriptTxt").disabled=!hasT;
+  $("ytDlSrtOrig").disabled=!hasT;
+  $("ytDlTranslationTxt").disabled=!hasTr;
+  $("ytDlSrtTrans").disabled=!hasTr;
+  if(hasT){
+    $("ytTranscriptCount").textContent="— মোট "+bnNum(ytSegments.length)+"টি অংশ";
+    $("ytTranscriptList").innerHTML=ytSegments.map(function(sg){
+      return '<div class="page-item"><div class="page-item-head"><span class="chip">'+esc(sg.start)+" – "+esc(sg.end)+'</span></div><div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div></div>';
+    }).join("");
+  }
+  if(hasTr){
+    $("ytTranslationCount").textContent="— "+esc(ytTgtLang().bn)+", মোট "+bnNum(ytTranslated.length)+"টি অংশ";
+    $("ytTranslationList").innerHTML=ytTranslated.map(function(sg){
+      return '<div class="page-item"><div class="page-item-head"><span class="chip">'+esc(sg.start)+" – "+esc(sg.end)+'</span></div><div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div></div>';
+    }).join("");
+  }
+}
+async function ytDoTranscript(){
+  if(ytBusy) return;
+  var url=$("ytUrl").value.trim();
+  if(!ytVideoId(url)){ ytSetStatus("✕ সঠিক YouTube লিংক নয় — youtube.com বা youtu.be-এর ভিডিও লিংক দিন।","error"); showNotice("সঠিক YouTube লিংক দিন — youtube.com বা youtu.be লিংক হতে হবে।","error"); return; }
+  if(!requireKey()) return;
+  ytBusy=true; ytSetBusy(true);
+  ytSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো বয়ান শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
+  var result=await geminiRawCall([ { text: $("ytTranscriptPrompt").value }, { fileData:{ fileUri:url } } ], 300000);
+  ytBusy=false; ytSetBusy(false);
+  if(result.error){ ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  var segs=parseSegmentsJson(result.text);
+  if(!segs){ ytSetStatus("✕ Gemini-র উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  ytSegments=segs; ytTranslated=[];
+  renderYtResults();
+  ytSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ পাওয়া গেছে। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
+  showNotice("ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
+}
+async function ytDoTranslate(){
+  if(ytBusy) return;
+  if(!ytSegments.length){ showNotice("আগে “শুনে লেখা বের করুন” চেপে ট্রান্সক্রিপ্ট বের করুন।","error"); return; }
+  if(!requireKey()) return;
+  var t=ytTgtLang();
+  ytBusy=true; ytSetBusy(true);
+  ytSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(ytSegments.length)+"টি অংশ অনুবাদ হচ্ছে। কিছুটা সময় লাগতে পারে…","info");
+  var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en);
+  var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(ytSegments) } ], 240000);
+  ytBusy=false; ytSetBusy(false);
+  if(result.error){ ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  var segs=parseSegmentsJson(result.text);
+  if(!segs){ ytSetStatus("✕ Gemini-র উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  if(segs.length===ytSegments.length){
+    ytTranslated=ytSegments.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; });
+  } else {
+    ytTranslated=segs;
+  }
+  renderYtResults();
+  ytSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(ytTranslated.length)+"টি অংশ। নিচে থেকে অনুবাদের .txt বা .srt ডাউনলোড করুন।","success");
+  showNotice("অনুবাদ তৈরি হয়েছে — "+bnNum(ytTranslated.length)+"টি অংশ।","success");
+}
+$("ytTranscriptBtn").addEventListener("click", ytDoTranscript);
+$("ytTranslateBtn").addEventListener("click", ytDoTranslate);
+$("ytDlTranscriptTxt").addEventListener("click",function(){ if(ytSegments.length){ downloadBlob(ytFileBase()+"_transcript.txt", buildSegTxt(ytSegments)); showNotice("ট্রান্সক্রিপ্ট .txt ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlTranslationTxt").addEventListener("click",function(){ if(ytTranslated.length){ downloadBlob(ytFileBase()+"_translation.txt", buildSegTxt(ytTranslated)); showNotice("অনুবাদ .txt ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlSrtOrig").addEventListener("click",function(){ if(ytSegments.length){ downloadBlob(ytFileBase()+"_original.srt", buildSrt(ytSegments), "application/x-subrip"); showNotice("মূল ভাষার .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlSrtTrans").addEventListener("click",function(){ if(ytTranslated.length){ downloadBlob(ytFileBase()+"_translated.srt", buildSrt(ytTranslated), "application/x-subrip"); showNotice("অনুবাদের .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
+renderYtResults();
+
 /* warn only while a batch is actively running; saved work itself survives reload */
-window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy){ e.preventDefault(); e.returnValue=""; } });
 
 renderPdfStats(); renderTextStats();
 })();
