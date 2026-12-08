@@ -56,8 +56,15 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 .notice.error{background:var(--err-bg);color:var(--err);border:1px solid var(--err)}
 .notice.success{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
 .notice.info{background:var(--accent-soft);color:var(--accent2);border:1px solid var(--accent)}
-.progress-wrap{background:var(--surface2);border-radius:999px;height:14px;overflow:hidden;margin:10px 0 6px}
-.progress-bar{height:100%;background:var(--accent);width:0%;transition:width .3s}
+.progress-block{margin:12px 0 4px}
+.progress-wrap{background:var(--surface2);border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));width:0%;border-radius:999px;transition:width .6s ease}
+.progress-bar.indeterminate{animation:progress-slide 1.2s ease-in-out infinite}
+@keyframes progress-slide{0%{transform:translateX(-110%)}100%{transform:translateX(270%)}}
+.progress-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:.95rem}
+.progress-meta .pct{font-weight:800;color:var(--accent2);font-size:1.05rem}
+.progress-meta .cnt{font-weight:700}
+.progress-meta .state{color:var(--muted);font-size:.88rem}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;white-space:nowrap}
@@ -84,6 +91,43 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 .empty strong{color:var(--text);display:block;font-size:1.05rem;margin-bottom:6px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar .btn{flex:1 1 150px}
 .hidden{display:none !important}
+/* ---- polish (shadcn-style patterns borrowed from the Replit skeleton) ---- */
+.card{box-shadow:0 1px 3px rgba(20,32,28,.06),0 6px 18px rgba(20,32,28,.05)}
+.page-item{box-shadow:0 1px 2px rgba(20,32,28,.05)}
+.btn{transition:background-color .15s ease,border-color .15s ease,transform .08s ease,box-shadow .15s ease}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn-primary:hover:not(:disabled),.btn-danger:hover:not(:disabled){filter:brightness(1.08)}
+.btn-ghost:hover:not(:disabled){border-color:var(--accent)}
+.tab{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.tab:hover:not(.active){border-color:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- toast notifications ---- */
+#toastStack{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:300;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 24px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;box-shadow:0 10px 32px rgba(0,0,0,.20);font-weight:600;font-size:.95rem;line-height:1.55;animation:toast-in .25s ease}
+.toast-out{opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.toast-icon{flex:none;width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;margin-top:1px}
+.toast-success{border-color:var(--ok)} .toast-success .toast-icon{background:var(--ok-bg);color:var(--ok)}
+.toast-error{border-color:var(--err)} .toast-error .toast-icon{background:var(--err-bg);color:var(--err)}
+.toast-info{border-color:var(--accent)} .toast-info .toast-icon{background:var(--accent-soft);color:var(--accent2)}
+.toast-warn{border-color:var(--warn)} .toast-warn .toast-icon{background:var(--warn-bg);color:var(--warn)}
+.toast-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.toast-close{flex:none;border:0;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer;min-height:32px;min-width:32px;border-radius:8px;padding:2px}
+.toast-close:hover{color:var(--text);background:var(--surface2)}
+@media(max-width:560px){#toastStack{right:12px;left:12px;width:auto}}
+/* ---- confirm dialog ---- */
+dialog.confirm{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);padding:0;width:min(430px,calc(100vw - 32px));box-shadow:0 18px 48px rgba(0,0,0,.28)}
+dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
+.confirm-inner{padding:20px}
+.confirm-inner h2{margin:0 0 8px;font-size:1.15rem}
+.confirm-inner p{margin:0 0 18px;color:var(--muted)}
+.confirm-actions{display:flex;gap:10px;flex-wrap:wrap}
+.confirm-actions .btn{flex:1 1 150px}
+@media (prefers-reduced-motion: reduce){
+  .toast{animation:none}.toast-out{transition:none}
+  .progress-bar{transition:none}.progress-bar.indeterminate{animation:none;width:100%!important}
+  .btn,.tab{transition:none}
+}
 @media(max-width:560px){h1{font-size:1.35rem}.src-text{font-size:1.15rem}}
 </style>
 </head>
@@ -250,7 +294,10 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     <button type="button" class="btn btn-primary" id="exportBothBtn">⬇ মূলসহ ডাউনলোড</button>
     <button type="button" class="btn btn-ghost" id="exportTargetBtn">⬇ শুধু অনুবাদ ডাউনলোড</button>
   </div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="progress-block">
+    <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="PDF অনুবাদের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-meta"><span class="pct" id="progressPct">০%</span><span class="cnt" id="progressCount">০ / ০ পৃষ্ঠা</span><span class="state" id="progressState"></span></div>
+  </div>
   <div class="stats">
     <span class="chip" id="statProgress">অগ্রগতি: ০%</span>
     <span class="chip" id="statDone">সম্পন্ন: ০ / ০ পেজ</span>
@@ -296,7 +343,10 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     <button type="button" class="btn btn-primary" id="exportTextBothBtn">⬇ মূলসহ ডাউনলোড</button>
     <button type="button" class="btn btn-ghost" id="exportTextTargetBtn">⬇ শুধু অনুবাদ ডাউনলোড</button>
   </div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBarText"></div></div>
+  <div class="progress-block">
+    <div class="progress-wrap" id="progressWrapText" role="progressbar" aria-label="লেখা অনুবাদের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBarText"></div></div>
+    <div class="progress-meta"><span class="pct" id="progressPctText">০%</span><span class="cnt" id="progressCountText">০ / ০ অংশ</span><span class="state" id="progressStateText"></span></div>
+  </div>
   <div class="stats">
     <span class="chip" id="statProgressText">অগ্রগতি: ০%</span>
     <span class="chip" id="statDoneText">সম্পন্ন: ০ / ০ অংশ</span>
@@ -330,6 +380,10 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
     <button type="button" class="btn btn-primary" id="ytTranslateBtn" disabled>🌐 অনুবাদ করুন</button>
   </div>
   <p id="ytStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <div class="progress-block hidden" id="ytProgressBlock">
+    <div class="progress-wrap" id="ytProgressWrap" role="progressbar" aria-label="YouTube বয়ানের অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="ytProgressBar"></div></div>
+    <div class="progress-meta"><span class="pct" id="ytProgressLabel"></span><span class="cnt" id="ytProgressCount"></span></div>
+  </div>
   <p class="small" style="margin-top:8px">⚠ <b>লম্বা ভিডিওর সতর্কতা:</b> খুব লম্বা ভিডিও (যেমন ১ ঘণ্টার বেশি) হলে একবারে পুরোটা নাও আসতে পারে বা অনেক সময় লাগতে পারে — সেক্ষেত্রে ভিডিওটা ভাগ করে ছোট অংশের লিংক দিয়ে আলাদা আলাদা করে চেষ্টা করুন। প্রতিটি কাজে একটি করেই অনুরোধ যায়।</p>
   <p class="small">📌 <b>মনে রাখুন:</b> ভিডিওর গায়ে সাবটাইটেল পোড়ানো (burn-in) এখানে হবে না — SRT ফাইল পাবেন, সেটা ভিডিও প্লেয়ার বা এডিটরে লাগিয়ে নিতে পারবেন।</p>
 
@@ -375,6 +429,19 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 <p class="small" style="text-align:center;margin-top:20px">গোপনীয়তা: আপনার ফাইল এই পেজের বাইরে কোথাও যায় না। শুধু অনুবাদের সময় লেখা / পেজের ছবি আপনার নিজের API key দিয়ে সরাসরি Google Gemini-তে পাঠানো হয়।</p>
 
 </div>
+
+<div id="toastStack" aria-live="polite" aria-label="বার্তা"></div>
+
+<dialog class="confirm" id="confirmClearDialog" aria-labelledby="confirmClearTitle">
+  <div class="confirm-inner">
+    <h2 id="confirmClearTitle">সব মুছে নতুন করে শুরু করবেন?</h2>
+    <p id="confirmClearInfo">সংরক্ষিত সব পেজ/অংশ মুছে যাবে। এই কাজ ফিরিয়ে আনা যাবে না।</p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ghost" id="confirmClearCancel" autofocus>বাতিল</button>
+      <button type="button" class="btn btn-danger" id="confirmClearYes">নিশ্চিত মুছে ফেলুন</button>
+    </div>
+  </div>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
@@ -503,11 +570,46 @@ function plainToHtml(text){
   }).join("");
 }
 
-/* ================= notice / helpers ================= */
-var noticeTimer=null;
+/* ================= toast notifications + notice / helpers ================= */
+function dismissToast(el){
+  if(!el || el.classList.contains("toast-out")) return;
+  clearTimeout(el._toastTimer);
+  el.classList.add("toast-out");
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },220);
+}
+function showToast(msg,type,opts){
+  opts=opts||{}; type=type||"info";
+  var stack=$("toastStack"); if(!stack) return null;
+  var el=null, i;
+  if(opts.key) el=stack.querySelector('[data-toast-key="'+opts.key+'"]');
+  if(!el){ for(i=0;i<stack.children.length;i++){ if(stack.children[i].getAttribute("data-toast-msg")===msg){ el=stack.children[i]; break; } } }
+  var icons={success:"✓",error:"✕",info:"ℹ",warn:"⚠"};
+  if(!el){
+    el=document.createElement("div");
+    el.innerHTML='<span class="toast-icon" aria-hidden="true"></span><span class="toast-text"></span><button type="button" class="toast-close" aria-label="বার্তা বন্ধ করুন">×</button>';
+    el.querySelector(".toast-close").addEventListener("click",function(){ dismissToast(el); });
+    stack.appendChild(el);
+    while(stack.children.length>4) stack.removeChild(stack.firstChild);
+  }
+  el.className="toast toast-"+type;
+  if(opts.key) el.setAttribute("data-toast-key",opts.key);
+  el.setAttribute("data-toast-msg",msg);
+  el.setAttribute("role", type==="error" ? "alert" : "status");
+  el.querySelector(".toast-icon").textContent=icons[type]||icons.info;
+  el.querySelector(".toast-text").textContent=msg;
+  clearTimeout(el._toastTimer);
+  var dur=(opts.duration!=null)?opts.duration:(type==="error"?8000:5500);
+  if(dur>0) el._toastTimer=setTimeout(function(){ dismissToast(el); },dur);
+  return el;
+}
 function showNotice(msg,type){
-  var n=$("notice"); n.textContent=msg; n.className="notice show "+(type||"error");
-  clearTimeout(noticeTimer); noticeTimer=setTimeout(function(){ n.className="notice"; },6500);
+  showToast(msg,type);
+  var n=$("notice"); if(n){ n.className="notice"; n.textContent=""; }
+}
+function quotaResetText(){
+  var d=new Date(); d.setDate(d.getDate()+1);
+  try{ return d.toLocaleDateString("bn-BD",{day:"numeric",month:"long"}); }
+  catch(e){ return bnNum(d.getDate())+"/"+bnNum(d.getMonth()+1); }
 }
 function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function banglaDigits(str){ var m={"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"}; return String(str||"").replace(/[০-৯]/g,function(d){return m[d];}); }
@@ -611,13 +713,29 @@ function loadSavedResults(){
   });
 }
 savedReady=loadSavedResults();
-$("clearSavedBtn").addEventListener("click",function(){
+function doClearSaved(){
   storeClearAll();
   pdfSections=[]; pdfFiles=[]; textSections=[];
   $("fileSummary").innerHTML=""; $("htmlLog").textContent=""; $("matchInfo").textContent=""; $("textFileLog").textContent="";
   renderPdfList(); renderPdfStats(); renderTextList(); renderTextStats();
-  showNotice("সব সংরক্ষিত কাজ মুছে ফেলা হয়েছে — এবার নতুন করে শুরু করতে পারবেন।","info");
+  showToast("সব সংরক্ষিত কাজ মুছে ফেলা হয়েছে — এবার নতুন করে শুরু করতে পারবেন।","success");
+}
+function closeClearDialog(){
+  var dlg=$("confirmClearDialog"); if(!dlg) return;
+  if(typeof dlg.close==="function" && dlg.open){ try{ dlg.close(); return; }catch(e){} }
+  dlg.removeAttribute("open");
+}
+$("clearSavedBtn").addEventListener("click",function(){
+  var dlg=$("confirmClearDialog");
+  var info=$("confirmClearInfo");
+  if(info) info.textContent="মোট "+bnNum(Object.keys(savedMap).length)+"টি সংরক্ষিত পেজ/অংশ মুছে যাবে। এই কাজ ফিরিয়ে আনা যাবে না — হয়ে-যাওয়া অনুবাদ আবার করতে হবে।";
+  if(dlg && typeof dlg.showModal==="function"){ try{ dlg.showModal(); return; }catch(e){} }
+  if(dlg){ dlg.setAttribute("open",""); return; }
+  doClearSaved();
 });
+$("confirmClearCancel").addEventListener("click",closeClearDialog);
+$("confirmClearYes").addEventListener("click",function(){ closeClearDialog(); doClearSaved(); });
+$("confirmClearDialog").addEventListener("click",function(e){ if(e.target===this) closeClearDialog(); });
 
 /* ================= settings persistence ================= */
 function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -728,7 +846,7 @@ $("keyList").addEventListener("click", async function(ev){
 function getModel(){ return $("modelName").value.trim() || "gemini-3.5-flash-lite"; }
 function requireKey(){
   if(!keyEntries.length){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
-  if(allKeysExhausted()){ showNotice("সব key-এর আজকের কোটা শেষ — আগামীকাল আবার চেষ্টা করুন, অথবা সেটিংসে অন্য Google অ্যাকাউন্টের নতুন key যোগ করুন।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
+  if(allKeysExhausted()){ showNotice("সব key-এর আজকের কোটা শেষ — কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে। এখনই চালাতে সেটিংসে অন্য Google অ্যাকাউন্টের নতুন key যোগ করুন।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
   return true;
 }
 function setKeyTestResult(msg, kind){
@@ -806,7 +924,7 @@ var lastRetryHint="";
 function parseRetryHint(msg){ var m=String(msg||"").match(/retry in\s+([0-9]+(?:\.[0-9]+)?\s*[hms](?:\s*[0-9]+(?:\.[0-9]+)?\s*[hms])?)/i); if(m) lastRetryHint=m[1].replace(/\s+/g," ").trim(); }
 function isDailyQuota(msg){ return /per day|daily/i.test(msg||""); }
 function allExhaustedError(){
-  return "সব key-এর আজকের ফ্রি কোটা শেষ হয়ে গেছে (প্রতিটি key-তে দিনে ৫০০টি অনুরোধ)।"+(lastRetryHint?(" Google বলছে প্রায় "+lastRetryHint+" পরে আবার চেষ্টা করা যাবে।"):"")+" কোটা প্রতিদিন নতুন করে শুরু হয় — আগামীকাল আবার চেষ্টা করুন। এখনই চালাতে চাইলে সেটিংসে অন্য Google অ্যাকাউন্টের আরেকটি key যোগ করুন — অ্যাপ নিজে নিজে সেটায় চলে যাবে।";
+  return "সব key-এর আজকের ফ্রি কোটা শেষ হয়ে গেছে (প্রতিটি key-তে দিনে ৫০০টি অনুরোধ)।"+(lastRetryHint?(" Google বলছে প্রায় "+lastRetryHint+" পরে আবার চেষ্টা করা যাবে।"):"")+" কোটা আগামীকাল ("+quotaResetText()+") নতুন করে শুরু হবে — তখন আবার চেষ্টা করুন। এখনই চালাতে চাইলে সেটিংসে অন্য Google অ্যাকাউন্টের আরেকটি key যোগ করুন — অ্যাপ নিজে নিজে সেটায় চলে যাবে।";
 }
 async function geminiCallWithKey(parts, key){
   var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
@@ -876,7 +994,7 @@ async function geminiCall(parts){
     var r=await geminiCallWithKey(parts, keyEntries[idx].k);
     if(r&&r.dailyQuota){
       markKeyExhausted(idx);
-      if(activeKeyIndex()>=0) showNotice("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — পরের key দিয়ে আবার চেষ্টা হচ্ছে…","info");
+      var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
       continue;
     }
     if(r&&r.quota){ lastQuotaResult=r; continue; }
@@ -949,7 +1067,7 @@ async function geminiRawCall(parts, timeoutMs){
     var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs);
     if(r&&r.dailyQuota){
       markKeyExhausted(idx);
-      if(activeKeyIndex()>=0) showNotice("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — পরের key দিয়ে আবার চেষ্টা হচ্ছে…","info");
+      var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
       continue;
     }
     if(r&&r.quota){ lastQuotaResult=r; continue; }
@@ -975,7 +1093,7 @@ async function runAdaptive(items, translateFn, hooks){
       var fatalHit=false;
       results.forEach(function(r){ if(r&&(r.quota||r.status===429)) hitQuota=true; if(r&&r.fatal) fatalHit=true; });
       hooks.progress();
-      if(fatalHit){ showNotice("সব key-এর আজকের কোটা শেষ — অনুবাদ থামানো হলো। হয়ে-যাওয়া পেজ সংরক্ষিত আছে; আগামীকাল অথবা নতুন key যোগ করে বাকিটা আবার শুরু করুন।","error"); return; }
+      if(fatalHit){ showNotice("সব key-এর আজকের কোটা শেষ — অনুবাদ থামানো হলো। হয়ে-যাওয়া পেজ সংরক্ষিত আছে; কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে, অথবা নতুন key যোগ করে বাকিটা এখনই শুরু করুন।","error"); return; }
       if(hitQuota){
         if(concurrency>5) concurrency = concurrency>15?15:(concurrency>8?8:5);
         hooks.batch("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (একসাথে "+concurrency+"টি)");
@@ -1112,7 +1230,7 @@ async function handlePdfUpload(ev){
   pdfSections=pdfSections.concat(newSections);
   $("fileSummary").innerHTML = pdfFiles.length ? '<ul class="file-list">'+pdfFiles.map(function(f){ return "<li>✓ <b>"+esc(f.name)+"</b> — "+f.numPages+" পৃষ্ঠা (ফাইল গৃহীত হয়েছে)</li>"; }).join("")+"</ul>" : "";
   renderPdfList(); renderPdfStats();
-  if(newSections.length) showNotice(newSections.length+"টি পেজ তৈরি"+(totalRecovered?(" — "+totalRecovered+"টি আগের HTML থেকে ফিরে এসেছে।"):"")+(restoredSaved?(" — "+restoredSaved+"টি পেজ সংরক্ষিত কাজ থেকে ফিরে এসেছে; অনুবাদ বাকি পেজ থেকে আবার শুরু হবে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
+  if(newSections.length) showNotice("ফাইল গৃহীত হয়েছে — "+bnNum(newSections.length)+"টি পেজ তৈরি"+(totalRecovered?(" — "+totalRecovered+"টি আগের HTML থেকে ফিরে এসেছে।"):"")+(restoredSaved?(" — "+restoredSaved+"টি পেজ সংরক্ষিত কাজ থেকে ফিরে এসেছে; অনুবাদ বাকি পেজ থেকে আবার শুরু হবে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
 }
 
 function renderPdfList(){
@@ -1146,8 +1264,12 @@ function renderPdfStats(){
   var done=inRange.filter(function(x){ return x.translation.status==="done"; }).length;
   var pct=inRange.length?Math.round(done/inRange.length*100):0;
   $("progressBar").style.width=pct+"%";
-  $("statProgress").textContent="অগ্রগতি: "+pct+"%";
-  $("statDone").textContent="সম্পন্ন: "+done+" / "+inRange.length+" পেজ";
+  var wrap=$("progressWrap"); if(wrap) wrap.setAttribute("aria-valuenow",pct);
+  var pctEl=$("progressPct"); if(pctEl) pctEl.textContent=bnNum(pct)+"%";
+  var cnt=$("progressCount"); if(cnt) cnt.textContent=bnNum(done)+" / "+bnNum(inRange.length)+" পৃষ্ঠা";
+  var st=$("progressState"); if(st) st.textContent=(typeof pdfTranslating!=="undefined"&&pdfTranslating)?"অনুবাদ চলছে…":((inRange.length&&done===inRange.length)?"সব পৃষ্ঠা সম্পন্ন ✓":"");
+  $("statProgress").textContent="অগ্রগতি: "+bnNum(pct)+"%";
+  $("statDone").textContent="সম্পন্ন: "+bnNum(done)+" / "+bnNum(inRange.length)+" পেজ";
 }
 async function extractPageImage(doc, pageNum){
   var page=await doc.getPage(pageNum);
@@ -1166,12 +1288,17 @@ async function translatePdfSection(sec){
     var img=await extractPageImage(sec.doc, sec.pageNumber);
     var result=await geminiCall([ { text: buildPrompt() }, { inlineData:{ mimeType:img.mime, data:img.data } } ]);
     sec.translation.elapsed=(performance.now()-started)/1000;
-    if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:result.source, translation:result.translation, fileName:sec.fileName, page:sec.pageNumber}); return { ok:true }; }
+    if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:result.source, translation:result.translation, fileName:sec.fileName, page:sec.pageNumber});
+      var inR=pdfSections.filter(function(x){ return isPageInRange(x.pageNumber); }); var dn=inR.filter(function(x){ return x.translation.status==="done"; }).length;
+      showToast("পৃষ্ঠা "+bnNum(sec.pageNumber)+" অনুবাদ হয়েছে ("+bnNum(dn)+"/"+bnNum(inR.length)+" পৃষ্ঠা)","success",{key:"pdf-page-done",duration:3500});
+      return { ok:true }; }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
+    showToast("পৃষ্ঠা "+bnNum(sec.pageNumber)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ পেজ আবার চেষ্টা” চাপুন।","error",{key:"pdf-page-fail"});
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
     sec.translation.status="error"; sec.translation.errorMsg="পেজের ছবি তৈরি ব্যর্থ হয়েছে।";
+    showToast("পৃষ্ঠা "+bnNum(sec.pageNumber)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ পেজ আবার চেষ্টা” চাপুন।","error",{key:"pdf-page-fail"});
     return { ok:false };
   }finally{ renderPdfList(); renderPdfStats(); }
 }
@@ -1180,7 +1307,7 @@ async function runPdfBulk(onlyFailed){
   if(!pdfSections.length){ showNotice("আগে PDF বেছে নিন।","error"); return; }
   if(!requireKey()) return;
   pdfTranslating=true; pdfStop=false;
-  $("translateAllBtn").disabled=true; $("stopBtn").disabled=false;
+  $("translateAllBtn").disabled=true; $("stopBtn").disabled=false; renderPdfStats();
   var items=pdfSections.filter(function(x){ return isPageInRange(x.pageNumber); });
   if(onlyFailed) items.forEach(function(x){ if(x.translation.status==="error") x.translation.status="idle"; });
   await runAdaptive(items, translatePdfSection, {
@@ -1217,7 +1344,7 @@ function exportPdf(includeSource){
     setTimeout(function(){ downloadFile(outName, html); }, idx*600);
     exported++;
   });
-  if(exported) showNotice(exported+"টি HTML ফাইল ডাউনলোড হচ্ছে।","success"); else showNotice("নির্বাচিত রেঞ্জে কোনো পেজ নেই।","error");
+  if(exported) showNotice("ডাউনলোড তৈরি — "+bnNum(exported)+"টি HTML ফাইল ডাউনলোড হচ্ছে।","success"); else showNotice("নির্বাচিত রেঞ্জে কোনো পেজ নেই।","error");
 }
 $("exportBothBtn").addEventListener("click",function(){ exportPdf(true); });
 $("exportTargetBtn").addEventListener("click",function(){ exportPdf(false); });
@@ -1316,7 +1443,7 @@ $("buildTextBtn").addEventListener("click", async function(){
   $("htmlFileInput").value=""; /* reset so the same file can be chosen again */
   renderTextList(); renderTextStats(); saveTextSession();
   var doneCount=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
-  showNotice(textSections.length+"টি অংশ তৈরি"+(doneCount?(" — "+doneCount+"টি আগের অনুবাদ ফিরে এসেছে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
+  showNotice("গৃহীত হয়েছে — "+bnNum(textSections.length)+"টি অংশ তৈরি"+(doneCount?(" — "+doneCount+"টি আগের অনুবাদ ফিরে এসেছে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
 });
 $("htmlFileInput").addEventListener("change",function(){ if($("htmlFileInput").files.length) $("buildTextBtn").click(); });
 
@@ -1348,8 +1475,12 @@ function renderTextStats(){
   var done=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
   var pct=textSections.length?Math.round(done/textSections.length*100):0;
   $("progressBarText").style.width=pct+"%";
-  $("statProgressText").textContent="অগ্রগতি: "+pct+"%";
-  $("statDoneText").textContent="সম্পন্ন: "+done+" / "+textSections.length+" অংশ";
+  var wrap=$("progressWrapText"); if(wrap) wrap.setAttribute("aria-valuenow",pct);
+  var pctEl=$("progressPctText"); if(pctEl) pctEl.textContent=bnNum(pct)+"%";
+  var cnt=$("progressCountText"); if(cnt) cnt.textContent=bnNum(done)+" / "+bnNum(textSections.length)+" অংশ";
+  var st=$("progressStateText"); if(st) st.textContent=(typeof textTranslating!=="undefined"&&textTranslating)?"অনুবাদ চলছে…":((textSections.length&&done===textSections.length)?"সব অংশ সম্পন্ন ✓":"");
+  $("statProgressText").textContent="অগ্রগতি: "+bnNum(pct)+"%";
+  $("statDoneText").textContent="সম্পন্ন: "+bnNum(done)+" / "+bnNum(textSections.length)+" অংশ";
 }
 async function translateTextSection(sec){
   var started=performance.now();
@@ -1363,13 +1494,17 @@ async function translateTextSection(sec){
       sec.translation.status="done";
       storePut(txtSaveKey(sec.sourceText), {source:sec.translation.source, translation:sec.translation.translation, fileName:textTitle, page:0});
       saveTextSession();
+      var dn2=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
+      showToast(bnNum(sec.title)+" অনুবাদ হয়েছে ("+bnNum(dn2)+"/"+bnNum(textSections.length)+" অংশ)","success",{key:"text-part-done",duration:3500});
       return { ok:true };
     }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
+    showToast(bnNum(sec.title)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error",{key:"text-part-fail"});
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
     sec.translation.status="error"; sec.translation.errorMsg="অনুবাদ ব্যর্থ হয়েছে।";
+    showToast(bnNum(sec.title)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error",{key:"text-part-fail"});
     return { ok:false };
   }finally{ renderTextList(); renderTextStats(); }
 }
@@ -1378,7 +1513,7 @@ async function runTextBulk(onlyFailed){
   if(!textSections.length){ showNotice("আগে HTML দিন বা লেখা পেস্ট করে অংশ বানান।","error"); return; }
   if(!requireKey()) return;
   textTranslating=true; textStop=false;
-  $("translateTextAllBtn").disabled=true; $("stopTextBtn").disabled=false;
+  $("translateTextAllBtn").disabled=true; $("stopTextBtn").disabled=false; renderTextStats();
   var items=textSections.slice();
   if(onlyFailed) items.forEach(function(x){ if(x.translation.status==="error") x.translation.status="idle"; });
   await runAdaptive(items, translateTextSection, {
@@ -1408,7 +1543,7 @@ function exportText(includeSource){
   var html=exportHtmlDoc(title, pages, includeSource);
   var base=($("pasteTitle").value.trim()||textTitle||"onubad").replace(/[\\/:*?"<>|]/g,"_");
   downloadFile(base+(includeSource?"_bangla.html":"_bangla_only.html"), html);
-  showNotice("HTML ফাইল ডাউনলোড হচ্ছে।","success");
+  showNotice("ডাউনলোড তৈরি — HTML ফাইল ডাউনলোড হচ্ছে।","success");
 }
 $("exportTextBothBtn").addEventListener("click",function(){ exportText(true); });
 $("exportTextTargetBtn").addEventListener("click",function(){ exportText(false); });
@@ -1471,6 +1606,26 @@ function ytSetBusy(busy){
   $("ytTranscriptBtn").disabled=busy;
   $("ytUrl").disabled=busy;
   renderYtResults();
+}
+var ytProgressTimer=null, ytProgressStarted=0;
+function ytProgressStart(label){
+  var block=$("ytProgressBlock"); if(block) block.classList.remove("hidden");
+  var bar=$("ytProgressBar"); if(bar){ bar.classList.add("indeterminate"); bar.style.width="40%"; }
+  var wrap=$("ytProgressWrap"); if(wrap) wrap.removeAttribute("aria-valuenow");
+  var cnt=$("ytProgressCount"); if(cnt) cnt.textContent="";
+  ytProgressStarted=Date.now();
+  var tick=function(){
+    var sec=Math.round((Date.now()-ytProgressStarted)/1000);
+    var lab=$("ytProgressLabel"); if(lab) lab.textContent=label+" — "+bnNum(sec)+" সেকেন্ড ধরে চলছে…";
+  };
+  tick(); clearInterval(ytProgressTimer); ytProgressTimer=setInterval(tick,1000);
+}
+function ytProgressFinish(ok,countText){
+  clearInterval(ytProgressTimer);
+  var bar=$("ytProgressBar"); if(bar){ bar.classList.remove("indeterminate"); bar.style.width=ok?"100%":"0%"; }
+  var wrap=$("ytProgressWrap"); if(wrap) wrap.setAttribute("aria-valuenow",ok?"100":"0");
+  var lab=$("ytProgressLabel"); if(lab) lab.textContent=ok?"১০০% — সম্পন্ন ✓":"ব্যর্থ ✕";
+  var cnt=$("ytProgressCount"); if(cnt) cnt.textContent=countText||"";
 }
 function parseSegmentsJson(text){
   var t=String(text||"").trim().replace(/```json/gi,"").replace(/```/g,"").trim();
@@ -1550,12 +1705,14 @@ async function ytDoTranscript(){
   if(!ytVideoId(url)){ ytSetStatus("✕ সঠিক YouTube লিংক নয় — youtube.com বা youtu.be-এর ভিডিও লিংক দিন।","error"); showNotice("সঠিক YouTube লিংক দিন — youtube.com বা youtu.be লিংক হতে হবে।","error"); return; }
   if(!requireKey()) return;
   ytBusy=true; ytSetBusy(true);
+  ytProgressStart("🎧 বয়ান শোনা হচ্ছে");
   ytSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো বয়ান শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
   var result=await geminiRawCall([ { text: $("ytTranscriptPrompt").value }, { fileData:{ fileUri:url } } ], 300000);
   ytBusy=false; ytSetBusy(false);
-  if(result.error){ ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  if(result.error){ ytProgressFinish(false,""); ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
   var segs=parseSegmentsJson(result.text);
-  if(!segs){ ytSetStatus("✕ Gemini-র উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  if(!segs){ ytProgressFinish(false,""); ytSetStatus("✕ Gemini-র উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  ytProgressFinish(true,bnNum(segs.length)+"টি অংশ");
   ytSegments=segs; ytTranslated=[];
   renderYtResults();
   ytSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ পাওয়া গেছে। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
@@ -1567,13 +1724,15 @@ async function ytDoTranslate(){
   if(!requireKey()) return;
   var t=ytTgtLang();
   ytBusy=true; ytSetBusy(true);
+  ytProgressStart("🌐 অনুবাদ চলছে");
   ytSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(ytSegments.length)+"টি অংশ অনুবাদ হচ্ছে। কিছুটা সময় লাগতে পারে…","info");
   var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en);
   var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(ytSegments) } ], 240000);
   ytBusy=false; ytSetBusy(false);
-  if(result.error){ ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  if(result.error){ ytProgressFinish(false,""); ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
   var segs=parseSegmentsJson(result.text);
-  if(!segs){ ytSetStatus("✕ Gemini-র উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  if(!segs){ ytProgressFinish(false,""); ytSetStatus("✕ Gemini-র উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  ytProgressFinish(true,bnNum(segs.length)+"টি অংশ");
   if(segs.length===ytSegments.length){
     ytTranslated=ytSegments.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; });
   } else {
@@ -1585,10 +1744,10 @@ async function ytDoTranslate(){
 }
 $("ytTranscriptBtn").addEventListener("click", ytDoTranscript);
 $("ytTranslateBtn").addEventListener("click", ytDoTranslate);
-$("ytDlTranscriptTxt").addEventListener("click",function(){ if(ytSegments.length){ downloadBlob(ytFileBase()+"_transcript.txt", buildSegTxt(ytSegments)); showNotice("ট্রান্সক্রিপ্ট .txt ডাউনলোড হচ্ছে।","success"); } });
-$("ytDlTranslationTxt").addEventListener("click",function(){ if(ytTranslated.length){ downloadBlob(ytFileBase()+"_translation.txt", buildSegTxt(ytTranslated)); showNotice("অনুবাদ .txt ডাউনলোড হচ্ছে।","success"); } });
-$("ytDlSrtOrig").addEventListener("click",function(){ if(ytSegments.length){ downloadBlob(ytFileBase()+"_original.srt", buildSrt(ytSegments), "application/x-subrip"); showNotice("মূল ভাষার .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
-$("ytDlSrtTrans").addEventListener("click",function(){ if(ytTranslated.length){ downloadBlob(ytFileBase()+"_translated.srt", buildSrt(ytTranslated), "application/x-subrip"); showNotice("অনুবাদের .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlTranscriptTxt").addEventListener("click",function(){ if(ytSegments.length){ downloadBlob(ytFileBase()+"_transcript.txt", buildSegTxt(ytSegments)); showNotice("ডাউনলোড তৈরি — ট্রান্সক্রিপ্ট .txt ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlTranslationTxt").addEventListener("click",function(){ if(ytTranslated.length){ downloadBlob(ytFileBase()+"_translation.txt", buildSegTxt(ytTranslated)); showNotice("ডাউনলোড তৈরি — অনুবাদ .txt ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlSrtOrig").addEventListener("click",function(){ if(ytSegments.length){ downloadBlob(ytFileBase()+"_original.srt", buildSrt(ytSegments), "application/x-subrip"); showNotice("ডাউনলোড তৈরি — মূল ভাষার .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
+$("ytDlSrtTrans").addEventListener("click",function(){ if(ytTranslated.length){ downloadBlob(ytFileBase()+"_translated.srt", buildSrt(ytTranslated), "application/x-subrip"); showNotice("ডাউনলোড তৈরি — অনুবাদের .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
 renderYtResults();
 
 /* warn only while a batch is actively running; saved work itself survives reload */
