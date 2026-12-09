@@ -316,32 +316,56 @@ html[dir="rtl"] .ladder-step{padding:13px 13px 13px 15px}
 .scrim{position:fixed;inset:0;background:rgba(6,25,20,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;inset-inline:0;bottom:0;z-index:51;background:var(--surface);border-radius:24px 24px 0 0;
-  max-width:760px;margin:0 auto;padding:10px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:none;max-height:92dvh;overflow-y:auto}
-.sheet.on{display:block;animation:sheetUp .28s cubic-bezier(.3,.9,.3,1)}
+  max-width:760px;margin:0 auto;padding:0;
+  display:none;max-height:94dvh;max-height:94svh;overflow:hidden}
+.sheet.on{display:flex;flex-direction:column;animation:sheetUp .28s cubic-bezier(.3,.9,.3,1)}
 @keyframes sheetUp{from{transform:translateY(105%)}to{transform:translateY(0)}}
-.grab{width:46px;height:5px;border-radius:99px;background:var(--line);margin:2px auto 12px}
+/* প্রশ্নের অংশ (মূল শব্দ/বাক্য + বাংলা উচ্চারণ) উপরে আটকে থাকে — স্ক্রলে কখনো কাটে না */
+.sheet-head{flex:none;padding:10px 18px 11px;background:var(--surface);border-bottom:1.5px solid var(--line);box-shadow:0 6px 14px rgba(10,70,55,.08);z-index:2}
+.sheet-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:2px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.grab{width:46px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 10px}
 .q-top{display:flex;align-items:center;gap:10px}
 .q-head{flex:1;min-width:0}
-.q-word{font-size:34px;font-weight:700;line-height:1.6;display:block;max-width:100%;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.q-word{font-size:34px;font-weight:700;line-height:1.6;display:block;max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal}
 .q-word.ur{font-size:27px;line-height:1.95}
 .q-word.en{font-size:28px;line-height:1.35}
-.q-head .pron{font-size:16.5px}
-.q-top .ring{margin-inline-start:auto;width:42px;height:42px}
+.q-head .pron{font-size:16.5px;overflow-wrap:break-word}
+.q-top .ring{margin-inline-start:auto;width:42px;height:42px;flex:none}
 .q-close{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;flex:none}
 .q-close svg{width:19px;height:19px}
-.q-prompt{font-size:17.5px;font-weight:700;margin:8px 0 4px;line-height:1.55}
-.q-sentence{font-size:23px;line-height:1.9;background:var(--surface2);border:1.5px dashed var(--line);border-radius:14px;padding:8px 14px;margin:8px 0 2px;text-align:center;font-weight:600}
+.q-prompt{font-size:17.5px;font-weight:700;margin:8px 0 4px;line-height:1.55;overflow-wrap:break-word}
+.q-sentence{font-size:23px;line-height:1.9;background:var(--surface2);border:1.5px dashed var(--line);border-radius:14px;padding:8px 14px;margin:8px 0 2px;text-align:center;font-weight:600;overflow-wrap:break-word}
 .q-sentence.ur{line-height:2.2}
+.q-sentence-text{display:block;overflow-wrap:break-word}
 .q-sentence .blank{color:var(--gold);font-weight:800}
-.q-sentence .pron{font-size:16px;margin-top:5px;text-align:center}
+.q-sentence .pron{font-size:16px;margin-top:5px;text-align:center;overflow-wrap:break-word}
+/* লম্বা বাক্যে ফন্ট নিজে থেকে ছোট — পুরো বাক্য একসাথে বসে */
+.q-sentence.len-m{font-size:20px;line-height:1.75}
+.q-sentence.len-m.ur{line-height:2.1}
+.q-sentence.len-l{font-size:18px;line-height:1.65}
+.q-sentence.len-l.ur{line-height:2}
+.q-sentence.len-xl{font-size:16.5px;line-height:1.6}
+.q-sentence.len-xl.ur{line-height:1.95}
+.q-sentence.len-l .pron{font-size:15px}
+.q-sentence.len-xl .pron{font-size:14px}
 .options{display:grid;gap:9px;margin-top:14px}
 .opt{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:11px 15px;font-size:16.5px;font-weight:700;text-align:start;display:flex;align-items:center;gap:10px;min-height:52px;width:100%}
 .opt .ltr{width:27px;height:27px;flex:none;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--muted)}
-.opt .opt-txt{flex:1;line-height:1.6}
-.opt .opt-txt.ar{font-size:21px}
-.opt .opt-txt.ur{font-size:18px;line-height:2}
-.opt .pron{font-size:14.5px;line-height:1.5}
+.opt .opt-txt{flex:1;min-width:0;line-height:1.6;overflow-wrap:break-word;text-align:start}
+/* প্রতিটি অপশন: প্রথমে মূল ভাষা, তার নিচে বাংলা উচ্চারণ, তার নিচে বাংলা অর্থ */
+.opt-main{display:block;font-size:18.5px;font-weight:700;line-height:1.5;overflow-wrap:break-word}
+.opt-main.ar{font-size:23px;line-height:1.8}
+.opt-main.ur{font-size:20px;line-height:2.05}
+.opt-main.en{font-size:18.5px;line-height:1.45}
+.opt-main.long{font-size:16.5px;line-height:1.5}
+.opt-main.ar.long{font-size:20px;line-height:1.75}
+.opt-main.ur.long{font-size:18px;line-height:1.95}
+.opt-meaning{display:block;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.55;margin-top:2px;overflow-wrap:break-word}
+.opt.correct .opt-meaning{color:var(--good)}
+.opt.wrong .opt-meaning{color:var(--bad)}
+.opt .pron{font-size:14.5px;line-height:1.5;overflow-wrap:break-word}
+.opt .opt-txt.long .pron{font-size:13.5px}
 .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
 .opt.correct .ltr{background:var(--good);color:#fff}
 .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
@@ -353,7 +377,7 @@ html[dir="rtl"] .ladder-step{padding:13px 13px 13px 15px}
 .feedback.bad{background:var(--bad-bg);border:1.5px solid var(--bad)}
 .feedback h3{margin:0 0 3px;font-size:16.5px}
 .feedback.good h3{color:var(--good)} .feedback.bad h3{color:var(--bad)}
-.feedback p{margin:0}
+.feedback p{margin:0;overflow-wrap:break-word}
 .sheet-actions{display:none;gap:9px;margin-top:14px}
 .sheet-actions.on{display:flex}
 .sheet-actions .btn{flex:1}
@@ -549,22 +573,26 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
 <!-- question sheet -->
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="q-prompt">
-  <div class="grab"></div>
-  <div class="q-top">
-    <div class="q-head"><span class="q-word" id="q-word"></span><span id="q-pron"></span></div>
-    <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
-      <circle class="track-c" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.5"/>
-      <circle class="bar-c" id="q-ring-bar" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.5" stroke-linecap="round"
-        stroke-dasharray="97.4" stroke-dashoffset="0" transform="rotate(-90 18 18)"/>
-    </svg>
-    <button class="q-close" id="q-close" aria-label="বন্ধ করুন"><svg><use href="#i-x"/></svg></button>
+  <div class="sheet-head" id="sheet-head">
+    <div class="grab"></div>
+    <div class="q-top">
+      <div class="q-head"><span class="q-word" id="q-word"></span><span id="q-pron"></span></div>
+      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="track-c" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.5"/>
+        <circle class="bar-c" id="q-ring-bar" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.5" stroke-linecap="round"
+          stroke-dasharray="97.4" stroke-dashoffset="0" transform="rotate(-90 18 18)"/>
+      </svg>
+      <button class="q-close" id="q-close" aria-label="বন্ধ করুন"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <p class="q-prompt" id="q-prompt"></p>
+    <div class="q-sentence" id="q-sentence" style="display:none"></div>
   </div>
-  <p class="q-prompt" id="q-prompt"></p>
-  <div class="q-sentence" id="q-sentence" style="display:none"></div>
-  <div class="options" id="q-options"></div>
-  <div class="feedback" id="q-feedback"><h3 id="fb-title"></h3><p id="fb-text" dir="ltr"></p></div>
-  <div class="complete-card" id="q-complete"></div>
-  <div class="sheet-actions" id="sheet-actions"></div>
+  <div class="sheet-scroll" id="sheet-scroll">
+    <div class="options" id="q-options"></div>
+    <div class="feedback" id="q-feedback"><h3 id="fb-title"></h3><p id="fb-text" dir="ltr"></p></div>
+    <div class="complete-card" id="q-complete"></div>
+    <div class="sheet-actions" id="sheet-actions"></div>
+  </div>
 </div>
 
 <!-- menu drawer -->
@@ -2668,15 +2696,28 @@ function pickConcepts(pool,excludeBn,n,filter){
   });
   return out;
 }
-function makeOptions(correctText,correctPron,distractors){
-  var pairs=shuffle([[correctText,correctPron]].concat(distractors.map(function(d){
-    return[d.text,d.pron||null];
+/* প্রতিটি অপশন কার্ডে: মূল ভাষার শব্দ/বাক্য, বাংলা উচ্চারণ, বাংলা অর্থ।
+   উত্তর নিজে বাংলা অর্থ হলেও সংশ্লিষ্ট মূল বাক্যটি main-এ থাকে। */
+function makeOptions(correctText,correctPron,distractors,correctExtra){
+  correctExtra=correctExtra||{};
+  var cards=shuffle([{
+    text:correctText,
+    main:correctExtra.main||correctText,
+    pron:correctPron||null,
+    meaning:correctExtra.meaning||null
+  }].concat(distractors.map(function(d){
+    return{text:d.text,main:d.main||d.text,pron:d.pron||null,meaning:d.meaning||null};
   })));
   var correctIdx=0;
-  pairs.forEach(function(pair,i){if(pair[0]===correctText)correctIdx=i;});
-  return{options:pairs.map(function(p){return p[0];}),
-         optionProns:pairs.map(function(p){return p[1];}),
+  cards.forEach(function(card,i){if(card.text===correctText)correctIdx=i;});
+  return{options:cards.map(function(c){return c.text;}),
+         optionProns:cards.map(function(c){return c.pron;}),
+         optionCards:cards,
          correct:correctText,correctIdx:correctIdx};
+}
+function qaAnswerMeaning(parts){
+  var m=parts.meaning||"",i=m.indexOf("? ");
+  return i>=0?m.slice(i+2):m;
 }
 function sentenceVariants(track,lesson,s){
   if(s.kind==="phrase"&&s.alts)return shuffle(s.alts.filter(function(v){return v.text!==s.text&&v.meaning!==s.meaning;})).slice(0,3);
@@ -2896,9 +2937,10 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
   function finish(type,prompt,sen,senPron,optsObj,explain,extra){
     var q={type:type,prompt:prompt,sentence:sen,sentencePron:senPron,
       sentenceCls:cls,sentenceDir:dir,options:optsObj.options,
-      optionProns:optsObj.optionProns,correct:optsObj.correct,
+      optionProns:optsObj.optionProns,optionCards:optsObj.optionCards,
+      correct:optsObj.correct,
       correctIdx:optsObj.correctIdx,explain:explain,
-      optCls:(type==="meaning"||type==="sentenceMeaning")?"":cls};
+      optCls:cls};
     if(extra)Object.assign(q,extra);
     return q;
   }
@@ -2906,12 +2948,13 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
     var cw=wOf(track,concept);
     var pool=CONCEPTS[lessonOfConcept].concat(lessonOfConcept>0?CONCEPTS[lessonOfConcept-1]:[]);
     var distractors=pickConcepts(pool,concept[0],3).map(function(x){
-      return{text:x[0],pron:null};
+      var xw=wOf(track,x);
+      return{text:x[0],main:xw.w,pron:xw.p,meaning:x[0]};
     });
     var prompt=(review?L.qReview+" — ":"")+
       (track==="ar"?L.qMeaningAr:track==="ur"?L.qMeaningUr:L.qMeaningEn);
     return finish("meaning",prompt,null,null,
-      makeOptions(concept[0],null,distractors),
+      makeOptions(concept[0],cw.p,distractors,{main:cw.w,meaning:concept[0]}),
       "“"+cw.w+"”"+pronParen(cw.p)+" অর্থ: "+concept[0]+"। "+explainSentence,
       review?{head:cw.w,headPron:cw.p}:null);
   }
@@ -2927,11 +2970,11 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
     var seenT={},distractors=[];
     cand.forEach(function(x){var xw=wOf(track,x);
       if(xw.w!==cw.w&&!seenT[xw.w]&&distractors.length<3){
-        seenT[xw.w]=1;distractors.push({text:xw.w,pron:xw.p});}});
+        seenT[xw.w]=1;distractors.push({text:xw.w,pron:xw.p,meaning:x[0]});}});
     var prompt=(review?L.qReview+" — ":"")+
       (track==="ar"?L.qChooseAr:track==="ur"?L.qChooseUr:L.qChooseEn)+" — “"+concept[0]+"”";
     return finish("choose",prompt,null,null,
-      makeOptions(cw.w,cw.p,distractors),
+      makeOptions(cw.w,cw.p,distractors,{meaning:concept[0]}),
       "“"+concept[0]+"” অর্থের শব্দ হলো "+cw.w+pronParen(cw.p)+"। "+explainSentence,
       review?{head:cw.w,headPron:cw.p}:null);
   }
@@ -2943,9 +2986,9 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
     if(mode===0){
       var variants=sentenceVariants(track,lesson,sentence);
       return finish("sentenceMeaning",L.qMeaningSentence,sentence.text,sentence.pron,
-        makeOptions(sentence.meaning,null,variants.map(function(v){
-          return{text:v.meaning,pron:null};
-        })),
+        makeOptions(sentence.meaning,sentence.pron,variants.map(function(v){
+          return{text:v.meaning,main:v.text,pron:v.pron,meaning:v.meaning};
+        }),{main:sentence.text,meaning:sentence.meaning}),
         explainWord+" "+explainSentence);
     }
     if(mode===1){
@@ -2962,17 +3005,17 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
         pool.forEach(function(x){
           var xf=blankFormOf(track,x,sentence);
           if(xf.w!==bf.w&&!seenF[xf.w]&&distractors.length<3){
-            seenF[xf.w]=1;distractors.push({text:xf.w,pron:xf.p});}});
+            seenF[xf.w]=1;distractors.push({text:xf.w,pron:xf.p,meaning:x[0]});}});
         return finish("fill",L.qFill,blanked,blankPron,
-          makeOptions(bf.w,bf.p,distractors),
+          makeOptions(bf.w,bf.p,distractors,{meaning:c[0]}),
           explainWord+" সঠিক "+explainSentence);
       }
     }
     var variants2=sentenceVariants(track,lesson,sentence);
     return finish("bnToForeign",L.qBnToForeign,sentence.meaning,null,
       makeOptions(sentence.text,sentence.pron,variants2.map(function(v){
-        return{text:v.text,pron:v.pron};
-      })),
+        return{text:v.text,pron:v.pron,meaning:v.meaning};
+      }),{meaning:sentence.meaning}),
       explainWord+" সঠিক "+explainSentence,
       {sentenceCls:"",sentenceDir:"ltr"});
   }
@@ -2989,8 +3032,9 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
     return finish("qaAnswer",L.qAnswer,parts.q,parts.qp,
       makeOptions(parts.a,parts.ap,answerVariants.map(function(v){
         var vp=qaParts(track,v.qaType,v.nounC);
-        return{text:vp.a,pron:vp.ap};
-      }).filter(function(d){return d.text!==parts.a;})),
+        return{text:vp.a,pron:vp.ap,meaning:qaAnswerMeaning(vp)};
+      }).filter(function(d){return d.text!==parts.a;}),
+      {meaning:qaAnswerMeaning(parts)}),
       "প্রশ্ন: "+parts.q+pronParen(parts.qp)+" উত্তর: "+parts.a+pronParen(parts.ap)
         +" — অর্থ: "+parts.meaning);
   }
@@ -3000,14 +3044,17 @@ function buildQuestion(track,lesson,cardIdx,qIdx){
     return finish("qaAnswer",L.qAnswer,qparts.q,qparts.qp,
       makeOptions(qparts.a,qparts.ap,qvars.map(function(v){
         var vp=qaParts(track,v.qaType,v.nounC);
-        return{text:vp.a,pron:vp.ap};
-      }).filter(function(d){return d.text!==qparts.a;})),
+        return{text:vp.a,pron:vp.ap,meaning:qaAnswerMeaning(vp)};
+      }).filter(function(d){return d.text!==qparts.a;}),
+      {meaning:qaAnswerMeaning(qparts)}),
       "প্রশ্ন: "+qparts.q+pronParen(qparts.qp)+" উত্তর: "+qparts.a+pronParen(qparts.ap)
         +" — অর্থ: "+qparts.meaning);
   }
-  var wrong=structureOptions(track,sentence);
+  var wrong=structureOptions(track,sentence).map(function(wrongOpt){
+    return{text:wrongOpt.text,pron:wrongOpt.pron,meaning:sentence.meaning};
+  });
   return finish("structure",L.qStructure,null,null,
-    makeOptions(sentence.text,sentence.pron,wrong),
+    makeOptions(sentence.text,sentence.pron,wrong,{meaning:sentence.meaning}),
     "সঠিক গঠন: "+sentence.text+pronParen(sentence.pron)+" — অর্থ: "+sentence.meaning
       +" "+LESSON_META[lesson].rule.split("।")[0]+"।");
 }
@@ -3019,14 +3066,46 @@ function hiwarProg(track,topic){
   var v=S.hiwarProgress[hiwarKey(track,topic)];
   return (typeof v==="number")?Math.max(0,Math.min(HIWAR_QUIZ,v)):0;
 }
-/* হিওয়ার প্রশ্নের অপশনে বাংলা উচ্চারণ খুঁজতে: বাক্য→উচ্চারণ ও শূন্যস্থানের শব্দ→উচ্চারণ */
+/* হিওয়ার প্রশ্নের অপশনে মূল বাক্য, বাংলা উচ্চারণ ও অর্থ খুঁজতে */
 var HIWAR_TEXT_PRON={ar:{},ur:{},en:{}},HIWAR_BLANK_PRON={ar:{},ur:{},en:{}};
+var HIWAR_TEXT_MEANING={ar:{},ur:{},en:{}},HIWAR_MEANING_CARD={ar:{},ur:{},en:{}};
+var HIWAR_BLANK_MEANING={ar:{},ur:{},en:{}};
+/* শূন্যস্থানের শব্দের বাংলা অর্থ — বিষয় ও তাবীরাতের ক্রম অনুযায়ী */
+var HIWAR_BLANK_MEANINGS={
+ar:[["স্বাগতম","সকাল","সন্ধ্যা","কোথায়","বাংলাদেশ"],
+    ["ভালোভাবে","খাতায়","প্রশ্ন","আপনার অনুগ্রহ","আপনাকে"],
+    ["আমি চাই","আরো সস্তা","বাজার","এখানে","ধন্যবাদ"],
+    ["যাচ্ছেন","এখানে","লম্বা","শীঘ্রই","শুভ"],
+    ["আল্লাহর","আমাদের খাইয়েছেন","পরিতৃপ্ত","আপনার দুই হাত","আরো"],
+    ["কবুল করুন","ভালো থাকুন","আপনাকে সুস্থ করুন","আপনাকে হেফাজত করুন","সাক্ষাৎ"]],
+ur:[["খুশি","সকাল","সন্ধ্যা","কোথায়","বাংলা"],
+    ["মনোযোগ","খাতা","প্রশ্ন","আবার","খুব ভালো"],
+    ["চাই","সস্তা","বাজার","পরিশোধ","ধন্যবাদ"],
+    ["কোথায়","অপেক্ষা","রাস্তা","শীঘ্রই","শুভ"],
+    ["আল্লাহ","খাইয়েছেন","পেট","হাত","আরো"],
+    ["কবুল","ঈদ","সুস্থতা","হেফাজত","দেখা হবে"]],
+en:[["স্বাগতম","সকাল","সন্ধ্যা","কোথায়","বাংলাদেশ"],
+    ["মনোযোগ দিয়ে","খাতা","প্রশ্ন","আবার","ভালো"],
+    ["চাই","সস্তা","বাজার","পরিশোধ করা","ধন্যবাদ"],
+    ["যাচ্ছেন","অপেক্ষা করুন","রাস্তা","শীঘ্রই","নিরাপদ"],
+    ["নাম","খাইয়েছেন","পরিতৃপ্ত","হাতগুলো","আরো"],
+    ["কবুল করুন","ঈদ","সুস্থ করুন","হেফাজত করুন","আবার"]]
+};
 ["ar","ur","en"].forEach(function(tr){
-  HIWAR[tr].forEach(function(topic){
-    topic.d.forEach(function(line){HIWAR_TEXT_PRON[tr][line[1]]=line[3];});
-    topic.e.forEach(function(ex){
+  HIWAR[tr].forEach(function(topic,topicIdx){
+    topic.d.forEach(function(line){
+      HIWAR_TEXT_PRON[tr][line[1]]=line[3];
+      HIWAR_TEXT_MEANING[tr][line[1]]=line[2];
+      if(!HIWAR_MEANING_CARD[tr][line[2]])
+        HIWAR_MEANING_CARD[tr][line[2]]={main:line[1],pron:line[3]};
+    });
+    topic.e.forEach(function(ex,exIdx){
       HIWAR_TEXT_PRON[tr][ex[0]]=ex[3];
+      HIWAR_TEXT_MEANING[tr][ex[0]]=ex[1];
       HIWAR_BLANK_PRON[tr][ex[2]]=ex[4];
+      HIWAR_BLANK_MEANING[tr][ex[2]]=HIWAR_BLANK_MEANINGS[tr][topicIdx][exIdx];
+      if(!HIWAR_MEANING_CARD[tr][ex[1]])
+        HIWAR_MEANING_CARD[tr][ex[1]]={main:ex[0],pron:ex[3]};
     });
   });
 });
@@ -3036,18 +3115,28 @@ function buildHiwarQuestion(track,topicIdx,qIdx){
   var meanings=[];
   topic.d.forEach(function(x){meanings.push(x[2]);});
   topic.e.forEach(function(x){meanings.push(x[1]);});
-  var prompt,sentence,sentencePron,correct,opts,explain,optCls="",pronFn=null;
+  var prompt,sentence,sentencePron,correct,opts,explain,optCls=cls;
+  var correctCard=null,cardFn=null;
   if(qIdx===0||qIdx===3){
     var item=(qIdx===0)?[topic.e[0][0],topic.e[0][1],topic.e[0][3]]
                        :[topic.d[4][1],topic.d[4][2],topic.d[4][3]];
     prompt=L.qMeaningSentence;sentence=item[0];sentencePron=item[2];correct=item[1];
+    correctCard={main:item[0],pron:item[2],meaning:item[1]};
+    cardFn=function(x){
+      var found=HIWAR_MEANING_CARD[track][x]||{};
+      return{main:found.main||x,pron:found.pron||null,meaning:x};
+    };
     opts=pickDistractors(meanings,correct,3);
     explain="“"+item[0]+"”"+pronParen(item[2])+" — অর্থ: "+item[1];
   }else if(qIdx===1||qIdx===4){
     var at=(qIdx===1)?0:2;
     prompt=L.qNextLine;sentence=topic.d[at][1];sentencePron=topic.d[at][3];
-    correct=topic.d[at+1][1];optCls=cls;
-    pronFn=function(x){return HIWAR_TEXT_PRON[track][x];};
+    correct=topic.d[at+1][1];
+    cardFn=function(x){
+      return{main:x,pron:HIWAR_TEXT_PRON[track][x]||null,
+             meaning:HIWAR_TEXT_MEANING[track][x]||null};
+    };
+    correctCard=cardFn(correct);
     var pool=[topic.d[(at+3)%6][1],topic.d[(at+5)%6][1],
               HIWAR[track][(topicIdx+1)%HIWAR[track].length].d[at+1][1],
               HIWAR[track][(topicIdx+2)%HIWAR[track].length].d[at+1][1]];
@@ -3057,22 +3146,27 @@ function buildHiwarQuestion(track,topicIdx,qIdx){
       +" আগের লাইন “"+topic.d[at][1]+"”"+pronParen(topic.d[at][3])+" অর্থ: "+topic.d[at][2];
   }else{
     var ex=topic.e[qIdx===2?1:3];
-    prompt=L.qFill;correct=ex[2];optCls=cls;
+    prompt=L.qFill;correct=ex[2];
     sentence=(ex[0].indexOf(ex[2])>=0)?ex[0].replace(ex[2],"___"):ex[0]+" ___";
     sentencePron=ex[5];
-    pronFn=function(x){return HIWAR_BLANK_PRON[track][x];};
+    cardFn=function(x){
+      return{main:x,pron:HIWAR_BLANK_PRON[track][x]||null,
+             meaning:HIWAR_BLANK_MEANING[track][x]||null};
+    };
+    correctCard=cardFn(correct);
     opts=pickDistractors(topic.e.map(function(x){return x[2];}),correct,3);
     explain="সঠিক বাক্য: “"+ex[0]+"”"+pronParen(ex[3])+" — অর্থ: "+ex[1];
   }
-  var pairs=shuffle([[correct,pronFn?pronFn(correct):null]].concat(opts.map(function(x){
-    return [x,pronFn?pronFn(x):null];
+  var cards=shuffle([Object.assign({text:correct},correctCard)].concat(opts.map(function(x){
+    return Object.assign({text:x},cardFn(x));
   })));
   var correctIdx=0;
-  pairs.forEach(function(pair,i){if(pair[0]===correct)correctIdx=i;});
+  cards.forEach(function(card,i){if(card.text===correct)correctIdx=i;});
   return {type:"hiwar",prompt:prompt,sentence:sentence,sentencePron:sentencePron,
           sentenceCls:cls,sentenceDir:dir,
-          options:pairs.map(function(pair){return pair[0];}),
-          optionProns:pairs.map(function(pair){return pair[1];}),
+          options:cards.map(function(card){return card.text;}),
+          optionProns:cards.map(function(card){return card.pron;}),
+          optionCards:cards,
           correct:correct,correctIdx:correctIdx,
           explain:explain,optCls:optCls};
 }
@@ -3541,9 +3635,9 @@ function openQuestion(cardIdx){
      head:word.w,headPron:word.p,headCls:TRACKS[track].cls};
   Q.data=buildQuestion(track,lesson,cardIdx,Q.qIdx);
   if(Q.data.head){Q.head=Q.data.head;Q.headPron=Q.data.headPron;}
-  renderQuestion();
   $("scrim").classList.add("on");
   $("sheet").classList.add("on");
+  renderQuestion();
   startTimer();
 }
 function openHiwarQuestion(topicIdx){
@@ -3555,10 +3649,29 @@ function openHiwarQuestion(topicIdx){
      head:t().hiwarTitle+" · "+(TOPIC_TITLES[topicIdx][S.lang]||TOPIC_TITLES[topicIdx].bn),
      headPron:topicTitlePron(topicIdx),headCls:"small"};
   Q.data=buildHiwarQuestion(track,topicIdx,prog);
-  renderQuestion();
   $("scrim").classList.add("on");
   $("sheet").classList.add("on");
+  renderQuestion();
   startTimer();
+}
+/* লম্বা বাক্যে ফন্ট ছোট করার ধাপ */
+function sentenceLenCls(text){
+  var n=String(text||"").replace("___","").length;
+  if(n>72)return" len-xl";
+  if(n>48)return" len-l";
+  if(n>30)return" len-m";
+  return"";
+}
+function resetSheetScroll(){
+  var sc=$("sheet-scroll");
+  if(sc)sc.scrollTop=0;
+  $("sheet").scrollTop=0;
+}
+function scrollSheetTo(el){
+  var sc=$("sheet-scroll");
+  if(!sc||!el)return;
+  var delta=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-10;
+  if(delta>0)sc.scrollTop+=delta;
 }
 function renderQuestion(){
   var d=Q.data;
@@ -3571,18 +3684,26 @@ function renderQuestion(){
   var sen=$("q-sentence");
   if(d.sentence){
     sen.style.display="block";
-    sen.className="q-sentence "+(d.sentenceCls||(Q.track==="ur"?"ur":""));
+    sen.className="q-sentence "+(d.sentenceCls||(Q.track==="ur"?"ur":""))
+      +sentenceLenCls(d.sentence);
     sen.setAttribute("dir",d.sentenceDir||(Q.track==="ur"?"rtl":"ltr"));
-    sen.innerHTML='<span>'+esc(d.sentence).replace("___",'<span class="blank">______</span>')+'</span>'
+    sen.innerHTML='<span class="q-sentence-text">'
+      +esc(d.sentence).replace("___",'<span class="blank">______</span>')+'</span>'
       +pronHTML(d.sentencePron);
-  }else{sen.style.display="none";}
+  }else{sen.style.display="none";sen.innerHTML="";}
   var letters=["ক","খ","গ","ঘ"];
+  var mainCls=TRACKS[Q.track].cls;
+  var mainDir=(Q.track==="en")?"ltr":"rtl";
   $("q-options").innerHTML=d.options.map(function(opt,i){
+    var card=(d.optionCards&&d.optionCards[i])||{main:opt,pron:d.optionProns?d.optionProns[i]:null,meaning:null};
+    var longCls=String(card.main||"").length>42?" long":"";
     return '<button class="opt" data-opt="'+i+'"><span class="ltr">'+letters[i]+'</span>'
-      +'<span class="opt-txt '+d.optCls+'" dir="auto">'+esc(opt)
-      +pronHTML(d.optionProns?d.optionProns[i]:null)+'</span></button>';
+      +'<span class="opt-txt'+longCls+'">'
+      +'<span class="opt-main '+mainCls+longCls+'" dir="'+mainDir+'">'+esc(card.main)+'</span>'
+      +pronHTML(card.pron)
+      +(card.meaning?'<span class="opt-meaning" dir="ltr">অর্থ: '+esc(card.meaning)+'</span>':"")
+      +'</span></button>';
   }).join("");
-  fitWord(qw);
   Array.prototype.forEach.call($("q-options").querySelectorAll("[data-opt]"),function(btn){
     btn.addEventListener("click",function(){answer(parseInt(btn.getAttribute("data-opt"),10));});
   });
@@ -3591,6 +3712,12 @@ function renderQuestion(){
   $("q-complete").innerHTML="";
   $("sheet-actions").className="sheet-actions";
   $("sheet-actions").innerHTML="";
+  resetSheetScroll();
+  fitWord(qw);
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){
+    resetSheetScroll();
+    fitWord(qw);
+  });
 }
 function startTimer(){
   stopTimer();timeLeft=Q_TIME;updateRing();
@@ -3691,10 +3818,6 @@ function answer(idx){
         save();closeSheet();
         showView(isHiwar?"hiwar":"adventure");
       });
-      if(window.requestAnimationFrame)requestAnimationFrame(function(){
-        var sheet=$("sheet");
-        sheet.scrollTop=Math.max(0,cc.offsetTop-12);
-      });
       $("q-complete-back").addEventListener("click",function(){
         closeSheet();
         if(isHiwar){showView("hiwar");}
@@ -3728,6 +3851,11 @@ function answer(idx){
     $("q-dismiss").addEventListener("click",closeSheet);
   }
   save();renderAll();
+  /* ব্যাখ্যা/সমাপনী কার্ড দেখা যাক; প্রশ্নের অংশ উপরে আটকে থাকায় হারাবে না */
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){
+    var cc=$("q-complete");
+    scrollSheetTo(cc.classList.contains("on")?cc:$("q-feedback"));
+  });
 }
 function closeSheet(){
   stopTimer();Q=null;
