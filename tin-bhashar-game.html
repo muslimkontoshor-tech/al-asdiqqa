@@ -26,7 +26,8 @@ html[data-theme="dark"]{
   --shadow:0 10px 28px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable;overflow-x:clip}
+body{overflow-x:clip;max-width:100vw}
 body{
   margin:0; color:var(--ink);
   font-family:"Noto Sans Bengali",system-ui,sans-serif;
@@ -47,16 +48,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:760px;margin:0 auto;padding:10px 12px 8px;display:flex;align-items:center;gap:6px}
-.brand{font-weight:800;font-size:14.5px;line-height:1.25;margin-inline-end:auto;min-width:106px;white-space:nowrap}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 10px 8px;display:flex;align-items:center;gap:5px;width:100%}
+.brand{font-weight:800;font-size:14.5px;line-height:1.25;margin-inline-end:auto;min-width:0;flex:0 1 auto;white-space:nowrap}
+.brand-name{white-space:nowrap}
 .brand small{display:block;font-weight:600;color:var(--muted);font-size:10px;line-height:1.35;white-space:nowrap}
-.pill{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 11px 4px 8px;font-weight:800;font-size:14.5px;min-height:36px;box-shadow:0 2px 8px rgba(10,70,55,.08)}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 9px 4px 7px;font-weight:800;font-size:14px;min-height:36px;box-shadow:0 2px 8px rgba(10,70,55,.08);flex:none;white-space:nowrap}
 html[dir="rtl"] .pill{padding:4px 8px 4px 11px}
 .pill svg{width:19px;height:19px;flex:none}
 .pill.coin{color:var(--gold)}
 .pill.mult{color:var(--teal)}
 .pill.streak{color:#e0641f}
-.icon-btn{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
+.icon-btn{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px}
 .icon-btn svg{width:21px;height:21px}
 
 /* ---------- tracks ---------- */
@@ -159,7 +161,8 @@ html[dir="rtl"] .word-card .arch-star{transform:translateX(50%)}
 
 .gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
 .gear{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center}
-.gear .swatch{min-height:74px;border-radius:60px 60px 12px 12px;border:3px solid var(--sw,#0b6b57);background:var(--surface2);display:grid;place-items:center;font-size:26px;font-weight:700;margin-bottom:9px;padding:6px 4px}
+.gear .swatch{min-height:86px;border-radius:60px 60px 12px 12px;border:3px solid var(--sw,#0b6b57);background:var(--surface2);display:grid;place-items:center;font-size:26px;font-weight:700;margin-bottom:9px;padding:12px 4px 8px;overflow:visible}
+.gear .swatch-word{display:block;font-family:"Amiri",serif;font-size:30px;line-height:1.9;letter-spacing:normal;padding-top:4px}
 .gear .swatch .pron{font-size:13.5px}
 .gear b{display:block;font-size:15px;margin-bottom:8px}
 .gear .btn{width:100%;padding:8px 10px;font-size:14px;min-height:42px}
@@ -200,7 +203,7 @@ html[dir="rtl"] .word-card .arch-star{transform:translateX(50%)}
 .chat{display:flex;flex-direction:column;gap:10px}
 .bubble{max-width:90%;background:var(--surface2);border:1.5px solid var(--line);border-radius:18px 18px 18px 5px;padding:10px 14px;align-self:flex-start}
 .bubble.b{align-self:flex-end;background:var(--gold-bg);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:18px 18px 5px 18px}
-.bubble .who{font-size:11.5px;font-weight:800;color:var(--teal);display:block;margin-bottom:1px}
+.bubble .who{font-size:13px;font-weight:800;color:var(--teal);display:inline-block;margin-bottom:5px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px 11px;line-height:1.6;white-space:nowrap}
 .bubble .b-text{font-size:21px;font-weight:700;line-height:1.85;display:block}
 .bubble .b-text.ur{font-size:19px;line-height:2.15}
 .bubble .b-text.en{font-size:17.5px;line-height:1.55}
@@ -209,7 +212,7 @@ html[dir="rtl"] .word-card .arch-star{transform:translateX(50%)}
 .chat[dir="rtl"] .b-meaning,.expr-main[dir="rtl"] .expr-meaning{text-align:right}
 .chat[dir="rtl"] .pron,.expr-main[dir="rtl"] .pron{text-align:right}
 .opt-txt.ar .pron,.opt-txt.ur .pron{text-align:right}
-.listen-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.listen-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;direction:ltr}
 .listen-btn{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:800;min-height:36px}
 .listen-btn svg{width:16px;height:16px}
 .listen-btn:active{transform:scale(.97)}
@@ -303,8 +306,9 @@ html[dir="rtl"] .ladder-step{padding:13px 13px 13px 15px}
 /* ---------- bottom nav ---------- */
 .bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--surface);border-top:1.5px solid var(--line);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.bottom-nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
-.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:700;color:var(--muted);min-height:56px}
+.bottom-nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--nav-h);width:100%}
+.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:700;color:var(--muted);min-height:56px;min-width:0;padding:0 2px}
+.nav-btn span{white-space:nowrap}
 .nav-btn svg{width:24px;height:24px}
 .nav-btn.active{color:var(--teal)}
 
@@ -382,13 +386,31 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
 .reset-btn{color:var(--bad)}
 .reset-btn svg{color:var(--bad)}
 
+.confirm-scrim{position:fixed;inset:0;background:rgba(6,25,20,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.confirm-scrim.on{opacity:1;pointer-events:auto}
+.confirm-box{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-46%);width:min(340px,calc(100vw - 36px));background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:22px 20px 18px;box-shadow:var(--shadow);text-align:center;display:none}
+.confirm-box.on{display:block}
+.confirm-box .c-icon{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;background:var(--gold-bg);display:grid;place-items:center;color:var(--gold)}
+.confirm-box .c-icon svg{width:30px;height:30px}
+.confirm-box p{margin:0 0 16px;font-size:16.5px;font-weight:700;line-height:1.65}
+.confirm-actions{display:flex;gap:9px}
+.confirm-actions .btn{flex:1}
+.complete-card{display:none;margin-top:14px;background:linear-gradient(180deg,var(--gold-bg),var(--surface) 70%);border:2px solid var(--gold);border-radius:18px;padding:16px 14px 13px;text-align:center}
+.complete-card.on{display:block}
+.complete-card .medal{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;background:var(--gold-bg);display:grid;place-items:center;color:var(--gold)}
+.complete-card .medal svg{width:29px;height:29px}
+.complete-card h3{margin:0 0 4px;font-size:18.5px;font-weight:800}
+.complete-card p{margin:2px 0;font-size:14.5px;font-weight:700;color:var(--muted);line-height:1.6}
+.complete-card p.coins{color:var(--gold);font-size:16px}
+.sheet-actions{flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);
   background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;border-radius:999px;padding:10px 20px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .coin-pop{position:fixed;z-index:71;font-weight:800;color:var(--gold);font-size:19px;pointer-events:none;animation:pop 1s ease-out forwards;text-shadow:0 1px 0 var(--surface)}
 @keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(-42px) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (max-width:380px){.pill{padding:4px 8px 4px 6px;font-size:13.5px}.brand small{display:none}}
+@media (max-width:520px){.brand{font-size:13.5px}.brand small{display:none}.pill{padding:3px 8px 3px 6px;font-size:13.5px;min-height:34px}.pill svg{width:17px;height:17px}.icon-btn{width:36px;height:36px}}
+@media (max-width:380px){.topbar-in{padding:8px 7px 7px;gap:4px}.brand{font-size:12.5px}.pill{padding:3px 7px 3px 5px;font-size:12.5px;gap:3px}.pill svg{width:15px;height:15px}.icon-btn{width:34px;height:34px}.nav-btn{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -420,7 +442,7 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand">আল আছদিক্বা<small>Al Asdiqqa · <span class="ar">الأصدقاء</span></small></div>
+    <div class="brand"><span class="brand-name">আল আছদিক্বা</span><small>Al Asdiqqa · <span class="ar">الأصدقاء</span></small></div>
     <span class="pill coin" title="কয়েন"><svg><use href="#i-coin"/></svg><span id="stat-coins">0</span></span>
     <span class="pill mult" title="বোনাস"><svg><use href="#i-bolt"/></svg><span id="stat-mult">1.00x</span></span>
     <span class="pill streak" title="ধারা"><svg><use href="#i-flame"/></svg><span id="stat-streak">0</span></span>
@@ -541,6 +563,7 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
   <div class="q-sentence" id="q-sentence" style="display:none"></div>
   <div class="options" id="q-options"></div>
   <div class="feedback" id="q-feedback"><h3 id="fb-title"></h3><p id="fb-text" dir="ltr"></p></div>
+  <div class="complete-card" id="q-complete"></div>
   <div class="sheet-actions" id="sheet-actions"></div>
 </div>
 
@@ -591,6 +614,16 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
   </div>
   <button class="menu-row reset-btn" id="reset-btn"><svg><use href="#i-reset"/></svg><span id="reset-label" data-i18n="reset">সব অগ্রগতি মুছুন</span></button>
 </aside>
+
+<div class="confirm-scrim" id="confirm-scrim"></div>
+<div class="confirm-box" id="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
+  <div class="c-icon"><svg><use href="#i-coin"/></svg></div>
+  <p id="confirm-text"></p>
+  <div class="confirm-actions">
+    <button class="btn" id="confirm-yes">হ্যাঁ</button>
+    <button class="btn secondary" id="confirm-no">না</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1533,21 +1566,21 @@ var LESSON_PHRASES={
    d: [বক্তা, বাক্য, বাংলা অর্থ, বাংলা উচ্চারণ]
    e: [বাক্য, বাংলা অর্থ, শূন্যস্থানের শব্দ, বাংলা উচ্চারণ, শূন্যস্থানের শব্দের উচ্চারণ, শূন্যস্থানসহ উচ্চারণ] */
 var TOPIC_TITLES=[
- {bn:"সালাম ও পরিচয়",ur:"سلام اور تعارف",ar:"السلام والتعارف",en:"Greetings & introductions",pur:"সালাম অওর তাআরুফ",par:"আস-সালামু ওয়াত-তাআরুফ",pen:"গ্রীটিংস অ্যান্ড ইন্ট্রোডাকশনস"},
- {bn:"মাদ্রাসা ও ক্লাস",ur:"مدرسہ اور کلاس",ar:"المدرسة والدرس",en:"Madrasa & class",pur:"মাদরাসা অওর ক্লাস",par:"আল-মাদরাসাতু ওয়াদ-দারস",pen:"মাদ্রাসা অ্যান্ড ক্লাস"},
- {bn:"বাজার",ur:"بازار",ar:"السوق",en:"At the market",pur:"বাযার",par:"আস-সূক",pen:"অ্যাট দ্য মার্কেট"},
- {bn:"সফর",ur:"سفر",ar:"السفر",en:"Travelling",pur:"সফর",par:"আস-সাফার",pen:"ট্র্যাভেলিং"},
- {bn:"খাবার",ur:"کھانا",ar:"الطعام",en:"Food",pur:"খানা",par:"আত-তআম",pen:"ফুড"},
- {bn:"দোয়া ও শুভেচ্ছা",ur:"دعا اور نیک خواہشات",ar:"الدعاء والتهنئة",en:"Duas & good wishes",pur:"দুআ অওর নেক খোয়াহিশাত",par:"আদ-দুআউ ওয়াত-তাহনিআ",pen:"দুআস অ্যান্ড গুড উইশেস"}
+ {bn:"সালাম ও পরিচয়",ur:"سلام اور تعارف",ar:"السَّلَامُ وَالتَّعَارُفُ",en:"Greetings & introductions",pur:"সালাম অওর তাআরুফ",par:"আস-সালামু ওয়াত-তাআরুফ",pen:"গ্রীটিংস অ্যান্ড ইন্ট্রোডাকশনস"},
+ {bn:"মাদ্রাসা ও ক্লাস",ur:"مدرسہ اور کلاس",ar:"الْمَدْرَسَةُ وَالدَّرْسُ",en:"Madrasa & class",pur:"মাদরাসা অওর ক্লাস",par:"আল-মাদরাসাতু ওয়াদ-দারস",pen:"মাদ্রাসা অ্যান্ড ক্লাস"},
+ {bn:"বাজার",ur:"بازار",ar:"السُّوقُ",en:"At the market",pur:"বাযার",par:"আস-সূক",pen:"অ্যাট দ্য মার্কেট"},
+ {bn:"সফর",ur:"سفر",ar:"السَّفَرُ",en:"Travelling",pur:"সফর",par:"আস-সাফার",pen:"ট্র্যাভেলিং"},
+ {bn:"খাবার",ur:"کھانا",ar:"الطَّعَامُ",en:"Food",pur:"খানা",par:"আত-তআম",pen:"ফুড"},
+ {bn:"দোয়া ও শুভেচ্ছা",ur:"دعا اور نیک خواہشات",ar:"الدُّعَاءُ وَالتَّهْنِئَةُ",en:"Duas & good wishes",pur:"দুআ অওর নেক খোয়াহিশাত",par:"আদ-দুআউ ওয়াত-তাহনিআ",pen:"দুআস অ্যান্ড গুড উইশেস"}
 ];
 var HIWAR={
 ar:[
- {d:[["أ","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ.","আপনার প্রতি শান্তি ও আল্লাহর রহমত বর্ষিত হোক।","আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ।"],
-     ["ب","وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ.","আপনার প্রতিও শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক।","ওয়া আলাইকুমুস সালাম ওয়া রহমাতুল্লাহি ওয়া বারাকাতুহু।"],
+ {d:[["أ","السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ.","আপনার প্রতি শান্তি ও আল্লাহর রহমত বর্ষিত হোক।","আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ।"],
+     ["ب","وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.","আপনার প্রতিও শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক।","ওয়া আলাইকুমুস সালাম ওয়া রহমাতুল্লাহি ওয়া বারাকাতুহু।"],
      ["أ","كَيْفَ حَالُكَ؟","আপনি কেমন আছেন?","কাইফা হালুকা?"],
      ["ب","أَنَا بِخَيْرٍ، الْحَمْدُ لِلَّهِ. وَكَيْفَ أَنْتَ؟","আমি ভালো আছি, আলহামদুলিল্লাহ। আপনি কেমন আছেন?","আনা বিখাইরিন, আলহামদু লিল্লাহ। ওয়া কাইফা আনতা?"],
      ["أ","أَنَا بِخَيْرٍ أَيْضًا. مَا اسْمُكَ؟","আমিও ভালো আছি। আপনার নাম কী?","আনা বিখাইরিন আইদান। মা ইসমুকা?"],
-     ["ب","اسْمِي عَبْدُ اللهِ. تَشَرَّفْتُ بِمَعْرِفَتِكَ.","আমার নাম আব্দুল্লাহ। আপনার সঙ্গে পরিচিত হয়ে খুশি হলাম।","ইসমী আবদুল্লাহ। তাশাররাফতু বিমারিফাতিকা।"]],
+     ["ب","اسْمِي عَبْدُ اللَّهِ. تَشَرَّفْتُ بِمَعْرِفَتِكَ.","আমার নাম আব্দুল্লাহ। আপনার সঙ্গে পরিচিত হয়ে খুশি হলাম।","ইসমী আবদুল্লাহ। তাশাররাফতু বিমারিফাতিকা।"]],
   e:[["أَهْلًا وَسَهْلًا بِكَ","আপনাকে স্বাগতম","أَهْلًا","আহলান ওয়া সাহলান বিকা","আহলান","___ ওয়া সাহলান বিকা"],
      ["صَبَاحُ الْخَيْرِ","শুভ সকাল","صَبَاحُ","সাবাহুল খাইর","সাবাহু","___ আল-খাইরি"],
      ["مَسَاءُ الْخَيْرِ","শুভ সন্ধ্যা","مَسَاءُ","মাসাউল খাইর","মাসাউ","___ আল-খাইরি"],
@@ -1563,15 +1596,15 @@ ar:[
      ["اُكْتُبْ فِي الدَّفْتَرِ","খাতায় লিখুন","الدَّفْتَرِ","উকতুব ফিদ দাফতারি","আদ-দাফতারি","উকতুব ফি ___"],
      ["هَلْ عِنْدَكَ سُؤَالٌ؟","আপনার কি কোনো প্রশ্ন আছে?","سُؤَالٌ","হাল ইনদাকা সুআলুন?","সুআলুন","হাল ইনদাকা ___?"],
      ["أَعِدْ مِنْ فَضْلِكَ","অনুগ্রহ করে আবার বলুন","فَضْلِكَ","আইদ মিন ফাদলিকা","ফাদলিকা","আইদ মিন ___"],
-     ["أَحْسَنْتَ، بَارَكَ اللهُ فِيكَ","খুব ভালো করেছেন, আল্লাহ আপনাকে বরকত দিন","فِيكَ","আহসানতা, বারাকাল্লাহু ফীকা","ফীকা","আহসানতা, বারাকাল্লাহু ___"]]},
- {d:[["أ","بِكَمْ هَذَا الْكِتَابُ؟","এই বইটির দাম কত?","বিকাম হাযাল কিতাবু?"],
+     ["أَحْسَنْتَ، بَارَكَ اللَّهُ فِيكَ","খুব ভালো করেছেন, আল্লাহ আপনাকে বরকত দিন","فِيكَ","আহসানতা, বারাকাল্লাহু ফীকা","ফীকা","আহসানতা, বারাকাল্লাহু ___"]]},
+ {d:[["أ","بِكَمْ هٰذَا الْكِتَابُ؟","এই বইটির দাম কত?","বিকাম হাযাল কিতাবু?"],
      ["ب","ثَمَنُهُ مِائَةُ تَاكَا.","এর দাম একশ টাকা।","ছামানুহু মিআতু টাকা।"],
-     ["أ","هَذَا غَالٍ جِدًّا.","এটা খুব দামি।","হাযা গালিন জিদ্দান।"],
+     ["أ","هٰذَا غَالٍ جِدًّا.","এটা খুব দামি।","হাযা গালিন জিদ্দান।"],
      ["ب","هُوَ جَدِيدٌ وَجَيِّدٌ.","এটা নতুন ও ভালো।","হুওয়া জাদীদুন ওয়া জাইয়িদুন।"],
      ["أ","هَلْ يُمْكِنُ أَنْ تُخَفِّضَ الثَّمَنَ؟","আপনি কি দাম কমাতে পারবেন?","হাল ইয়ুমকিনু আন তুখাফফিদা আছ-ছামানা?"],
      ["ب","حَسَنًا، خُذْهُ بِثَمَانِينَ تَاكَا.","আচ্ছা, আশি টাকায় নিন।","হাসানান, খুযহু বিছামানীনা টাকা।"]],
-  e:[["أُرِيدُ هَذَا، مِنْ فَضْلِكَ","অনুগ্রহ করে, আমি এটা চাই","أُرِيدُ","উরীদু হাযা, মিন ফাদলিকা","উরীদু","___ হাযা, মিন ফাদলিকা"],
-     ["هَلْ عِنْدَكَ أَرْخَصُ مِنْ هَذَا؟","এর চেয়ে সস্তা কিছু আছে কি?","أَرْخَصُ","হাল ইনদাকা আরখাসু মিন হাযা?","আরখাসু","হাল ইনদাকা ___ মিন হাযা?"],
+  e:[["أُرِيدُ هٰذَا، مِنْ فَضْلِكَ","অনুগ্রহ করে, আমি এটা চাই","أُرِيدُ","উরীদু হাযা, মিন ফাদলিকা","উরীদু","___ হাযা, মিন ফাদলিকা"],
+     ["هَلْ عِنْدَكَ أَرْخَصُ مِنْ هٰذَا؟","এর চেয়ে সস্তা কিছু আছে কি?","أَرْخَصُ","হাল ইনদাকা আরখাসু মিন হাযা?","আরখাসু","হাল ইনদাকা ___ মিন হাযা?"],
      ["أَيْنَ السُّوقُ؟","বাজার কোথায়?","السُّوقُ","আইনা আস-সূকু?","আস-সূকু","আইনা ___?"],
      ["اِدْفَعْ هُنَا","এখানে টাকা পরিশোধ করুন","هُنَا","ইদফা হুনা","হুনা","ইদফা ___"],
      ["شُكْرًا لَكَ","আপনাকে ধন্যবাদ","شُكْرًا","শুকরান লাকা","শুকরান","___ লাকা"]]},
@@ -1580,11 +1613,11 @@ ar:[
      ["أ","كَمْ تَسْتَغْرِقُ الرِّحْلَةُ؟","যাত্রায় কত সময় লাগবে?","কাম তাসতাগরিকুর রিহলাতু?"],
      ["ب","تَسْتَغْرِقُ سَاعَتَيْنِ تَقْرِيبًا.","প্রায় দুই ঘণ্টা লাগবে।","তাসতাগরিকু সাআতাইনি তাকরীবান।"],
      ["أ","أُرِيدُ تَذْكِرَةً وَاحِدَةً.","আমি একটি টিকিট চাই।","উরীদু তাযকিরাতান ওয়াহিদাতান।"],
-     ["ب","تَفَضَّلْ، هَذِهِ تَذْكِرَتُكَ.","নিন, এই আপনার টিকিট।","তাফাদদাল, হাযিহি তাযকিরাতুকা।"]],
+     ["ب","تَفَضَّلْ، هٰذِهِ تَذْكِرَتُكَ.","নিন, এই আপনার টিকিট।","তাফাদদাল, হাযিহি তাযকিরাতুকা।"]],
   e:[["إِلَى أَيْنَ تَذْهَبُ؟","আপনি কোথায় যাচ্ছেন?","تَذْهَبُ","ইলা আইনা তাযহাবু?","তাযহাবু","ইলা আইনা ___?"],
      ["اِنْتَظِرْنِي هُنَا","এখানে আমার জন্য অপেক্ষা করুন","هُنَا","ইনতাযিরনী হুনা","হুনা","ইনতাযিরনী ___"],
      ["الطَّرِيقُ طَوِيلٌ","রাস্তা লম্বা","طَوِيلٌ","আত-তরীকু তবীলুন","তবীলুন","আত-তরীকু ___"],
-     ["نَصِلُ قَرِيبًا إِنْ شَاءَ اللهُ","ইনশাআল্লাহ শীঘ্রই পৌঁছব","قَرِيبًا","নাসিলু কারীবান ইনশাআল্লাহ","কারীবান","নাসিলু ___ ইনশাআল্লাহ"],
+     ["نَصِلُ قَرِيبًا إِنْ شَاءَ اللَّهُ","ইনশাআল্লাহ শীঘ্রই পৌঁছব","قَرِيبًا","নাসিলু কারীবান ইনশাআল্লাহ","কারীবান","নাসিলু ___ ইনশাআল্লাহ"],
      ["رِحْلَةٌ سَعِيدَةٌ","শুভ যাত্রা","سَعِيدَةٌ","রিহলাতুন সাঈদাতুন","সাঈদাতুন","রিহলাতুন ___"]]},
  {d:[["أ","هَلْ أَنْتَ جَائِعٌ؟","আপনি কি ক্ষুধার্ত?","হাল আনতা জাইউন?"],
      ["ب","نَعَمْ، أَنَا جَائِعٌ جِدًّا.","হ্যাঁ, আমি খুব ক্ষুধার্ত।","নাআম, আনা জাইউন জিদ্দান।"],
@@ -1592,21 +1625,21 @@ ar:[
      ["ب","شُكْرًا، الطَّعَامُ لَذِيذٌ.","ধন্যবাদ, খাবারটি সুস্বাদু।","শুকরান, আত-তআমু লাযীযুন।"],
      ["أ","هَلْ تُرِيدُ مَاءً؟","আপনি কি পানি চান?","হাল তুরীদু মাআন?"],
      ["ب","نَعَمْ، مِنْ فَضْلِكَ.","হ্যাঁ, অনুগ্রহ করে দিন।","নাআম, মিন ফাদলিকা।"]],
-  e:[["بِسْمِ اللهِ","আল্লাহর নামে শুরু করছি","اللهِ","বিসমিল্লাহ","আল্লাহি","বিসমি ___"],
+  e:[["بِسْمِ اللَّهِ","আল্লাহর নামে শুরু করছি","اللَّهِ","বিসমিল্লাহ","আল্লাহি","বিসমি ___"],
      ["الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا","সকল প্রশংসা আল্লাহর, যিনি আমাদের খাইয়েছেন","أَطْعَمَنَا","আলহামদু লিল্লাহিল্লাযী আতআমানা","আতআমানা","আলহামদু লিল্লাহিল্লাযী ___"],
      ["أَنَا شَبْعَانُ الْآنَ","আমি এখন পরিতৃপ্ত","شَبْعَانُ","আনা শাবআনুল আনা","শাবআনু","আনা ___ আল-আনা"],
      ["اِغْسِلْ يَدَيْكَ قَبْلَ الْأَكْلِ","খাওয়ার আগে হাত ধুয়ে নিন","يَدَيْكَ","ইগসিল ইয়াদাইকা কাবলাল আকলি","ইয়াদাইকা","ইগসিল ___ কাবলাল আকলি"],
      ["هَلْ تُرِيدُ الْمَزِيدَ؟","আপনি কি আরো চান?","الْمَزِيدَ","হাল তুরীদুল মাযীদা?","আল-মাযীদা","হাল তুরীদু ___?"]]},
- {d:[["أ","بَارَكَ اللهُ فِيكَ.","আল্লাহ আপনাকে বরকত দিন।","বারাকাল্লাহু ফীকা।"],
-     ["ب","وَفِيكَ بَارَكَ اللهُ.","আপনাকেও আল্লাহ বরকত দিন।","ওয়া ফীকা বারাকাল্লাহু।"],
-     ["أ","جَزَاكَ اللهُ خَيْرًا.","আল্লাহ আপনাকে উত্তম প্রতিদান দিন।","জাযাকাল্লাহু খাইরান।"],
+ {d:[["أ","بَارَكَ اللَّهُ فِيكَ.","আল্লাহ আপনাকে বরকত দিন।","বারাকাল্লাহু ফীকা।"],
+     ["ب","وَفِيكَ بَارَكَ اللَّهُ.","আপনাকেও আল্লাহ বরকত দিন।","ওয়া ফীকা বারাকাল্লাহু।"],
+     ["أ","جَزَاكَ اللَّهُ خَيْرًا.","আল্লাহ আপনাকে উত্তম প্রতিদান দিন।","জাযাকাল্লাহু খাইরান।"],
      ["ب","وَإِيَّاكَ.","আপনাকেও (উত্তম প্রতিদান দিন)।","ওয়া ইয়্যাকা।"],
-     ["أ","أَسْأَلُ اللهَ لَكَ الصِّحَّةَ وَالْعَافِيَةَ.","আমি আল্লাহর কাছে আপনার সুস্থতা ও নিরাপত্তা চাই।","আসআলুল্লাহা লাকাস সিহহাতা ওয়াল আফিয়াতা।"],
-     ["ب","آمِينَ، وَلَكَ مِثْلُ ذَلِكَ.","আমিন, আপনিও তেমনই পান।","আমীন, ওয়া লাকা মিছলু যালিকা।"]],
-  e:[["تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ","আল্লাহ আমাদের ও আপনাদের পক্ষ থেকে কবুল করুন","تَقَبَّلَ","তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম","তাকাব্বালা","___ আল্লাহু মিন্না ওয়া মিনকুম"],
+     ["أ","أَسْأَلُ اللَّهَ لَكَ الصِّحَّةَ وَالْعَافِيَةَ.","আমি আল্লাহর কাছে আপনার সুস্থতা ও নিরাপত্তা চাই।","আসআলুল্লাহা লাকাস সিহহাতা ওয়াল আফিয়াতা।"],
+     ["ب","آمِينَ، وَلَكَ مِثْلُ ذٰلِكَ.","আমিন, আপনিও তেমনই পান।","আমীন, ওয়া লাকা মিছলু যালিকা।"]],
+  e:[["تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ","আল্লাহ আমাদের ও আপনাদের পক্ষ থেকে কবুল করুন","تَقَبَّلَ","তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম","তাকাব্বালা","___ আল্লাহু মিন্না ওয়া মিনকুম"],
      ["كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ","প্রতি বছর আপনারা ভালো থাকুন (ঈদের শুভেচ্ছা)","بِخَيْرٍ","কুল্লু আমিন ওয়া আনতুম বিখাইরিন","বিখাইরিন","কুল্লু আমিন ওয়া আনতুম ___"],
-     ["شَفَاكَ اللهُ","আল্লাহ আপনাকে সুস্থ করুন","شَفَاكَ","শাফাকাল্লাহু","শাফাকা","___ আল্লাহু"],
-     ["حَفِظَكَ اللهُ","আল্লাহ আপনাকে হেফাজত করুন","حَفِظَكَ","হাফিযাকাল্লাহু","হাফিযাকা","___ আল্লাহু"],
+     ["شَفَاكَ اللَّهُ","আল্লাহ আপনাকে সুস্থ করুন","شَفَاكَ","শাফাকাল্লাহু","শাফাকা","___ আল্লাহু"],
+     ["حَفِظَكَ اللَّهُ","আল্লাহ আপনাকে হেফাজত করুন","حَفِظَكَ","হাফিযাকাল্লাহু","হাফিযাকা","___ আল্লাহু"],
      ["إِلَى اللِّقَاءِ","আবার দেখা হবে","اللِّقَاءِ","ইলাল লিকাই","আল-লিকাই","ইলা ___"]]}
 ],
 ur:[
@@ -1975,6 +2008,43 @@ Object.assign(I18N.en,{ladderTitle:"The rule ladder",
  ladderHere:"You are here",chapter3Name:"The structure ladder",chapter4Name:"The world of verbs",chapter5Name:"Building bigger sentences",
  newCurriculumNote:"Chapter 5, “Building bigger sentences”, is new (lessons 31–38), from relative clauses to recognising verb forms — 38 lessons in all. Your earlier progress is kept; finish a lesson to open the next."});
 
+Object.assign(I18N.bn,{speaker1:"প্রথম জন",speaker2:"দ্বিতীয় জন",yes:"হ্যাঁ",no:"না",
+ buyConfirm:function(price,name){return price+" কয়েন দিয়ে “"+name+"” কিনবেন?";},
+ bought:function(name){return "“"+name+"” কেনা হয়েছে";},
+ needCoinsDetail:function(need,have){return "কয়েন কম আছে — দরকার "+need+", আপনার আছে "+have;},
+ topicDoneTitle:"মাশাআল্লাহ! বিষয় শেষ হয়েছে",allTopicsDone:"সব হিওয়ার বিষয় শেষ! মাশাআল্লাহ।",
+ nextTopic:"পরের বিষয়ে যান",backToTopics:"বিষয়ের তালিকায় ফিরুন",backToLesson:"এই পাঠে ফিরুন",
+ coinsEarned:function(gain,bonus){return bonus>0?("পেয়েছেন +"+(gain+bonus)+" কয়েন (প্রশ্নে +"+gain+", শেষের বোনাস +"+bonus+")"):("পেয়েছেন +"+gain+" কয়েন");},
+ topicProgress:function(done,total){return "হিওয়ার অগ্রগতি: "+done+"/"+total+" বিষয় শেষ";},
+ lessonProgressText:function(done,total){return "পাঠের অগ্রগতি: "+done+"/"+total+" পাঠ শেষ";}});
+Object.assign(I18N.ur,{speaker1:"پہلا شخص",speaker2:"دوسرا شخص",yes:"ہاں",no:"نہیں",
+ buyConfirm:function(price,name){return price+" سکوں میں «"+name+"» خریدیں؟";},
+ bought:function(name){return "«"+name+"» خرید لیا گیا";},
+ needCoinsDetail:function(need,have){return "سکے کم ہیں — ضرورت "+need+"، آپ کے پاس "+have;},
+ topicDoneTitle:"ماشاء اللہ! موضوع مکمل ہو گیا",allTopicsDone:"تمام مکالمہ موضوعات مکمل! ماشاء اللہ۔",
+ nextTopic:"اگلے موضوع پر جائیں",backToTopics:"موضوعات کی فہرست پر واپس",backToLesson:"اس سبق پر واپس",
+ coinsEarned:function(gain,bonus){return bonus>0?("ملے +"+(gain+bonus)+" سکے (سوال +"+gain+"، بونس +"+bonus+")"):("ملے +"+gain+" سکے");},
+ topicProgress:function(done,total){return "مکالمہ پیش رفت: "+done+"/"+total+" موضوعات مکمل";},
+ lessonProgressText:function(done,total){return "اسباق کی پیش رفت: "+done+"/"+total+" مکمل";}});
+Object.assign(I18N.ar,{speaker1:"الشخص الأول",speaker2:"الشخص الثاني",yes:"نعم",no:"لا",
+ buyConfirm:function(price,name){return "هل تشتري «"+name+"» مقابل "+price+" عملة؟";},
+ bought:function(name){return "تم شراء «"+name+"»";},
+ needCoinsDetail:function(need,have){return "عملاتك لا تكفي — تحتاج "+need+" وعندك "+have;},
+ topicDoneTitle:"ما شاء الله! انتهى الموضوع",allTopicsDone:"انتهت كل مواضيع الحوار! ما شاء الله.",
+ nextTopic:"اذهب إلى الموضوع التالي",backToTopics:"عودة إلى قائمة المواضيع",backToLesson:"عودة إلى هذا الدرس",
+ coinsEarned:function(gain,bonus){return bonus>0?("حصلت على +"+(gain+bonus)+" عملة (السؤال +"+gain+"، المكافأة +"+bonus+")"):("حصلت على +"+gain+" عملة");},
+ topicProgress:function(done,total){return "تقدم الحوار: "+done+"/"+total+" مواضيع منتهية";},
+ lessonProgressText:function(done,total){return "تقدم الدروس: "+done+"/"+total+" منتهية";}});
+Object.assign(I18N.en,{speaker1:"First person",speaker2:"Second person",yes:"Yes",no:"No",
+ buyConfirm:function(price,name){return "Buy “"+name+"” for "+price+" coins?";},
+ bought:function(name){return "Bought “"+name+"”";},
+ needCoinsDetail:function(need,have){return "Not enough coins — need "+need+", you have "+have;},
+ topicDoneTitle:"MashaAllah! Topic finished",allTopicsDone:"All dialogue topics finished! MashaAllah.",
+ nextTopic:"Go to next topic",backToTopics:"Back to topic list",backToLesson:"Back to this lesson",
+ coinsEarned:function(gain,bonus){return bonus>0?("You earned +"+(gain+bonus)+" coins (question +"+gain+", finish bonus +"+bonus+")"):("You earned +"+gain+" coins");},
+ topicProgress:function(done,total){return "Dialogue progress: "+done+"/"+total+" topics finished";},
+ lessonProgressText:function(done,total){return "Lesson progress: "+done+"/"+total+" finished";}});
+
 /* ================= state ================= */
 var KEY="tin-bhasha-game-v1";
 function freshState(){
@@ -2016,6 +2086,15 @@ if(S.curriculumV!==2){
 ["ar","ur","en"].forEach(function(tr){
   while(S.unlocked[tr]+1<LESSONS&&S.completed&&S.completed[tr+":"+S.unlocked[tr]])
     S.unlocked[tr]++;
+});
+/* হিওয়ার বিষয় শেষ থাকলে পরের বিষয়ের তালা খুলে যাবে (আগে শেষ করা থাকলেও) */
+["ar","ur","en"].forEach(function(tr){
+  if(typeof S.hiwarUnlocked[tr]!=="number"||S.hiwarUnlocked[tr]<0)S.hiwarUnlocked[tr]=0;
+  if(S.hiwarUnlocked[tr]>HIWAR[tr].length-1)S.hiwarUnlocked[tr]=HIWAR[tr].length-1;
+  while(S.hiwarUnlocked[tr]+1<HIWAR[tr].length&&S.hiwarDone[tr+":"+S.hiwarUnlocked[tr]])
+    S.hiwarUnlocked[tr]++;
+  if(typeof S.hiwarCurrent[tr]!=="number"||S.hiwarCurrent[tr]<0||S.hiwarCurrent[tr]>S.hiwarUnlocked[tr])
+    S.hiwarCurrent[tr]=Math.min(Math.max(0,S.hiwarCurrent[tr]||0),S.hiwarUnlocked[tr]);
 });
 
 function t(){return I18N[S.lang]||I18N.bn;}
@@ -2940,6 +3019,17 @@ function hiwarProg(track,topic){
   var v=S.hiwarProgress[hiwarKey(track,topic)];
   return (typeof v==="number")?Math.max(0,Math.min(HIWAR_QUIZ,v)):0;
 }
+/* হিওয়ার প্রশ্নের অপশনে বাংলা উচ্চারণ খুঁজতে: বাক্য→উচ্চারণ ও শূন্যস্থানের শব্দ→উচ্চারণ */
+var HIWAR_TEXT_PRON={ar:{},ur:{},en:{}},HIWAR_BLANK_PRON={ar:{},ur:{},en:{}};
+["ar","ur","en"].forEach(function(tr){
+  HIWAR[tr].forEach(function(topic){
+    topic.d.forEach(function(line){HIWAR_TEXT_PRON[tr][line[1]]=line[3];});
+    topic.e.forEach(function(ex){
+      HIWAR_TEXT_PRON[tr][ex[0]]=ex[3];
+      HIWAR_BLANK_PRON[tr][ex[2]]=ex[4];
+    });
+  });
+});
 function buildHiwarQuestion(track,topicIdx,qIdx){
   var L=t(),topic=HIWAR[track][topicIdx],cls=TRACKS[track].cls;
   var dir=(track==="en")?"ltr":"rtl";
@@ -3003,12 +3093,18 @@ function ringSVG(frac,id){
 function renderTracks(elId){
   var L=t(),html="";
   ["ar","ur","en"].forEach(function(tr){
-    var done=0;for(var i=0;i<LESSONS;i++)if(S.completed[lessonKey(tr,i)])done++;
+    var done=0,total=LESSONS,label=L.lesson;
+    if(elId==="tracks-hiwar"){
+      total=HIWAR[tr].length;label=L.topic;
+      for(var j=0;j<total;j++)if(S.hiwarDone[hiwarKey(tr,j)])done++;
+    }else{
+      for(var i=0;i<LESSONS;i++)if(S.completed[lessonKey(tr,i)])done++;
+    }
     html+='<button class="track'+(S.track===tr?" active":"")+'" data-track="'+tr+'" role="tab" aria-selected="'+(S.track===tr)+'">'
       +'<span class="native '+TRACKS[tr].cls+'" dir="auto">'+esc(TRACKS[tr].native)+'</span>'
       +(TRACKS[tr].pron===L[tr]?"":pronHTML(TRACKS[tr].pron))
       +'<span class="tname">'+esc(L[tr])+'</span>'
-      +'<span class="tprog">'+done+"/"+LESSONS+" "+esc(L.lesson)+'</span></button>';
+      +'<span class="tprog">'+done+"/"+total+" "+esc(label)+'</span></button>';
   });
   $(elId).innerHTML=html;
   Array.prototype.forEach.call($(elId).querySelectorAll("[data-track]"),function(btn){
@@ -3088,7 +3184,7 @@ function renderAdventure(){
   }
   $("lesson-banner").innerHTML=banner;
   var bn=$("banner-next"),br=$("banner-replay");
-  if(bn)bn.addEventListener("click",function(){S.current[track]=lesson+1;save();renderAll();window.scrollTo(0,0);});
+  if(bn)bn.addEventListener("click",function(){S.current[track]=lesson+1;save();renderAll();scrollTopNow();});
   if(br)br.addEventListener("click",function(){
     S.progress[lessonKey(track,lesson)]=CONCEPTS[lesson].map(function(){return 0;});
     save();renderAll();
@@ -3128,7 +3224,7 @@ function renderHiwar(){
     +'<div class="chat" dir="'+dir+'">';
   topic.d.forEach(function(line,i){
     detail+='<div class="bubble'+(i%2?" b":"")+'">'
-      +'<span class="who" dir="auto">'+esc(line[0])+'</span>'
+      +'<span class="who" dir="ltr">'+esc(i%2?L.speaker2:L.speaker1)+'</span>'
       +'<span class="b-text '+cls+'">'+esc(line[1])+'</span>'
       +pronHTML(line[3])
       +'<span class="b-meaning" dir="ltr">'+esc(line[2])+'</span>'
@@ -3151,8 +3247,16 @@ function renderHiwar(){
     +esc(doneTopic?L.quizDone:L.hiwarTitle)+'</h3>'
     +'<p>'+esc(L.quizSub(prog))+'</p>'
     +'<div class="quiz-dots">'+dots+'</div>'
-    +'<button class="btn" id="hiwar-quiz-btn">'+esc(quizLabel)+'</button></div>';
+    +'<button class="btn" id="hiwar-quiz-btn">'+esc(quizLabel)+'</button>'
+    +(doneTopic&&current+1<HIWAR[track].length
+      ?' <button class="btn secondary" id="hiwar-next-topic">'+esc(L.nextTopic)+'</button>'
+      :doneTopic?'<p style="margin:12px 0 0">'+esc(L.allTopicsDone)+'</p>':"")
+    +'</div>';
   $("hiwar-detail").innerHTML=detail;
+  var nextTopicBtn=$("hiwar-next-topic");
+  if(nextTopicBtn)nextTopicBtn.addEventListener("click",function(){
+    S.hiwarCurrent[track]=current+1;save();renderAll();scrollTopNow();
+  });
   $("hiwar-quiz-btn").addEventListener("click",function(){
     if(hiwarProg(track,current)>=HIWAR_QUIZ){
       S.hiwarProgress[hiwarKey(track,current)]=0;save();renderHiwar();
@@ -3196,7 +3300,7 @@ function renderDoors(){
     btn.addEventListener("click",function(){
       var i=parseInt(btn.getAttribute("data-door"),10);
       if(i>S.unlocked[track]){toast(t().lockedToast);soundBad();return;}
-      S.current[track]=i;save();showView("adventure");renderAll();window.scrollTo(0,0);
+      S.current[track]=i;save();showView("adventure");renderAll();scrollTopNow();
     });
   });
 }
@@ -3258,7 +3362,7 @@ function renderGear(){
     var owned=!!S.owned[g.id],equipped=S.equipped===g.id;
     var label=equipped?L.equipped:owned?L.equip:L.buy+" · "+g.price;
     return '<div class="gear'+(equipped?" equipped":"")+'">'
-      +'<div class="swatch" style="--sw:'+g.color+';border-color:'+g.color+'"><div><span class="ar">كِتَابٌ</span>'+pronHTML("কিতাবুন")+'</div></div>'
+      +'<div class="swatch" style="--sw:'+g.color+';border-color:'+g.color+'"><div><span class="ar swatch-word" dir="rtl" lang="ar">كِتَابٌ</span>'+pronHTML("কিতাবুন")+'</div></div>'
       +'<b>'+esc(g.names[S.lang]||g.names.bn)+'</b>'
       +'<button class="btn'+(owned&&!equipped?" secondary":"")+'" data-gear="'+g.id+'"'+(equipped?" disabled":"")+'>'
       +(owned?"":'<svg width="17" height="17"><use href="#i-coin"/></svg>')+esc(label)+'</button></div>';
@@ -3267,13 +3371,40 @@ function renderGear(){
     btn.addEventListener("click",function(){
       var g=GEAR.filter(function(x){return x.id===btn.getAttribute("data-gear");})[0];
       if(!S.owned[g.id]){
-        if(S.coins<g.price){toast(t().needCoins);soundBad();return;}
-        S.coins-=g.price;S.owned[g.id]=true;soundCoin();
+        if(S.coins<g.price){toast(t().needCoinsDetail(g.price,S.coins));soundBad();return;}
+        openBuyConfirm(g);return;
       }
       S.equipped=g.id;save();applyFrame();renderAll();
     });
   });
 }
+var pendingGear=null;
+function openBuyConfirm(g){
+  pendingGear=g;
+  var L=t();
+  $("confirm-text").textContent=L.buyConfirm(g.price,g.names[S.lang]||g.names.bn);
+  $("confirm-yes").textContent=L.yes;
+  $("confirm-no").textContent=L.no;
+  $("confirm-scrim").classList.add("on");
+  $("confirm-box").classList.add("on");
+  $("confirm-yes").focus();
+}
+function closeBuyConfirm(){
+  pendingGear=null;
+  $("confirm-scrim").classList.remove("on");
+  $("confirm-box").classList.remove("on");
+}
+$("confirm-no").addEventListener("click",closeBuyConfirm);
+$("confirm-scrim").addEventListener("click",closeBuyConfirm);
+$("confirm-yes").addEventListener("click",function(){
+  var g=pendingGear;
+  closeBuyConfirm();
+  if(!g||S.owned[g.id])return;
+  if(S.coins<g.price){toast(t().needCoinsDetail(g.price,S.coins));soundBad();return;}
+  S.coins-=g.price;S.owned[g.id]=true;S.equipped=g.id;
+  save();applyFrame();renderAll();soundCoin();
+  toast(t().bought(g.names[S.lang]||g.names.bn));
+});
 function applyFrame(){
   var g=GEAR.filter(function(x){return x.id===S.equipped;})[0]||GEAR[0];
   document.documentElement.style.setProperty("--frame",g.color);
@@ -3309,7 +3440,13 @@ function renderAll(){
 }
 
 /* ================= views ================= */
+function scrollTopNow(){
+  try{window.scrollTo(0,0);}catch(e){}
+  if(document.documentElement)document.documentElement.scrollTop=0;
+  if(document.body)document.body.scrollTop=0;
+}
 function showView(name){
+  renderAll();
   ["adventure","doors","rank","gear","hiwar","ladder"].forEach(function(v){
     $("view-"+v).classList.toggle("on",v===name);
   });
@@ -3317,15 +3454,17 @@ function showView(name){
     b.classList.toggle("active",b.getAttribute("data-view")===name
       ||(name==="ladder"&&b.getAttribute("data-view")==="doors"));
   });
+  scrollTopNow();
+  if(window.requestAnimationFrame)requestAnimationFrame(function(){scrollTopNow();fitAllWords();});
   fitAllWords();
 }
 Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"),function(b){
-  b.addEventListener("click",function(){showView(b.getAttribute("data-view"));window.scrollTo(0,0);});
+  b.addEventListener("click",function(){showView(b.getAttribute("data-view"));scrollTopNow();});
 });
-$("goto-doors").addEventListener("click",function(){showView("doors");window.scrollTo(0,0);});
-$("goto-hiwar").addEventListener("click",function(){showView("hiwar");window.scrollTo(0,0);});
-$("goto-hiwar-doors").addEventListener("click",function(){showView("hiwar");window.scrollTo(0,0);});
-$("goto-ladder-doors").addEventListener("click",function(){showView("ladder");window.scrollTo(0,0);});
+$("goto-doors").addEventListener("click",function(){showView("doors");scrollTopNow();});
+$("goto-hiwar").addEventListener("click",function(){showView("hiwar");scrollTopNow();});
+$("goto-hiwar-doors").addEventListener("click",function(){showView("hiwar");scrollTopNow();});
+$("goto-ladder-doors").addEventListener("click",function(){showView("ladder");scrollTopNow();});
 
 /* ================= toast ================= */
 var toastTimer=null;
@@ -3448,6 +3587,8 @@ function renderQuestion(){
     btn.addEventListener("click",function(){answer(parseInt(btn.getAttribute("data-opt"),10));});
   });
   $("q-feedback").className="feedback";
+  $("q-complete").className="complete-card";
+  $("q-complete").innerHTML="";
   $("sheet-actions").className="sheet-actions";
   $("sheet-actions").innerHTML="";
 }
@@ -3480,26 +3621,32 @@ function answer(idx){
     var gain=Math.round(10*multiplier());
     S.coins+=gain;S.streak++;S.totalCorrect++;
     if(S.streak>S.bestStreak)S.bestStreak=S.streak;
-    var lessonJustDone=false;
+    var lessonJustDone=false,bonus=0,completedNow=false;
     if(Q.mode==="hiwar"){
       var hkey=hiwarKey(Q.track,Q.topic);
       var hprog=Math.min(HIWAR_QUIZ,hiwarProg(Q.track,Q.topic)+1);
       S.hiwarProgress[hkey]=hprog;
-      if(hprog>=HIWAR_QUIZ&&!S.hiwarDone[hkey]){
-        S.hiwarDone[hkey]=true;lessonJustDone=true;
+      if(hprog>=HIWAR_QUIZ){
+        completedNow=true;
+        if(!S.hiwarDone[hkey]){
+          S.hiwarDone[hkey]=true;lessonJustDone=true;
+          if(!S.hiwarBonus[hkey]){S.hiwarBonus[hkey]=true;bonus=30;S.coins+=bonus;}
+        }
         if(Q.topic+1<HIWAR[Q.track].length&&S.hiwarUnlocked[Q.track]<Q.topic+1)
           S.hiwarUnlocked[Q.track]=Q.topic+1;
-        if(!S.hiwarBonus[hkey]){S.hiwarBonus[hkey]=true;S.coins+=30;}
       }
     }else{
       var key=lessonKey(Q.track,Q.lesson);
       var prog=cardProgress(Q.track,Q.lesson).slice();
       prog[Q.card]=Math.min(3,prog[Q.card]+1);
       S.progress[key]=prog;
-      if(prog.every(function(p){return p>=3;})&&!S.completed[key]){
-        S.completed[key]=true;lessonJustDone=true;
+      if(prog.every(function(p){return p>=3;})){
+        completedNow=true;
+        if(!S.completed[key]){
+          S.completed[key]=true;lessonJustDone=true;
+          if(!S.bonusGiven[key]){S.bonusGiven[key]=true;bonus=50;S.coins+=bonus;}
+        }
         if(Q.lesson+1<LESSONS&&S.unlocked[Q.track]<Q.lesson+1)S.unlocked[Q.track]=Q.lesson+1;
-        if(!S.bonusGiven[key]){S.bonusGiven[key]=true;S.coins+=50;}
       }
     }
     Q.lessonJustDone=lessonJustDone;
@@ -3508,11 +3655,62 @@ function answer(idx){
     $("fb-title").textContent=L.correct+" +"+gain;
     $("fb-text").textContent=d.explain;
     var moreHiwar=Q.mode==="hiwar"&&hiwarProg(Q.track,Q.topic)<HIWAR_QUIZ;
-    $("sheet-actions").innerHTML='<button class="btn" id="q-next">'+esc(moreHiwar?L.nextQuestion:L.next)+'</button>';
-    $("sheet-actions").className="sheet-actions on";
-    $("q-next").addEventListener("click",function(){
-      if(moreHiwar)openHiwarQuestion(Q.topic);else closeSheet();
-    });
+    if(completedNow){
+      var qMode=Q.mode,qTrack=Q.track,qTopic=Q.topic,qLesson=Q.lesson;
+      var isHiwar=qMode==="hiwar";
+      var hasNext=isHiwar?(qTopic+1<HIWAR[qTrack].length):(qLesson+1<LESSONS);
+      var doneCount=0,totalCount=isHiwar?HIWAR[qTrack].length:LESSONS;
+      for(var di=0;di<totalCount;di++){
+        if(isHiwar?S.hiwarDone[hiwarKey(qTrack,di)]:S.completed[lessonKey(qTrack,di)])doneCount++;
+      }
+      var title=isHiwar?L.topicDoneTitle:L.lessonDone;
+      var progressText=isHiwar?L.topicProgress(doneCount,totalCount)
+                               :L.lessonProgressText(doneCount,totalCount);
+      var nextText=isHiwar?(hasNext
+          ?esc(TOPIC_TITLES[qTopic+1][S.lang]||TOPIC_TITLES[qTopic+1].bn)
+          :esc(L.allTopicsDone))
+        :(hasNext?esc(L.lesson+" "+(qLesson+2)+" — "+LESSON_META[qLesson+1].title)
+                 :esc(L.allDone));
+      var cc=$("q-complete");
+      cc.innerHTML='<div class="medal"><svg><use href="#i-medal"/></svg></div>'
+        +'<h3>'+esc(title)+'</h3>'
+        +'<p class="coins">'+esc(L.coinsEarned(gain,bonus))+'</p>'
+        +'<p>'+esc(progressText)+'</p>'
+        +'<p>'+nextText+'</p>';
+      cc.className="complete-card on";
+      $("sheet-actions").innerHTML=
+        (hasNext?'<button class="btn" id="q-complete-next">'
+          +esc(isHiwar?L.nextTopic:L.nextLesson)+'</button>':"")
+        +'<button class="btn secondary" id="q-complete-back">'
+        +esc(isHiwar?L.backToTopics:L.backToLesson)+'</button>';
+      $("sheet-actions").className="sheet-actions on";
+      var nextBtn=$("q-complete-next");
+      if(nextBtn)nextBtn.addEventListener("click",function(){
+        if(isHiwar)S.hiwarCurrent[qTrack]=qTopic+1;
+        else S.current[qTrack]=qLesson+1;
+        save();closeSheet();
+        showView(isHiwar?"hiwar":"adventure");
+      });
+      if(window.requestAnimationFrame)requestAnimationFrame(function(){
+        var sheet=$("sheet");
+        sheet.scrollTop=Math.max(0,cc.offsetTop-12);
+      });
+      $("q-complete-back").addEventListener("click",function(){
+        closeSheet();
+        if(isHiwar){showView("hiwar");}
+        else{
+          var banner=$("lesson-banner");
+          if(banner&&banner.scrollIntoView)
+            setTimeout(function(){banner.scrollIntoView({block:"center"});},60);
+        }
+      });
+    }else{
+      $("sheet-actions").innerHTML='<button class="btn" id="q-next">'+esc(moreHiwar?L.nextQuestion:L.next)+'</button>';
+      $("sheet-actions").className="sheet-actions on";
+      $("q-next").addEventListener("click",function(){
+        if(moreHiwar)openHiwarQuestion(Q.topic);else closeSheet();
+      });
+    }
   }else{
     S.streak=0;soundBad();
     fb.className="feedback on bad";
@@ -3533,6 +3731,7 @@ function answer(idx){
 }
 function closeSheet(){
   stopTimer();Q=null;
+  $("q-complete").className="complete-card";
   $("scrim").classList.remove("on");
   $("sheet").classList.remove("on");
   renderAll();
@@ -3545,7 +3744,7 @@ function openDrawer(){$("drawer").classList.add("on");$("drawer-scrim").classLis
 function closeDrawer(){$("drawer").classList.remove("on");$("drawer-scrim").classList.remove("on");}
 $("menu-btn").addEventListener("click",openDrawer);
 $("drawer-scrim").addEventListener("click",closeDrawer);
-$("shop-btn").addEventListener("click",function(){closeDrawer();showView("gear");window.scrollTo(0,0);});
+$("shop-btn").addEventListener("click",function(){closeDrawer();showView("gear");scrollTopNow();});
 $("rules-btn").addEventListener("click",function(){$("rules-box").classList.toggle("on");});
 Array.prototype.forEach.call($("lang-grid").querySelectorAll("[data-lang]"),function(b){
   b.addEventListener("click",function(){
@@ -3584,7 +3783,7 @@ $("reset-btn").addEventListener("click",function(){
   $("reset-label").textContent=t().reset;
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){closeSheet();closeDrawer();}
+  if(e.key==="Escape"){closeSheet();closeDrawer();closeBuyConfirm();}
 });
 
 /* ================= init ================= */
