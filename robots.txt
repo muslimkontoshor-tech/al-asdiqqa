@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muslimkontoshor-tech.github.io/al-asdiqqa/sitemap.xml
