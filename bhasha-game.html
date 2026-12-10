@@ -432,10 +432,43 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .coin-pop{position:fixed;z-index:71;font-weight:800;color:var(--gold);font-size:19px;pointer-events:none;animation:pop 1s ease-out forwards;text-shadow:0 1px 0 var(--surface)}
 @keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(-42px) scale(1.15)}}
+/* ---------- প্রবেশ-কোড লক ---------- */
+html.game-unlocked #lock-screen{display:none}
+html.game-locked body{overflow:hidden}
+#lock-screen{position:fixed;inset:0;z-index:200;overflow-y:auto;display:grid;place-items:center;
+  padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:
+    radial-gradient(circle at 15% -5%, var(--bg2) 0, transparent 45%),
+    radial-gradient(circle at 90% 0%, var(--bg2) 0, transparent 40%),
+    var(--bg)}
+.lock-card{position:relative;width:min(430px,100%);text-align:center;
+  background:linear-gradient(180deg,var(--surface2),var(--surface) 55%);
+  border:2.5px solid var(--frame);border-radius:110px 110px 22px 22px;
+  padding:40px 24px 24px;box-shadow:var(--shadow)}
+.lock-card::before{content:"";position:absolute;inset:7px;border:1.5px dashed color-mix(in srgb,var(--frame) 45%,transparent);border-radius:100px 100px 16px 16px;pointer-events:none}
+.lock-icon{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:var(--gold-bg);color:var(--gold);display:grid;place-items:center}
+.lock-icon svg{width:28px;height:28px}
+.lock-card h1{margin:0;font-size:26px;font-weight:800;line-height:1.4}
+.lock-brand{margin:2px 0 12px;color:var(--muted);font-size:13px;font-weight:700}
+.lock-text{margin:0;font-size:16px;line-height:1.75;font-weight:600}
+.lock-text a{color:var(--teal);font-weight:800;overflow-wrap:anywhere}
+#lock-form{margin-top:18px;text-align:start;position:relative}
+.lock-label{display:block;font-weight:800;font-size:15px;margin-bottom:7px}
+#lock-input{width:100%;font:inherit;font-size:17px;font-weight:700;text-align:center;color:var(--ink);
+  background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px}
+#lock-input:focus{border-color:var(--teal);outline:3px solid var(--gold);outline-offset:1px}
+#lock-error{min-height:26px;margin:7px 0 5px;text-align:center;color:var(--bad);font-size:14.5px;font-weight:800;line-height:1.6}
+.lock-btn{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:520px){.brand{font-size:13.5px}.brand small{display:none}.pill{padding:3px 8px 3px 6px;font-size:13.5px;min-height:34px}.pill svg{width:17px;height:17px}.icon-btn{width:36px;height:36px}}
 @media (max-width:380px){.topbar-in{padding:8px 7px 7px;gap:4px}.brand{font-size:12.5px}.pill{padding:3px 7px 3px 5px;font-size:12.5px;gap:3px}.pill svg{width:15px;height:15px}.icon-btn{width:34px;height:34px}.nav-btn{font-size:11.5px}}
 </style>
+<script>
+try{
+  if(localStorage.getItem("tin-bhasha-game-unlocked-v1")==="1")document.documentElement.classList.add("game-unlocked");
+  else document.documentElement.classList.add("game-locked");
+}catch(e){document.documentElement.classList.add("game-locked");}
+</script>
 </head>
 <body>
 
@@ -463,6 +496,53 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5" fill="currentColor"/><path d="m8.5 10-2.3-7h4L12 7.5 13.8 3h4l-2.3 7" fill="currentColor" opacity=".65"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="5.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.7 10.6 6-3.6M8.7 13.4l6 3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
+
+<div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+  <div class="lock-card">
+    <div class="lock-icon" aria-hidden="true"><svg><use href="#i-lock"/></svg></div>
+    <h1 id="lock-title">তিন ভাষার গেম</h1>
+    <p class="lock-brand">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></p>
+    <p class="lock-text">এই গেমটি কেনা গ্রাহকদের জন্য। খেলতে প্রবেশ কোড দিন। কোড পেতে Messenger-এ যোগাযোগ করুন: <a href="https://m.me/61571624134643" target="_blank" rel="noopener">https://m.me/61571624134643</a></p>
+    <form id="lock-form" novalidate>
+      <label class="lock-label" for="lock-input">প্রবেশ কোড</label>
+      <input id="lock-input" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="প্রবেশ কোড লিখুন">
+      <p id="lock-error" role="alert" aria-live="polite"></p>
+      <button class="btn lock-btn" type="submit">গেমে প্রবেশ করুন</button>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var form=document.getElementById("lock-form");
+  if(!form)return;
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var input=document.getElementById("lock-input");
+    var error=document.getElementById("lock-error");
+    var code=(input.value||"").trim().toLowerCase();
+    /* কোডটি সোর্সে সরাসরি লেখা নেই — হ্যাশ মিলিয়ে যাচাই করা হয় */
+    var h1=0xdeadbeef,h2=0x41c6ce57;
+    for(var i=0;i<code.length;i++){
+      var ch=code.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761);
+      h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    var codeHash=4294967296*(2097151&h2)+(h1>>>0);
+    if(codeHash===912339784829473){
+      try{localStorage.setItem("tin-bhasha-game-unlocked-v1","1");}catch(err){}
+      error.textContent="";
+      document.documentElement.classList.remove("game-locked");
+      document.documentElement.classList.add("game-unlocked");
+    }else{
+      error.textContent=code?"ভুল কোড। সঠিক প্রবেশ কোড দিয়ে আবার চেষ্টা করুন।":"প্রবেশ কোড লিখুন।";
+      input.focus();
+      input.select();
+    }
+  });
+})();
+</script>
 
 <header class="topbar">
   <div class="topbar-in">
