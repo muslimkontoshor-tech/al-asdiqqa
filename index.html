@@ -138,6 +138,16 @@
       .price small { font-size: .9rem; color: var(--ink-soft); font-weight: 600; }
       .featured { border: 2px solid var(--gold); }
       .featured .tag { background: var(--gold-soft); color: var(--gold); }
+      .card ul.service-list { display: grid; gap: .65rem 1.6rem; margin-top: .85rem; }
+      @media (min-width: 720px) { .card ul.service-list { grid-template-columns: 1fr 1fr; } }
+      .card ul.service-list li { margin: 0; }
+      .service-list strong { color: var(--ink); }
+      .creator-cv {
+        margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; justify-content: space-between;
+      }
+      .creator-cv p { flex: 1 1 18rem; }
+      .creator-cv strong { color: var(--ink); }
 
       /* Video list: title + links only, no embeds */
       .video-list { display: grid; gap: 1rem; }
@@ -472,7 +482,7 @@
         <div class="sec-head">
           <div class="rule"></div>
           <h2>সেবা</h2>
-          <p>দুটি মূল সেবা — ভিডিও সাবটাইটেল ও কিতাব অনুবাদ। দুটোতেই মূল ভাষার ভাব ও পরিভাষা অক্ষুণ্ণ রেখে সহজ, সুন্দর বাংলা।</p>
+          <p>দুটি মূল সেবা — ভিডিও সাবটাইটেল ও কিতাব অনুবাদ। দুটোতেই মূল ভাষার ভাব ও পরিভাষা অক্ষুণ্ণ রেখে সহজ, সুন্দর বাংলা। এর পাশাপাশি নিচের কার্ডে আরও সব যোগ্যতা ও সেবা দেওয়া আছে।</p>
         </div>
         <div class="grid two">
           <div class="card">
@@ -497,17 +507,24 @@
         </div>
         <div class="card featured" style="margin-top:1rem">
           <span class="chip tag">বিক্রি / সেবা</span>
-          <h3 style="margin-top:.45rem">অ্যাপ ও ওয়েবসাইট তৈরি / মাদরাসা অ্যাপ ও তিন ভাষার গেম</h3>
-          <p>আল আছদিক্বা (Al Asdiqqa / <span class="ar">الأصدقاء</span>) থেকে প্রফেশনাল ওয়েবসাইট ও অ্যাপ তৈরি করে দেওয়া হয় — নিজের মাদরাসা বা প্রতিষ্ঠানের প্রয়োজন অনুযায়ী, যেমনটা চাইবেন তেমনটাই।</p>
-          <ul>
-            <li>মাদরাসা ম্যানেজমেন্ট অ্যাপ — ভর্তি, ফি, রেজাল্ট, হিফজের হিসাব ইত্যাদি সব এক অ্যাপে</li>
-            <li>তিন ভাষার গেম — আরবি, উর্দু ও ইংরেজি শেখার গেম</li>
-            <li>প্রফেশনাল ওয়েবসাইট ও অ্যাপ তৈরি</li>
+          <h3 style="margin-top:.45rem">আমাদের সব যোগ্যতা ও সেবা</h3>
+          <p>আল আছদিক্বা (Al Asdiqqa / <span class="ar">الأصدقاء</span>) থেকে প্রফেশনাল ওয়েবসাইট ও অ্যাপ তৈরি করে দেওয়া হয় — নিজের মাদরাসা বা প্রতিষ্ঠানের প্রয়োজন অনুযায়ী, যেমনটা চাইবেন তেমনটাই। পাশাপাশি অনলাইন শিক্ষা, অনুবাদ, সাবটাইটেল ও কনটেন্ট তৈরির সেবাও রয়েছে।</p>
+          <ul class="service-list">
+            <li><strong>মাদরাসা ম্যানেজমেন্ট অ্যাপ</strong> — ভর্তি, ফি, হাজিরা, হিফজ, রেজাল্ট, নোটিশ</li>
+            <li><strong>তিন ভাষার শিক্ষামূলক গেম</strong> — আরবি, উর্দু, ইংরেজি; বাংলা অর্থ ও উচ্চারণসহ</li>
+            <li><strong>প্রফেশনাল ওয়েবসাইট ও ফোনের অ্যাপ তৈরি</strong></li>
+            <li><strong>কিতাব অনুবাদক ও বাংলা সাবটাইটেল</strong> — আরবি-উর্দু থেকে বাংলা অনুবাদ ও ভিডিওতে বাংলা সাবটাইটেল</li>
+            <li><strong>অনলাইন কুরআন ও দ্বীনি শিক্ষা</strong> — হাফেজ, আলেম, মুফতি; হিফজ, নাজেরা, তাজউইদ, কিতাব</li>
+            <li><strong>ভিডিও ও কনটেন্ট সেবা</strong> — ভিডিও এডিটিং, বাংলা ভয়েসওভার, বাংলা কনটেন্ট লেখা ও ই-বুক তৈরি</li>
           </ul>
-          <div class="price">মাসে ১০০০ টাকা <small>মাদরাসা অ্যাপ ও তিন ভাষার গেমের জন্য, বা আলোচনা সাপেক্ষে</small></div>
+          <div class="price" style="font-size:1.2rem;line-height:1.7">মাদরাসা অ্যাপ ও তিন ভাষার গেম: মাসে মাত্র ১০০০ টাকা। ওয়েবসাইট তৈরি ১৫,০০০ টাকা থেকে, অ্যাপ তৈরি ৩০,০০০ টাকা থেকে — সবই আলোচনা সাপেক্ষে।</div>
           <div class="links">
             <a class="linkbtn" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/bhasha-game.html" target="_blank" rel="noopener">তিন ভাষার গেম খেলুন</a>
-            <a class="linkbtn buy" href="https://m.me/61571624134643" target="_blank" rel="noopener">কিনতে Messenger-এ মেসেজ করুন</a>
+            <a class="linkbtn buy" href="https://m.me/61571624134643" target="_blank" rel="noopener">যোগাযোগ করতে Messenger-এ মেসেজ করুন</a>
+          </div>
+          <div class="creator-cv">
+            <p><strong>ওয়েবসাইট নির্মাতার পরিচিতি:</strong> এই ওয়েবসাইটের নির্মাতা মুসলিম আহমদ (হাফেজ, আলেম, মুফতি, সিলেট) — তাঁর সিভি এখানে।</p>
+            <a class="linkbtn" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/muslim-ahmad-cv-bn.pdf" target="_blank" rel="noopener">ওয়েবসাইট নির্মাতার সিভি দেখুন</a>
           </div>
         </div>
       </section>
