@@ -432,6 +432,71 @@ html[dir="rtl"] .drawer.on{animation-name:drawerInRtl}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .coin-pop{position:fixed;z-index:71;font-weight:800;color:var(--gold);font-size:19px;pointer-events:none;animation:pop 1s ease-out forwards;text-shadow:0 1px 0 var(--surface)}
 @keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.8)}25%{opacity:1}100%{opacity:0;transform:translateY(-42px) scale(1.15)}}
+/* ---------- চার দক্ষতার চর্চা (তাকাল্লুম / মুকালামা) ---------- */
+.practice-card{margin-top:16px;background:linear-gradient(180deg,var(--surface2),var(--surface) 60%);border:2.5px solid var(--teal);border-radius:24px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.practice-card.locked{border-color:var(--line);opacity:.92}
+.practice-card .pr-label{font-size:13px;font-weight:800;color:var(--gold)}
+.practice-card h3{margin:2px 0 4px;font-size:20px;font-weight:800;color:var(--teal2)}
+html[data-theme="dark"] .practice-card h3{color:var(--teal)}
+.practice-card p{margin:0 auto 13px;color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.65;max-width:520px}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.pr-chip{position:relative;display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;min-height:44px}
+.pr-chip svg{width:19px;height:19px;color:var(--teal)}
+.pr-chip.done{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.pr-chip.done>svg{color:var(--good)}
+.pr-chip .pr-tick{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--good);color:#fff}
+.pr-chip .pr-tick svg{width:12px;height:12px;color:#fff}
+.pr-chip:disabled{cursor:default;opacity:.75}
+.pr-start svg{flex:none}
+.pr-start:disabled{opacity:.5;cursor:default}
+.pr-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.pr-tab{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 13px;font-weight:800;font-size:13.5px;min-height:38px;color:var(--muted)}
+.pr-tab svg{width:16px;height:16px}
+.pr-tab.active{border-color:var(--teal);color:var(--teal);background:var(--surface)}
+.pr-tab.done{color:var(--good)}
+.pr-tab.done.active{border-color:var(--good)}
+.pr-ins{font-size:15.5px;font-weight:700;line-height:1.65;margin:12px 0 12px;text-align:center}
+.pr-progress{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-weight:800;font-size:13.5px;margin-top:12px}
+.pr-sentence{font-size:clamp(24px,6.5vw,34px);font-weight:700;line-height:1.85;background:var(--surface2);border:2px dashed var(--line);border-radius:18px;padding:16px 16px 12px;margin:0 0 6px;text-align:center;overflow-wrap:break-word}
+.pr-sentence.ur{line-height:2.2}
+.pr-sentence.en{line-height:1.5}
+.pr-sentence .pron{font-size:17px;margin-top:4px}
+.pr-meaning{text-align:center;color:var(--muted);font-size:15.5px;font-weight:700;line-height:1.65;margin:6px 0 2px}
+.pr-center-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px 0 2px}
+.pr-center-row .listen-row{margin-top:0;justify-content:center}
+.pr-speaker{width:92px;height:92px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:8px auto 4px;box-shadow:var(--shadow)}
+.pr-speaker svg{width:44px;height:44px}
+.pr-speaker:active{transform:scale(.96)}
+.pr-answer{margin-top:16px;text-align:center}
+.mic-btn{width:84px;height:84px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto;box-shadow:var(--shadow);border:4px solid var(--bg2)}
+.mic-btn svg{width:40px;height:40px}
+.mic-btn:active{transform:scale(.96)}
+.mic-btn.listening{background:var(--bad);animation:micPulse 1.1s ease-in-out infinite}
+.mic-btn:disabled{opacity:.45;cursor:default;animation:none}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}50%{box-shadow:0 0 0 16px rgba(192,57,43,0)}}
+.mic-label{font-weight:800;font-size:15px;margin-top:8px;color:var(--teal)}
+.pr-heard{min-height:28px;margin:8px auto 0;max-width:560px;font-size:17px;font-weight:700;line-height:1.7;overflow-wrap:break-word}
+.pr-heard .heard-label{color:var(--muted);font-size:13px;font-weight:800;display:block}
+.pr-type{display:flex;gap:8px;margin:12px auto 0;max-width:560px}
+.pr-type input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:13px;padding:10px 14px;min-height:48px}
+.pr-type input:focus{border-color:var(--teal);outline:3px solid var(--gold);outline-offset:1px}
+.pr-type .btn{flex:none;padding:10px 16px}
+.pr-note{color:var(--pron);background:var(--gold-bg);border:1.5px dashed var(--gold);border-radius:12px;padding:9px 13px;font-size:14px;font-weight:700;line-height:1.65;margin:12px auto 0;max-width:560px}
+.pr-stars{font-size:30px;letter-spacing:4px;color:var(--gold);line-height:1.3}
+.pr-stars .off{color:var(--line)}
+.missed-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:7px}
+.missed-chip{background:var(--surface);border:1.5px solid var(--bad);color:var(--bad);border-radius:999px;padding:3px 12px;font-weight:800;font-size:16px;line-height:1.7}
+.pr-hint-chip{display:inline-block;background:var(--gold-bg);border:1.5px dashed var(--gold);color:var(--pron);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14.5px;margin-top:8px}
+.pr-show-answer{margin-top:10px;color:var(--teal);font-weight:800;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+.pr-chat{display:flex;flex-direction:column;gap:10px;margin:4px 0 6px}
+.pr-final-rows{display:grid;gap:8px;margin:14px auto 4px;max-width:420px;text-align:start}
+.pr-final-row{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:15.5px}
+.pr-final-row svg{width:20px;height:20px;color:var(--teal)}
+.pr-final-row .st{margin-inline-start:auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);color:transparent}
+.pr-final-row.done{border-color:var(--good)}
+.pr-final-row.done .st{background:var(--good);border-color:var(--good);color:#fff}
+.pr-final-row .st svg{width:14px;height:14px;color:inherit}
+
 /* ---------- প্রবেশ-কোড লক ---------- */
 html.game-unlocked #lock-screen{display:none}
 html.game-locked body{overflow:hidden}
@@ -459,14 +524,68 @@ html.game-locked body{overflow:hidden}
 #lock-input:focus{border-color:var(--teal);outline:3px solid var(--gold);outline-offset:1px}
 #lock-error{min-height:26px;margin:7px 0 5px;text-align:center;color:var(--bad);font-size:14.5px;font-weight:800;line-height:1.6}
 .lock-btn{width:100%}
+html.access-open #lock-screen{display:none}
+.lock-card.wide{width:min(640px,100%);border-radius:26px;text-align:start;padding:26px 20px 20px}
+.lock-card.wide::before{border-radius:20px}
+.lock-close{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:none;place-items:center;z-index:2}
+.lock-close svg{width:18px;height:18px}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.price-card{background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:16px;padding:12px 8px;text-align:center}
+.price-card b{display:block;font-size:21px}
+.price-card span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.55}
+.lock-alt{display:grid;gap:9px;margin-top:10px}
+.lock-alt .btn{width:100%;text-decoration:none}
+.lock-note{margin:12px 0 0;font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.7;text-align:center}
+.rent-note{margin:12px 0 2px;background:var(--gold-bg);border:1.5px dashed var(--gold);border-radius:14px;padding:11px 14px;font-size:15px;font-weight:800;line-height:1.75;text-align:center}
+.price-note{background:var(--gold-bg);border:1.5px dashed var(--gold);border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.8;margin-top:12px;text-align:start}
+.buyer-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.buyer-row.done{border-color:var(--good);background:var(--good-bg)}
+.buyer-row input[type="text"]{flex:1 1 130px;min-width:0;font:inherit;font-size:14.5px;font-weight:700;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);min-height:42px}
+.buyer-months{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.buyer-months input{width:62px;font:inherit;font-size:16px;font-weight:800;text-align:center;padding:8px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);min-height:42px}
+.buyer-total{font-size:13.5px;font-weight:800;line-height:1.6;flex:1 1 100%}
+.buyer-total .left{color:var(--muted);font-weight:700}
+.buyer-add{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.buyer-add input[type="text"]{flex:1 1 150px;min-width:0;font:inherit;font-size:14.5px;font-weight:700;padding:9px 11px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);min-height:44px}
+.buyer-add input[type="number"]{width:86px;font:inherit;font-size:15px;font-weight:800;text-align:center;padding:9px 6px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);min-height:44px}
+.owner-link{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;min-height:40px}
+#free-bar{display:none;background:var(--gold-bg);border-bottom:1.5px solid var(--gold)}
+html.access-free #free-bar{display:block}
+#free-bar .in{max-width:760px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700}
+#free-bar button{margin-inline-start:auto;background:var(--teal);color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;min-height:38px;white-space:nowrap}
+.banner a.btn{text-decoration:none}
+.panel h2{margin:0 0 4px;font-size:21px}
+.panel h3{margin:18px 0 8px;font-size:16px}
+.panel .sub{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.7;margin:0}
+.code-big{direction:ltr;text-align:center;font-size:clamp(19px,5.6vw,26px);font-weight:800;letter-spacing:.5px;background:var(--surface);border:2px dashed var(--teal);border-radius:14px;padding:12px 8px;margin:8px 0;overflow-wrap:anywhere}
+.code-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;margin-bottom:8px}
+.code-row .code{direction:ltr;font-weight:800;font-size:15px;overflow-wrap:anywhere}
+.code-row .when{font-size:13px;font-weight:700;color:var(--muted)}
+.code-row.revoked{opacity:.55}
+.code-row.revoked .code{text-decoration:line-through}
+.code-row input{flex:1 1 130px;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);min-height:40px}
+.mini-btn{background:var(--surface2);border:1.5px solid var(--line);color:var(--teal);font-weight:800;border-radius:999px;padding:6px 13px;font-size:13.5px;min-height:38px}
+.mini-btn.danger{color:var(--bad)}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--good-bg);color:var(--good)}
+.tag.off{background:var(--bad-bg);color:var(--bad)}
+.tag.free-tag{background:var(--gold-bg);color:var(--pron)}
+.warn-box{background:var(--bad-bg);border:1.5px solid var(--bad);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.75;font-weight:600;margin-top:16px}
+.pin-input{width:100%;font:inherit;font-size:19px;font-weight:800;text-align:center;letter-spacing:3px;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px;min-height:54px;margin-bottom:10px}
+.panel-actions{display:grid;gap:9px;margin-top:16px}
+.panel-actions .btn{width:100%}
+details.months summary{font-weight:800;cursor:pointer;padding:10px 2px;min-height:40px}
+.rec-code{direction:ltr;text-align:center;font-size:22px;font-weight:800;background:var(--gold-bg);border:2px dashed var(--gold);border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:520px){.brand{font-size:13.5px}.brand small{display:none}.pill{padding:3px 8px 3px 6px;font-size:13.5px;min-height:34px}.pill svg{width:17px;height:17px}.icon-btn{width:36px;height:36px}}
 @media (max-width:380px){.topbar-in{padding:8px 7px 7px;gap:4px}.brand{font-size:12.5px}.pill{padding:3px 7px 3px 5px;font-size:12.5px;gap:3px}.pill svg{width:15px;height:15px}.icon-btn{width:34px;height:34px}.nav-btn{font-size:11.5px}}
 </style>
 <script>
 try{
-  if(localStorage.getItem("tin-bhasha-game-unlocked-v1")==="1")document.documentElement.classList.add("game-unlocked");
-  else document.documentElement.classList.add("game-locked");
+  var _a=JSON.parse(localStorage.getItem("tin-bhasha-access-v1")||"null");
+  var _now=new Date(),_ym=_now.getFullYear()+"-"+("0"+(_now.getMonth()+1)).slice(-2);
+  var _paid=localStorage.getItem("tin-bhasha-game-unlocked-v1")==="1"
+    ||(_a&&(_a.type==="life"||_a.type==="master"||(_a.type==="month"&&_a.ym===_ym)));
+  document.documentElement.classList.add(_paid?"access-open":"game-locked");
 }catch(e){document.documentElement.classList.add("game-locked");}
 </script>
 </head>
@@ -495,52 +614,432 @@ try{
   <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5" fill="currentColor"/><path d="m8.5 10-2.3-7h4L12 7.5 13.8 3h4l-2.3 7" fill="currentColor" opacity=".65"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="5.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.7 10.6 6-3.6M8.7 13.4l6 3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
 <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
-  <div class="lock-card">
-    <div class="lock-icon" aria-hidden="true"><svg><use href="#i-lock"/></svg></div>
-    <h1 id="lock-title">তিন ভাষার গেম</h1>
-    <p class="lock-brand">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></p>
-    <p class="lock-text">এই গেমটি কেনা গ্রাহকদের জন্য। খেলতে প্রবেশ কোড দিন। কোড পেতে Messenger-এ যোগাযোগ করুন: <a href="https://m.me/61571624134643" target="_blank" rel="noopener">https://m.me/61571624134643</a></p>
-    <form id="lock-form" novalidate>
-      <label class="lock-label" for="lock-input">প্রবেশ কোড</label>
-      <input id="lock-input" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="প্রবেশ কোড লিখুন">
-      <p id="lock-error" role="alert" aria-live="polite"></p>
-      <button class="btn lock-btn" type="submit">গেমে প্রবেশ করুন</button>
-    </form>
+  <div class="lock-card" id="lock-card">
+    <button class="lock-close" id="lock-close" aria-label="বন্ধ করুন"><svg><use href="#i-x"/></svg></button>
+
+    <!-- লক পর্দা -->
+    <div id="lock-view-main">
+      <div class="lock-icon" aria-hidden="true"><svg><use href="#i-lock"/></svg></div>
+      <h1 id="lock-title">তিন ভাষার গেম</h1>
+      <p class="lock-brand">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></p>
+      <p class="lock-text" id="lock-msg">আরবি, উর্দু ও ইংরেজি — ৩৮টি পাঠ, হিওয়ার আর চার দক্ষতার চর্চা। পাঠ ১ সম্পূর্ণ ফ্রি, বাকি সব কোড দিয়ে খুলবে।</p>
+      <div class="price-row">
+        <div class="price-card"><b>মাসিক ৫০০ টাকা</b><span>৬ মাসে মোট ৩,০০০ হলেই শেষ —<br>তারপর আর টাকা লাগবে না</span></div>
+        <div class="price-card"><b>এককালীন ৩,০০০ টাকা</b><span>একবারে দিলে<br>সঙ্গে সঙ্গে আজীবন</span></div>
+      </div>
+      <p class="rent-note">মাসে ৫০০ টাকা করে ৬ মাস দিলেই (মোট ৩,০০০) আজীবন আপনার — অথবা একবারে ৩,০০০ টাকায় আজীবন।</p>
+      <form id="lock-form" novalidate>
+        <label class="lock-label" for="lock-input">কোড দিয়ে খুলুন</label>
+        <input id="lock-input" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ASDIQQA-XXXX-XXXX">
+        <p id="lock-error" role="alert" aria-live="polite"></p>
+        <button class="btn lock-btn" type="submit">খুলুন</button>
+      </form>
+      <div class="lock-alt">
+        <button class="btn secondary" id="lock-free" type="button">ফ্রি চেষ্টা — পাঠ ১ খেলুন</button>
+        <a class="btn secondary" href="https://m.me/61571624134643" target="_blank" rel="noopener">কিনতে চাই — মেসেঞ্জারে যোগাযোগ</a>
+      </div>
+      <p class="lock-note">টাকা আগে, কোড পরে — মেসেঞ্জারে টাকা পাঠালে আপনার নিজের কোড দেওয়া হবে। সঠিক কোড এই ফোনে মনে থাকবে, বারবার লিখতে হবে না।</p>
+      <button class="owner-link" id="lock-owner" type="button">মালিক</button>
+    </div>
+
+    <!-- মালিক: PIN -->
+    <div id="lock-view-owner" class="panel" hidden>
+      <h2>মালিক প্যানেল</h2>
+      <div id="owner-body"></div>
+    </div>
+
+    <!-- মালিক: প্যানেল -->
+    <div id="lock-view-panel" class="panel" hidden>
+      <h2>মালিক প্যানেল</h2>
+      <p class="sub">কোড কপি করে ক্রেতাকে মেসেঞ্জারে পাঠান। কার কাছে কোন কোড গেছে, নাম লিখে রাখুন।</p>
+      <div id="panel-body"></div>
+    </div>
   </div>
 </div>
 <script>
 (function(){
-  var form=document.getElementById("lock-form");
-  if(!form)return;
-  form.addEventListener("submit",function(e){
+"use strict";
+/* কোডের তালিকা পাতার ভেতরে হালকা আড়ালে রাখা — মালিক প্যানেলেই শুধু দেখা যায় */
+var ENC="Ok4sHAodGQJDbkk1OUoYHkpbYU5zQ1ZfXEBTdkVOYAsOFw1De0xjMjctOCAwFURfcFpXXjo5FDpjDkhJClMYOUtUYkpTQ1pWbFxwUUhJUxIOMAxMeEhDMjslCD0QMklZQENWeThbACxDDkRBOk44HkZTUVNTZFtZb1hTUURBYw8uFwFLS1FDFToqCzkwMkVRc152XiYvRjRDKUVOOUoYHkpbYU5zQ1ZeXEFSdkVOYAsOFw1De0xjMjctOCAwFURecVpWXjAwdVRjDkhJClMYOUtUYkpTQ1pWbFx1UUhJUxIOMAxMeEhDMjslCD0QMklZRUNWeSs2dD1DDkRBOk44HkZTUVNTZFtZb1hUUURBYw8uFwFLS1FDFToqCzkwMkVRdF52XiMuRCZDKUVOOUoYHkpbYU5zQ1ZeXEFXdkVOYAsOFw1De0xjMjctOCAwFURedFpWXjBSdl9jDkhJClMYOUtUYkpTQ1pWbFx2UUhJUxIOMAxMeEhDMjslCD0QMklZRkNWeT5aFy5DDkRBOk44HkZTUVNTZFtZb1hZUURBYw8uFwFLS1FDFToqCzkwMkVReV52XjEtSSBDKUVOOUoYHkpbYU5zQ1ZeXEFYdkVOYAsOFw1De0xjMjctOCAwFURee1pWXl0xCi1jDkhJClMYOUtUYkpTQ1pWbF1xUUhJUxIOMAxMeEhDMjslCD0QMklYQUNWeV1aAT9DDkRBOk44HkZTUVNTZFtZb1lQUURBYw8uFwFLS1FDFToqCzkwMkVQcF52XlAuJDpDKUVOOUoYHkpbYU5zQ1ZeXEBTdkVOYAsOFw1De0xjMjctOCAwFURfcFpWXiklFVhjDjlFUVMNPQ8LYFJBKEogEigIIjUoXD0oEixDEFwlPkpNYU4AICAgICAgeSUnBC1MITAwBk5tU0YoIjUoBTgvbyQoNS1MFip1KUZFUVMgBy0nEzkgXiQoBylsSzMxMlNNdEsvESwoIjkgbCAINSFEKycjDktCYkogICwoED0AXiggNzRMY1FXdUpNU0ogEigIIjUoXD0oEixDFiMzK0pNYU4AICAgICAgeSUnBC1MIiskeE5tU0YoIjUoBTgvbyQoNS1MCi55O0ZFUVMgBy0nEzkgXiQoBylsKywnKFNNdEsvESwoIjkgbCAINSFEJjkxA0tCYkogICwoED0AXiggNzRMDT0vEEpNU0ogEigIIjUoXD0oEixDcDojRkpNYU4AICAgICAgeSUnBC1MNjsjdE5tU0YoIjUoBTgvbyQoNS1Mdy4GMEZFUVMgBy0nEzkgXiQoBylsOCNbRFNNdEsvESwoIjkgbCAINSFEIUMgHktCYkogICwoED0AXiggNzRMHj5XF0pNU0ogEigIIjUoXD0oEixDGCwjRUpNYU4AICAgICAgeSUnBC1MJSxYdk4cX0RLHBASIAwcYFJBUSkyBSUQIiVEPDAyACw8bz5ZNi9ZCk48",XKEY="AlAsdiqqaTinBhasha";
+function decodeCodes(){
+  try{
+    var bin=atob(ENC),out="";
+    for(var i=0;i<bin.length;i++)out+=String.fromCharCode(bin.charCodeAt(i)^XKEY.charCodeAt(i%XKEY.length));
+    return JSON.parse(out);
+  }catch(e){return{months:[],life:[],master:""};}
+}
+var CODES=decodeCodes();
+var AKEY="tin-bhasha-access-v1",OKEY="tin-bhasha-owner-v1",LEGACY="tin-bhasha-game-unlocked-v1";
+var MONTHS_BN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+var DEFAULT_MSG="আরবি, উর্দু ও ইংরেজি — ৩৮টি পাঠ, হিওয়ার আর চার দক্ষতার চর্চা। পাঠ ১ সম্পূর্ণ ফ্রি, বাকি সব কোড দিয়ে খুলবে।";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function bnNum(s){return String(s).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯".charAt(+d);});}
+function nowYM(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);}
+function ymLabel(ym){var p=String(ym).split("-");return MONTHS_BN[parseInt(p[1],10)-1]+" "+bnNum(p[0]);}
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function owner(){var o=loadJSON(OKEY);return (o&&typeof o==="object")?o:{};}
+function saveOwner(o){saveJSON(OKEY,o);}
+function hash(s){
+  var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var i=0;i<s.length;i++){var ch=s.charCodeAt(i);
+    h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return 4294967296*(2097151&h2)+(h1>>>0);
+}
+var state={paid:false,free:false,type:null,ym:null,expired:false};
+var ownerSession=false;
+function computeState(){
+  var keepFree=state.free;
+  state={paid:false,free:keepFree,type:null,ym:null,expired:false};
+  try{if(localStorage.getItem(LEGACY)==="1"){state.paid=true;state.type="life";return;}}catch(e){}
+  var a=loadJSON(AKEY);if(!a)return;
+  if(a.type==="life"||a.type==="master"){state.paid=true;state.type=a.type;}
+  else if(a.type==="month"){
+    if(a.ym===nowYM()){state.paid=true;state.type="month";state.ym=a.ym;}
+    else state.expired=true;
+  }
+}
+function sync(){
+  var open=state.paid||state.free;
+  document.documentElement.classList.toggle("access-open",open);
+  document.documentElement.classList.toggle("game-locked",!open);
+  document.documentElement.classList.toggle("access-free",state.free&&!state.paid);
+}
+function emit(){try{document.dispatchEvent(new CustomEvent("access-changed"));}catch(e){}}
+function showView(name){
+  ["main","owner","panel"].forEach(function(v){$("lock-view-"+v).hidden=(v!==name);});
+  $("lock-card").classList.toggle("wide",name!=="main");
+  $("lock-screen").scrollTop=0;
+}
+function showLock(msg){
+  document.documentElement.classList.remove("access-open");
+  document.documentElement.classList.add("game-locked");
+  showView("main");
+  $("lock-close").style.display=(state.paid||state.free)?"grid":"none";
+  $("lock-msg").textContent=msg||(state.expired
+    ?"আপনার মাসিক কোডের মেয়াদ শেষ হয়ে গেছে। নতুন মাসের কোড দিয়ে আবার খুলুন — পাঠ ১ ফ্রি খেলা যাবে।"
+    :DEFAULT_MSG);
+  var inp=$("lock-input");
+  if(inp)setTimeout(function(){try{inp.focus();}catch(e){}},80);
+}
+function hideLock(){sync();}
+
+/* ---------- কোড যাচাই ---------- */
+function normalize(c){return String(c||"").trim().toUpperCase().replace(/\s+/g,"");}
+function tryCode(raw){
+  var code=normalize(raw);
+  if(!code)return{ok:false,msg:"কোডটি লিখুন।"};
+  var o=owner();
+  if(o.revoked&&o.revoked[code])return{ok:false,msg:"এই কোডটি বন্ধ করা হয়েছে। মেসেঞ্জারে যোগাযোগ করুন।"};
+  if(code===CODES.master)return{ok:true,type:"master",code:code};
+  if(CODES.life.indexOf(code)>=0)return{ok:true,type:"life",code:code};
+  for(var i=0;i<CODES.months.length;i++){
+    var m=CODES.months[i];
+    if(m.code===code){
+      if(m.ym===nowYM())return{ok:true,type:"month",ym:m.ym,code:code};
+      return{ok:false,msg:"এই কোডটি "+ymLabel(m.ym)+" মাসের — এখন চলবে না। চলতি মাসের কোড দিন।"};
+    }
+  }
+  return{ok:false,msg:"কোডটি সঠিক নয়। আবার দেখে লিখুন।"};
+}
+$("lock-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("lock-input"),error=$("lock-error");
+  var r=tryCode(input.value);
+  if(r.ok){
+    saveJSON(AKEY,{type:r.type,ym:r.ym||null,code:r.code});
+    state.free=false;computeState();
+    error.style.color="var(--good)";
+    error.textContent=r.type==="month"
+      ?"সঠিক কোড! "+ymLabel(r.ym)+" মাস পর্যন্ত সব খোলা থাকবে।"
+      :"সঠিক কোড! আজীবন সব খোলা থাকবে।";
+    input.value="";
+    setTimeout(function(){error.textContent="";error.style.color="";hideLock();emit();},700);
+  }else{
+    error.style.color="";
+    error.textContent=r.msg;
+    input.focus();input.select();
+  }
+});
+$("lock-free").addEventListener("click",function(){
+  state.free=true;hideLock();emit();
+});
+$("lock-close").addEventListener("click",function(){hideLock();});
+$("lock-owner").addEventListener("click",function(){showOwner();});
+
+/* ---------- মালিক: PIN ---------- */
+function pinField(id,label){
+  return '<label class="lock-label" for="'+id+'">'+label+'</label>'
+    +'<input class="pin-input" id="'+id+'" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">';
+}
+function ownerError(msg){var e=$("owner-error");if(e)e.textContent=msg||"";}
+function showOwner(){
+  document.documentElement.classList.remove("access-open");
+  document.documentElement.classList.add("game-locked");
+  $("lock-close").style.display=(state.paid||state.free)?"grid":"none";
+  if(ownerSession){renderPanel();showView("panel");return;}
+  showView("owner");
+  var o=owner();
+  if(!o.pinHash){
+    $("owner-body").innerHTML=
+      '<p class="sub">প্রথমবার মালিকের PIN বসান (৪–৮ সংখ্যা)। এই PIN দিয়েই প্যানেল খুলবে, যেখানে সব কোড আছে। PIN বসানোর পর একটি গোপন রিকভারি কোড পাবেন — লিখে রাখবেন।</p>'
+      +'<form id="owner-form" novalidate style="margin-top:14px">'
+      +pinField("pin-new","নতুন PIN")
+      +pinField("pin-again","আবার একই PIN")
+      +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
+      +'<button class="btn lock-btn" type="submit">PIN বসান</button></form>'
+      +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
+    $("owner-back").addEventListener("click",function(){showLock();});
+    $("owner-form").addEventListener("submit",function(e){
+      e.preventDefault();
+      var p1=$("pin-new").value.trim(),p2=$("pin-again").value.trim();
+      if(!/^\d{4,8}$/.test(p1)){ownerError("PIN হবে ৪ থেকে ৮টি সংখ্যা।");return;}
+      if(p1!==p2){ownerError("দুইবারের PIN মিললো না।");return;}
+      setPin(p1,true);
+    });
+  }else{
+    $("owner-body").innerHTML=
+      '<p class="sub">মালিকের PIN দিন।</p>'
+      +'<form id="owner-form" novalidate style="margin-top:14px">'
+      +pinField("pin-enter","PIN")
+      +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
+      +'<button class="btn lock-btn" type="submit">প্যানেল খুলুন</button></form>'
+      +'<button class="owner-link" id="owner-forgot" type="button">PIN ভুলে গেছেন?</button> '
+      +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
+    $("owner-back").addEventListener("click",function(){showLock();});
+    $("owner-forgot").addEventListener("click",showRecovery);
+    $("owner-form").addEventListener("submit",function(e){
+      e.preventDefault();
+      var p=$("pin-enter").value.trim();
+      if(hash("pin:"+p)===owner().pinHash){ownerSession=true;renderPanel();showView("panel");}
+      else ownerError("PIN সঠিক নয়।");
+    });
+    setTimeout(function(){try{$("pin-enter").focus();}catch(e){}},80);
+  }
+}
+function makeRecovery(){
+  var alpha="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";
+  for(var i=0;i<6;i++)s+=alpha.charAt(Math.floor(Math.random()*alpha.length));
+  return "ASDIQQA-REC-"+s;
+}
+function setPin(pin,first){
+  var o=owner(),rec=makeRecovery();
+  o.pinHash=hash("pin:"+pin);o.recHash=hash("rec:"+rec);saveOwner(o);
+  ownerSession=true;
+  showView("owner");
+  $("owner-body").innerHTML=
+    '<p class="sub">'+(first?"PIN বসানো হয়েছে।":"PIN বদলে গেছে।")
+    +' নিচের গোপন রিকভারি কোডটি কাগজে লিখে নিরাপদ জায়গায় রাখুন — PIN ভুলে গেলে এই কোড ছাড়া প্যানেল খোলা যাবে না। কাউকে দেবেন না।</p>'
+    +'<div class="rec-code">'+esc(rec)+'</div>'
+    +'<div class="panel-actions"><button class="btn" id="rec-ok" type="button">লিখে রেখেছি — প্যানেলে যান</button></div>';
+  $("rec-ok").addEventListener("click",function(){renderPanel();showView("panel");});
+}
+function showRecovery(){
+  showView("owner");
+  $("owner-body").innerHTML=
+    '<p class="sub">রিকভারি কোড দিয়ে নতুন PIN বসান।</p>'
+    +'<form id="owner-form" novalidate style="margin-top:14px">'
+    +'<label class="lock-label" for="rec-enter">রিকভারি কোড</label>'
+    +'<input class="pin-input" id="rec-enter" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ASDIQQA-REC-XXXXXX" style="letter-spacing:1px;font-size:16px">'
+    +pinField("pin-new","নতুন PIN")
+    +pinField("pin-again","আবার একই PIN")
+    +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
+    +'<button class="btn lock-btn" type="submit">নতুন PIN বসান</button></form>'
+    +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
+  $("owner-back").addEventListener("click",function(){showOwner();});
+  $("owner-form").addEventListener("submit",function(e){
     e.preventDefault();
-    var input=document.getElementById("lock-input");
-    var error=document.getElementById("lock-error");
-    var code=(input.value||"").trim().toLowerCase();
-    /* কোডটি সোর্সে সরাসরি লেখা নেই — হ্যাশ মিলিয়ে যাচাই করা হয় */
-    var h1=0xdeadbeef,h2=0x41c6ce57;
-    for(var i=0;i<code.length;i++){
-      var ch=code.charCodeAt(i);
-      h1=Math.imul(h1^ch,2654435761);
-      h2=Math.imul(h2^ch,1597334677);
-    }
-    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
-    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
-    var codeHash=4294967296*(2097151&h2)+(h1>>>0);
-    if(codeHash===912339784829473){
-      try{localStorage.setItem("tin-bhasha-game-unlocked-v1","1");}catch(err){}
-      error.textContent="";
-      document.documentElement.classList.remove("game-locked");
-      document.documentElement.classList.add("game-unlocked");
-    }else{
-      error.textContent=code?"ভুল কোড। সঠিক প্রবেশ কোড দিয়ে আবার চেষ্টা করুন।":"প্রবেশ কোড লিখুন।";
-      input.focus();
-      input.select();
-    }
+    var rec=normalize($("rec-enter").value);
+    var p1=$("pin-new").value.trim(),p2=$("pin-again").value.trim();
+    if(hash("rec:"+rec)!==owner().recHash){ownerError("রিকভারি কোড সঠিক নয়।");return;}
+    if(!/^\d{4,8}$/.test(p1)){ownerError("PIN হবে ৪ থেকে ৮টি সংখ্যা।");return;}
+    if(p1!==p2){ownerError("দুইবারের PIN মিললো না।");return;}
+    setPin(p1,false);
   });
+}
+
+/* ---------- মালিক: প্যানেল ---------- */
+function copyText(text,btn){
+  function done(){if(btn){var old=btn.textContent;btn.textContent="কপি হয়েছে";setTimeout(function(){btn.textContent=old;},1400);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+function codeRow(code,when,o){
+  var name=(o.assign&&o.assign[code])||"";
+  var revoked=!!(o.revoked&&o.revoked[code]);
+  var tag=revoked?'<span class="tag off">বন্ধ</span>'
+    :name?'<span class="tag">দেওয়া হয়েছে</span>'
+    :'<span class="tag free-tag">অব্যবহৃত</span>';
+  return '<div class="code-row'+(revoked?" revoked":"")+'">'
+    +'<span class="code">'+esc(code)+'</span>'+tag
+    +(when?'<span class="when">'+esc(when)+'</span>':"")
+    +'<input type="text" data-assign="'+esc(code)+'" value="'+esc(name)+'" placeholder="কাকে দেওয়া হয়েছে — নাম লিখুন" aria-label="কাকে দেওয়া হয়েছে">'
+    +'<button class="mini-btn" type="button" data-copy="'+esc(code)+'">কপি</button>'
+    +'<button class="mini-btn'+(revoked?"":" danger")+'" type="button" data-revoke="'+esc(code)+'">'+(revoked?"আবার চালু করুন":"বন্ধ করুন")+'</button>'
+    +'</div>';
+}
+function bnMoney(n){return bnNum(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","));}
+function buyerRow(b,i){
+  var months=Math.max(0,Math.min(6,parseInt(b.months,10)||0));
+  var total=months*500,done=months>=6;
+  var status=done
+    ?'<span class="tag">৬ মাস পূর্ণ — আজীবন কোড দিন</span>'
+    :'<span class="left">বাকি '+bnNum(6-months)+' মাস ('+bnMoney(3000-total)+' টাকা)</span>';
+  return '<div class="buyer-row'+(done?" done":"")+'">'
+    +'<input type="text" data-buyer-name="'+i+'" value="'+esc(b.name||"")+'" placeholder="ক্রেতার নাম" aria-label="ক্রেতার নাম">'
+    +'<label class="buyer-months">দিয়েছে <input type="number" min="0" max="6" step="1" inputmode="numeric" data-buyer-months="'+i+'" value="'+months+'" aria-label="কত মাস দিয়েছে"> মাস</label>'
+    +(done?"":'<button class="mini-btn" type="button" data-buyer-plus="'+i+'">+১ মাস</button>')
+    +'<button class="mini-btn danger" type="button" data-buyer-del="'+i+'">মুছুন</button>'
+    +'<span class="buyer-total">'+bnNum(months)+'/৬ মাস — মোট '+bnMoney(total)+' টাকা দেওয়া হয়েছে · '+status+'</span>'
+    +'</div>';
+}
+function renderPanel(){
+  var o=owner(),ym=nowYM();
+  var cur=null,next=null;
+  CODES.months.forEach(function(m,i){
+    if(m.ym===ym){cur=m;next=CODES.months[i+1]||null;}
+  });
+  var unusedLife=CODES.life.filter(function(c){
+    return !(o.assign&&o.assign[c])&&!(o.revoked&&o.revoked[c]);
+  }).length;
+  var html="";
+  html+='<div class="price-note">মাসে ৫০০ টাকা করে ৬ মাস দিলেই (মোট ৩,০০০) আজীবন আপনার — অথবা একবারে ৩,০০০ টাকায় আজীবন।<br>'
+    +'নিয়ম: মাসিক ক্রেতাকে প্রতি মাসে চলতি মাসের কোড দিন। কারো ৬ মাস পূর্ণ হয়ে গেলে (মোট ৩,০০০ টাকা) তাকে নিচের তালিকা থেকে একটি <b>আজীবন কোড</b> দিন — তারপর আর টাকা নেওয়া যাবে না।</div>';
+  var buyers=(o.buyers&&o.buyers.length)?o.buyers:[];
+  html+='<h3>ক্রেতাদের হিসাব — কে কত মাস দিয়েছে</h3>';
+  html+='<form class="buyer-add" id="buyer-add-form">'
+    +'<input type="text" id="buyer-new-name" placeholder="নতুন ক্রেতার নাম" aria-label="নতুন ক্রেতার নাম">'
+    +'<input type="number" id="buyer-new-months" min="0" max="6" step="1" inputmode="numeric" value="1" aria-label="কত মাস দিয়েছে">'
+    +'<button class="mini-btn" type="submit">+ ক্রেতা যোগ করুন</button></form>';
+  html+=buyers.length
+    ?buyers.map(function(b,i){return buyerRow(b,i);}).join("")
+    :'<p class="sub">এখনো কোনো ক্রেতা লেখা হয়নি। টাকা পেলে নাম আর কত মাস দিয়েছে লিখে রাখুন — ৬ মাস পূর্ণ হলেই এখানে আজীবন কোড দেওয়ার কথা দেখাবে।</p>';
+  html+='<h3>চলতি মাসের কোড — '+esc(ymLabel(ym))+' (মাসিক ৫০০ টাকা)</h3>';
+  if(cur){
+    html+='<div class="code-big">'+esc(cur.code)+'</div>'+codeRow(cur.code,"এই মাসেই চলবে",o);
+  }else{
+    html+='<p class="sub">এই মাসের কোড তালিকায় নেই (তালিকা ডিসেম্বর ২০২৭ পর্যন্ত)। নতুন কোডের জন্য আপডেট লাগবে।</p>';
+  }
+  if(next)html+='<h3>আগামী মাসের কোড — '+esc(ymLabel(next.ym))+'</h3>'+codeRow(next.code,"পরের মাসে চলবে",o);
+  html+='<h3>মাস্টার কোড (শুধু আপনার নিজের)</h3>'+codeRow(CODES.master,"সবসময় চলে — কাউকে দেবেন না",o);
+  html+='<h3>আজীবন কোড — একবারে ৩,০০০ টাকা, অথবা ৬ মাস পূর্ণ হলে (অব্যবহৃত '+bnNum(unusedLife)+'টি / মোট '+bnNum(CODES.life.length)+'টি)</h3>';
+  html+=CODES.life.map(function(c){return codeRow(c,"আজীবন",o);}).join("");
+  html+='<details class="months"><summary>সব মাসিক কোড (ডিসেম্বর ২০২৬ – ডিসেম্বর ২০২৭)</summary>'
+    +CODES.months.map(function(m){return codeRow(m.code,ymLabel(m.ym),o);}).join("")
+    +'</details>';
+  html+='<div class="warn-box"><b>সতর্কতা:</b> এটি একটি সাধারণ ওয়েব পাতা, তাই কোডের তালিকা পাতার ভেতরেই থাকে — খুব দক্ষ কেউ পাতার ভেতর দেখে ফেলতে পারে। এটি সাধারণ ক্রেতাদের জন্য যথেষ্ট, সম্পূর্ণ নিরাপদ সার্ভার-লক নয়। নাম লেখা আর কোড বন্ধ করার তথ্য শুধু এই ফোনেই থাকে — অর্থাৎ ইতিমধ্যে দিয়ে দেওয়া কোড ক্রেতার ফোনে বন্ধ করা যাবে না, বন্ধ বোতাম শুধু এই ফোনের হিসাবের জন্য। মাসিক ক্রেতা টাকা না দিলে পরের মাসের কোড না দিলেই সে নিজে থেকে বন্ধ হয়ে যাবে।</div>';
+  html+='<div class="panel-actions">'
+    +'<button class="btn secondary" id="panel-pin" type="button">PIN বদলান</button>'
+    +'<button class="btn secondary" id="panel-relock" type="button">এই ফোনে লক আবার চালু করুন</button>'
+    +'<button class="btn" id="panel-close" type="button">বন্ধ করুন</button></div>';
+  $("panel-body").innerHTML=html;
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-copy]"),function(b){
+    b.addEventListener("click",function(){copyText(b.getAttribute("data-copy"),b);});
+  });
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-assign]"),function(inp){
+    inp.addEventListener("change",function(){
+      var oo=owner();oo.assign=oo.assign||{};
+      var v=inp.value.trim();
+      if(v)oo.assign[inp.getAttribute("data-assign")]=v;
+      else delete oo.assign[inp.getAttribute("data-assign")];
+      saveOwner(oo);renderPanel();
+    });
+  });
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-revoke]"),function(b){
+    b.addEventListener("click",function(){
+      var oo=owner();oo.revoked=oo.revoked||{};
+      var code=b.getAttribute("data-revoke");
+      if(oo.revoked[code])delete oo.revoked[code];else oo.revoked[code]=1;
+      saveOwner(oo);renderPanel();
+    });
+  });
+  function saveBuyers(fn){
+    var oo=owner();oo.buyers=(oo.buyers&&oo.buyers.length)?oo.buyers:[];
+    fn(oo.buyers);saveOwner(oo);renderPanel();
+  }
+  var addForm=$("buyer-add-form");
+  if(addForm)addForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("buyer-new-name").value.trim();
+    var months=Math.max(0,Math.min(6,parseInt($("buyer-new-months").value,10)||0));
+    if(!name){$("buyer-new-name").focus();return;}
+    saveBuyers(function(list){list.push({name:name,months:months});});
+  });
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-buyer-name]"),function(inp){
+    inp.addEventListener("change",function(){
+      var i=+inp.getAttribute("data-buyer-name"),v=inp.value.trim();
+      saveBuyers(function(list){if(list[i])list[i].name=v;});
+    });
+  });
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-buyer-months]"),function(inp){
+    inp.addEventListener("change",function(){
+      var i=+inp.getAttribute("data-buyer-months");
+      var v=Math.max(0,Math.min(6,parseInt(inp.value,10)||0));
+      saveBuyers(function(list){if(list[i])list[i].months=v;});
+    });
+  });
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-buyer-plus]"),function(b){
+    b.addEventListener("click",function(){
+      var i=+b.getAttribute("data-buyer-plus");
+      saveBuyers(function(list){if(list[i])list[i].months=Math.min(6,(parseInt(list[i].months,10)||0)+1);});
+    });
+  });
+  Array.prototype.forEach.call($("panel-body").querySelectorAll("[data-buyer-del]"),function(b){
+    b.addEventListener("click",function(){
+      var i=+b.getAttribute("data-buyer-del");
+      saveBuyers(function(list){list.splice(i,1);});
+    });
+  });
+  $("panel-pin").addEventListener("click",function(){
+    showView("owner");
+    $("owner-body").innerHTML=
+      '<p class="sub">নতুন PIN বসান। আগের রিকভারি কোড বদলে নতুন রিকভারি কোড দেওয়া হবে।</p>'
+      +'<form id="owner-form" novalidate style="margin-top:14px">'
+      +pinField("pin-new","নতুন PIN")+pinField("pin-again","আবার একই PIN")
+      +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
+      +'<button class="btn lock-btn" type="submit">PIN বদলান</button></form>'
+      +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
+    $("owner-back").addEventListener("click",function(){renderPanel();showView("panel");});
+    $("owner-form").addEventListener("submit",function(e){
+      e.preventDefault();
+      var p1=$("pin-new").value.trim(),p2=$("pin-again").value.trim();
+      if(!/^\d{4,8}$/.test(p1)){ownerError("PIN হবে ৪ থেকে ৮টি সংখ্যা।");return;}
+      if(p1!==p2){ownerError("দুইবারের PIN মিললো না।");return;}
+      setPin(p1,false);
+    });
+  });
+  $("panel-relock").addEventListener("click",function(){
+    try{localStorage.removeItem(AKEY);localStorage.removeItem(LEGACY);}catch(e){}
+    state.free=false;computeState();emit();showLock("এই ফোনে লক আবার চালু হয়েছে। কোড দিয়ে বা মাস্টার কোড দিয়ে খুলুন।");
+  });
+  $("panel-close").addEventListener("click",function(){
+    if(state.paid||state.free)hideLock();else showLock();
+  });
+}
+
+window.Access={
+  isPaid:function(){return state.paid;},
+  isFree:function(){return state.free&&!state.paid;},
+  showLock:showLock,
+  showOwner:showOwner
+};
+computeState();
+sync();
+if(state.expired&&!state.paid)showLock();
 })();
 </script>
 
@@ -553,6 +1052,7 @@ try{
     <button class="icon-btn" id="menu-btn" aria-label="মেনু"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
+<div id="free-bar"><div class="in"><span>ফ্রি চেষ্টা চলছে — পাঠ ১ খোলা। বাকি ৩৭ পাঠ, হিওয়ার ও চর্চা কোড দিয়ে খুলবে।</span><button id="free-bar-btn" type="button">কোড দিয়ে খুলুন</button></div></div>
 
 <main class="wrap">
   <!-- Adventure -->
@@ -675,6 +1175,22 @@ try{
   </div>
 </div>
 
+<!-- চার দক্ষতার চর্চা (তাকাল্লুম / মুকালামা) -->
+<div class="scrim" id="practice-scrim" style="z-index:56"></div>
+<div class="sheet" id="practice-sheet" style="z-index:57" role="dialog" aria-modal="true" aria-labelledby="practice-title">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <div class="q-top">
+      <div class="q-head"><span class="q-word small" id="practice-title"></span><span id="practice-sub"></span></div>
+      <button class="q-close" id="practice-close" aria-label="বন্ধ করুন"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="pr-tabs" id="practice-tabs"></div>
+  </div>
+  <div class="sheet-scroll" id="practice-scroll">
+    <div id="practice-body"></div>
+  </div>
+</div>
+
 <!-- menu drawer -->
 <div class="scrim" id="drawer-scrim" style="z-index:60"></div>
 <aside class="drawer" id="drawer" aria-label="মেনু">
@@ -718,8 +1234,11 @@ try{
       <li>আরবি, উর্দু ও ইংরেজি — তিন ভাষাতেই একই পাঠক্রম: শব্দের অর্থ, অর্থ দেখে শব্দ, বাক্যের অর্থ, বাংলা দেখে বিদেশি বাক্য, শূন্যস্থান, প্রশ্নের উত্তর ও সঠিক গঠন চেনা।</li>
       <li>প্রতিটি শব্দ ও বাক্যের নিচে বাংলা উচ্চারণ লেখা আছে (যেমন Knowledge — নলেজ)। উচ্চারণ শিখে ফেললে মেনু থেকে “বাংলা উচ্চারণ দেখান” বন্ধ করে নিজেকে যাচাই করা যাবে।</li>
       <li>“হিওয়ার” ধাপে বিষয় অনুযায়ী কথোপকথন ও তাবীরাত (প্রচলিত বাক্য) আছে — নিচে বাংলা অর্থ, “শুনুন” ও “অর্থ শুনুন” বোতামে উচ্চারণ শোনা যাবে। প্রতিটি বিষয়ে ৬টি প্রশ্ন; শেষ করলে পরের বিষয় খুলবে। পাঠ শেষ হলেও একটি হিওয়ার-তাবীরাত কার্ড আসবে।</li>
+      <li>প্রতিটি পাঠের প্রশ্ন শেষ হলে “চার দক্ষতার চর্চা” (তাকাল্লুম/মুকালামা) খুলবে: পড়া (শুনে মাইকে পড়া, তারা মিলবে), শোনা (শুধু শুনে সঠিক বাক্য বেছে নেওয়া), বলা (প্রশ্নের উত্তর মাইকে বলা) ও কথোপকথন (সঙ্গীর সঙ্গে মুখে কথা বলা)। ফোনের ব্রাউজারই আপনার কথা শুনে যাচাই করবে; মাইক না চললে টাইপ করেও চর্চা করা যাবে। চারটি দক্ষতা শেষ হলে টিকচিহ্ন ও কয়েন মিলবে।</li>
     </ul>
   </div>
+  <button class="menu-row" id="access-btn"><svg><use href="#i-lock"/></svg><span>কোড দিয়ে খুলুন</span></button>
+  <button class="menu-row" id="owner-btn"><svg><use href="#i-user"/></svg><span>মালিক প্যানেল</span></button>
   <button class="menu-row reset-btn" id="reset-btn"><svg><use href="#i-reset"/></svg><span id="reset-label" data-i18n="reset">সব অগ্রগতি মুছুন</span></button>
 </aside>
 
@@ -2160,6 +2679,7 @@ function freshState(){
     track:"ar",current:{ar:0,ur:0,en:0},unlocked:{ar:0,ur:0,en:0},
     completed:{},progress:{},bonusGiven:{},
     hiwarUnlocked:{ar:0,ur:0,en:0},hiwarCurrent:{ar:0,ur:0,en:0},hiwarDone:{},hiwarProgress:{},hiwarBonus:{},
+    practice:{},
     owned:{emerald:true},equipped:"emerald",
     lang:"bn",theme:null,sound:true,showPron:true,curriculumV:2};
 }
@@ -2175,6 +2695,7 @@ try{
 ["hiwarDone","hiwarProgress","hiwarBonus"].forEach(function(k){
   if(!S[k]||typeof S[k]!=="object")S[k]={};
 });
+if(!S.practice||typeof S.practice!=="object")S.practice={};
 if(typeof S.showPron!=="boolean")S.showPron=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -2216,6 +2737,14 @@ function pickDistractors(pool,correct,n){
 }
 function multiplier(){return 1+Math.min(S.streak,20)*0.05;}
 function lessonKey(track,lesson){return track+":"+lesson;}
+/* কোড লক: পাঠ ১ ফ্রি, বাকি সব কোড দিয়ে */
+function paidAccess(){return !!(window.Access&&Access.isPaid());}
+function requirePaid(msg){
+  if(paidAccess())return true;
+  if(window.Access)Access.showLock(msg||"পাঠ ২ থেকে কোড লাগবে। মাসে ৫০০ টাকা করে ৬ মাস দিলেই (মোট ৩,০০০) আজীবন আপনার — অথবা একবারে ৩,০০০ টাকায় আজীবন — মেসেঞ্জারে যোগাযোগ করে কোড নিন।");
+  return false;
+}
+document.addEventListener("access-changed",function(){renderAll();});
 function cardProgress(track,lesson){
   var n=CONCEPTS[lesson].length,p=S.progress[lessonKey(track,lesson)],out=[];
   for(var i=0;i<n;i++)out.push(p&&typeof p[i]==="number"?Math.max(0,Math.min(3,p[i])):0);
@@ -2277,10 +2806,10 @@ function soundCoin(){beep(1320,0.1,0);beep(1760,0.16,0.07);}
 
 /* ================= speech (শুনুন / অর্থ শুনুন) ================= */
 var VOICE_LANG={ar:"ar-SA",ur:"ur-PK",en:"en-US",bn:"bn-BD"};
-function speakText(text,langKey){
-  var L=t();
+function speakText(text,langKey,opts){
+  var L=t(),silent=!!(opts&&opts.silent);
   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
-    toast(L.noVoice);return;
+    if(!silent)toast(L.noVoice);return;
   }
   var code=VOICE_LANG[langKey]||"bn-BD",prefix=code.slice(0,2);
   var voices=[];
@@ -2289,7 +2818,7 @@ function speakText(text,langKey){
   for(var i=0;i<voices.length;i++){
     if(voices[i].lang&&voices[i].lang.toLowerCase().indexOf(prefix)===0){match=voices[i];break;}
   }
-  if(voices.length&&!match){toast(L.noVoice);return;}
+  if(voices.length&&!match){if(!silent)toast(L.noVoice);return;}
   try{
     window.speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
@@ -2297,7 +2826,7 @@ function speakText(text,langKey){
     if(match)u.voice=match;
     u.rate=(langKey==="ar"||langKey==="ur")?0.82:0.92;
     window.speechSynthesis.speak(u);
-  }catch(e){toast(L.noVoice);}
+  }catch(e){if(!silent)toast(L.noVoice);}
 }
 if("speechSynthesis" in window){
   try{window.speechSynthesis.getVoices();window.speechSynthesis.onvoiceschanged=function(){};}catch(e){}
@@ -3294,6 +3823,18 @@ function renderAdventure(){
   var total=prog.length*3,doneCount=prog.reduce(function(a,b){return a+b;},0);
   $("lesson-sub").textContent=L[track]+" · "+prog.length+"টি শব্দ · অগ্রগতি "
     +doneCount+"/"+total;
+  if(!paidAccess()&&lesson>0){
+    $("rule-card").innerHTML='<div class="banner">'
+      +'<div class="lock-icon" aria-hidden="true"><svg><use href="#i-lock"/></svg></div>'
+      +'<h2>এই পাঠটি কোড দিয়ে খুলবে</h2>'
+      +'<p>পাঠ ১ ফ্রি। বাকি ৩৭টি পাঠ, হিওয়ার আর চার দক্ষতার চর্চা — মাসে ৫০০ টাকা করে ৬ মাস দিলেই (মোট ৩,০০০) আজীবন আপনার — অথবা একবারে ৩,০০০ টাকায় আজীবন।</p>'
+      +'<button class="btn" id="paywall-open">কোড দিয়ে খুলুন</button> '
+      +'<a class="btn secondary" href="https://m.me/61571624134643" target="_blank" rel="noopener">মেসেঞ্জারে কিনুন</a></div>';
+    $("cards").innerHTML="";$("lesson-banner").innerHTML="";
+    var pb=$("paywall-open");
+    if(pb)pb.addEventListener("click",function(){requirePaid();});
+    return;
+  }
   /* আজকের নিয়ম কার্ড: আগে নিয়ম, তারপর শব্দ, বাক্য, প্রশ্নোত্তর */
   var dir=(track==="en")?"ltr":"rtl";
   var ruleHtml='<div class="rule-card">'
@@ -3335,6 +3876,8 @@ function renderAdventure(){
       +'<p>'+esc(L.lessonDoneSub)+'</p>'
       +(hasNext?'<button class="btn" id="banner-next">'+esc(L.nextLesson)+'</button> ':"")
       +'<button class="btn secondary" id="banner-replay">'+esc(L.replay)+'</button></div>';
+    /* প্রশ্নোত্তরের পর চার দক্ষতার চর্চা: পড়া · শোনা · বলা · কথোপকথন */
+    banner+=practiceCardHTML(track,lesson,true);
     /* পাঠ শেষের হিওয়ার ও তাবীরাত কার্ড — পাঠের বিষয়ের সঙ্গে মিলিয়ে */
     var topicIdx=LESSON_HIWAR[lesson];
     var hTopic=HIWAR[track][topicIdx];
@@ -3355,10 +3898,13 @@ function renderAdventure(){
       +'<div class="hc-meaning" dir="ltr">'+esc(expr[1])+'</div></div>'
       +listenBtns(lineA[1]+" "+lineB[1]+" "+expr[0],lineA[2]+" "+lineB[2]+" "+expr[1],track)
       +'</div>';
+  }else{
+    banner=practiceCardHTML(track,lesson,false);
   }
   $("lesson-banner").innerHTML=banner;
+  wirePracticeCard(track,lesson);
   var bn=$("banner-next"),br=$("banner-replay");
-  if(bn)bn.addEventListener("click",function(){S.current[track]=lesson+1;save();renderAll();scrollTopNow();});
+  if(bn)bn.addEventListener("click",function(){if(!paidAccess()){requirePaid();return;}S.current[track]=lesson+1;save();renderAll();scrollTopNow();});
   if(br)br.addEventListener("click",function(){
     S.progress[lessonKey(track,lesson)]=CONCEPTS[lesson].map(function(){return 0;});
     save();renderAll();
@@ -3452,10 +3998,12 @@ function renderDoors(){
       +' <span>('+esc(L.lesson)+" "+(lessons[0]+1)+"–"+(lessons[lessons.length-1]+1)+')</span></h3>'
       +'<div class="door-grid">';
     lessons.forEach(function(i){
-      var locked=i>S.unlocked[track],done=!!S.completed[lessonKey(track,i)],cur=S.current[track]===i;
+      var payLocked=!paidAccess()&&i>0;
+      var locked=payLocked||i>S.unlocked[track],done=!!S.completed[lessonKey(track,i)],cur=S.current[track]===i;
       var prog=cardProgress(track,i);
       var total=prog.length*3,doneCount=prog.reduce(function(a,b){return a+b;},0);
-      var state=locked?'<svg><use href="#i-lock"/></svg>'+esc(L.locked)
+      var state=payLocked?'<svg><use href="#i-lock"/></svg>কোড লাগবে'
+        :locked?'<svg><use href="#i-lock"/></svg>'+esc(L.locked)
         :done?'<svg><use href="#i-check"/></svg>'+esc(L.done)
         :(doneCount>0?esc(L.playing)+" · "+doneCount+"/"+total:esc(L.start));
       var words=CONCEPTS[i].slice(0,2).map(function(c){return wOf(track,c);});
@@ -3473,6 +4021,7 @@ function renderDoors(){
   Array.prototype.forEach.call($("door-grid").querySelectorAll("[data-door]"),function(btn){
     btn.addEventListener("click",function(){
       var i=parseInt(btn.getAttribute("data-door"),10);
+      if(!paidAccess()&&i>0){requirePaid();return;}
       if(i>S.unlocked[track]){toast(t().lockedToast);soundBad();return;}
       S.current[track]=i;save();showView("adventure");renderAll();scrollTopNow();
     });
@@ -3620,6 +4169,12 @@ function scrollTopNow(){
   if(document.body)document.body.scrollTop=0;
 }
 function showView(name){
+  if((name==="hiwar"||name==="ladder")&&!paidAccess()){
+    requirePaid(name==="hiwar"
+      ?"হিওয়ার কোড দিয়ে খুলবে। মাসে ৫০০ টাকা করে ৬ মাস দিলেই (মোট ৩,০০০) আজীবন আপনার — অথবা একবারে ৩,০০০ টাকায় আজীবন — মেসেঞ্জারে যোগাযোগ করে কোড নিন।"
+      :"নিয়মের সিঁড়ি কোড দিয়ে খুলবে। মাসে ৫০০ টাকা করে ৬ মাস দিলেই (মোট ৩,০০০) আজীবন আপনার — অথবা একবারে ৩,০০০ টাকায় আজীবন — মেসেঞ্জারে যোগাযোগ করে কোড নিন।");
+    return;
+  }
   renderAll();
   ["adventure","doors","rank","gear","hiwar","ladder"].forEach(function(v){
     $("view-"+v).classList.toggle("on",v===name);
@@ -3721,6 +4276,7 @@ function openQuestion(cardIdx){
   startTimer();
 }
 function openHiwarQuestion(topicIdx){
+  if(!paidAccess()){requirePaid();return;}
   var track=S.track;
   if(topicIdx>S.hiwarUnlocked[track]){toast(t().hiwarLockedToast);return;}
   var prog=hiwarProg(track,topicIdx);
@@ -3886,13 +4442,21 @@ function answer(idx){
         +'<p>'+nextText+'</p>';
       cc.className="complete-card on";
       $("sheet-actions").innerHTML=
-        (hasNext?'<button class="btn" id="q-complete-next">'
+        (!isHiwar?'<button class="btn" id="q-complete-practice">'
+          +'<svg width="18" height="18"><use href="#i-mic"/></svg>'
+          +esc(pt().title)+'</button>':"")
+        +(hasNext?'<button class="btn'+(isHiwar?"":" secondary")+'" id="q-complete-next">'
           +esc(isHiwar?L.nextTopic:L.nextLesson)+'</button>':"")
         +'<button class="btn secondary" id="q-complete-back">'
         +esc(isHiwar?L.backToTopics:L.backToLesson)+'</button>';
       $("sheet-actions").className="sheet-actions on";
+      var practiceBtn=$("q-complete-practice");
+      if(practiceBtn)practiceBtn.addEventListener("click",function(){
+        closeSheet();openPractice(qTrack,qLesson);
+      });
       var nextBtn=$("q-complete-next");
       if(nextBtn)nextBtn.addEventListener("click",function(){
+        if(!isHiwar&&!paidAccess()){closeSheet();requirePaid();return;}
         if(isHiwar)S.hiwarCurrent[qTrack]=qTopic+1;
         else S.current[qTrack]=qLesson+1;
         save();closeSheet();
@@ -3947,12 +4511,894 @@ function closeSheet(){
 $("q-close").addEventListener("click",closeSheet);
 $("scrim").addEventListener("click",closeSheet);
 
+/* ================= চার দক্ষতার চর্চা (তাকাল্লুম / মুকালামা) =================
+   প্রতিটি পাঠের প্রশ্নোত্তরের পর: পড়া · শোনা · বলা · কথোপকথন।
+   ফোনের ব্রাউজারের speech recognition (মাইকে শোনা) ও speech synthesis
+   (কণ্ঠে বলা) দিয়ে চর্চা হয়, পাঠের শব্দ-বাক্য-হিওয়ার দিয়েই।
+   কোনো বাইরের সার্ভার বা AI নয়। */
+var PRACTICE_SKILLS=["read","listen","speak","talk"];
+var PRACTICE_ICONS={read:"i-rules",listen:"i-speaker",speak:"i-mic",talk:"i-chat"};
+var PRACTICE_COINS={read:20,listen:20,speak:20,talk:30,all:50};
+var PRACTICE_I18N={
+bn:{kicker:"তাকাল্লুম · মুকালামা",title:"চার দক্ষতার চর্চা",
+ sub:"পড়া, শোনা, বলা ও কথোপকথন — মাইকে বলুন, ফোন শুনে যাচাই করবে। মুখে না বললে ভাষা মুখে আসবে না!",
+ lockedNote:"পাঠের সব প্রশ্ন শেষ হলে এই চর্চা খুলবে — তারপর পড়া, শোনা, বলা ও কথোপকথন মুখে অনুশীলন করা যাবে।",
+ lockedBtn:"পাঠ শেষ হলে খুলবে",start:"চর্চা শুরু করুন",continueBtn:"চর্চা চালিয়ে যান",replay:"আবার চর্চা করুন",
+ read:"পড়া",listen:"শোনা",speak:"বলা",talk:"কথোপকথন",
+ readIns:"প্রথমে “শুনুন” চেপে শুনুন, তারপর বাক্যটি মাইকে জোরে পড়ুন।",
+ listenIns:"“শুনুন” চেপে বাক্যটি শুনুন, তারপর সঠিক বাক্য ও অর্থ বেছে নিন।",
+ speakIns:"প্রশ্নটি শুনুন, তারপর উত্তরটি মাইকে বলুন।",
+ talkIns:"সঙ্গীর কথা শুনুন, তারপর মাইকে উত্তর দিন — যেন সত্যি কথা বলছেন।",
+ micBtn:"মাইকে বলুন",micListening:"শুনছি… বলুন",
+ micUnsupported:"এই ব্রাউজারে মাইক চর্চা চলছে না — Chrome-এ খুলুন অথবা টাইপ করে চর্চা করুন।",
+ typePh:"অথবা এখানে টাইপ করে উত্তর দিন",check:"যাচাই করুন",heard:"শোনা গেছে",
+ next:"পরেরটি",retry:"আবার চেষ্টা করুন",correct:"মাশাআল্লাহ! সঠিক হয়েছে",tryAgain:"আরেকবার চেষ্টা করুন",
+ missed:"যে শব্দগুলো হয়নি",allWords:"সব শব্দ ঠিক হয়েছে!",
+ stars3:"অসাধারণ! একদম ঠিক পড়েছেন",stars2:"ভালো হয়েছে!",stars1:"চেষ্টা ভালো — আরেকবার শুনে পড়ুন",
+ stars0:"আরেকবার শুনে ধীরে ধীরে পড়ুন",
+ hint:"ইঙ্গিত",showAnswer:"উত্তর দেখুন",understood:"বুঝেছি, পরেরটি",answerWas:"সঠিক উত্তর",
+ partner:"সঙ্গী",you:"আপনি",finalTitle:"চার দক্ষতার চর্চা শেষ!",
+ finalSub:"পড়া, শোনা, বলা ও কথোপকথন — চারটিই শেষ হয়েছে। মাশাআল্লাহ!",
+ partialTitle:"ভালো হয়েছে!",partialSub:"বাকি দক্ষতাগুলোও শেষ করুন — চারটিই হলে বাড়তি কয়েন মিলবে।",
+ coinsEarned:function(n){return "এই চর্চায় পেয়েছেন +"+n+" কয়েন";},
+ readStars:function(n){return "পড়ায় পেয়েছেন "+n+" তারা";},
+ listenQ:"শোনা বাক্যটি কোনটি?",revealText:"শুনতে না পারলে লেখা দেখুন",
+ noSpeech:"কিছু শোনা যায়নি — মাইকের কাছে মুখ নিয়ে আবার বলুন।",
+ micDenied:"মাইকের অনুমতি পাওয়া যায়নি — ব্রাউজারে মাইক চালু করুন অথবা টাইপ করে উত্তর দিন।",
+ micError:"মাইকে সমস্যা হয়েছে — আবার চেষ্টা করুন অথবা টাইপ করে উত্তর দিন।",
+ thingIs:"জিনিসটি",personIs:"ব্যক্তিটি",skillDone:"দক্ষতা শেষ হয়েছে!",closing:"সমাপনী তাবীরাত"},
+en:{kicker:"Takallum · Mukalama",title:"Four-skills practice",
+ sub:"Reading, listening, speaking and conversation — speak into the mic and your phone will check you.",
+ lockedNote:"Finish all the lesson questions to open this practice — then practise reading, listening, speaking and conversation out loud.",
+ lockedBtn:"Opens after the lesson",start:"Start practice",continueBtn:"Continue practice",replay:"Practise again",
+ read:"Reading",listen:"Listening",speak:"Speaking",talk:"Conversation",
+ readIns:"First tap “Listen”, then read the sentence aloud into the mic.",
+ listenIns:"Tap “Listen” to hear the sentence, then choose the correct sentence and meaning.",
+ speakIns:"Listen to the question, then say the answer into the mic.",
+ talkIns:"Listen to your partner, then answer into the mic — like a real conversation.",
+ micBtn:"Speak into the mic",micListening:"Listening… speak now",
+ micUnsupported:"Mic practice does not work in this browser — open in Chrome or practise by typing.",
+ typePh:"Or type your answer here",check:"Check",heard:"Heard",
+ next:"Next",retry:"Try again",correct:"MashaAllah! Correct",tryAgain:"Try once more",
+ missed:"Words that were not right",allWords:"Every word was right!",
+ stars3:"Excellent! Read perfectly",stars2:"Well done!",stars1:"Good try — listen and read again",
+ stars0:"Listen again and read slowly",
+ hint:"Hint",showAnswer:"Show the answer",understood:"Understood, next",answerWas:"Correct answer",
+ partner:"Partner",you:"You",finalTitle:"Four-skills practice finished!",
+ finalSub:"Reading, listening, speaking and conversation — all four done. MashaAllah!",
+ partialTitle:"Well done!",partialSub:"Finish the remaining skills too — extra coins when all four are done.",
+ coinsEarned:function(n){return "You earned +"+n+" coins in this practice";},
+ readStars:function(n){return "Reading stars: "+n;},
+ listenQ:"Which sentence did you hear?",revealText:"Can't hear it? Show the text",
+ noSpeech:"Nothing was heard — bring the mic closer and speak again.",
+ micDenied:"Mic permission was not given — allow the mic in your browser or type your answer.",
+ micError:"Mic problem — try again or type your answer.",
+ thingIs:"The thing",personIs:"The person",skillDone:"Skill finished!",closing:"Closing expression"},
+ar:{kicker:"التكلم · المكالمة",title:"تدريب المهارات الأربع",
+ sub:"القراءة والاستماع والتكلم والمحادثة — تكلم في الميكروفون وسيتحقق هاتفك.",
+ lockedNote:"أنهِ كل أسئلة الدرس لفتح هذا التدريب — ثم تدرب على القراءة والاستماع والتكلم والمحادثة بصوت عالٍ.",
+ lockedBtn:"يفتح بعد الدرس",start:"ابدأ التدريب",continueBtn:"تابع التدريب",replay:"تدرب مرة أخرى",
+ read:"القراءة",listen:"الاستماع",speak:"التكلم",talk:"المحادثة",
+ readIns:"اضغط «استمع» أولًا، ثم اقرأ الجملة بصوت عالٍ في الميكروفون.",
+ listenIns:"اضغط «استمع» لسماع الجملة، ثم اختر الجملة والمعنى الصحيحين.",
+ speakIns:"استمع إلى السؤال، ثم قل الجواب في الميكروفون.",
+ talkIns:"استمع إلى شريكك، ثم أجب في الميكروفون — كأنها محادثة حقيقية.",
+ micBtn:"تكلم في الميكروفون",micListening:"أستمع… تكلم الآن",
+ micUnsupported:"تدريب الميكروفون لا يعمل في هذا المتصفح — افتح في Chrome أو تدرب بالكتابة.",
+ typePh:"أو اكتب جوابك هنا",check:"تحقق",heard:"سُمع",
+ next:"التالي",retry:"حاول مرة أخرى",correct:"ما شاء الله! صحيح",tryAgain:"حاول مرة أخرى",
+ missed:"الكلمات غير الصحيحة",allWords:"كل الكلمات صحيحة!",
+ stars3:"ممتاز! قرأت بإتقان",stars2:"أحسنت!",stars1:"محاولة جيدة — استمع واقرأ مرة أخرى",
+ stars0:"استمع مرة أخرى واقرأ ببطء",
+ hint:"تلميح",showAnswer:"أظهر الجواب",understood:"فهمت، التالي",answerWas:"الجواب الصحيح",
+ partner:"الشريك",you:"أنت",finalTitle:"انتهى تدريب المهارات الأربع!",
+ finalSub:"القراءة والاستماع والتكلم والمحادثة — انتهت كلها. ما شاء الله!",
+ partialTitle:"أحسنت!",partialSub:"أنهِ المهارات الباقية أيضًا — عملات إضافية عند إنهاء الأربع.",
+ coinsEarned:function(n){return "حصلت على +"+n+" عملة في هذا التدريب";},
+ readStars:function(n){return "نجوم القراءة: "+n;},
+ listenQ:"أي جملة سمعت؟",revealText:"لا تسمع؟ أظهر النص",
+ noSpeech:"لم يُسمع شيء — قرّب الميكروفون وتكلم مرة أخرى.",
+ micDenied:"لم يُسمح بالميكروفون — اسمح به في المتصفح أو اكتب جوابك.",
+ micError:"مشكلة في الميكروفون — حاول مرة أخرى أو اكتب جوابك.",
+ thingIs:"الشيء",personIs:"الشخص",skillDone:"انتهت المهارة!",closing:"عبارة ختامية"},
+ur:{kicker:"تکلم · مکالمہ",title:"چار مہارتوں کی مشق",
+ sub:"پڑھنا، سننا، بولنا اور گفتگو — مائیک میں بولیں، فون سن کر جانچے گا۔",
+ lockedNote:"سبق کے تمام سوال ختم کریں تو یہ مشق کھلے گی — پھر پڑھنا، سننا، بولنا اور گفتگو بلند آواز سے کریں۔",
+ lockedBtn:"سبق کے بعد کھلے گا",start:"مشق شروع کریں",continueBtn:"مشق جاری رکھیں",replay:"دوبارہ مشق کریں",
+ read:"پڑھنا",listen:"سننا",speak:"بولنا",talk:"گفتگو",
+ readIns:"پہلے «سنیں» دبائیں، پھر جملہ مائیک میں بلند آواز سے پڑھیں۔",
+ listenIns:"«سنیں» دبا کر جملہ سنیں، پھر درست جملہ اور معنی چنیں۔",
+ speakIns:"سوال سنیں، پھر جواب مائیک میں بولیں۔",
+ talkIns:"ساتھی کی بات سنیں، پھر مائیک میں جواب دیں — جیسے اصل گفتگو ہو۔",
+ micBtn:"مائیک میں بولیں",micListening:"سن رہا ہوں… بولیں",
+ micUnsupported:"اس براؤزر میں مائیک کی مشق نہیں چلتی — Chrome میں کھولیں یا لکھ کر مشق کریں۔",
+ typePh:"یا یہاں لکھ کر جواب دیں",check:"جانچیں",heard:"سنا گیا",
+ next:"اگلا",retry:"دوبارہ کوشش کریں",correct:"ماشاء اللہ! درست ہے",tryAgain:"ایک بار اور کوشش کریں",
+ missed:"جو لفظ درست نہیں ہوئے",allWords:"تمام لفظ درست ہوئے!",
+ stars3:"شاندار! بالکل درست پڑھا",stars2:"بہت خوب!",stars1:"اچھی کوشش — دوبارہ سن کر پڑھیں",
+ stars0:"دوبارہ سن کر آہستہ پڑھیں",
+ hint:"اشارہ",showAnswer:"جواب دیکھیں",understood:"سمجھ گیا، اگلا",answerWas:"درست جواب",
+ partner:"ساتھی",you:"آپ",finalTitle:"چار مہارتوں کی مشق ختم!",
+ finalSub:"پڑھنا، سننا، بولنا اور گفتگو — چاروں ختم۔ ماشاء اللہ!",
+ partialTitle:"بہت خوب!",partialSub:"باقی مہارتیں بھی ختم کریں — چاروں پر اضافی سکے ملیں گے۔",
+ coinsEarned:function(n){return "اس مشق میں +"+n+" سکے ملے";},
+ readStars:function(n){return "پڑھنے کے ستارے: "+n;},
+ listenQ:"آپ نے کون سا جملہ سنا؟",revealText:"سن نہیں پا رہے؟ لکھا دیکھیں",
+ noSpeech:"کچھ سنائی نہیں دیا — مائیک قریب کر کے دوبارہ بولیں۔",
+ micDenied:"مائیک کی اجازت نہیں ملی — براؤزر میں مائیک چلائیں یا لکھ کر جواب دیں۔",
+ micError:"مائیک میں مسئلہ ہے — دوبارہ کوشش کریں یا لکھ کر جواب دیں۔",
+ thingIs:"چیز",personIs:"شخص",skillDone:"مہارت ختم!",closing:"اختتامی تعبیر"}
+};
+function pt(){
+  var base=PRACTICE_I18N.bn,over=PRACTICE_I18N[S.lang]||{},out={},k;
+  for(k in base)out[k]=(k in over)?over[k]:base[k];
+  return out;
+}
+function practiceProg(track,lesson){
+  var v=S.practice[lessonKey(track,lesson)];
+  return (v&&typeof v==="object")?v:{};
+}
+function practiceSkillDone(track,lesson,skill){
+  var p=practiceProg(track,lesson);
+  return !!(p[skill]&&p[skill].done);
+}
+function practiceAllDone(track,lesson){
+  return PRACTICE_SKILLS.every(function(s){return practiceSkillDone(track,lesson,s);});
+}
+function practiceCardHTML(track,lesson,unlocked){
+  var P=pt(),doneCount=0;
+  var chips=PRACTICE_SKILLS.map(function(s){
+    var done=practiceSkillDone(track,lesson,s);
+    if(done)doneCount++;
+    return '<button class="pr-chip'+(done?" done":"")+'" data-pr-skill="'+s+'"'
+      +(unlocked?"":" disabled")+'>'
+      +'<svg><use href="#'+PRACTICE_ICONS[s]+'"/></svg><span>'+esc(P[s])+'</span>'
+      +(done?'<span class="pr-tick"><svg><use href="#i-check"/></svg></span>':"")
+      +'</button>';
+  }).join("");
+  var label=!unlocked?P.lockedBtn:(doneCount===4?P.replay:(doneCount>0?P.continueBtn:P.start));
+  return '<div class="practice-card'+(unlocked?"":" locked")+'">'
+    +'<div class="pr-label">'+esc(P.kicker)+'</div>'
+    +'<h3>'+esc(P.title)+'</h3>'
+    +'<p>'+esc(unlocked?P.sub:P.lockedNote)+'</p>'
+    +'<div class="pr-chips">'+chips+'</div>'
+    +'<button class="btn pr-start" id="practice-start"'+(unlocked?"":" disabled")+'>'
+    +'<svg width="19" height="19"><use href="#i-mic"/></svg>'+esc(label)+'</button></div>';
+}
+function wirePracticeCard(track,lesson){
+  var start=$("practice-start");
+  if(start&&!start.disabled)
+    start.addEventListener("click",function(){openPractice(track,lesson);});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pr-skill]"),function(b){
+    b.addEventListener("click",function(){
+      openPractice(track,lesson,b.getAttribute("data-pr-skill"));
+    });
+  });
+}
+
+/* ---- মিল যাচাই: হরকত/বিরামচিহ্ন বাদ দিয়ে শব্দে শব্দে মেলানো ---- */
+function normWords(s){
+  s=String(s||"").toLowerCase();
+  s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");           /* হরকত, তাশদীদ, তাতবীল */
+  s=s.replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+     .replace(/ؤ/g,"و").replace(/ئ/g,"ي");
+  s=s.replace(/ك/g,"ک").replace(/ي/g,"ی").replace(/ھ/g,"ہ").replace(/ے/g,"ی");
+  s=s.replace(/’/g,"'").replace(/n't/g," not").replace(/'re/g," are")
+     .replace(/'m/g," am").replace(/'s/g," is").replace(/'ll/g," will")
+     .replace(/'ve/g," have").replace(/'d/g," would");
+  s=s.replace(/[^a-z0-9\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u0980-\u09FF\s]/g," ");
+  return s.split(/\s+/).filter(Boolean);
+}
+function levDist(a,b){
+  if(Math.abs(a.length-b.length)>2)return 3;
+  var prev=[],cur=[],i,j;
+  for(j=0;j<=b.length;j++)prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur[0]=i;
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+    }
+    var tmp=prev;prev=cur;cur=tmp;
+  }
+  return prev[b.length];
+}
+function wordMatch(a,b){
+  if(a===b)return true;
+  var aa=a.replace(/^ال/,""),bb=b.replace(/^ال/,"");
+  if(aa.length>=2&&aa===bb)return true;
+  if(a.length>=3&&b.length>=3&&Math.abs(a.length-b.length)<=2
+     &&(a.indexOf(b)===0||b.indexOf(a)===0))return true;
+  if(Math.min(a.length,b.length)>=4)
+    return levDist(a,b)<=(Math.max(a.length,b.length)>=7?2:1);
+  return false;
+}
+/* শোনা/টাইপ করা উত্তর মূল বাক্যের সঙ্গে মেলানো; বাংলা উচ্চারণে টাইপ করলেও মিলবে */
+function scoreAgainst(targetText,targetPron,heard){
+  var heardWords=normWords(heard);
+  var isBn=/[\u0980-\u09FF]/.test(String(heard||""));
+  var target=(isBn&&targetPron)?targetPron:targetText;
+  var pairs=[];
+  String(target||"").split(/[\s\-–—]+/).filter(Boolean).forEach(function(w){
+    normWords(w).forEach(function(n){pairs.push({d:w,n:n});});
+  });
+  var used={},matched=0,missed=[];
+  pairs.forEach(function(p){
+    var found=-1;
+    for(var i=0;i<heardWords.length;i++){
+      if(!used[i]&&wordMatch(p.n,heardWords[i])){found=i;break;}
+    }
+    if(found>=0){used[found]=1;matched++;}
+    else if(missed.indexOf(p.d)<0)missed.push(p.d);
+  });
+  return {ratio:pairs.length?matched/pairs.length:0,matched:matched,
+          total:pairs.length,missed:missed};
+}
+var PR_STOP={};
+["في","من","إلى","على","أن","إن","ما","لا","لم","لن","هو","هي","أنا","أنت","هذا","هذه",
+ "ذلك","تلك","كان","يكون","عند","مع","أو","يا","هل","قد","ثم","بل","لكن","كل","أي","بين",
+ "بعد","قبل","لدى","نحو","دون","غير","و",
+ "ہے","ہیں","ہوں","ہو","کا","کی","کے","کو","میں","سے","پر","اور","یہ","وہ","بھی","نہیں",
+ "کیا","کب","کہاں","کیسے","ایک","نے","تو","ہی",
+ "the","a","an","is","are","am","was","were","be","been","to","of","in","on","at",
+ "and","or","i","you","he","she","it","we","they","my","your","his","her","this",
+ "that","with","for","from","do","does","did","will","would","can","could","have",
+ "has","had","not","no","yes"]
+.forEach(function(w){normWords(w).forEach(function(n){PR_STOP[n]=1;});});
+function contentKeys(text){
+  var seen={},out=[];
+  normWords(text).forEach(function(w){
+    if(w.length>=3&&!PR_STOP[w]&&!seen[w]){seen[w]=1;out.push(w);}
+  });
+  return out;
+}
+function keysMatched(keys,heardWords){
+  var n=0;
+  keys.forEach(function(k){
+    if(heardWords.some(function(h){return wordMatch(k,h);}))n++;
+  });
+  return n;
+}
+
+/* ---- মাইকে শোনা (ফোনের ব্রাউজারের speech recognition) ---- */
+var PR_RECOG=(typeof window!=="undefined")
+  ?(window.SpeechRecognition||window.webkitSpeechRecognition||null):null;
+var prRec=null,prListening=false;
+function stopRecognize(){
+  if(prRec){try{prRec.abort();}catch(e){}prRec=null;}
+  prListening=false;
+}
+function recognize(track,onResult,onError,onInterim){
+  if(!PR_RECOG){onError("unsupported");return;}
+  stopRecognize();
+  var r;
+  try{r=new PR_RECOG();}catch(e){onError("error");return;}
+  prRec=r;
+  r.lang=VOICE_LANG[track]||"en-US";
+  r.interimResults=true;r.maxAlternatives=3;r.continuous=false;
+  var alts=null,settled=false;
+  function fail(code){
+    if(settled)return;settled=true;prListening=false;onError(code);
+  }
+  r.onresult=function(ev){
+    var interim="";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var res=ev.results[i];
+      if(res.isFinal){
+        alts=[];
+        for(var j=0;j<res.length;j++)alts.push(res[j].transcript);
+      }else interim+=res[0].transcript;
+    }
+    if(interim&&onInterim)onInterim(interim);
+  };
+  r.onerror=function(ev){fail(ev.error||"error");};
+  r.onend=function(){
+    prListening=false;
+    if(settled)return;settled=true;
+    if(alts&&alts.length)onResult(alts);
+    else onError("no-speech");
+  };
+  try{r.start();prListening=true;}
+  catch(e){fail("error");}
+}
+
+/* ---- পাঠের বাক্য থেকে চর্চার উপকরণ ---- */
+function practiceSentences(track,lesson){
+  var pool=[],seen={};
+  function add(s){
+    if(s&&s.text&&!seen[s.text]){
+      seen[s.text]=1;
+      pool.push({text:s.text,pron:s.pron||"",meaning:s.meaning||""});
+    }
+  }
+  ruleExamples(track,lesson).forEach(add);
+  CONCEPTS[lesson].forEach(function(c,i){add(chooseSentence(track,lesson,i));});
+  return pool;
+}
+function qaQMeaning(parts){
+  var m=parts.meaning||"",i=m.indexOf("? ");
+  return i>=0?m.slice(0,i+1):m;
+}
+function practiceSpeakItems(track,lesson){
+  var concepts=CONCEPTS[lesson];
+  var c1=concepts[lesson%concepts.length];
+  var items=[];
+  var name=qaParts(track,"name");
+  items.push({q:name.q,qp:name.qp,qm:qaQMeaning(name),a:name.a,ap:name.ap,
+    am:qaAnswerMeaning(name),hint:null,
+    keySets:track==="ar"?[["اسمي"],["أنا"]]:track==="ur"?[["میرا","نام"],["نام"]]
+      :[["my","name"],["name","is"],["i","am"]]});
+  var what=qaParts(track,"what",c1);
+  items.push({q:what.q,qp:what.qp,qm:qaQMeaning(what),a:what.a,ap:what.ap,
+    am:qaAnswerMeaning(what),hint:{label:"thingIs",word:bnShort(c1)},
+    keySets:[[wOf(track,c1).w]]});
+  var third;
+  if(lesson%3===0){
+    var who=qaParts(track,"who",C("ছাত্র"));
+    third={q:who.q,qp:who.qp,qm:qaQMeaning(who),a:who.a,ap:who.ap,
+      am:qaAnswerMeaning(who),hint:{label:"personIs",word:"ছাত্র"},
+      keySets:[[wOf(track,C("ছাত্র")).w]]};
+  }else if(lesson%3===1){
+    var where=qaParts(track,"where");
+    third={q:where.q,qp:where.qp,qm:qaQMeaning(where),a:where.a,ap:where.ap,
+      am:qaAnswerMeaning(where),hint:null,
+      keySets:[[wOf(track,C("টেবিল")).w],[wOf(track,C("বই")).w]]};
+  }else{
+    var yn=qaParts(track,"yesno");
+    third={q:yn.q,qp:yn.qp,qm:qaQMeaning(yn),a:yn.a,ap:yn.ap,
+      am:qaAnswerMeaning(yn),hint:null,
+      keySets:track==="ar"?[["نعم"],["طالب"]]:track==="ur"?[["ہاں"],["طالب"]]
+        :[["yes"],["student"]]};
+  }
+  items.push(third);
+  return items;
+}
+function practiceTalkData(track,lesson){
+  var topic=HIWAR[track][LESSON_HIWAR[lesson]];
+  var steps=[];
+  for(var i=0;i+1<topic.d.length;i+=2){
+    var partner=topic.d[i],mine=topic.d[i+1];
+    steps.push({
+      partner:{text:partner[1],meaning:partner[2],pron:partner[3]},
+      mine:{text:mine[1],meaning:mine[2],pron:mine[3]}
+    });
+  }
+  var expr=topic.e[lesson%topic.e.length];
+  return {steps:steps,closing:{text:expr[0],meaning:expr[1],pron:expr[3]}};
+}
+function buildListenItems(track,lesson,pool){
+  var start=pool.length?lesson%pool.length:0,items=[],used={};
+  for(var i=0;i<pool.length&&items.length<3;i++){
+    var s=pool[(start+i*2)%pool.length];
+    if(!used[s.text]){used[s.text]=1;items.push(s);}
+  }
+  for(var j=0;j<pool.length&&items.length<3;j++)
+    if(!used[pool[j].text]){used[pool[j].text]=1;items.push(pool[j]);}
+  var extra=pool.slice();
+  if(lesson>0)practiceSentences(track,lesson-1).forEach(function(s){extra.push(s);});
+  HIWAR[track][LESSON_HIWAR[lesson]].e.forEach(function(e){
+    extra.push({text:e[0],pron:e[3],meaning:e[1]});
+  });
+  return items.map(function(s){
+    var seen={};seen[s.meaning]=1;seen[s.text]=1;
+    var opts=[s];
+    shuffle(extra).forEach(function(x){
+      if(opts.length<4&&!seen[x.meaning]&&!seen[x.text]){
+        seen[x.meaning]=1;seen[x.text]=1;opts.push(x);
+      }
+    });
+    opts=shuffle(opts);
+    return {sentence:s,options:opts,correctIdx:opts.indexOf(s)};
+  });
+}
+
+/* ---- চর্চার অধিবেশন ---- */
+var PR=null;
+function openPractice(track,lesson,skill,keepCoins){
+  if(lesson>0&&!paidAccess()){requirePaid();return;}
+  var pool=practiceSentences(track,lesson);
+  var sorted=pool.slice().sort(function(a,b){return a.text.length-b.text.length;});
+  var readItems=[];
+  if(sorted.length){
+    [0,Math.floor(sorted.length/2),sorted.length-1].forEach(function(i){
+      if(readItems.indexOf(sorted[i])<0)readItems.push(sorted[i]);
+    });
+  }
+  var startSkill=skill||PRACTICE_SKILLS.filter(function(s){
+    return !practiceSkillDone(track,lesson,s);
+  })[0]||"read";
+  var allDone=practiceAllDone(track,lesson);
+  var flow=[startSkill];
+  PRACTICE_SKILLS.slice(PRACTICE_SKILLS.indexOf(startSkill)+1).forEach(function(s){
+    if(allDone||!practiceSkillDone(track,lesson,s))flow.push(s);
+  });
+  PR={track:track,lesson:lesson,flow:flow,skillIdx:0,idx:0,attempts:0,
+      coins:keepCoins||0,readBest:{},talkLog:[],lastSpokenStep:-1,final:false,
+      readItems:readItems,listenItems:buildListenItems(track,lesson,pool),
+      speakItems:practiceSpeakItems(track,lesson),
+      talk:practiceTalkData(track,lesson)};
+  $("practice-scrim").classList.add("on");
+  $("practice-sheet").classList.add("on");
+  renderPractice();
+}
+function closePractice(){
+  stopRecognize();
+  try{if("speechSynthesis" in window)window.speechSynthesis.cancel();}catch(e){}
+  PR=null;
+  $("practice-scrim").classList.remove("on");
+  $("practice-sheet").classList.remove("on");
+  renderAll();
+}
+$("practice-close").addEventListener("click",closePractice);
+$("practice-scrim").addEventListener("click",closePractice);
+function prSkill(){return PR.flow[PR.skillIdx];}
+function prItems(skill){
+  return skill==="read"?PR.readItems:skill==="listen"?PR.listenItems
+    :skill==="speak"?PR.speakItems:PR.talk.steps;
+}
+function completePracticeSkill(skill){
+  var key=lessonKey(PR.track,PR.lesson);
+  var prog=practiceProg(PR.track,PR.lesson);
+  prog.bonus=prog.bonus||{};
+  var entry=prog[skill]||{};
+  entry.done=true;
+  if(skill==="read"){
+    var stars=0;
+    PR.readItems.forEach(function(_,i){stars+=PR.readBest[i]||0;});
+    entry.stars=Math.max(entry.stars||0,stars);
+  }
+  prog[skill]=entry;
+  if(!prog.bonus[skill]){
+    prog.bonus[skill]=true;
+    PR.coins+=PRACTICE_COINS[skill];
+    S.coins+=PRACTICE_COINS[skill];
+  }
+  S.practice[key]=prog;
+  save();renderStats();renderAdventure();soundCoin();
+}
+function prAdvance(){
+  stopRecognize();
+  PR.idx++;PR.attempts=0;
+  if(PR.idx>=prItems(prSkill()).length){
+    completePracticeSkill(prSkill());
+    PR.skillIdx++;PR.idx=0;PR.lastSpokenStep=-1;
+    if(PR.skillIdx>=PR.flow.length){enterPracticeFinal();return;}
+  }
+  renderPractice();
+}
+function enterPracticeFinal(){
+  PR.final=true;
+  if(practiceAllDone(PR.track,PR.lesson)){
+    var key=lessonKey(PR.track,PR.lesson);
+    var prog=practiceProg(PR.track,PR.lesson);
+    prog.bonus=prog.bonus||{};
+    if(!prog.bonus.all){
+      prog.bonus.all=true;
+      PR.coins+=PRACTICE_COINS.all;
+      S.coins+=PRACTICE_COINS.all;
+      S.practice[key]=prog;
+      save();renderStats();renderAdventure();
+    }
+  }
+  soundGood();setTimeout(soundCoin,200);
+  renderPractice();
+}
+function prProgressHTML(skill){
+  var P=pt(),total=prItems(skill).length,dots="";
+  for(var d=0;d<total;d++)
+    dots+='<span class="dot'+(d<PR.idx?" on":"")+'"></span>';
+  return '<div class="pr-progress"><span>'+esc(P[skill])+" · "+(PR.idx+1)+"/"+total
+    +'</span><span class="dots">'+dots+'</span></div>';
+}
+function prSentenceHTML(s,track){
+  var dir=(track==="en")?"ltr":"rtl";
+  return '<div class="pr-sentence '+TRACKS[track].cls+'" dir="'+dir+'">'
+    +esc(s.text)+pronHTML(s.pron)+'</div>'
+    +(s.meaning?'<p class="pr-meaning" dir="ltr">'+esc(s.meaning)+'</p>':"");
+}
+function prAnswerHTML(){
+  var P=pt();
+  return '<div class="pr-answer">'
+    +'<button class="mic-btn" id="pr-mic"'+(PR_RECOG?"":" disabled")
+    +' aria-label="'+esc(P.micBtn)+'"><svg><use href="#i-mic"/></svg></button>'
+    +'<div class="mic-label" id="pr-mic-label">'+esc(P.micBtn)+'</div>'
+    +'<div class="pr-heard" id="pr-heard" aria-live="polite"></div>'
+    +'<div class="pr-type"><input id="pr-input" type="text" autocomplete="off"'
+    +' placeholder="'+esc(P.typePh)+'">'
+    +'<button class="btn secondary" id="pr-check">'+esc(P.check)+'</button></div>'
+    +(PR_RECOG?"":'<p class="pr-note">'+esc(P.micUnsupported)+'</p>')
+    +'<p class="pr-note" id="pr-note" style="display:none"></p>'
+    +'</div>'
+    +'<div class="feedback" id="pr-feedback"><h3 id="pr-fb-title"></h3>'
+    +'<div id="pr-fb-body"></div></div>'
+    +'<div class="sheet-actions" id="pr-actions"></div>';
+}
+function prShowFeedback(good,title,bodyHTML){
+  var fb=$("pr-feedback");
+  if(!fb)return;
+  fb.className="feedback on "+(good?"good":"bad");
+  $("pr-fb-title").innerHTML=title;
+  $("pr-fb-body").innerHTML=bodyHTML||"";
+  scrollSheetToEl(fb);
+}
+function scrollSheetToEl(el){
+  var sc=$("practice-scroll");
+  if(!sc||!el)return;
+  var delta=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-10;
+  if(delta>0)sc.scrollTop+=delta;
+}
+function prSetActions(html,nextHandler){
+  var box=$("pr-actions");
+  if(!box)return;
+  box.innerHTML=html||"";
+  box.className="sheet-actions"+(html?" on":"");
+  var next=$("pr-next");
+  if(next)next.addEventListener("click",nextHandler||prAdvance);
+  var retry=$("pr-retry");
+  if(retry)retry.addEventListener("click",function(){renderPractice();});
+}
+function prShowHeard(text){
+  var P=pt(),box=$("pr-heard");
+  if(box)box.innerHTML='<span class="heard-label">'+esc(P.heard)+'</span>'+esc(text);
+}
+function prShowNote(msg){
+  var note=$("pr-note");
+  if(!note)return;
+  note.textContent=msg;
+  note.style.display=msg?"block":"none";
+}
+/* মাইক + টাইপ: দুটোতেই onSubmit(text) চলবে; scoreFn থাকলে সেরা বিকল্পটি বাছা হবে */
+function wirePrAnswer(onSubmit,scoreFn){
+  var P=pt(),mic=$("pr-mic"),label=$("pr-mic-label");
+  function resetMic(){
+    if(mic)mic.classList.remove("listening");
+    if(label)label.textContent=P.micBtn;
+  }
+  if(mic&&PR_RECOG){
+    mic.addEventListener("click",function(){
+      if(prListening){stopRecognize();resetMic();return;}
+      prShowNote("");
+      mic.classList.add("listening");
+      label.textContent=P.micListening;
+      recognize(PR.track,function(alts){
+        resetMic();
+        var best=alts[0];
+        if(scoreFn&&alts.length>1){
+          var bestScore=-1;
+          alts.forEach(function(a){
+            var sc=scoreFn(a);
+            if(sc>bestScore){bestScore=sc;best=a;}
+          });
+        }
+        prShowHeard(best);
+        onSubmit(best);
+      },function(code){
+        resetMic();
+        prShowNote(code==="not-allowed"||code==="service-not-allowed"
+          ?P.micDenied:code==="no-speech"?P.noSpeech:P.micError);
+      },function(interim){prShowHeard(interim);});
+    });
+  }
+  var input=$("pr-input"),check=$("pr-check");
+  function submitTyped(){
+    var v=input?input.value.trim():"";
+    if(!v){if(input)input.focus();return;}
+    prShowHeard(v);
+    onSubmit(v);
+  }
+  if(check)check.addEventListener("click",submitTyped);
+  if(input)input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();submitTyped();}
+  });
+}
+function renderPractice(){
+  if(!PR)return;
+  var P=pt(),L=t(),track=PR.track,lesson=PR.lesson;
+  $("practice-title").textContent=P.title+" — "+L.lesson+" "+(lesson+1);
+  $("practice-sub").textContent=L[track]+" · "+LESSON_META[lesson].title;
+  $("practice-tabs").innerHTML=PRACTICE_SKILLS.map(function(s){
+    var done=practiceSkillDone(track,lesson,s);
+    var active=!PR.final&&prSkill()===s;
+    return '<button class="pr-tab'+(active?" active":"")+(done?" done":"")+'" data-pr-tab="'+s+'">'
+      +'<svg><use href="#'+PRACTICE_ICONS[s]+'"/></svg>'+esc(P[s])
+      +(done?'<svg width="14" height="14"><use href="#i-check"/></svg>':"")
+      +'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("practice-tabs").querySelectorAll("[data-pr-tab]"),function(b){
+    b.addEventListener("click",function(){
+      var coins=PR.coins;
+      stopRecognize();
+      openPractice(track,lesson,b.getAttribute("data-pr-tab"),coins);
+    });
+  });
+  var sc=$("practice-scroll");
+  if(sc)sc.scrollTop=0;
+  if(PR.final){renderPracticeFinal();return;}
+  var skill=prSkill();
+  if(skill==="read")renderPrRead();
+  else if(skill==="listen")renderPrListen();
+  else if(skill==="speak")renderPrSpeak();
+  else renderPrTalk();
+}
+
+/* ১) পড়া: শুনুন, তারপর মাইকে পড়ুন — তারা ও বাদ-পড়া শব্দ */
+function renderPrRead(){
+  var P=pt(),item=PR.readItems[PR.idx];
+  $("practice-body").innerHTML=prProgressHTML("read")
+    +'<p class="pr-ins">'+esc(P.readIns)+'</p>'
+    +prSentenceHTML(item,PR.track)
+    +'<div class="pr-center-row">'+listenBtns(item.text,item.meaning,PR.track)+'</div>'
+    +prAnswerHTML();
+  wirePrAnswer(function(text){
+    var sc=scoreAgainst(item.text,item.pron,text);
+    var stars=sc.ratio>=0.9?3:sc.ratio>=0.65?2:sc.ratio>=0.4?1:0;
+    PR.readBest[PR.idx]=Math.max(PR.readBest[PR.idx]||0,stars);
+    var starHTML='<span class="pr-stars">'
+      +"★★★".slice(0,stars)+'<span class="off">'+"★★★".slice(stars)+"</span></span><br>"
+      +esc(stars===3?P.stars3:stars===2?P.stars2:stars===1?P.stars1:P.stars0);
+    var body=sc.missed.length
+      ?'<p style="margin:4px 0 0">'+esc(P.missed)+':</p><div class="missed-chips">'
+        +sc.missed.map(function(w){
+          return '<span class="missed-chip '+TRACKS[PR.track].cls+'" dir="auto">'
+            +esc(w)+'</span>';
+        }).join("")+'</div>'
+      :'<p style="margin:4px 0 0">'+esc(P.allWords)+'</p>';
+    prShowFeedback(stars>=2,starHTML,body);
+    if(stars>=2)soundGood();else if(stars===1)soundCoin();else soundBad();
+    prSetActions('<button class="btn secondary" id="pr-retry">'+esc(P.retry)+'</button>'
+      +'<button class="btn" id="pr-next">'+esc(P.next)+'</button>');
+  },function(a){return scoreAgainst(item.text,item.pron,a).ratio;});
+}
+
+/* ২) শোনা: লেখা লুকিয়ে শুধু শুনিয়ে সঠিক বাক্য বেছে নেওয়া */
+function renderPrListen(){
+  var P=pt(),item=PR.listenItems[PR.idx];
+  var dir=(PR.track==="en")?"ltr":"rtl";
+  var letters=["ক","খ","গ","ঘ"];
+  $("practice-body").innerHTML=prProgressHTML("listen")
+    +'<p class="pr-ins">'+esc(P.listenIns)+'</p>'
+    +'<button class="pr-speaker" id="pr-play" aria-label="'+esc(t().listen)+'">'
+    +'<svg><use href="#i-speaker"/></svg></button>'
+    +'<p class="pr-meaning">'+esc(P.listenQ)+'</p>'
+    +'<div id="pr-reveal" style="display:none;margin-top:10px">'
+    +prSentenceHTML(item.sentence,PR.track)+'</div>'
+    +'<div class="pr-center-row"><button class="pr-show-answer" id="pr-reveal-btn">'
+    +esc(P.revealText)+'</button></div>'
+    +'<div class="options" id="pr-options">'
+    +item.options.map(function(opt,i){
+      return '<button class="opt" data-pr-opt="'+i+'"><span class="ltr">'+letters[i]+'</span>'
+        +'<span class="opt-txt"><span class="opt-main '+TRACKS[PR.track].cls+'" dir="'+dir+'">'
+        +esc(opt.text)+'</span>'+pronHTML(opt.pron)
+        +'<span class="opt-meaning" dir="ltr">অর্থ: '+esc(opt.meaning)+'</span>'
+        +'</span></button>';
+    }).join("")
+    +'</div>'
+    +'<div class="feedback" id="pr-feedback"><h3 id="pr-fb-title"></h3>'
+    +'<div id="pr-fb-body"></div></div>'
+    +'<div class="sheet-actions" id="pr-actions"></div>';
+  $("pr-play").addEventListener("click",function(){
+    speakText(item.sentence.text,PR.track);
+  });
+  $("pr-reveal-btn").addEventListener("click",function(){
+    $("pr-reveal").style.display="block";
+    this.style.display="none";
+  });
+  Array.prototype.forEach.call($("pr-options").querySelectorAll("[data-pr-opt]"),function(btn){
+    btn.addEventListener("click",function(){
+      var i=parseInt(btn.getAttribute("data-pr-opt"),10);
+      if(i===item.correctIdx){
+        Array.prototype.forEach.call($("pr-options").querySelectorAll("[data-pr-opt]"),
+          function(b,j){b.disabled=true;if(j===i)b.classList.add("correct");});
+        $("pr-reveal").style.display="block";
+        prShowFeedback(true,esc(P.correct),
+          '<p style="margin:0" dir="ltr">'+esc(item.sentence.meaning)+'</p>');
+        soundGood();
+        prSetActions('<button class="btn" id="pr-next">'+esc(P.next)+'</button>');
+      }else{
+        btn.disabled=true;btn.classList.add("wrong");
+        prShowFeedback(false,esc(P.tryAgain),
+          '<p style="margin:0">'+esc(P.listenIns)+'</p>');
+        soundBad();
+      }
+    });
+  });
+}
+
+/* ৩) বলা: প্রশ্নের উত্তর মাইকে/টাইপে, মূল শব্দ আছে কিনা যাচাই */
+function speakPass(item,text){
+  var heard=normWords(text);
+  var pass=item.keySets.some(function(set){
+    return set.every(function(k){
+      return normWords(k).every(function(kw){
+        return heard.some(function(h){return wordMatch(kw,h);});
+      });
+    });
+  });
+  if(pass)return true;
+  return scoreAgainst(item.a,item.ap,text).ratio>=0.5;
+}
+function prAnswerRevealHTML(a,ap,am,track){
+  var P=pt(),dir=(track==="en")?"ltr":"rtl";
+  return '<p style="margin:0 0 2px"><b>'+esc(P.answerWas)+':</b></p>'
+    +'<div class="'+TRACKS[track].cls+'" dir="'+dir
+    +'" style="font-size:22px;font-weight:700;line-height:1.85">'+esc(a)+'</div>'
+    +pronHTML(ap)
+    +(am?'<p style="margin:3px 0 0" dir="ltr">'+esc(am)+'</p>':"");
+}
+function renderPrSpeak(){
+  var P=pt(),item=PR.speakItems[PR.idx];
+  $("practice-body").innerHTML=prProgressHTML("speak")
+    +'<p class="pr-ins">'+esc(P.speakIns)+'</p>'
+    +prSentenceHTML({text:item.q,pron:item.qp,meaning:item.qm},PR.track)
+    +(item.hint?'<div style="text-align:center"><span class="pr-hint-chip">'
+      +esc(P[item.hint.label])+": "+esc(item.hint.word)+'</span></div>':"")
+    +'<div class="pr-center-row">'+listenBtns(item.q,item.qm,PR.track)+'</div>'
+    +prAnswerHTML()
+    +'<div style="text-align:center"><button class="pr-show-answer" id="pr-show">'
+    +esc(P.showAnswer)+'</button></div>';
+  function reveal(){
+    prShowFeedback(true,esc(P.answerWas),
+      prAnswerRevealHTML(item.a,item.ap,item.am,PR.track));
+    prSetActions('<button class="btn" id="pr-next">'+esc(P.understood)+'</button>');
+  }
+  $("pr-show").addEventListener("click",reveal);
+  wirePrAnswer(function(text){
+    if(speakPass(item,text)){
+      prShowFeedback(true,esc(P.correct),
+        prAnswerRevealHTML(item.a,item.ap,item.am,PR.track));
+      soundGood();
+      prSetActions('<button class="btn" id="pr-next">'+esc(P.next)+'</button>');
+    }else{
+      PR.attempts++;
+      soundBad();
+      if(PR.attempts>=2){
+        prShowFeedback(false,esc(P.tryAgain),
+          '<p style="margin:0 0 6px">'+esc(P.hint)+": "+esc(item.am)+'</p>'
+          +prAnswerRevealHTML(item.a,item.ap,"",PR.track));
+        prSetActions('<button class="btn secondary" id="pr-retry">'+esc(P.retry)+'</button>'
+          +'<button class="btn" id="pr-next">'+esc(P.understood)+'</button>');
+      }else{
+        prShowFeedback(false,esc(P.tryAgain),
+          '<p style="margin:0">'+esc(P.hint)+": "+esc(item.am)+'</p>');
+        prSetActions("");
+      }
+    }
+  },function(a){return scoreAgainst(item.a,item.ap,a).ratio;});
+}
+
+/* ৪) কথোপকথন (মুকালামা): সঙ্গী কণ্ঠে বলবে, শিক্ষার্থী মাইকে উত্তর দেবে */
+function talkPass(mine,text){
+  var keys=contentKeys(mine.text);
+  var matched=keysMatched(keys,normWords(text));
+  if(keys.length&&matched>=Math.min(2,keys.length))return true;
+  return scoreAgainst(mine.text,mine.pron,text).ratio>=0.4;
+}
+function prBubbleHTML(who,s,track,mine){
+  var dir=(track==="en")?"ltr":"rtl";
+  return '<div class="bubble'+(mine?" b":"")+'">'
+    +'<span class="who" dir="ltr">'+esc(who)+'</span>'
+    +'<span class="b-text '+TRACKS[track].cls+'" dir="'+dir+'">'+esc(s.text)+'</span>'
+    +pronHTML(s.pron)
+    +'<span class="b-meaning" dir="ltr">'+esc(s.meaning)+'</span>'
+    +listenBtns(s.text,s.meaning,track)
+    +'</div>';
+}
+function renderPrTalk(){
+  var P=pt(),step=PR.talk.steps[PR.idx];
+  var chat=PR.talkLog.map(function(entry){
+    return prBubbleHTML(entry.mine?P.you:P.partner,entry.s,PR.track,entry.mine);
+  }).join("");
+  chat+=prBubbleHTML(P.partner,step.partner,PR.track,false);
+  $("practice-body").innerHTML=prProgressHTML("talk")
+    +'<p class="pr-ins">'+esc(P.talkIns)+'</p>'
+    +'<div class="pr-chat" dir="'+(PR.track==="en"?"ltr":"rtl")+'">'+chat+'</div>'
+    +prAnswerHTML()
+    +'<div style="text-align:center"><button class="pr-show-answer" id="pr-show">'
+    +esc(P.showAnswer)+'</button></div>';
+  if(PR.lastSpokenStep!==PR.idx){
+    PR.lastSpokenStep=PR.idx;
+    speakText(step.partner.text,PR.track,{silent:true});
+  }
+  function accept(){
+    PR.talkLog.push({mine:false,s:step.partner});
+    PR.talkLog.push({mine:true,s:step.mine});
+    if(PR.idx+1>=PR.talk.steps.length){
+      speakText(PR.talk.closing.text,PR.track,{silent:true});
+    }
+    prAdvance();
+  }
+  function reveal(){
+    prShowFeedback(true,esc(P.answerWas),
+      prAnswerRevealHTML(step.mine.text,step.mine.pron,step.mine.meaning,PR.track));
+    prSetActions('<button class="btn" id="pr-next">'+esc(P.understood)+'</button>',accept);
+  }
+  $("pr-show").addEventListener("click",reveal);
+  wirePrAnswer(function(text){
+    if(talkPass(step.mine,text)){
+      prShowFeedback(true,esc(P.correct),
+        prAnswerRevealHTML(step.mine.text,step.mine.pron,step.mine.meaning,PR.track));
+      soundGood();
+      prSetActions('<button class="btn" id="pr-next">'+esc(P.next)+'</button>',accept);
+    }else{
+      PR.attempts++;
+      soundBad();
+      if(PR.attempts>=2){
+        prShowFeedback(false,esc(P.tryAgain),
+          '<p style="margin:0 0 6px">'+esc(P.hint)+": "+esc(step.mine.meaning)+'</p>'
+          +prAnswerRevealHTML(step.mine.text,step.mine.pron,"",PR.track));
+        prSetActions('<button class="btn secondary" id="pr-retry">'+esc(P.retry)+'</button>'
+          +'<button class="btn" id="pr-next">'+esc(P.understood)+'</button>',accept);
+      }else{
+        prShowFeedback(false,esc(P.tryAgain),
+          '<p style="margin:0">'+esc(P.hint)+": "+esc(step.mine.meaning)+'</p>');
+        prSetActions("");
+      }
+    }
+  },function(a){return scoreAgainst(step.mine.text,step.mine.pron,a).ratio;});
+}
+
+/* সমাপ্তি কার্ড: চার দক্ষতার টিক, তারা ও কয়েন */
+function renderPracticeFinal(){
+  var P=pt(),L=t(),track=PR.track,lesson=PR.lesson;
+  var allDone=practiceAllDone(track,lesson);
+  var prog=practiceProg(track,lesson);
+  var stars=prog.read&&prog.read.stars?prog.read.stars:0;
+  var rows=PRACTICE_SKILLS.map(function(s){
+    var done=practiceSkillDone(track,lesson,s);
+    return '<div class="pr-final-row'+(done?" done":"")+'">'
+      +'<svg><use href="#'+PRACTICE_ICONS[s]+'"/></svg>'+esc(P[s])
+      +(s==="read"&&stars?'<span style="color:var(--gold)">'
+        +"★★★".slice(0,Math.min(3,Math.round(stars/Math.max(1,PR.readItems.length))))
+        +'</span>':"")
+      +'<span class="st"><svg><use href="#i-check"/></svg></span></div>';
+  }).join("");
+  var hasNext=lesson<LESSONS-1;
+  var firstLeft=PRACTICE_SKILLS.filter(function(s){
+    return !practiceSkillDone(track,lesson,s);
+  })[0];
+  $("practice-body").innerHTML=
+    '<div class="complete-card on" style="margin-top:16px">'
+    +'<div class="medal"><svg><use href="#i-medal"/></svg></div>'
+    +'<h3>'+esc(allDone?P.finalTitle:P.partialTitle)+'</h3>'
+    +'<p>'+esc(allDone?P.finalSub:P.partialSub)+'</p>'
+    +(PR.coins?'<p class="coins">'+esc(P.coinsEarned(PR.coins))+'</p>':"")
+    +(stars?'<p>'+esc(P.readStars(stars))+'</p>':"")
+    +'<div class="pr-final-rows">'+rows+'</div>'
+    +'<p style="margin-top:12px">'+esc(P.closing)+': '
+    +'<span class="'+TRACKS[track].cls+'" dir="auto" style="font-weight:700">'
+    +esc(PR.talk.closing.text)+'</span>'
+    +pronParen(PR.talk.closing.pron)+' — '+esc(PR.talk.closing.meaning)+'</p>'
+    +'</div>'
+    +'<div class="sheet-actions on">'
+    +(firstLeft?'<button class="btn" id="pr-final-continue">'+esc(P.continueBtn)+'</button>'
+      :hasNext?'<button class="btn" id="pr-final-next">'+esc(L.nextLesson)+'</button>':"")
+    +'<button class="btn secondary" id="pr-final-replay">'+esc(P.replay)+'</button>'
+    +'<button class="btn secondary" id="pr-final-close">'+esc(L.close)+'</button>'
+    +'</div>';
+  var cont=$("pr-final-continue");
+  if(cont)cont.addEventListener("click",function(){
+    openPractice(track,lesson,firstLeft,PR.coins);
+  });
+  var next=$("pr-final-next");
+  if(next)next.addEventListener("click",function(){
+    if(!paidAccess()){closePractice();requirePaid();return;}
+    S.current[track]=lesson+1;save();
+    closePractice();showView("adventure");
+  });
+  $("pr-final-replay").addEventListener("click",function(){
+    openPractice(track,lesson,"read",PR.coins);
+  });
+  $("pr-final-close").addEventListener("click",closePractice);
+}
+
 /* ================= drawer / settings ================= */
 function openDrawer(){$("drawer").classList.add("on");$("drawer-scrim").classList.add("on");renderProfile();}
 function closeDrawer(){$("drawer").classList.remove("on");$("drawer-scrim").classList.remove("on");}
 $("menu-btn").addEventListener("click",openDrawer);
 $("drawer-scrim").addEventListener("click",closeDrawer);
 $("shop-btn").addEventListener("click",function(){closeDrawer();showView("gear");scrollTopNow();});
+$("access-btn").addEventListener("click",function(){closeDrawer();if(window.Access)Access.showLock();});
+$("owner-btn").addEventListener("click",function(){closeDrawer();if(window.Access)Access.showOwner();});
+$("free-bar-btn").addEventListener("click",function(){if(window.Access)Access.showLock();});
 $("rules-btn").addEventListener("click",function(){$("rules-box").classList.toggle("on");});
 Array.prototype.forEach.call($("lang-grid").querySelectorAll("[data-lang]"),function(b){
   b.addEventListener("click",function(){
@@ -3991,7 +5437,7 @@ $("reset-btn").addEventListener("click",function(){
   $("reset-label").textContent=t().reset;
 });
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"){closeSheet();closeDrawer();closeBuyConfirm();}
+  if(e.key==="Escape"){closeSheet();closeDrawer();closeBuyConfirm();closePractice();}
 });
 
 /* ================= init ================= */
