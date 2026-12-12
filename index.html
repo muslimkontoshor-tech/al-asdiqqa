@@ -576,9 +576,10 @@
         <p>আপনারা যারা আরবি, উর্দু আর ইংরেজি শিখতে চান, কিন্তু মুখে ভাষা আসে না — এই গেম আপনাদের জন্য। ৩৮ পাঠ, প্রতিটি শব্দের নিচে বাংলা উচ্চারণ, পড়া, বলা, শোনা, বোঝা — চার দক্ষতার চর্চা, সাথে কথোপকথনও আছে। নির্দ্বিধায় শিখতে পারবেন।</p>
         <p style="margin-top:.6rem">মাসে ৫০০ টাকা করে ৬ মাস দিলেই আজীবন — অথবা একবারে ৩,০০০ টাকায় আজীবন। প্রথম পাঠ ফ্রি চেষ্টা করা যাবে।</p>
         <div class="links">
-          <a class="linkbtn buy" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/bhasha-game.html" target="_blank" rel="noopener">খেলুন</a>
-          <a class="linkbtn" href="https://m.me/61571624134643" target="_blank" rel="noopener">কিনতে মেসেঞ্জারে যোগাযোগ</a>
+          <a class="linkbtn" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/bhasha-game.html" target="_blank" rel="noopener">পাঠ ১ ফ্রি চেষ্টা করুন</a>
+          <button type="button" class="linkbtn buy" style="cursor:pointer;border:none;font:inherit" onclick="var e=document.getElementById('pay-game-hero');e.style.display=(e.style.display==='none'?'block':'none')">অ্যাপ ডাউনলোড করুন / কিনুন</button>
         </div>
+        <div id="pay-game-hero" style="display:none;margin-top:.8rem;padding:.9rem 1rem;border:2px solid #c9a227;border-radius:.7rem;background:rgba(201,162,39,.08)"><p style="margin:0 0 .7rem;font-weight:700">আগে টাকা পরিশোধ করুন — বিকাশ/নগদে পেমেন্ট করে Messenger-এ জানান। পেমেন্ট নিশ্চিত হলেই অ্যাপের ফাইল ও আপনার আলাদা কোড Messenger-এ পাঠিয়ে দেওয়া হবে।</p><a class="linkbtn buy" href="https://m.me/61571624134643" target="_blank" rel="noopener">Messenger-এ মেসেজ করুন</a></div>
       </div>
 
       <!-- Categories -->
@@ -3773,7 +3774,7 @@
             <li><strong>অনলাইন কুরআন ও দ্বীনি শিক্ষা</strong> — হাফেজ, আলেম, মুফতি; হিফজ, নাজেরা, তাজউইদ, কিতাব</li>
             <li><strong>ভিডিও ও কনটেন্ট সেবা</strong> — ভিডিও এডিটিং, বাংলা ভয়েসওভার, বাংলা কনটেন্ট লেখা ও ই-বুক তৈরি</li>
           </ul>
-          <div class="price" style="font-size:1.2rem;line-height:1.7">মাদরাসা অ্যাপ ও তিন ভাষার গেম: মাসে মাত্র ১০০০ টাকা। ওয়েবসাইট তৈরি ১৫,০০০ টাকা থেকে, অ্যাপ তৈরি ৩০,০০০ টাকা থেকে — সবই আলোচনা সাপেক্ষে।</div>
+          <div class="price" style="font-size:1.2rem;line-height:1.7">মাদরাসা অ্যাপ: মাসে ১,০০০ টাকা (আলোচনা সাপেক্ষে)। তিন ভাষার গেম: মাসে ৫০০ টাকা — ৬ মাসে মোট ৩,০০০ টাকা দিলে আজীবন, অথবা একবারে ৩,০০০ টাকায় আজীবন; পাঠ ১ ফ্রি। ওয়েবসাইট তৈরি ১৫,০০০ টাকা থেকে, অ্যাপ তৈরি ৩০,০০০ টাকা থেকে — সবই আলোচনা সাপেক্ষে।</div>
           <div class="links">
             <a class="linkbtn" href="https://m.me/61571624134643" target="_blank" rel="noopener">কিনতে Messenger-এ যোগাযোগ করুন</a>
             <a class="linkbtn buy" href="https://m.me/61571624134643" target="_blank" rel="noopener">যোগাযোগ করতে Messenger-এ মেসেজ করুন</a>
@@ -3781,6 +3782,31 @@
           <div class="creator-cv">
             <p><strong>ওয়েবসাইট নির্মাতার পরিচিতি:</strong> এই ওয়েবসাইটের নির্মাতা মুসলিম আহমদ (হাফেজ, আলেম, মুফতি, সিলেট) — তাঁর সিভি এখানে।</p>
             <a class="linkbtn" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/muslim-ahmad-cv-bn.pdf" target="_blank" rel="noopener">ওয়েবসাইট নির্মাতার সিভি দেখুন</a>
+          </div>
+        </div>
+
+        <!-- App buy cards: pay first, APK + unique code via Messenger -->
+        <div class="grid two" style="margin-top:1rem">
+          <div class="card featured" id="madrasa-app-buy">
+            <span class="chip tag">কিনুন</span>
+            <h3 style="margin-top:.45rem">মাদরাসা ম্যানেজমেন্ট অ্যাপ</h3>
+            <img src="sample-madrasa-app.png" alt="মাদরাসা অ্যাপের নমুনা ছবি" style="width:100%;border-radius:.7rem;margin:.5rem 0" loading="lazy">
+            <p>ভর্তি, ফি ও রসিদ, হাজিরা, হিফজ (সবক/সাত-সবক/আমুখতা), রেজাল্ট, নোটিশ ও অভিভাবক তথ্য — সব এক অ্যাপে। প্রতিটি ক্রেতার জন্য আলাদা কোড; কোড অন্য ফোনে শেয়ার করলে চলবে না।</p>
+            <div class="price" style="font-size:1.2rem;line-height:1.7">মাসে ১,০০০ টাকা — আলোচনা সাপেক্ষে</div>
+            <div class="links"><button type="button" class="linkbtn buy" style="cursor:pointer;border:none;font:inherit" onclick="var e=document.getElementById('pay-madrasa');e.style.display=(e.style.display==='none'?'block':'none')">অ্যাপ ডাউনলোড করুন / কিনুন</button></div>
+            <div id="pay-madrasa" style="display:none;margin-top:.8rem;padding:.9rem 1rem;border:2px solid #c9a227;border-radius:.7rem;background:rgba(201,162,39,.08)"><p style="margin:0 0 .7rem;font-weight:700">আগে টাকা পরিশোধ করুন — বিকাশ/নগদে পেমেন্ট করে Messenger-এ জানান। পেমেন্ট নিশ্চিত হলেই অ্যাপের ফাইল ও আপনার আলাদা কোড Messenger-এ পাঠিয়ে দেওয়া হবে।</p><a class="linkbtn buy" href="https://m.me/61571624134643" target="_blank" rel="noopener">Messenger-এ মেসেজ করুন</a></div>
+          </div>
+          <div class="card featured" id="bhasha-game-buy">
+            <span class="chip tag">কিনুন</span>
+            <h3 style="margin-top:.45rem">তিন ভাষার গেম — আরবি, উর্দু, ইংরেজি</h3>
+            <img src="sample-game.png" alt="তিন ভাষার গেমের নমুনা ছবি" style="width:100%;border-radius:.7rem;margin:.5rem 0" loading="lazy">
+            <p>৩৮ পাঠ, প্রতিটি শব্দের নিচে বাংলা উচ্চারণ, পড়া-বলা-শোনা-বোঝা চার দক্ষতার চর্চা ও কথোপকথন। কোড-লক করা — প্রতিটি ক্রেতার আলাদা কোড, শেয়ার করলে অন্য ফোনে চলবে না।</p>
+            <div class="price" style="font-size:1.2rem;line-height:1.7">মাসে ৫০০ টাকা — ৬ মাসে মোট ৩,০০০ টাকা দিলে আজীবন, অথবা একবারে ৩,০০০ টাকায় আজীবন। পাঠ ১ ফ্রি।</div>
+            <div class="links">
+              <a class="linkbtn" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/bhasha-game.html" target="_blank" rel="noopener">পাঠ ১ ফ্রি চেষ্টা করুন</a>
+              <button type="button" class="linkbtn buy" style="cursor:pointer;border:none;font:inherit" onclick="var e=document.getElementById('pay-game');e.style.display=(e.style.display==='none'?'block':'none')">অ্যাপ ডাউনলোড করুন / কিনুন</button>
+            </div>
+            <div id="pay-game" style="display:none;margin-top:.8rem;padding:.9rem 1rem;border:2px solid #c9a227;border-radius:.7rem;background:rgba(201,162,39,.08)"><p style="margin:0 0 .7rem;font-weight:700">আগে টাকা পরিশোধ করুন — বিকাশ/নগদে পেমেন্ট করে Messenger-এ জানান। পেমেন্ট নিশ্চিত হলেই অ্যাপের ফাইল ও আপনার আলাদা কোড Messenger-এ পাঠিয়ে দেওয়া হবে।</p><a class="linkbtn buy" href="https://m.me/61571624134643" target="_blank" rel="noopener">Messenger-এ মেসেজ করুন</a></div>
           </div>
         </div>
       </section>
