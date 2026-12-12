@@ -176,15 +176,6 @@ html[dir="rtl"] .word-card .arch-star{transform:translateX(50%)}
 .hiwar-entry b{font-size:17.5px;display:block;line-height:1.4}
 .hiwar-entry span{font-size:13.5px;opacity:.92;display:block;line-height:1.5;font-weight:600}
 .hiwar-entry .go{margin-inline-start:auto;font-size:22px;font-weight:800}
-.share-entry{width:100%;text-align:start;margin-top:12px;background:var(--gold-bg);color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:15px 17px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow)}
-.share-entry:active{transform:scale(.99)}
-.share-entry>svg{width:32px;height:32px;flex:none;color:var(--gold)}
-.share-entry .share-txt{flex:1;min-width:0}
-.share-entry b{font-size:17px;display:block;line-height:1.4}
-.share-entry .share-sub{font-size:13px;color:var(--muted);display:block;line-height:1.55;font-weight:600;margin-top:2px}
-.share-entry .go{margin-inline-start:auto;font-size:22px;font-weight:800;color:var(--gold);flex:none}
-.drawer .share-entry{margin-top:4px;padding:13px 15px;border-radius:16px;box-shadow:none}
-.drawer .share-entry b{font-size:15.5px}
 .topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
 @media(min-width:620px){.topic-grid{grid-template-columns:repeat(3,1fr)}}
 .topic-card{background:var(--surface);border:2px solid var(--line);border-radius:58px 58px 16px 16px;padding:20px 8px 12px;text-align:center;width:100%}
@@ -613,7 +604,6 @@ try{
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v11H9l-5 4.5V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8.5h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z" fill="currentColor"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5" fill="currentColor"/><path d="m8.5 10-2.3-7h4L12 7.5 13.8 3h4l-2.3 7" fill="currentColor" opacity=".65"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="5.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.7 10.6 6-3.6M8.7 13.4l6 3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -663,16 +653,59 @@ try{
 <script>
 (function(){
 "use strict";
-/* কোডের তালিকা পাতার ভেতরে হালকা আড়ালে রাখা — মালিক প্যানেলেই শুধু দেখা যায় */
-var ENC="Ok4sHAodGQJDbkk1OUoYHkpbYU5zQ1ZfXEBTdkVOYAsOFw1De0xjMjctOCAwFURfcFpXXjo5FDpjDkhJClMYOUtUYkpTQ1pWbFxwUUhJUxIOMAxMeEhDMjslCD0QMklZQENWeThbACxDDkRBOk44HkZTUVNTZFtZb1hTUURBYw8uFwFLS1FDFToqCzkwMkVRc152XiYvRjRDKUVOOUoYHkpbYU5zQ1ZeXEFSdkVOYAsOFw1De0xjMjctOCAwFURecVpWXjAwdVRjDkhJClMYOUtUYkpTQ1pWbFx1UUhJUxIOMAxMeEhDMjslCD0QMklZRUNWeSs2dD1DDkRBOk44HkZTUVNTZFtZb1hUUURBYw8uFwFLS1FDFToqCzkwMkVRdF52XiMuRCZDKUVOOUoYHkpbYU5zQ1ZeXEFXdkVOYAsOFw1De0xjMjctOCAwFURedFpWXjBSdl9jDkhJClMYOUtUYkpTQ1pWbFx2UUhJUxIOMAxMeEhDMjslCD0QMklZRkNWeT5aFy5DDkRBOk44HkZTUVNTZFtZb1hZUURBYw8uFwFLS1FDFToqCzkwMkVReV52XjEtSSBDKUVOOUoYHkpbYU5zQ1ZeXEFYdkVOYAsOFw1De0xjMjctOCAwFURee1pWXl0xCi1jDkhJClMYOUtUYkpTQ1pWbF1xUUhJUxIOMAxMeEhDMjslCD0QMklYQUNWeV1aAT9DDkRBOk44HkZTUVNTZFtZb1lQUURBYw8uFwFLS1FDFToqCzkwMkVQcF52XlAuJDpDKUVOOUoYHkpbYU5zQ1ZeXEBTdkVOYAsOFw1De0xjMjctOCAwFURfcFpWXiklFVhjDjlFUVMNPQ8LYFJBKEogEigIIjUoXD0oEixDEFwlPkpNYU4AICAgICAgeSUnBC1MITAwBk5tU0YoIjUoBTgvbyQoNS1MFip1KUZFUVMgBy0nEzkgXiQoBylsSzMxMlNNdEsvESwoIjkgbCAINSFEKycjDktCYkogICwoED0AXiggNzRMY1FXdUpNU0ogEigIIjUoXD0oEixDFiMzK0pNYU4AICAgICAgeSUnBC1MIiskeE5tU0YoIjUoBTgvbyQoNS1MCi55O0ZFUVMgBy0nEzkgXiQoBylsKywnKFNNdEsvESwoIjkgbCAINSFEJjkxA0tCYkogICwoED0AXiggNzRMDT0vEEpNU0ogEigIIjUoXD0oEixDcDojRkpNYU4AICAgICAgeSUnBC1MNjsjdE5tU0YoIjUoBTgvbyQoNS1Mdy4GMEZFUVMgBy0nEzkgXiQoBylsOCNbRFNNdEsvESwoIjkgbCAINSFEIUMgHktCYkogICwoED0AXiggNzRMHj5XF0pNU0ogEigIIjUoXD0oEixDGCwjRUpNYU4AICAgICAgeSUnBC1MJSxYdk4cX0RLHBASIAwcYFJBUSkyBSUQIiVEPDAyACw8bz5ZNi9ZCk48",XKEY="AlAsdiqqaTinBhasha";
-function decodeCodes(){
-  try{
-    var bin=atob(ENC),out="";
-    for(var i=0;i<bin.length;i++)out+=String.fromCharCode(bin.charCodeAt(i)^XKEY.charCodeAt(i%XKEY.length));
-    return JSON.parse(out);
-  }catch(e){return{months:[],life:[],master:""};}
+/* কোড যাচাই হয় হ্যাশ দিয়ে — আসল কোড পাতায় লেখা নেই।
+   মালিকের প্যানেলের কোড-তালিকা গোপন রিকভারি কোড দিয়ে এনক্রিপ্ট করা (VAULT);
+   রিকভারি কোড ছাড়া তালিকা খোলা যায় না। */
+var HASHES={"master":"10ce3f74ceb5c1eedf4ee92a2df3e265cff07f8242926b92c91655b5a8b97612","life":["1e589498e098d129a1775ff52ef2ebcd06b9d89258c8747365bb4d198edec8c5","7477fccad299d4b525bc56a737ae6c120759880b686023bc3c3438d34ef95577","13becaa60fd2929743585b24bac949f5ecd0fce7e4c997f1dc26785830b35a4d","861b1fca5d1a56bd0cd7eb28414dca56bb211cac1d6cb603ae099801cfdd4dde","aad701318f78f0ff70d46de3cf533722df6b9baf3670e830e1c46fff4ba2477c","4084695ba025bb359b8975ff4cf1feb9aa50a44a8d9cb78c0feaa980f17c7081","20ff60043a6f628551fdcbd5e99e2c87d5af7b58febfc952671b0b8bbe31875c","8496ed8319cee9e2c59382d9ba26b28bab57717ec3acf4a2ef9d8d678218ce6e","9608586540cde3a5b2b6910f247296820713176a189c54c9278a150d267134d0","b3d209a6c2e1980fd75c0284969fed382cb9c0d80fb5f48ae899c933eb3cddfa","c2e830cbc18b86c64c15b0e6b3816cee670430e6175c9cf2b9ae0ef8a078b2ee","81c5532dcbe2016186b6a410d95527d2ed37894d804342e3c94cca5bf955fee4","57439581d57e3de1804c6c500de24e351da871fb3689ed208f4bc96f40503b2d","cda869d2f805167b5cfc1f81fc04a5cf870d00b54ba316691901a67f5af80184","ce03e9214c1aa73e357a239fcf3698b0dd4a3801d337261e88ec2ac85820d5de","c9821fc1facbe7f0ae2e33c058e138beb7e0a68061d6b91683822ccb8018d92a","704a3f0d5b49f1fe029b2866674e2f5ad3ee49152ed40080388c8a5516662ac8","119064c86115f1457fb6e906cb38c8bc6aa3607045284139f49a710a2f8309f5","6aa738a1602fcd88cddd42a54a8cef1af72fc86c1b6ab88d484e061111e1467c","0bd06d3e75cb2bd5d701726c3d49488a69e5b2532443b343c765a9f8521fdf47"],"months":[{"ym":"2026-12","hash":"7463b1526246ae41af9d78386413e645e76a7b363bd5066ee2bc03184268e2a5"},{"ym":"2027-01","hash":"68d4c979a9d9dcf1e69a2bbda96864e562106dda25521ddf6d6078fc549877e4"},{"ym":"2027-02","hash":"131865197b37be8ff6f9db2fc749b27de45adbe1f1b3738eee59fc8d2f581997"},{"ym":"2027-03","hash":"5e76332445569fb24b7ce2786b2b2c15b979d410b47629960ed5184e7539de4f"},{"ym":"2027-04","hash":"d3a14d39e35049b0198012f10b363ae0e02e7ffb7f749356121eb73f19e4b574"},{"ym":"2027-05","hash":"98ea8b3fc322c2af18e66576b84d693363b6e143ec53dab2911964f5e7252533"},{"ym":"2027-06","hash":"a14aaec1147f8f80e98d5ceb503cc3f33f06533e43962589ce75d0989505d5ee"},{"ym":"2027-07","hash":"89f7dcef9b1d72a88b65865d2dfcbf9f58d984847b320a24086e718de1b5fdfc"},{"ym":"2027-08","hash":"eaeea8eeb46fd828c388bbcbbdefcd0ec7d30ed9ce771a6d4ff2ed8882df1441"},{"ym":"2027-09","hash":"36dc6cc1d4fec09aaaa24aa2a9ce71f8c6ba912d5125ae598ad81c8c9ab834bf"},{"ym":"2027-10","hash":"9e2bc2271847e1b604af80fe0ab5e48994f0e54183414c594c180431c2a3be05"},{"ym":"2027-11","hash":"5dcdf41f9c34befb755eced419a10fb83dd59976b5443e5bf8fd9aedb2b9b780"},{"ym":"2027-12","hash":"7ca2aa973677a16749274de7218dc2e8677069ba402ad66624f37bdcd1ca5642"}]};
+var VAULT={"salt":"DTxV64bnPUINKjBXetZPPA==","iv":"jcrY01jQaZ2xT9zu","ct":"0fWz+h1ZmxevJBlBh2vptOUYAzKigUHZWGjvELm43XiiQi50H4eMw8pu8wW+BmAeBtukwHHaUZRFMmj/3XmU+6ismObEIXw/5Ew9/0s+ANREjMovPbAQS3AHhNKpjJLK6NtRdLbypTAIsE4xonV/OMnfSpUEg23u8KbGsRh8i9J20RTN419fcFd41/9ShaW8/1UcWInX7I93Zta5i+EbsN2Tq2V3Evo2bVdjpx9tZAP3uLLxqIa86MsNBd8kFtDKzIh95QoamG654jwWjMLhrbsnQ4PpRKbb2nymnR1SPRXcZfjuJw/5GZ7/Fjl4AIapR0D7AVyA3wj3JUuMApEshEWp2ELRdNHXa7Vz5TgsO6lbkYj9AiXiQH7rr6/MdbSbPM+S5tdM0HP6lJk9pnsF0iiEV452bgOXiQu351gsVJLgBH8lDlJntOzIlY/jx7PJcEvPDIDpIgv1FADNTKOcLvjtEaoH6pihgAc2IgMTW/Bp6Kwkau9eZPNdqlnIAj21wiVwj+mLQysfAPR2deael3LGieyIZrmTQnvlvPbDV1VCbMR9tjQkKUc4xUCsuLB8zRdj6VL7joJMOuZfhKk/TOw0oGhLZyMckzMZ/+OzKyZA/stedFPfkCSlP+CJWikmpvAB26LI7NEXE5O0L5YJucY9kikIZYzE8AMmo19udOuxerV09fqo1+VLnouyRo305wrty7mBO2fvHYtRHU/QTYSGZBkhVvbodt7TY1ylORjL0ChA2ReKfQnyPeICPhMbiMi34PXh5Bq1QzU0m1jY3X1kGYGEqrnPPjXY15domkpy2fPad4sarxR+24/s+zinJnpUb0sTF4DZvezGUiT+Js0Rj+O0GoF4tyNdoBwKkxPlmkYpdwTRkoCacrJ99IJYsk8GfO1eqNu+jdg5/QM440XaDortM5i3E2KTN5i+4UNhr2MvEkCn0+FhLjsaXgznlwAiHYV2KbOnx0IhLzfYUN3QkdBJao6PnpgB8/2WQKUvBEkbrC4azV3ZRtUKWRj3+zqwf/EFakXhnuYdAKJxymi9gN6rVo1RR6TxHf0TG1L16iyDl+jCS9u91PCbsfQBlVMe0wcQZJG2rGcg9q69sWvCnS2XgJ2K97Mfamfu8qMXgHRmOeFHluNhK8WYQHK2BXnOWwPdzAE4atCb//FPjidOTKSUGdV96vDDtKYgv1WRnhya0JGNwV7q4XLet8mEujj+hqbhqqXUYowBwjK6aTpuixPcfNYjEgQbHl4DEH7dbuRy1fwSxE/I+594SJHfi2eSG0SGiXc66lS0XCGqLSKyDPf1QR/fcUct2xa/oMPg+ffkZH1WWZo9oMsWx2SRg05syWAmbdo4YOMBtfT+O5jg9y/9cxlr7TYP4J7XMQo="};
+var CODES=null; /* মালিক প্যানেল খুললেই শুধু ভল্ট থেকে আসে */
+var vaultKeyRaw=null;
+function sha256Bytes(bytes){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+   0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+   0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+   0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+   0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+   0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+   0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+   0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var msg=bytes.slice(),bitLen=bytes.length*8;
+  msg.push(0x80);
+  while(msg.length%64!==56)msg.push(0);
+  msg.push(0,0,0,0,(bitLen>>>24)&255,(bitLen>>>16)&255,(bitLen>>>8)&255,bitLen&255);
+  function rr(x,n){return (x>>>n)|(x<<(32-n));}
+  var w=new Array(64),i,t;
+  for(var off=0;off<msg.length;off+=64){
+    for(t=0;t<16;t++)
+      w[t]=(msg[off+t*4]<<24)|(msg[off+t*4+1]<<16)|(msg[off+t*4+2]<<8)|msg[off+t*4+3];
+    for(t=16;t<64;t++){
+      var s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);
+      var s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g);
+      var t1=(h+S1+ch+K[t]+w[t])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H=[(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,
+       (H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  var out=[];
+  for(i=0;i<8;i++)out.push((H[i]>>>24)&255,(H[i]>>>16)&255,(H[i]>>>8)&255,H[i]&255);
+  return out;
 }
-var CODES=decodeCodes();
+function codeHash(code){
+  var s="tin-bhasha-code-v2:"+code,bytes=[],i;
+  for(i=0;i<s.length;i++)bytes.push(s.charCodeAt(i)&255);
+  var h=sha256Bytes(bytes);
+  for(i=1;i<20000;i++)h=sha256Bytes(h);
+  return h.map(function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+}
 var AKEY="tin-bhasha-access-v1",OKEY="tin-bhasha-owner-v1",LEGACY="tin-bhasha-game-unlocked-v1";
 var MONTHS_BN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 var DEFAULT_MSG="আরবি, উর্দু ও ইংরেজি — ৩৮টি পাঠ, হিওয়ার আর চার দক্ষতার চর্চা। পাঠ ১ সম্পূর্ণ ফ্রি, বাকি সব কোড দিয়ে খুলবে।";
@@ -738,11 +771,12 @@ function tryCode(raw){
   if(!code)return{ok:false,msg:"কোডটি লিখুন।"};
   var o=owner();
   if(o.revoked&&o.revoked[code])return{ok:false,msg:"এই কোডটি বন্ধ করা হয়েছে। মেসেঞ্জারে যোগাযোগ করুন।"};
-  if(code===CODES.master)return{ok:true,type:"master",code:code};
-  if(CODES.life.indexOf(code)>=0)return{ok:true,type:"life",code:code};
-  for(var i=0;i<CODES.months.length;i++){
-    var m=CODES.months[i];
-    if(m.code===code){
+  var h=codeHash(code);
+  if(h===HASHES.master)return{ok:true,type:"master",code:code};
+  if(HASHES.life.indexOf(h)>=0)return{ok:true,type:"life",code:code};
+  for(var i=0;i<HASHES.months.length;i++){
+    var m=HASHES.months[i];
+    if(m.hash===h){
       if(m.ym===nowYM())return{ok:true,type:"month",ym:m.ym,code:code};
       return{ok:false,msg:"এই কোডটি "+ymLabel(m.ym)+" মাসের — এখন চলবে না। চলতি মাসের কোড দিন।"};
     }
@@ -780,89 +814,125 @@ function pinField(id,label){
     +'<input class="pin-input" id="'+id+'" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">';
 }
 function ownerError(msg){var e=$("owner-error");if(e)e.textContent=msg||"";}
+function b64ToBytes(b64){
+  var bin=atob(b64),out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function bytesToB64(bytes){
+  var s="";
+  for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function deriveAesKey(secret,saltBytes){
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),
+      "PBKDF2",false,["deriveKey"])
+    .then(function(km){
+      return crypto.subtle.deriveKey(
+        {name:"PBKDF2",salt:saltBytes,iterations:310000,hash:"SHA-256"},
+        km,{name:"AES-GCM",length:256},true,["encrypt","decrypt"]);
+    });
+}
+function openPanelWithKey(key){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(VAULT.iv)},
+      key,b64ToBytes(VAULT.ct))
+    .then(function(buf){
+      CODES=JSON.parse(new TextDecoder().decode(buf));
+      ownerSession=true;
+      return crypto.subtle.exportKey("raw",key);
+    })
+    .then(function(raw){
+      vaultKeyRaw=new Uint8Array(raw);
+      renderPanel();showView("panel");
+    });
+}
+function wrapVaultKey(pin){
+  var salt=crypto.getRandomValues(new Uint8Array(16));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return deriveAesKey("pin:"+pin,salt)
+    .then(function(k){
+      return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,vaultKeyRaw);
+    })
+    .then(function(ct){
+      var o=owner();
+      o.wrap={salt:bytesToB64(salt),iv:bytesToB64(iv),
+              ct:bytesToB64(new Uint8Array(ct))};
+      delete o.pinHash;delete o.recHash;saveOwner(o);
+    });
+}
 function showOwner(){
   document.documentElement.classList.remove("access-open");
   document.documentElement.classList.add("game-locked");
   $("lock-close").style.display=(state.paid||state.free)?"grid":"none";
-  if(ownerSession){renderPanel();showView("panel");return;}
+  if(ownerSession&&CODES){renderPanel();showView("panel");return;}
   showView("owner");
-  var o=owner();
-  if(!o.pinHash){
+  if(!window.crypto||!crypto.subtle||!window.TextEncoder){
     $("owner-body").innerHTML=
-      '<p class="sub">প্রথমবার মালিকের PIN বসান (৪–৮ সংখ্যা)। এই PIN দিয়েই প্যানেল খুলবে, যেখানে সব কোড আছে। PIN বসানোর পর একটি গোপন রিকভারি কোড পাবেন — লিখে রাখবেন।</p>'
-      +'<form id="owner-form" novalidate style="margin-top:14px">'
-      +pinField("pin-new","নতুন PIN")
-      +pinField("pin-again","আবার একই PIN")
-      +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
-      +'<button class="btn lock-btn" type="submit">PIN বসান</button></form>'
+      '<p class="sub">মালিক প্যানেল খুলতে নিরাপদ ব্রাউজার লাগবে — Chrome-এ https লিংক দিয়ে খুলুন।</p>'
       +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
     $("owner-back").addEventListener("click",function(){showLock();});
-    $("owner-form").addEventListener("submit",function(e){
-      e.preventDefault();
-      var p1=$("pin-new").value.trim(),p2=$("pin-again").value.trim();
-      if(!/^\d{4,8}$/.test(p1)){ownerError("PIN হবে ৪ থেকে ৮টি সংখ্যা।");return;}
-      if(p1!==p2){ownerError("দুইবারের PIN মিললো না।");return;}
-      setPin(p1,true);
-    });
-  }else{
-    $("owner-body").innerHTML=
-      '<p class="sub">মালিকের PIN দিন।</p>'
-      +'<form id="owner-form" novalidate style="margin-top:14px">'
-      +pinField("pin-enter","PIN")
-      +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
-      +'<button class="btn lock-btn" type="submit">প্যানেল খুলুন</button></form>'
-      +'<button class="owner-link" id="owner-forgot" type="button">PIN ভুলে গেছেন?</button> '
-      +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
-    $("owner-back").addEventListener("click",function(){showLock();});
-    $("owner-forgot").addEventListener("click",showRecovery);
-    $("owner-form").addEventListener("submit",function(e){
-      e.preventDefault();
-      var p=$("pin-enter").value.trim();
-      if(hash("pin:"+p)===owner().pinHash){ownerSession=true;renderPanel();showView("panel");}
-      else ownerError("PIN সঠিক নয়।");
-    });
-    setTimeout(function(){try{$("pin-enter").focus();}catch(e){}},80);
+    return;
   }
+  if(owner().wrap)showPinForm();else showRecoveryForm(false);
 }
-function makeRecovery(){
-  var alpha="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";
-  for(var i=0;i<6;i++)s+=alpha.charAt(Math.floor(Math.random()*alpha.length));
-  return "ASDIQQA-REC-"+s;
+function showPinForm(){
+  $("owner-body").innerHTML=
+    '<p class="sub">মালিকের PIN দিন।</p>'
+    +'<form id="owner-form" novalidate style="margin-top:14px">'
+    +pinField("pin-enter","PIN")
+    +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
+    +'<button class="btn lock-btn" type="submit">প্যানেল খুলুন</button></form>'
+    +'<button class="owner-link" id="owner-forgot" type="button">PIN ভুলে গেছেন?</button> '
+    +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
+  $("owner-back").addEventListener("click",function(){showLock();});
+  $("owner-forgot").addEventListener("click",function(){showRecoveryForm(true);});
+  $("owner-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var pin=$("pin-enter").value.trim(),wrap=owner().wrap;
+    deriveAesKey("pin:"+pin,b64ToBytes(wrap.salt))
+      .then(function(k){
+        return crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(wrap.iv)},
+          k,b64ToBytes(wrap.ct));
+      })
+      .then(function(raw){
+        return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},
+          true,["encrypt","decrypt"]);
+      })
+      .then(function(key){return openPanelWithKey(key);})
+      .catch(function(){ownerError("PIN সঠিক নয়।");});
+  });
+  setTimeout(function(){try{$("pin-enter").focus();}catch(e){}},80);
 }
-function setPin(pin,first){
-  var o=owner(),rec=makeRecovery();
-  o.pinHash=hash("pin:"+pin);o.recHash=hash("rec:"+rec);saveOwner(o);
-  ownerSession=true;
+function showRecoveryForm(reset){
   showView("owner");
   $("owner-body").innerHTML=
-    '<p class="sub">'+(first?"PIN বসানো হয়েছে।":"PIN বদলে গেছে।")
-    +' নিচের গোপন রিকভারি কোডটি কাগজে লিখে নিরাপদ জায়গায় রাখুন — PIN ভুলে গেলে এই কোড ছাড়া প্যানেল খোলা যাবে না। কাউকে দেবেন না।</p>'
-    +'<div class="rec-code">'+esc(rec)+'</div>'
-    +'<div class="panel-actions"><button class="btn" id="rec-ok" type="button">লিখে রেখেছি — প্যানেলে যান</button></div>';
-  $("rec-ok").addEventListener("click",function(){renderPanel();showView("panel");});
-}
-function showRecovery(){
-  showView("owner");
-  $("owner-body").innerHTML=
-    '<p class="sub">রিকভারি কোড দিয়ে নতুন PIN বসান।</p>'
+    '<p class="sub">গোপন রিকভারি কোডটি দিন — কোডের তালিকা এই কোড দিয়েই তালাবদ্ধ। '
+    +'সাথে এই ফোনের জন্য একটি PIN বসান (৪–৮ সংখ্যা); পরে শুধু PIN দিলেই প্যানেল খুলবে। '
+    +'রিকভারি কোড কাগজে লিখে নিরাপদ জায়গায় রাখুন, কাউকে দেবেন না।</p>'
     +'<form id="owner-form" novalidate style="margin-top:14px">'
     +'<label class="lock-label" for="rec-enter">রিকভারি কোড</label>'
-    +'<input class="pin-input" id="rec-enter" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ASDIQQA-REC-XXXXXX" style="letter-spacing:1px;font-size:16px">'
+    +'<input class="pin-input" id="rec-enter" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ASDIQQA-REC-XXXX-XXXX-XXXX" style="letter-spacing:1px;font-size:16px">'
     +pinField("pin-new","নতুন PIN")
     +pinField("pin-again","আবার একই PIN")
     +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
-    +'<button class="btn lock-btn" type="submit">নতুন PIN বসান</button></form>'
+    +'<button class="btn lock-btn" type="submit">প্যানেল খুলুন</button></form>'
     +'<button class="owner-link" id="owner-back" type="button">ফিরে যান</button>';
-  $("owner-back").addEventListener("click",function(){showOwner();});
+  $("owner-back").addEventListener("click",function(){
+    if(reset)showPinForm();else showLock();
+  });
   $("owner-form").addEventListener("submit",function(e){
     e.preventDefault();
     var rec=normalize($("rec-enter").value);
     var p1=$("pin-new").value.trim(),p2=$("pin-again").value.trim();
-    if(hash("rec:"+rec)!==owner().recHash){ownerError("রিকভারি কোড সঠিক নয়।");return;}
+    if(!rec){ownerError("রিকভারি কোডটি লিখুন।");return;}
     if(!/^\d{4,8}$/.test(p1)){ownerError("PIN হবে ৪ থেকে ৮টি সংখ্যা।");return;}
     if(p1!==p2){ownerError("দুইবারের PIN মিললো না।");return;}
-    setPin(p1,false);
+    deriveAesKey(rec,b64ToBytes(VAULT.salt))
+      .then(function(key){return openPanelWithKey(key);})
+      .then(function(){return wrapVaultKey(p1);},
+            function(){ownerError("রিকভারি কোড সঠিক নয়।");});
   });
+  setTimeout(function(){try{$("rec-enter").focus();}catch(e){}},80);
 }
 
 /* ---------- মালিক: প্যানেল ---------- */
@@ -908,6 +978,7 @@ function buyerRow(b,i){
     +'</div>';
 }
 function renderPanel(){
+  if(!CODES){showOwner();return;}
   var o=owner(),ym=nowYM();
   var cur=null,next=null;
   CODES.months.forEach(function(m,i){
@@ -941,7 +1012,7 @@ function renderPanel(){
   html+='<details class="months"><summary>সব মাসিক কোড (ডিসেম্বর ২০২৬ – ডিসেম্বর ২০২৭)</summary>'
     +CODES.months.map(function(m){return codeRow(m.code,ymLabel(m.ym),o);}).join("")
     +'</details>';
-  html+='<div class="warn-box"><b>সতর্কতা:</b> এটি একটি সাধারণ ওয়েব পাতা, তাই কোডের তালিকা পাতার ভেতরেই থাকে — খুব দক্ষ কেউ পাতার ভেতর দেখে ফেলতে পারে। এটি সাধারণ ক্রেতাদের জন্য যথেষ্ট, সম্পূর্ণ নিরাপদ সার্ভার-লক নয়। নাম লেখা আর কোড বন্ধ করার তথ্য শুধু এই ফোনেই থাকে — অর্থাৎ ইতিমধ্যে দিয়ে দেওয়া কোড ক্রেতার ফোনে বন্ধ করা যাবে না, বন্ধ বোতাম শুধু এই ফোনের হিসাবের জন্য। মাসিক ক্রেতা টাকা না দিলে পরের মাসের কোড না দিলেই সে নিজে থেকে বন্ধ হয়ে যাবে।</div>';
+  html+='<div class="warn-box"><b>সতর্কতা:</b> কোডগুলো পাতায় লেখা নেই — যাচাই হয় হ্যাশ দিয়ে, আর এই তালিকা আপনার গোপন রিকভারি কোড দিয়ে তালাবদ্ধ। রিকভারি কোড কাউকে দেবেন না; হারিয়ে ফেললে আর এই ফোনের PIN-ও না থাকলে প্যানেলের কোড আর পাওয়া যাবে না। নাম লেখা আর কোড বন্ধ করার তথ্য শুধু এই ফোনেই থাকে — ইতিমধ্যে দিয়ে দেওয়া কোড ক্রেতার ফোনে বন্ধ করা যাবে না, বন্ধ বোতাম শুধু এই ফোনের হিসাবের জন্য। মাসিক ক্রেতা টাকা না দিলে পরের মাসের কোড না দিলেই সে নিজে থেকে বন্ধ হয়ে যাবে।</div>';
   html+='<div class="panel-actions">'
     +'<button class="btn secondary" id="panel-pin" type="button">PIN বদলান</button>'
     +'<button class="btn secondary" id="panel-relock" type="button">এই ফোনে লক আবার চালু করুন</button>'
@@ -1007,7 +1078,7 @@ function renderPanel(){
   $("panel-pin").addEventListener("click",function(){
     showView("owner");
     $("owner-body").innerHTML=
-      '<p class="sub">নতুন PIN বসান। আগের রিকভারি কোড বদলে নতুন রিকভারি কোড দেওয়া হবে।</p>'
+      '<p class="sub">নতুন PIN বসান। রিকভারি কোড আগেরটাই থাকবে — কাগজে লিখে রাখুন।</p>'
       +'<form id="owner-form" novalidate style="margin-top:14px">'
       +pinField("pin-new","নতুন PIN")+pinField("pin-again","আবার একই PIN")
       +'<p id="owner-error" role="alert" style="min-height:26px;color:var(--bad);font-weight:800;text-align:center"></p>'
@@ -1019,7 +1090,7 @@ function renderPanel(){
       var p1=$("pin-new").value.trim(),p2=$("pin-again").value.trim();
       if(!/^\d{4,8}$/.test(p1)){ownerError("PIN হবে ৪ থেকে ৮টি সংখ্যা।");return;}
       if(p1!==p2){ownerError("দুইবারের PIN মিললো না।");return;}
-      setPin(p1,false);
+      wrapVaultKey(p1).then(function(){renderPanel();showView("panel");});
     });
   });
   $("panel-relock").addEventListener("click",function(){
@@ -1073,11 +1144,6 @@ if(state.expired&&!state.paid)showLock();
     <button class="hiwar-entry" id="goto-hiwar">
       <svg><use href="#i-chat"/></svg>
       <span><b data-i18n="hiwarTitle">হিওয়ার ও তাবীরাত</b><span data-i18n="hiwarEntrySub">কথোপকথন ও প্রচলিত বাক্য — অর্থসহ শুনুন ও খেলুন</span></span>
-      <span class="go" aria-hidden="true">›</span>
-    </button>
-    <button class="share-entry" type="button" data-share>
-      <svg aria-hidden="true"><use href="#i-share"/></svg>
-      <span class="share-txt"><b data-i18n="shareBtn">বন্ধুদের পাঠান / শেয়ার করুন</b><span class="share-sub" data-i18n="shareSub">লিংক খুললেই খেলা যাবে, নামানো লাগবে না; চাইলে ব্রাউজারের মেনু থেকে “হোম স্ক্রিনে যোগ করুন” করে অ্যাপের মতো রাখা যাবে।</span></span>
       <span class="go" aria-hidden="true">›</span>
     </button>
   </section>
@@ -1197,12 +1263,6 @@ if(state.expired&&!state.paid)showLock();
   <h2 data-i18n="menu">মেনু</h2>
   <div class="brand-line">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></div>
 
-  <button class="share-entry" type="button" data-share>
-    <svg aria-hidden="true"><use href="#i-share"/></svg>
-    <span class="share-txt"><b data-i18n="shareBtn">বন্ধুদের পাঠান / শেয়ার করুন</b><span class="share-sub" data-i18n="shareSub">লিংক খুললেই খেলা যাবে, নামানো লাগবে না; চাইলে ব্রাউজারের মেনু থেকে “হোম স্ক্রিনে যোগ করুন” করে অ্যাপের মতো রাখা যাবে।</span></span>
-    <span class="go" aria-hidden="true">›</span>
-  </button>
-
   <h3 data-i18n="profile">প্রোফাইল</h3>
   <div class="stat-grid">
     <div class="stat"><b id="p-correct">0</b><span data-i18n="stCorrect">সঠিক উত্তর</span></div>
@@ -1234,7 +1294,7 @@ if(state.expired&&!state.paid)showLock();
       <li>আরবি, উর্দু ও ইংরেজি — তিন ভাষাতেই একই পাঠক্রম: শব্দের অর্থ, অর্থ দেখে শব্দ, বাক্যের অর্থ, বাংলা দেখে বিদেশি বাক্য, শূন্যস্থান, প্রশ্নের উত্তর ও সঠিক গঠন চেনা।</li>
       <li>প্রতিটি শব্দ ও বাক্যের নিচে বাংলা উচ্চারণ লেখা আছে (যেমন Knowledge — নলেজ)। উচ্চারণ শিখে ফেললে মেনু থেকে “বাংলা উচ্চারণ দেখান” বন্ধ করে নিজেকে যাচাই করা যাবে।</li>
       <li>“হিওয়ার” ধাপে বিষয় অনুযায়ী কথোপকথন ও তাবীরাত (প্রচলিত বাক্য) আছে — নিচে বাংলা অর্থ, “শুনুন” ও “অর্থ শুনুন” বোতামে উচ্চারণ শোনা যাবে। প্রতিটি বিষয়ে ৬টি প্রশ্ন; শেষ করলে পরের বিষয় খুলবে। পাঠ শেষ হলেও একটি হিওয়ার-তাবীরাত কার্ড আসবে।</li>
-      <li>প্রতিটি পাঠের প্রশ্ন শেষ হলে “চার দক্ষতার চর্চা” (তাকাল্লুম/মুকালামা) খুলবে: পড়া (শুনে মাইকে পড়া, তারা মিলবে), শোনা (শুধু শুনে সঠিক বাক্য বেছে নেওয়া), বলা (প্রশ্নের উত্তর মাইকে বলা) ও কথোপকথন (সঙ্গীর সঙ্গে মুখে কথা বলা)। ফোনের ব্রাউজারই আপনার কথা শুনে যাচাই করবে; মাইক না চললে টাইপ করেও চর্চা করা যাবে। চারটি দক্ষতা শেষ হলে টিকচিহ্ন ও কয়েন মিলবে।</li>
+      <li>প্রতিটি পাঠের প্রশ্ন শেষ হলে “চার দক্ষতার চর্চা” (তাকাল্লুম/মুকালামা) খুলবে: পড়া (শুনে মাইকে পড়া, তারা মিলবে), বলা (প্রশ্নের উত্তর মাইকে বলা), শোনা (শুধু শুনে সঠিক বাক্য বেছে নেওয়া), বোঝা (বাক্য পড়ে ও শুনে সঠিক বাংলা অর্থ বেছে নেওয়া) ও কথোপকথন (সঙ্গীর সঙ্গে মুখে কথা বলা)। ফোনের ব্রাউজারই আপনার কথা শুনে যাচাই করবে; মাইক না চললে টাইপ করেও চর্চা করা যাবে। সবগুলো শেষ হলে টিকচিহ্ন ও কয়েন মিলবে।</li>
     </ul>
   </div>
   <button class="menu-row" id="access-btn"><svg><use href="#i-lock"/></svg><span>কোড দিয়ে খুলুন</span></button>
@@ -2455,9 +2515,6 @@ var I18N={
   cardDone:"এই কার্ড শেষ হয়েছে",lockedToast:"আগের পাঠ শেষ করলে এই দরজা খুলবে",
   buy:"কিনুন",equip:"পরুন",equipped:"পরা আছে",owned:"কেনা আছে",needCoins:"কয়েন কম আছে",hiwar:"হিওয়ার",hiwarTitle:"হিওয়ার ও তাবীরাত",
   hiwarEntrySub:"কথোপকথন ও প্রচলিত বাক্য — অর্থসহ শুনুন ও খেলুন",
-  shareBtn:"বন্ধুদের পাঠান / শেয়ার করুন",
-  shareSub:"লিংক খুললেই খেলা যাবে, নামানো লাগবে না; চাইলে ব্রাউজারের মেনু থেকে “হোম স্ক্রিনে যোগ করুন” করে অ্যাপের মতো রাখা যাবে।",
-  linkCopied:"লিংক কপি হয়েছে",shareFailed:"লিংক কপি করা যায়নি — আবার চেষ্টা করুন",
   hiwarSub:"বিষয় অনুযায়ী কথোপকথন ও প্রচলিত বাক্য — নিচে বাংলা অর্থ, শুনেও শেখা যাবে",
   dialogue:"হিওয়ার — কথোপকথন",expressions:"তাবীরাত — প্রচলিত বাক্য",
   listen:"শুনুন",listenMeaning:"অর্থ শুনুন",noVoice:"দুঃখিত, এই ডিভাইসে এই ভাষার ভয়েস পাওয়া যায়নি।",
@@ -2490,9 +2547,6 @@ var I18N={
   cardDone:"یہ کارڈ مکمل ہے",lockedToast:"پچھلا سبق مکمل کرنے پر یہ دروازہ کھلے گا",
   buy:"خریدیں",equip:"لگائیں",equipped:"لگا ہوا ہے",owned:"خریدا ہوا",needCoins:"سکے کم ہیں",hiwar:"مکالمہ",hiwarTitle:"مکالمات و تعبیرات",
   hiwarEntrySub:"مکالمے اور عام جملے — معنی کے ساتھ سنیں اور کھیلیں",
-  shareBtn:"دوستوں کو بھیجیں / شیئر کریں",
-  shareSub:"لنک کھولتے ہی کھیلا جا سکتا ہے، ڈاؤن لوڈ کی ضرورت نہیں؛ چاہیں تو براؤزر کے مینو سے «ہوم اسکرین میں شامل کریں» کر کے ایپ کی طرح رکھیں۔",
-  linkCopied:"لنک کاپی ہو گیا",shareFailed:"لنک کاپی نہیں ہو سکا — دوبارہ کوشش کریں",
   hiwarSub:"موضوع کے مطابق مکالمے اور عام جملے — نیچے بنگلہ معنی، سن کر بھی سیکھیں",
   dialogue:"مکالمہ",expressions:"تعبیرات — عام جملے",
   listen:"سنیں",listenMeaning:"معنی سنیں",noVoice:"معذرت، اس ڈیوائس میں اس زبان کی آواز نہیں ملی۔",
@@ -2525,9 +2579,6 @@ var I18N={
   cardDone:"هذه البطاقة منتهية",lockedToast:"أنهِ الدرس السابق ليفتح هذا الباب",
   buy:"اشترِ",equip:"استعمل",equipped:"مستعمل",owned:"مملوك",needCoins:"عملاتك لا تكفي",hiwar:"الحوار",hiwarTitle:"الحوارات والتعبيرات",
   hiwarEntrySub:"حوارات وعبارات شائعة — اسمعها مع المعنى والعب",
-  shareBtn:"أرسل إلى الأصدقاء / شارك",
-  shareSub:"افتح الرابط والعب مباشرة، لا حاجة للتنزيل؛ ويمكنك من قائمة المتصفح اختيار «إضافة إلى الشاشة الرئيسية» لحفظه كتطبيق.",
-  linkCopied:"تم نسخ الرابط",shareFailed:"تعذر نسخ الرابط — حاول مرة أخرى",
   hiwarSub:"حوارات وعبارات حسب الموضوع — المعنى بالبنغالية تحتها، ويمكنك سماعها",
   dialogue:"الحوار",expressions:"التعبيرات — عبارات شائعة",
   listen:"استمع",listenMeaning:"استمع للمعنى",noVoice:"عذرًا، لا يوجد صوت لهذه اللغة في هذا الجهاز.",
@@ -2560,9 +2611,6 @@ var I18N={
   cardDone:"This card is finished",lockedToast:"Finish the previous lesson to open this door",
   buy:"Buy",equip:"Equip",equipped:"Equipped",owned:"Owned",needCoins:"Not enough coins",hiwar:"Dialogue",hiwarTitle:"Dialogues & expressions",
   hiwarEntrySub:"Conversations and common phrases — listen with meanings and play",
-  shareBtn:"Send to friends / Share",
-  shareSub:"Open the link and play — no download needed; or use your browser menu’s “Add to Home screen” to keep it like an app.",
-  linkCopied:"Link copied",shareFailed:"Couldn’t copy the link — please try again",
   hiwarSub:"Conversations and common phrases by topic — Bengali meaning below, listen too",
   dialogue:"Dialogue",expressions:"Expressions — common phrases",
   listen:"Listen",listenMeaning:"Hear meaning",noVoice:"Sorry, this device has no voice for this language.",
@@ -3876,7 +3924,7 @@ function renderAdventure(){
       +'<p>'+esc(L.lessonDoneSub)+'</p>'
       +(hasNext?'<button class="btn" id="banner-next">'+esc(L.nextLesson)+'</button> ':"")
       +'<button class="btn secondary" id="banner-replay">'+esc(L.replay)+'</button></div>';
-    /* প্রশ্নোত্তরের পর চার দক্ষতার চর্চা: পড়া · শোনা · বলা · কথোপকথন */
+    /* প্রশ্নোত্তরের পর চার দক্ষতার চর্চা: পড়া · বলা · শোনা · বোঝা · কথোপকথন */
     banner+=practiceCardHTML(track,lesson,true);
     /* পাঠ শেষের হিওয়ার ও তাবীরাত কার্ড — পাঠের বিষয়ের সঙ্গে মিলিয়ে */
     var topicIdx=LESSON_HIWAR[lesson];
@@ -4203,52 +4251,6 @@ function toast(msg){
   toastTimer=setTimeout(function(){el.classList.remove("on");},2400);
 }
 
-/* ================= share ================= */
-var SHARE_URL="https://muslimkontoshor-tech.github.io/al-asdiqqa/bhasha-game.html";
-var SHARE_TITLE="তিন ভাষার গেম — আরবি, উর্দু ও ইংরেজি শিখুন, বাংলা উচ্চারণ ও অর্থসহ";
-function copyShareLink(){
-  function done(){toast(t().linkCopied||"লিংক কপি হয়েছে");}
-  function failed(){toast(t().shareFailed||"লিংক কপি করা যায়নি — আবার চেষ্টা করুন");}
-  function fallback(){
-    try{
-      var ta=document.createElement("textarea");
-      ta.value=SHARE_URL;
-      ta.setAttribute("readonly","");
-      ta.style.position="fixed";ta.style.top="-1000px";ta.style.opacity="0";
-      document.body.appendChild(ta);
-      ta.focus();ta.select();
-      ta.setSelectionRange(0,ta.value.length);
-      var ok=document.execCommand("copy");
-      ta.remove();
-      if(ok)done();else failed();
-    }catch(e){failed();}
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(SHARE_URL).then(done,fallback);
-  }else{
-    fallback();
-  }
-}
-function shareGame(){
-  if(navigator.share){
-    try{
-      var result=navigator.share({title:SHARE_TITLE,text:SHARE_TITLE,url:SHARE_URL});
-      if(result&&result.catch){
-        result.catch(function(err){
-          if(err&&err.name==="AbortError")return;
-          copyShareLink();
-        });
-      }
-      return;
-    }catch(e){
-      /* শেয়ার মেনু না খুললে লিংক কপি করে দেওয়া হবে */
-    }
-  }
-  copyShareLink();
-}
-Array.prototype.forEach.call(document.querySelectorAll("[data-share]"),function(btn){
-  btn.addEventListener("click",shareGame);
-});
 function coinPop(amount){
   var pill=document.querySelector(".pill.coin"),r=pill.getBoundingClientRect();
   var el=document.createElement("div");
@@ -4512,21 +4514,22 @@ $("q-close").addEventListener("click",closeSheet);
 $("scrim").addEventListener("click",closeSheet);
 
 /* ================= চার দক্ষতার চর্চা (তাকাল্লুম / মুকালামা) =================
-   প্রতিটি পাঠের প্রশ্নোত্তরের পর: পড়া · শোনা · বলা · কথোপকথন।
+   প্রতিটি পাঠের প্রশ্নোত্তরের পর: পড়া · বলা · শোনা · বোঝা · কথোপকথন।
    ফোনের ব্রাউজারের speech recognition (মাইকে শোনা) ও speech synthesis
    (কণ্ঠে বলা) দিয়ে চর্চা হয়, পাঠের শব্দ-বাক্য-হিওয়ার দিয়েই।
    কোনো বাইরের সার্ভার বা AI নয়। */
-var PRACTICE_SKILLS=["read","listen","speak","talk"];
-var PRACTICE_ICONS={read:"i-rules",listen:"i-speaker",speak:"i-mic",talk:"i-chat"};
-var PRACTICE_COINS={read:20,listen:20,speak:20,talk:30,all:50};
+var PRACTICE_SKILLS=["read","speak","listen","understand","talk"];
+var PRACTICE_ICONS={read:"i-rules",speak:"i-mic",listen:"i-speaker",understand:"i-check",talk:"i-chat"};
+var PRACTICE_COINS={read:20,speak:20,listen:20,understand:20,talk:30,all:50};
 var PRACTICE_I18N={
 bn:{kicker:"তাকাল্লুম · মুকালামা",title:"চার দক্ষতার চর্চা",
- sub:"পড়া, শোনা, বলা ও কথোপকথন — মাইকে বলুন, ফোন শুনে যাচাই করবে। মুখে না বললে ভাষা মুখে আসবে না!",
- lockedNote:"পাঠের সব প্রশ্ন শেষ হলে এই চর্চা খুলবে — তারপর পড়া, শোনা, বলা ও কথোপকথন মুখে অনুশীলন করা যাবে।",
+ sub:"পড়া, বলা, শোনা, বোঝা ও কথোপকথন — মাইকে বলুন, ফোন শুনে যাচাই করবে। মুখে না বললে ভাষা মুখে আসবে না!",
+ lockedNote:"পাঠের সব প্রশ্ন শেষ হলে এই চর্চা খুলবে — তারপর পড়া, বলা, শোনা, বোঝা ও কথোপকথন মুখে অনুশীলন করা যাবে।",
  lockedBtn:"পাঠ শেষ হলে খুলবে",start:"চর্চা শুরু করুন",continueBtn:"চর্চা চালিয়ে যান",replay:"আবার চর্চা করুন",
- read:"পড়া",listen:"শোনা",speak:"বলা",talk:"কথোপকথন",
+ read:"পড়া",speak:"বলা",listen:"শোনা",understand:"বোঝা",talk:"কথোপকথন",
  readIns:"প্রথমে “শুনুন” চেপে শুনুন, তারপর বাক্যটি মাইকে জোরে পড়ুন।",
  listenIns:"“শুনুন” চেপে বাক্যটি শুনুন, তারপর সঠিক বাক্য ও অর্থ বেছে নিন।",
+ understandIns:"বাক্যটি পড়ুন ও শুনুন, তারপর সঠিক বাংলা অর্থ বেছে নিন।",
  speakIns:"প্রশ্নটি শুনুন, তারপর উত্তরটি মাইকে বলুন।",
  talkIns:"সঙ্গীর কথা শুনুন, তারপর মাইকে উত্তর দিন — যেন সত্যি কথা বলছেন।",
  micBtn:"মাইকে বলুন",micListening:"শুনছি… বলুন",
@@ -4538,22 +4541,23 @@ bn:{kicker:"তাকাল্লুম · মুকালামা",title:"চ�
  stars0:"আরেকবার শুনে ধীরে ধীরে পড়ুন",
  hint:"ইঙ্গিত",showAnswer:"উত্তর দেখুন",understood:"বুঝেছি, পরেরটি",answerWas:"সঠিক উত্তর",
  partner:"সঙ্গী",you:"আপনি",finalTitle:"চার দক্ষতার চর্চা শেষ!",
- finalSub:"পড়া, শোনা, বলা ও কথোপকথন — চারটিই শেষ হয়েছে। মাশাআল্লাহ!",
- partialTitle:"ভালো হয়েছে!",partialSub:"বাকি দক্ষতাগুলোও শেষ করুন — চারটিই হলে বাড়তি কয়েন মিলবে।",
+ finalSub:"পড়া, বলা, শোনা, বোঝা ও কথোপকথন — সবগুলোই শেষ হয়েছে। মাশাআল্লাহ!",
+ partialTitle:"ভালো হয়েছে!",partialSub:"বাকি দক্ষতাগুলোও শেষ করুন — সবগুলো হলে বাড়তি কয়েন মিলবে।",
  coinsEarned:function(n){return "এই চর্চায় পেয়েছেন +"+n+" কয়েন";},
  readStars:function(n){return "পড়ায় পেয়েছেন "+n+" তারা";},
- listenQ:"শোনা বাক্যটি কোনটি?",revealText:"শুনতে না পারলে লেখা দেখুন",
+ listenQ:"শোনা বাক্যটি কোনটি?",understandQ:"এই বাক্যের অর্থ কোনটি?",revealText:"শুনতে না পারলে লেখা দেখুন",
  noSpeech:"কিছু শোনা যায়নি — মাইকের কাছে মুখ নিয়ে আবার বলুন।",
  micDenied:"মাইকের অনুমতি পাওয়া যায়নি — ব্রাউজারে মাইক চালু করুন অথবা টাইপ করে উত্তর দিন।",
  micError:"মাইকে সমস্যা হয়েছে — আবার চেষ্টা করুন অথবা টাইপ করে উত্তর দিন।",
  thingIs:"জিনিসটি",personIs:"ব্যক্তিটি",skillDone:"দক্ষতা শেষ হয়েছে!",closing:"সমাপনী তাবীরাত"},
 en:{kicker:"Takallum · Mukalama",title:"Four-skills practice",
- sub:"Reading, listening, speaking and conversation — speak into the mic and your phone will check you.",
- lockedNote:"Finish all the lesson questions to open this practice — then practise reading, listening, speaking and conversation out loud.",
+ sub:"Reading, speaking, listening, understanding and conversation — speak into the mic and your phone will check you.",
+ lockedNote:"Finish all the lesson questions to open this practice — then practise reading, speaking, listening, understanding and conversation out loud.",
  lockedBtn:"Opens after the lesson",start:"Start practice",continueBtn:"Continue practice",replay:"Practise again",
- read:"Reading",listen:"Listening",speak:"Speaking",talk:"Conversation",
+ read:"Reading",speak:"Speaking",listen:"Listening",understand:"Understanding",talk:"Conversation",
  readIns:"First tap “Listen”, then read the sentence aloud into the mic.",
  listenIns:"Tap “Listen” to hear the sentence, then choose the correct sentence and meaning.",
+ understandIns:"Read and listen to the sentence, then choose the correct meaning.",
  speakIns:"Listen to the question, then say the answer into the mic.",
  talkIns:"Listen to your partner, then answer into the mic — like a real conversation.",
  micBtn:"Speak into the mic",micListening:"Listening… speak now",
@@ -4565,22 +4569,23 @@ en:{kicker:"Takallum · Mukalama",title:"Four-skills practice",
  stars0:"Listen again and read slowly",
  hint:"Hint",showAnswer:"Show the answer",understood:"Understood, next",answerWas:"Correct answer",
  partner:"Partner",you:"You",finalTitle:"Four-skills practice finished!",
- finalSub:"Reading, listening, speaking and conversation — all four done. MashaAllah!",
- partialTitle:"Well done!",partialSub:"Finish the remaining skills too — extra coins when all four are done.",
+ finalSub:"Reading, speaking, listening, understanding and conversation — all done. MashaAllah!",
+ partialTitle:"Well done!",partialSub:"Finish the remaining skills too — extra coins when all are done.",
  coinsEarned:function(n){return "You earned +"+n+" coins in this practice";},
  readStars:function(n){return "Reading stars: "+n;},
- listenQ:"Which sentence did you hear?",revealText:"Can't hear it? Show the text",
+ listenQ:"Which sentence did you hear?",understandQ:"What does this sentence mean?",revealText:"Can't hear it? Show the text",
  noSpeech:"Nothing was heard — bring the mic closer and speak again.",
  micDenied:"Mic permission was not given — allow the mic in your browser or type your answer.",
  micError:"Mic problem — try again or type your answer.",
  thingIs:"The thing",personIs:"The person",skillDone:"Skill finished!",closing:"Closing expression"},
 ar:{kicker:"التكلم · المكالمة",title:"تدريب المهارات الأربع",
- sub:"القراءة والاستماع والتكلم والمحادثة — تكلم في الميكروفون وسيتحقق هاتفك.",
- lockedNote:"أنهِ كل أسئلة الدرس لفتح هذا التدريب — ثم تدرب على القراءة والاستماع والتكلم والمحادثة بصوت عالٍ.",
+ sub:"القراءة والتكلم والاستماع والفهم والمحادثة — تكلم في الميكروفون وسيتحقق هاتفك.",
+ lockedNote:"أنهِ كل أسئلة الدرس لفتح هذا التدريب — ثم تدرب على القراءة والتكلم والاستماع والفهم والمحادثة بصوت عالٍ.",
  lockedBtn:"يفتح بعد الدرس",start:"ابدأ التدريب",continueBtn:"تابع التدريب",replay:"تدرب مرة أخرى",
- read:"القراءة",listen:"الاستماع",speak:"التكلم",talk:"المحادثة",
+ read:"القراءة",speak:"التكلم",listen:"الاستماع",understand:"الفهم",talk:"المحادثة",
  readIns:"اضغط «استمع» أولًا، ثم اقرأ الجملة بصوت عالٍ في الميكروفون.",
  listenIns:"اضغط «استمع» لسماع الجملة، ثم اختر الجملة والمعنى الصحيحين.",
+ understandIns:"اقرأ الجملة واستمع إليها، ثم اختر المعنى الصحيح.",
  speakIns:"استمع إلى السؤال، ثم قل الجواب في الميكروفون.",
  talkIns:"استمع إلى شريكك، ثم أجب في الميكروفون — كأنها محادثة حقيقية.",
  micBtn:"تكلم في الميكروفون",micListening:"أستمع… تكلم الآن",
@@ -4592,22 +4597,23 @@ ar:{kicker:"التكلم · المكالمة",title:"تدريب المهارات
  stars0:"استمع مرة أخرى واقرأ ببطء",
  hint:"تلميح",showAnswer:"أظهر الجواب",understood:"فهمت، التالي",answerWas:"الجواب الصحيح",
  partner:"الشريك",you:"أنت",finalTitle:"انتهى تدريب المهارات الأربع!",
- finalSub:"القراءة والاستماع والتكلم والمحادثة — انتهت كلها. ما شاء الله!",
- partialTitle:"أحسنت!",partialSub:"أنهِ المهارات الباقية أيضًا — عملات إضافية عند إنهاء الأربع.",
+ finalSub:"القراءة والتكلم والاستماع والفهم والمحادثة — انتهت كلها. ما شاء الله!",
+ partialTitle:"أحسنت!",partialSub:"أنهِ المهارات الباقية أيضًا — عملات إضافية عند إنهاء الكل.",
  coinsEarned:function(n){return "حصلت على +"+n+" عملة في هذا التدريب";},
  readStars:function(n){return "نجوم القراءة: "+n;},
- listenQ:"أي جملة سمعت؟",revealText:"لا تسمع؟ أظهر النص",
+ listenQ:"أي جملة سمعت؟",understandQ:"ما معنى هذه الجملة؟",revealText:"لا تسمع؟ أظهر النص",
  noSpeech:"لم يُسمع شيء — قرّب الميكروفون وتكلم مرة أخرى.",
  micDenied:"لم يُسمح بالميكروفون — اسمح به في المتصفح أو اكتب جوابك.",
  micError:"مشكلة في الميكروفون — حاول مرة أخرى أو اكتب جوابك.",
  thingIs:"الشيء",personIs:"الشخص",skillDone:"انتهت المهارة!",closing:"عبارة ختامية"},
 ur:{kicker:"تکلم · مکالمہ",title:"چار مہارتوں کی مشق",
- sub:"پڑھنا، سننا، بولنا اور گفتگو — مائیک میں بولیں، فون سن کر جانچے گا۔",
- lockedNote:"سبق کے تمام سوال ختم کریں تو یہ مشق کھلے گی — پھر پڑھنا، سننا، بولنا اور گفتگو بلند آواز سے کریں۔",
+ sub:"پڑھنا، بولنا، سننا، سمجھنا اور گفتگو — مائیک میں بولیں، فون سن کر جانچے گا۔",
+ lockedNote:"سبق کے تمام سوال ختم کریں تو یہ مشق کھلے گی — پھر پڑھنا، بولنا، سننا، سمجھنا اور گفتگو بلند آواز سے کریں۔",
  lockedBtn:"سبق کے بعد کھلے گا",start:"مشق شروع کریں",continueBtn:"مشق جاری رکھیں",replay:"دوبارہ مشق کریں",
- read:"پڑھنا",listen:"سننا",speak:"بولنا",talk:"گفتگو",
+ read:"پڑھنا",speak:"بولنا",listen:"سننا",understand:"سمجھنا",talk:"گفتگو",
  readIns:"پہلے «سنیں» دبائیں، پھر جملہ مائیک میں بلند آواز سے پڑھیں۔",
  listenIns:"«سنیں» دبا کر جملہ سنیں، پھر درست جملہ اور معنی چنیں۔",
+ understandIns:"جملہ پڑھیں اور سنیں، پھر درست معنی چنیں۔",
  speakIns:"سوال سنیں، پھر جواب مائیک میں بولیں۔",
  talkIns:"ساتھی کی بات سنیں، پھر مائیک میں جواب دیں — جیسے اصل گفتگو ہو۔",
  micBtn:"مائیک میں بولیں",micListening:"سن رہا ہوں… بولیں",
@@ -4619,11 +4625,11 @@ ur:{kicker:"تکلم · مکالمہ",title:"چار مہارتوں کی مشق",
  stars0:"دوبارہ سن کر آہستہ پڑھیں",
  hint:"اشارہ",showAnswer:"جواب دیکھیں",understood:"سمجھ گیا، اگلا",answerWas:"درست جواب",
  partner:"ساتھی",you:"آپ",finalTitle:"چار مہارتوں کی مشق ختم!",
- finalSub:"پڑھنا، سننا، بولنا اور گفتگو — چاروں ختم۔ ماشاء اللہ!",
- partialTitle:"بہت خوب!",partialSub:"باقی مہارتیں بھی ختم کریں — چاروں پر اضافی سکے ملیں گے۔",
+ finalSub:"پڑھنا، بولنا، سننا، سمجھنا اور گفتگو — سب ختم۔ ماشاء اللہ!",
+ partialTitle:"بہت خوب!",partialSub:"باقی مہارتیں بھی ختم کریں — سب پر اضافی سکے ملیں گے۔",
  coinsEarned:function(n){return "اس مشق میں +"+n+" سکے ملے";},
  readStars:function(n){return "پڑھنے کے ستارے: "+n;},
- listenQ:"آپ نے کون سا جملہ سنا؟",revealText:"سن نہیں پا رہے؟ لکھا دیکھیں",
+ listenQ:"آپ نے کون سا جملہ سنا؟",understandQ:"اس جملے کا معنی کیا ہے؟",revealText:"سن نہیں پا رہے؟ لکھا دیکھیں",
  noSpeech:"کچھ سنائی نہیں دیا — مائیک قریب کر کے دوبارہ بولیں۔",
  micDenied:"مائیک کی اجازت نہیں ملی — براؤزر میں مائیک چلائیں یا لکھ کر جواب دیں۔",
  micError:"مائیک میں مسئلہ ہے — دوبارہ کوشش کریں یا لکھ کر جواب دیں۔",
@@ -4656,7 +4662,7 @@ function practiceCardHTML(track,lesson,unlocked){
       +(done?'<span class="pr-tick"><svg><use href="#i-check"/></svg></span>':"")
       +'</button>';
   }).join("");
-  var label=!unlocked?P.lockedBtn:(doneCount===4?P.replay:(doneCount>0?P.continueBtn:P.start));
+  var label=!unlocked?P.lockedBtn:(doneCount===PRACTICE_SKILLS.length?P.replay:(doneCount>0?P.continueBtn:P.start));
   return '<div class="practice-card'+(unlocked?"":" locked")+'">'
     +'<div class="pr-label">'+esc(P.kicker)+'</div>'
     +'<h3>'+esc(P.title)+'</h3>'
@@ -4914,6 +4920,7 @@ function openPractice(track,lesson,skill,keepCoins){
   PR={track:track,lesson:lesson,flow:flow,skillIdx:0,idx:0,attempts:0,
       coins:keepCoins||0,readBest:{},talkLog:[],lastSpokenStep:-1,final:false,
       readItems:readItems,listenItems:buildListenItems(track,lesson,pool),
+      understandItems:buildListenItems(track,lesson,pool.slice(1).concat(pool.slice(0,1))),
       speakItems:practiceSpeakItems(track,lesson),
       talk:practiceTalkData(track,lesson)};
   $("practice-scrim").classList.add("on");
@@ -4932,8 +4939,9 @@ $("practice-close").addEventListener("click",closePractice);
 $("practice-scrim").addEventListener("click",closePractice);
 function prSkill(){return PR.flow[PR.skillIdx];}
 function prItems(skill){
-  return skill==="read"?PR.readItems:skill==="listen"?PR.listenItems
-    :skill==="speak"?PR.speakItems:PR.talk.steps;
+  return skill==="read"?PR.readItems:skill==="speak"?PR.speakItems
+    :skill==="listen"?PR.listenItems:skill==="understand"?PR.understandItems
+    :PR.talk.steps;
 }
 function completePracticeSkill(skill){
   var key=lessonKey(PR.track,PR.lesson);
@@ -5115,8 +5123,9 @@ function renderPractice(){
   if(PR.final){renderPracticeFinal();return;}
   var skill=prSkill();
   if(skill==="read")renderPrRead();
-  else if(skill==="listen")renderPrListen();
   else if(skill==="speak")renderPrSpeak();
+  else if(skill==="listen")renderPrListen();
+  else if(skill==="understand")renderPrUnderstand();
   else renderPrTalk();
 }
 
@@ -5149,7 +5158,7 @@ function renderPrRead(){
   },function(a){return scoreAgainst(item.text,item.pron,a).ratio;});
 }
 
-/* ২) শোনা: লেখা লুকিয়ে শুধু শুনিয়ে সঠিক বাক্য বেছে নেওয়া */
+/* ৩) শোনা: লেখা লুকিয়ে শুধু শুনিয়ে সঠিক বাক্য বেছে নেওয়া */
 function renderPrListen(){
   var P=pt(),item=PR.listenItems[PR.idx];
   var dir=(PR.track==="en")?"ltr":"rtl";
@@ -5203,7 +5212,48 @@ function renderPrListen(){
   });
 }
 
-/* ৩) বলা: প্রশ্নের উত্তর মাইকে/টাইপে, মূল শব্দ আছে কিনা যাচাই */
+/* ৪) বোঝা: বাক্য পড়ে ও শুনে সঠিক বাংলা অর্থ বেছে নেওয়া */
+function renderPrUnderstand(){
+  var P=pt(),item=PR.understandItems[PR.idx];
+  var letters=["ক","খ","গ","ঘ"];
+  $("practice-body").innerHTML=prProgressHTML("understand")
+    +'<p class="pr-ins">'+esc(P.understandIns)+'</p>'
+    +prSentenceHTML({text:item.sentence.text,pron:item.sentence.pron,meaning:""},PR.track)
+    +'<div class="pr-center-row"><span class="listen-row">'
+    +'<button class="listen-btn" data-speak="'+esc(item.sentence.text)+'" data-speak-lang="'+PR.track+'"><svg><use href="#i-speaker"/></svg>'+esc(t().listen)+'</button>'
+    +'</span></div>'
+    +'<p class="pr-meaning">'+esc(P.understandQ)+'</p>'
+    +'<div class="options" id="pr-options">'
+    +item.options.map(function(opt,i){
+      return '<button class="opt" data-pr-opt="'+i+'"><span class="ltr">'+letters[i]+'</span>'
+        +'<span class="opt-txt"><span class="opt-main" dir="ltr">'+esc(opt.meaning)+'</span>'
+        +'</span></button>';
+    }).join("")
+    +'</div>'
+    +'<div class="feedback" id="pr-feedback"><h3 id="pr-fb-title"></h3>'
+    +'<div id="pr-fb-body"></div></div>'
+    +'<div class="sheet-actions" id="pr-actions"></div>';
+  Array.prototype.forEach.call($("pr-options").querySelectorAll("[data-pr-opt]"),function(btn){
+    btn.addEventListener("click",function(){
+      var i=parseInt(btn.getAttribute("data-pr-opt"),10);
+      if(i===item.correctIdx){
+        Array.prototype.forEach.call($("pr-options").querySelectorAll("[data-pr-opt]"),
+          function(b,j){b.disabled=true;if(j===i)b.classList.add("correct");});
+        prShowFeedback(true,esc(P.correct),
+          '<p style="margin:0" dir="ltr">'+esc(item.sentence.meaning)+'</p>');
+        soundGood();
+        prSetActions('<button class="btn" id="pr-next">'+esc(P.next)+'</button>');
+      }else{
+        btn.disabled=true;btn.classList.add("wrong");
+        prShowFeedback(false,esc(P.tryAgain),
+          '<p style="margin:0">'+esc(P.understandIns)+'</p>');
+        soundBad();
+      }
+    });
+  });
+}
+
+/* ২) বলা: প্রশ্নের উত্তর মাইকে/টাইপে, মূল শব্দ আছে কিনা যাচাই */
 function speakPass(item,text){
   var heard=normWords(text);
   var pass=item.keySets.some(function(set){
