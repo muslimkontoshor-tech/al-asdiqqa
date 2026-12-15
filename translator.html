@@ -197,7 +197,7 @@ h1{letter-spacing:-.01em}
     <a class="btn btn-ghost" href="https://hadithbn.com/shamela-translator/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:54px;font-size:1.05rem">সব শামেলা অনুবাদকের লিংক (hadithbn)</a>
   </div>
 
-  <p class="hint" style="color:var(--text);margin-top:14px">নিচের আমাদের অনুবাদকে key লাগে, কিন্তু এখানে আপনার নিয়মগুলো আছে: যেকোনো ভাষা, ৩০ পৃষ্ঠা, ফন্ট বাছাই, মূলসহ/শুধু অনুবাদ ডাউনলোড, কাজ সেভ থাকে।</p>
+  <p class="hint" style="color:var(--text);margin-top:14px">নিচের আমাদের অনুবাদকে key লাগে, কিন্তু এখানে আপনার নিয়মগুলো আছে: যেকোনো ভাষা, ১০ পৃষ্ঠা করে, ফন্ট বাছাই, মূলসহ/শুধু অনুবাদ ডাউনলোড, কাজ সেভ থাকে।</p>
 </section>
 
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -295,10 +295,9 @@ h1{letter-spacing:-.01em}
         <option value="auto" selected>নিজে নিজে ঠিক হবে (সবচেয়ে ভালো)</option>
         <option value="1">ধীরে — ১টি করে</option>
         <option value="2">২টি করে</option>
-        <option value="4">৪টি করে</option>
-        <option value="6">৬টি করে (বেশি Key থাকলে)</option>
+        <option value="3">৩টি করে (বেশি Key থাকলে)</option>
       </select>
-      <p class="small">ফ্রি কোটায় প্রতি মিনিটে সীমিত অনুরোধ যায়, তাই অনুবাদক নিজে গতি মিলিয়ে চলে: প্রতি Key-তে একসাথে সর্বোচ্চ ২টি, অনুরোধের মাঝে ঠিকমতো বিরতি, দরকারে অন্য Key ও বিকল্প মডেল। Google অপেক্ষা করতে বললে (429) সেই সময় মেনে নিজে নিজে আবার চেষ্টা করবে — পৃষ্ঠা “ব্যর্থ” দেখাবে না, দেখাবে “অপেক্ষা করে আবার চেষ্টা হচ্ছে”। হয়ে-যাওয়া পৃষ্ঠা হারাবে না।</p>
+      <p class="small">একবারে ১০ পৃষ্ঠা করে ধীরে-সুস্থে চলবে: প্রতি Key-তে একসাথে ১টি, সর্বোচ্চ ৩টি, অনুরোধের মাঝে ঠিকমতো বিরতি। দরকারে অন্য Key ও বিকল্প মডেল নিজে নিজে নেবে। পর্দায় শুধু “অনুবাদ চলছে…” দেখাবে। হয়ে-যাওয়া পৃষ্ঠা হারাবে না।</p>
     </div>
   </div>
 
@@ -417,14 +416,14 @@ h1{letter-spacing:-.01em}
   <h3>পেজের রেঞ্জ (বড় বই ভাগে ভাগে করার জন্য)</h3>
   <label class="checkline"><input type="checkbox" id="useRange"> <span>শুধু নির্দিষ্ট পেজের রেঞ্জ অনুবাদ / ডাউনলোড করব</span></label>
   <div class="row">
-    <div><label for="startPage">শুরুর পৃষ্ঠা</label><input type="number" id="startPage" min="1" placeholder="যেমন: 1"></div>
-    <div><label for="endPage">শেষ পৃষ্ঠা</label><input type="number" id="endPage" min="1" placeholder="যেমন: 30"></div>
+    <div><label for="startPage">শুরুর পৃষ্ঠা</label><input type="number" id="startPage" min="1" placeholder="যেমন: 1" value="1"></div>
+    <div><label for="endPage">শেষ পৃষ্ঠা</label><input type="number" id="endPage" min="1" placeholder="যেমন: 10" value="10"></div>
   </div>
 </section>
 
 <section class="dash" aria-label="PDF অনুবাদ ড্যাশবোর্ড">
   <h2>অনুবাদ ড্যাশবোর্ড</h2>
-  <p class="dash-sub">বড় কিতাবও (১৫০০–২০০০ পৃষ্ঠা) একসাথে দেওয়া যাবে — অনুবাদক নিজে গতি মিলিয়ে, অপেক্ষা করে, আবার চেষ্টা করে শেষ করবে।</p>
+  <p class="dash-sub">বড় কিতাবও (১৫০০–২০০০ পৃষ্ঠা) একসাথে দেওয়া যাবে — অনুবাদক ১০ পৃষ্ঠা করে নিজে গতি মিলিয়ে শেষ করবে।</p>
   <div class="dash-file"><span class="ic">📄</span><span class="nm" id="pdfDashFile">এখনো কোনো ফাইল বেছে নেওয়া হয়নি</span><span class="pc" id="pdfDashPct">০%</span></div>
   <div class="dash-actions" style="margin-top:0">
     <button type="button" class="btn btn-primary" id="translateAllBtn">▶ অনুবাদ শুরু করুন</button>
@@ -494,7 +493,7 @@ h1{letter-spacing:-.01em}
 
 <section class="dash" aria-label="লেখা অনুবাদ ড্যাশবোর্ড">
   <h2>অনুবাদ ড্যাশবোর্ড</h2>
-  <p class="dash-sub">বড় কিতাবের লেখাও একসাথে দেওয়া যাবে — অনুবাদক নিজে গতি মিলিয়ে, অপেক্ষা করে, আবার চেষ্টা করে শেষ করবে।</p>
+  <p class="dash-sub">বড় কিতাবের লেখাও একসাথে দেওয়া যাবে — অনুবাদক ১০ পৃষ্ঠা করে নিজে গতি মিলিয়ে শেষ করবে।</p>
   <div class="dash-file"><span class="ic">📖</span><span class="nm" id="textDashFile">এখনো কোনো লেখা তৈরি হয়নি</span><span class="pc" id="textDashPct">০%</span></div>
   <div class="dash-actions" style="margin-top:0">
     <button type="button" class="btn btn-primary" id="translateTextAllBtn">▶ অনুবাদ শুরু করুন</button>
@@ -642,7 +641,7 @@ h1{letter-spacing:-.01em}
     <div class="progress-wrap" id="audioProgressWrap" role="progressbar" aria-label="অডিও থেকে লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="audioProgressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="audioProgressLabel"></span><span class="cnt" id="audioProgressCount"></span></div>
   </div>
-  <p class="small" style="margin-top:8px">✅ <b>লম্বা অডিও চলবে:</b> ২–৩ ঘণ্টার বড় অডিওও দেওয়া যাবে — নিজে ভাগ করতে হবে না। বড় ফাইল নিজে নিজে Google-এ আপলোড হয়ে অংশে অংশে শুনে পুরো লেখা তৈরি হবে। Google সার্ভারে ভিড় (503) হলে নিজে নিজে অপেক্ষা করে আবার চেষ্টা করবে, অংশ ছোট করে ভাগ করবে, দরকারে বিকল্প মডেল/অন্য Key নেবে — আপনাকে বারবার চাপ দিতে হবে না। আপলোড ও শোনার সময় <b>পেজ খোলা রাখুন</b> এবং ইন্টারনেট চালু রাখুন; সময় লাগতে পারে। শুনে লেখা Gemini দিয়েই হয় (OpenRouter দিয়ে হয় না)।</p>
+  <p class="small" style="margin-top:8px">✅ <b>লম্বা অডিও চলবে:</b> ২–৩ ঘণ্টার বড় অডিওও দেওয়া যাবে — নিজে ভাগ করতে হবে না। বড় ফাইল নিজে নিজে Google-এ আপলোড হয়ে অংশে অংশে শুনে পুরো লেখা তৈরি হবে। Google সার্ভারে ভিড় (503) হলে নিজে নিজে আবার চেষ্টা করবে, অংশ ছোট করে ভাগ করবে, দরকারে বিকল্প মডেল/অন্য Key নেবে — আপনাকে বারবার চাপ দিতে হবে না। আপলোড ও শোনার সময় <b>পেজ খোলা রাখুন</b> এবং ইন্টারনেট চালু রাখুন; সময় লাগতে পারে। শুনে লেখা Gemini দিয়েই হয় (OpenRouter দিয়ে হয় না)।</p>
 </section>
 
 <section class="card" aria-label="অডিও ডাউনলোড">
@@ -1059,7 +1058,7 @@ function badge(st){
   if(st==="done") return '<span class="badge b-done">✓ সম্পন্ন</span>';
   if(st==="loading") return '<span class="badge b-loading">⏳ চলছে…</span>';
   if(st==="error") return '<span class="badge b-error">✕ ব্যর্থ</span>';
-  if(st==="waiting") return '<span class="badge b-waiting">⏳ অপেক্ষা করে আবার চেষ্টা হচ্ছে</span>';
+  if(st==="waiting") return '<span class="badge b-waiting">⏳ অনুবাদ চলছে</span>';
   return '<span class="badge b-idle">বাকি</span>';
 }
 
@@ -1199,7 +1198,7 @@ loadKeyEntries();
 $("apiKeys").value = keyEntries.map(function(e){ return e.k; }).join("\n");
 renderKeyStatus();
 if(load("kitab_model")){ var savedModel=load("kitab_model"); if(savedModel==="gemini-2.5-flash-preview-09-2025"||savedModel==="gemini-2.5-flash"){ savedModel="gemini-3.5-flash-lite"; save("kitab_model",savedModel); } $("modelName").value = savedModel; }
-if(load("kitab_threads")){ var _tv=load("kitab_threads"); $("threadCount").value=(["auto","1","2","4","6"].indexOf(_tv)>=0)?_tv:"auto"; }
+if(load("kitab_threads")){ var _tv=load("kitab_threads"); $("threadCount").value=(["auto","1","2","3"].indexOf(_tv)>=0)?_tv:"auto"; }
 if(load("kitab_src")) $("sourceLang").value = load("kitab_src");
 if(load("kitab_tgt")) $("targetLang").value = load("kitab_tgt");
 if(load("kitab_bnfont")) $("bnFont").value = load("kitab_bnfont");
@@ -1462,7 +1461,7 @@ function googleErrorBn(status, gMsg, gStatus){
   if(status===401) return "API Key গ্রহণ হয়নি (HTTP 401)"+detail+" — সঠিক Key বসিয়েছেন কি না দেখুন, প্রয়োজনে AI Studio থেকে নতুন Key নিন।";
   if(status===403) return "অনুমতি নেই (HTTP 403)"+detail+" — এই Key দিয়ে Gemini API ব্যবহারের অনুমতি নেই, বা প্রকল্পে Gemini API চালু নেই। Key ও প্রকল্প যাচাই করুন।";
   if(status===404) return "মডেল পাওয়া যায়নি (HTTP 404)"+detail+" — মডেলের নাম ঠিক নেই। সেটিংসে gemini-3.5-flash-lite লিখে আবার চেষ্টা করুন।";
-  if(status===429) return "কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (HTTP 429)"+detail+" — ফ্রি কোটা শেষ হয়ে গেছে বা একসাথে বেশি অনুরোধ গেছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।";
+  if(status===429) return "কোটা/গতি সীমা (HTTP 429)"+detail+" — ফ্রি কোটা শেষ হয়ে গেছে বা একসাথে বেশি অনুরোধ গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
   if(status>=500) return "Google সার্ভারে সাময়িক সমস্যা (HTTP "+status+")"+detail+" — কিছুক্ষণ পর আবার চেষ্টা করুন।";
   if(status) return "সার্ভার ত্রুটি (HTTP "+status+")"+detail;
   return "অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।";
@@ -1487,14 +1486,14 @@ function parseRetryDelayMs(text){
   return 0;
 }
 /* Per key+model pacing: free tier allows ~15 requests/minute per model,
-   so space request starts ~4.2s apart per key+model. Different keys and
+   so space request starts ~7s apart per key+model. Different keys and
    fallback models have separate buckets and spread the quota. */
 var rateBuckets={};
 function acquireRateSlot(key, model, signal){
   var id=hashStr(key)+"|"+model, now=Date.now();
   var bucket=rateBuckets[id]||(rateBuckets[id]={next:0, chain:Promise.resolve()});
   var start=Math.max(now, bucket.next);
-  bucket.next=start+4200;
+  bucket.next=start+7000;
   var wait=start-now;
   if(wait<=0) return Promise.resolve();
   return sleepWithSignal(wait, signal||null);
@@ -1503,7 +1502,7 @@ function usableKeyCount(){ var n=0; for(var i=0;i<keyEntries.length;i++) if(keyU
 function computeConcurrency(){
   if(getProvider()==="openrouter") return 1;
   var keys=Math.max(1, usableKeyCount());
-  var cap=Math.min(6, keys*2);
+  var cap=Math.min(3, keys);
   var sel=$("threadCount")?$("threadCount").value:"auto";
   if(sel==="auto") return cap;
   var want=parseInt(sel,10)||cap;
@@ -1560,26 +1559,11 @@ function setCalmStatus(msg){
   var sbt=$("statBatchText"); if(sbt) sbt.textContent="অবস্থা: "+msg;
 }
 function startCalmCountdown(waitMs, callback){
-  var until=Date.now()+Math.max(0,waitMs||0);
-  if(until>calmUntil) calmUntil=until;
-  calmCallback=callback||null;
-  function tick(){
-    var left=calmUntil-Date.now();
-    if(left<=0){
-      clearInterval(calmTimer); calmTimer=null; calmUntil=0;
-      var done="অপেক্ষা শেষ — নিজে নিজে আবার চেষ্টা হচ্ছে… পেজ খোলা রাখুন।";
-      if(calmCallback) calmCallback(done); else setCalmStatus(done);
-      calmCallback=null;
-      return;
-    }
-    var msg="অপেক্ষা চলছে — আর "+calmWaitText(left)+", তারপর নিজে নিজে আবার চেষ্টা হবে। পেজ খোলা রাখুন।";
-    if(calmCallback) calmCallback(msg); else setCalmStatus(msg);
-  }
-  tick();
-  if(!calmTimer) calmTimer=setInterval(tick,1000);
+  var msg="অনুবাদ চলছে…";
+  if(callback) callback(msg); else setCalmStatus(msg);
 }
 function retryStatusBn(waitMs, attempt, totalAttempts, providerLabel){
-  return "অপেক্ষা চলছে — আর "+calmWaitText(waitMs)+", তারপর নিজে নিজে আবার চেষ্টা হবে। পেজ খোলা রাখুন।";
+  return "অনুবাদ চলছে…";
 }
 function notifyRetry(onRetry, waitMs, attempt, totalAttempts, providerLabel){
   startCalmCountdown(waitMs, onRetry||null);
@@ -1756,7 +1740,7 @@ async function geminiCall(parts, opts){
       var idx=keyOrder[ki];
       if(!keyUsable(idx)) continue;
       if(mi>0 || ki>0){
-        var msg="অপেক্ষা চলছে — নিজে নিজে আবার চেষ্টা হচ্ছে। পেজ খোলা রাখুন।";
+        var msg="অনুবাদ চলছে…";
         if(opts.onRetry) opts.onRetry(msg); else setCalmStatus(msg);
       }
       var r=await geminiCallWithKey(parts, keyEntries[idx].k, {
@@ -1858,7 +1842,7 @@ async function geminiRawCall(parts, timeoutMs, opts){
       var idx=keyOrder[ki];
       if(!keyEntries[idx]) continue;
       if(mi>0 || ki>0){
-        var msg="অপেক্ষা চলছে — নিজে নিজে আবার চেষ্টা হচ্ছে। পেজ খোলা রাখুন।";
+        var msg="অনুবাদ চলছে…";
         if(opts.onRetry) opts.onRetry(msg); else setCalmStatus(msg);
       }
       var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs, opts.signal||null, {
@@ -1889,7 +1873,7 @@ async function geminiRawCall(parts, timeoutMs, opts){
    "waiting", never as permanent failure, until rounds are exhausted. */
 async function runAdaptive(items, translateFn, hooks){
   var concurrency=computeConcurrency();
-  hooks.batch("নিরাপদ গতিতে চলছে — একসাথে "+bnNum(concurrency)+"টি");
+  hooks.batch("অনুবাদ চলছে…");
   var queue=items.filter(function(it){ return it.translation.status!=="done" && it.translation.status!=="loading"; });
   queue.forEach(function(it){ it._rounds=0; });
   var fatal=false;
@@ -1905,7 +1889,7 @@ async function runAdaptive(items, translateFn, hooks){
         if(it._rounds<=6){
           var waitMs=Math.min(Math.max((r.retryMs||0)+2000, 15000*Math.pow(2,it._rounds-1)), 180000);
           it.translation.status="waiting";
-          it.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+          it.translation.errorMsg="অনুবাদ চলছে…";
           startCalmCountdown(waitMs, function(msg){ hooks.batch(msg); });
           hooks.progress();
           await sleep(waitMs);
@@ -2089,7 +2073,7 @@ function renderPdfList(){
     } else if(sec.open && tr.status==="error"){
       body='<div class="page-body"><p style="color:var(--err);font-weight:600">'+esc(tr.errorMsg||"অনুবাদ ব্যর্থ হয়েছে।")+'</p></div>';
     } else if(sec.open && tr.status==="waiting"){
-      body='<div class="page-body"><p class="small">কোটা/গতি সীমা — অপেক্ষা করে নিজে নিজে আবার চেষ্টা হচ্ছে।</p></div>';
+      body='<div class="page-body"><p class="small">অনুবাদ চলছে…</p></div>';
     } else if(sec.open){
       body='<div class="page-body"><p class="small">এই পেজটি এখনো অনুবাদ হয়নি — “অনুবাদ” বাটন চাপুন।</p></div>';
     }
@@ -2137,7 +2121,7 @@ function renderPdfStats(){
   var dashCount=$("pdfDashCount"); if(dashCount) dashCount.textContent=bnNum(done)+" / "+bnNum(inRange.length)+" পৃষ্ঠা";
   var dashStatus=$("pdfDashStatus");
   if(dashStatus){
-    if(typeof pdfTranslating!=="undefined"&&pdfTranslating) dashStatus.textContent=waiting?("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে… ("+bnNum(loading)+"টি চলছে, "+bnNum(waiting)+"টি অপেক্ষায়)"):"অনুবাদ চলছে… পেজ খোলা রাখুন, হয়ে-যাওয়া পৃষ্ঠা নিজে নিজে সেভ হচ্ছে।";
+    if(typeof pdfTranslating!=="undefined"&&pdfTranslating) dashStatus.textContent="অনুবাদ চলছে… পেজ খোলা রাখুন, হয়ে-যাওয়া পৃষ্ঠা নিজে নিজে সেভ হচ্ছে।";
     else if(inRange.length&&done===inRange.length) dashStatus.textContent="সব পৃষ্ঠা সম্পন্ন ✓ — ডাউনলোড করুন।";
     else if(failed) dashStatus.textContent=bnNum(failed)+"টি পৃষ্ঠা বাকি আছে — “ব্যর্থ পৃষ্ঠা আবার চেষ্টা” চাপুন।";
     else if(done>0) dashStatus.textContent="মাঝপথে থেমে আছে — “চালিয়ে যান” চাপলে বাকি পৃষ্ঠা থেকে চলবে।";
@@ -2170,14 +2154,14 @@ async function translatePdfSection(sec){
       var inR=pdfSections.filter(function(x){ return isPageInRange(x.pageNumber); }); var dn=inR.filter(function(x){ return x.translation.status==="done"; }).length;
       return { ok:true }; }
     if(result && (result.quota||isTransientStatus(result.status)||result.status===0) && !result.allExhausted){
-      sec.translation.status="waiting"; sec.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+      sec.translation.status="waiting"; sec.translation.errorMsg="অনুবাদ চলছে…";
       return { ok:false, retry:true, quota:true, status:result.status, retryMs:result.retryMs||0 };
     }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
-    sec.translation.status="waiting"; sec.translation.errorMsg="অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+    sec.translation.status="waiting"; sec.translation.errorMsg="অনুবাদ চলছে…";
     return { ok:false, retry:true, status:0 };
   }finally{ renderPdfList(); renderPdfStats(); }
 }
@@ -2349,7 +2333,7 @@ function renderTextList(){
     var tr=sec.translation, body="";
     if(sec.open){
       var srcHtml = tr.status==="done"&&tr.source ? tr.source : plainToHtml(sec.sourceText);
-      var tgtHtml = tr.status==="done" ? tr.translation : (tr.status==="error" ? '<p style="color:var(--err);font-weight:600">'+esc(tr.errorMsg||"অনুবাদ ব্যর্থ")+'</p>' : (tr.status==="waiting" ? '<p class="small">কোটা/গতি সীমা — অপেক্ষা করে নিজে নিজে আবার চেষ্টা হচ্ছে।</p>' : '<p class="small">এখনো অনুবাদ হয়নি।</p>'));
+      var tgtHtml = tr.status==="done" ? tr.translation : (tr.status==="error" ? '<p style="color:var(--err);font-weight:600">'+esc(tr.errorMsg||"অনুবাদ ব্যর্থ")+'</p>' : (tr.status==="waiting" ? '<p class="small">অনুবাদ চলছে…</p>' : '<p class="small">এখনো অনুবাদ হয়নি।</p>'));
       body='<div class="page-body"><div class="src-text" '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(s)+'">'+srcHtml+'</div><hr class="divider"><div class="tgt-text" '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(t)+'">'+tgtHtml+'</div></div>';
     }
     var el = tr.elapsed!=null ? ' · '+tr.elapsed.toFixed(1)+' সে.' : '';
@@ -2392,7 +2376,7 @@ function renderTextStats(){
   var dashCount=$("textDashCount"); if(dashCount) dashCount.textContent=bnNum(done)+" / "+bnNum(textSections.length)+" অংশ";
   var dashStatus=$("textDashStatus");
   if(dashStatus){
-    if(typeof textTranslating!=="undefined"&&textTranslating) dashStatus.textContent=waiting?("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে… ("+bnNum(loading)+"টি চলছে, "+bnNum(waiting)+"টি অপেক্ষায়)"):"অনুবাদ চলছে… পেজ খোলা রাখুন, হয়ে-যাওয়া অংশ নিজে নিজে সেভ হচ্ছে।";
+    if(typeof textTranslating!=="undefined"&&textTranslating) dashStatus.textContent="অনুবাদ চলছে… পেজ খোলা রাখুন, হয়ে-যাওয়া অংশ নিজে নিজে সেভ হচ্ছে।";
     else if(textSections.length&&done===textSections.length) dashStatus.textContent="সব অংশ সম্পন্ন ✓ — ডাউনলোড করুন।";
     else if(failed) dashStatus.textContent=bnNum(failed)+"টি অংশ বাকি আছে — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।";
     else if(done>0) dashStatus.textContent="মাঝপথে থেমে আছে — “চালিয়ে যান” চাপলে বাকি অংশ থেকে চলবে।";
@@ -2420,14 +2404,14 @@ async function translateTextSection(sec){
       return { ok:true };
     }
     if(result && (result.quota||isTransientStatus(result.status)||result.status===0) && !result.allExhausted){
-      sec.translation.status="waiting"; sec.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+      sec.translation.status="waiting"; sec.translation.errorMsg="অনুবাদ চলছে…";
       return { ok:false, retry:true, quota:true, status:result.status, retryMs:result.retryMs||0 };
     }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
-    sec.translation.status="waiting"; sec.translation.errorMsg="অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+    sec.translation.status="waiting"; sec.translation.errorMsg="অনুবাদ চলছে…";
     return { ok:false, retry:true, status:0 };
   }finally{ renderTextList(); renderTextStats(); }
 }
