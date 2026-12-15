@@ -398,6 +398,15 @@ h1{letter-spacing:-.01em}
 <section class="card" aria-label="PDF আপলোড">
   <h2>PDF বেছে নিন — যেকোনো কিতাব</h2>
   <p class="hint">একসাথে সর্বোচ্চ ৫টি PDF (যেকোনো ভাষার)। আগেরবার ডাউনলোড করা HTML ফাইল সাথে দিলে হয়ে-যাওয়া পেজ আবার অনুবাদ হবে না। স্ক্যান করা কিতাবেও কাজ করে — প্রতিটি পেজ ছবি (JPEG) হিসেবে পড়া হয়। <b>হয়ে-যাওয়া প্রতিটি পেজ নিজে নিজে এই ডিভাইসে সংরক্ষিত থাকে</b> — পেজ বন্ধ বা রিলোড হলেও কাজ হারাবে না; একই PDF আবার বেছে নিলে বাকি পেজ থেকে আবার শুরু হবে। পেজের ছবি শুধু অনুবাদের সময়ই তৈরি হয়, তাই বড় PDF-তেও পেজ আটকায় না।</p>
+  <div style="margin:14px 0;border:2px solid var(--accent,#7c3aed);border-radius:12px;padding:14px">
+    <div class="row" style="margin-top:0">
+      <a class="btn btn-primary" href="https://hadithbn.com/shamela-translator2/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:54px;font-size:1.05rem;text-align:center">ঝামেলা ছাড়া PDF অনুবাদ (hadithbn)</a>
+      <button type="button" class="btn btn-ghost" id="open10Accounts" style="min-height:54px;font-size:1.05rem">এক টিপে ১০টা খুলুন</button>
+    </div>
+    <p class="small" style="margin-top:10px">ওইখানে ACCOUNT 1–10 থেকে একটা বেছে নিয়ে অনুবাদ করা যাবে।</p>
+    <p class="small">ল্যাপটপের Chrome-এ ১০টা Google অ্যাকাউন্টে সাইন ইন থাকতে হবে; পপআপ আটকালে ব্রাউজারে অনুমতি দিন।</p>
+    <p id="open10Status" class="small" role="status" aria-live="polite" style="font-weight:700"></p>
+  </div>
   <div class="drop">
     <strong>PDF (ও চাইলে আগের HTML) সিলেক্ট করুন</strong>
     <div style="margin-top:12px;text-align:left"><input type="file" id="fileInput" accept=".pdf,.html,.htm,.txt" multiple></div>
@@ -1397,6 +1406,22 @@ $("keyBackupImport").addEventListener("change", function(){
   reader.readAsText(f);
 });
 
+/* open all 10 hadithbn Gemini accounts in new tabs */
+(function(){
+  var btn=$("open10Accounts"); if(!btn) return;
+  btn.addEventListener("click", function(){
+    var opened=0;
+    for(var i=0;i<10;i++){
+      var w=window.open("https://gemini.google.com/u/"+i+"/share/1b76c8ecc95a","_blank","noopener");
+      if(w) opened++;
+    }
+    var st=$("open10Status");
+    if(st) st.textContent = opened===10
+      ? "✓ ১০টা ট্যাব খুলেছে — যেকোনো একটা থেকে অনুবাদ শুরু করুন।"
+      : "⚠ "+bnNum(opened)+"টা ট্যাব খুলেছে, বাকিগুলো ব্রাউজার আটকে দিয়েছে। ঠিকানার পাশের পপআপ চিহ্নে চাপ দিয়ে এই সাইটের জন্য অনুমতি দিন, তারপর আবার চাপুন।";
+  });
+})();
+
 /* export button labels */
 function refreshExportLabels(){
   var s = srcLang(), t = tgtLang();
@@ -1523,12 +1548,41 @@ function fallbackModelList(){
   }
   return out;
 }
+function calmWaitText(ms){
+  var sec=Math.max(0,Math.ceil(ms/1000));
+  if(sec>=60) return bnNum(Math.floor(sec/60))+" মিনিট "+bnNum(sec%60)+" সেকেন্ড";
+  return bnNum(sec)+" সেকেন্ড";
+}
+var calmUntil=0, calmTimer=null, calmCallback=null;
+function setCalmStatus(msg){
+  ["pdfDashStatus","textDashStatus"].forEach(function(id){ var el=$(id); if(el) el.textContent=msg; });
+  var sb=$("statBatch"); if(sb) sb.textContent="অবস্থা: "+msg;
+  var sbt=$("statBatchText"); if(sbt) sbt.textContent="অবস্থা: "+msg;
+}
+function startCalmCountdown(waitMs, callback){
+  var until=Date.now()+Math.max(0,waitMs||0);
+  if(until>calmUntil) calmUntil=until;
+  calmCallback=callback||null;
+  function tick(){
+    var left=calmUntil-Date.now();
+    if(left<=0){
+      clearInterval(calmTimer); calmTimer=null; calmUntil=0;
+      var done="অপেক্ষা শেষ — নিজে নিজে আবার চেষ্টা হচ্ছে… পেজ খোলা রাখুন।";
+      if(calmCallback) calmCallback(done); else setCalmStatus(done);
+      calmCallback=null;
+      return;
+    }
+    var msg="অপেক্ষা চলছে — আর "+calmWaitText(left)+", তারপর নিজে নিজে আবার চেষ্টা হবে। পেজ খোলা রাখুন।";
+    if(calmCallback) calmCallback(msg); else setCalmStatus(msg);
+  }
+  tick();
+  if(!calmTimer) calmTimer=setInterval(tick,1000);
+}
 function retryStatusBn(waitMs, attempt, totalAttempts, providerLabel){
-  return (providerLabel||"Google")+" সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে ("+bnNum(Math.round(waitMs/1000))+" সেকেন্ড অপেক্ষা, চেষ্টা "+bnNum(attempt+2)+"/"+bnNum(totalAttempts)+")… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।";
+  return "অপেক্ষা চলছে — আর "+calmWaitText(waitMs)+", তারপর নিজে নিজে আবার চেষ্টা হবে। পেজ খোলা রাখুন।";
 }
 function notifyRetry(onRetry, waitMs, attempt, totalAttempts, providerLabel){
-  var msg=retryStatusBn(waitMs, attempt, totalAttempts, providerLabel);
-  if(onRetry) onRetry(msg); else showNotice(msg,"info");
+  startCalmCountdown(waitMs, onRetry||null);
 }
 async function sleepWithSignal(ms, signal){
   var waited=0;
@@ -1702,8 +1756,8 @@ async function geminiCall(parts, opts){
       var idx=keyOrder[ki];
       if(!keyUsable(idx)) continue;
       if(mi>0 || ki>0){
-        var msg="Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে ("+(mi>0?("বিকল্প মডেল "+models[mi]):("Key "+bnNum(idx+1)))+" দিয়ে)… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।";
-        if(opts.onRetry) opts.onRetry(msg); else showNotice(msg,"info");
+        var msg="অপেক্ষা চলছে — নিজে নিজে আবার চেষ্টা হচ্ছে। পেজ খোলা রাখুন।";
+        if(opts.onRetry) opts.onRetry(msg); else setCalmStatus(msg);
       }
       var r=await geminiCallWithKey(parts, keyEntries[idx].k, {
         model:models[mi], onRetry:opts.onRetry||null, signal:opts.signal||null,
@@ -1804,8 +1858,8 @@ async function geminiRawCall(parts, timeoutMs, opts){
       var idx=keyOrder[ki];
       if(!keyEntries[idx]) continue;
       if(mi>0 || ki>0){
-        var msg="Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে ("+(mi>0?("বিকল্প মডেল "+models[mi]):("Key "+bnNum(idx+1)))+" দিয়ে)… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।";
-        if(opts.onRetry) opts.onRetry(msg); else showNotice(msg,"info");
+        var msg="অপেক্ষা চলছে — নিজে নিজে আবার চেষ্টা হচ্ছে। পেজ খোলা রাখুন।";
+        if(opts.onRetry) opts.onRetry(msg); else setCalmStatus(msg);
       }
       var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs, opts.signal||null, {
         model:models[mi], onRetry:opts.onRetry||null,
@@ -1852,7 +1906,7 @@ async function runAdaptive(items, translateFn, hooks){
           var waitMs=Math.min(Math.max((r.retryMs||0)+2000, 15000*Math.pow(2,it._rounds-1)), 180000);
           it.translation.status="waiting";
           it.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
-          hooks.batch("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+bnNum(Math.round(waitMs/1000))+" সেকেন্ড)");
+          startCalmCountdown(waitMs, function(msg){ hooks.batch(msg); });
           hooks.progress();
           await sleep(waitMs);
           if(!hooks.stopped() && !fatal){ it.translation.status="idle"; queue.push(it); }
@@ -2114,7 +2168,6 @@ async function translatePdfSection(sec){
     sec.translation.elapsed=(performance.now()-started)/1000;
     if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:result.source, translation:result.translation, fileName:sec.fileName, page:sec.pageNumber});
       var inR=pdfSections.filter(function(x){ return isPageInRange(x.pageNumber); }); var dn=inR.filter(function(x){ return x.translation.status==="done"; }).length;
-      if(dn%25===0||dn===inR.length) showToast(bnNum(dn)+"/"+bnNum(inR.length)+" পৃষ্ঠা অনুবাদ হয়েছে","success",{key:"pdf-page-done",duration:3500});
       return { ok:true }; }
     if(result && (result.quota||isTransientStatus(result.status)||result.status===0) && !result.allExhausted){
       sec.translation.status="waiting"; sec.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
@@ -2364,7 +2417,6 @@ async function translateTextSection(sec){
       storePut(txtSaveKey(sec.sourceText), {source:sec.translation.source, translation:sec.translation.translation, fileName:textTitle, page:0});
       saveTextSession();
       var dn2=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
-      if(dn2%25===0||dn2===textSections.length) showToast(bnNum(dn2)+"/"+bnNum(textSections.length)+" অংশ অনুবাদ হয়েছে","success",{key:"text-part-done",duration:3500});
       return { ok:true };
     }
     if(result && (result.quota||isTransientStatus(result.status)||result.status===0) && !result.allExhausted){
