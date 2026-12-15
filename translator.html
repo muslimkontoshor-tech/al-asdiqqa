@@ -261,7 +261,7 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
         <option value="20">২০টি করে</option>
         <option value="30" selected>৩০টি করে — সবচেয়ে দ্রুত</option>
       </select>
-      <p class="small">Google 429 (কোটা/গতি সীমা) দিলে নিজে নিজে ৩০ → ১৫ → ৮ → ৫-এ নেমে যাবে, আর প্রতিটি অনুরোধে ৫ / ১৫ / ৩০ সেকেন্ড অপেক্ষা করে আবার চেষ্টা করবে — তখন অবস্থায় দেখাবে “কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে”।</p>
+      <p class="small">Google সার্ভারে ভিড় হলে (429/503 ইত্যাদি) নিজে নিজে ৫ / ১৫ / ৩০ / ৬০ সেকেন্ড অপেক্ষা করে আবার চেষ্টা করবে, দরকারে বিকল্প মডেল ও অন্য Key ব্যবহার করবে, আর লম্বা অডিওর অংশ ছোট করে ভাগ করে নেবে — তখন দেখাবে “Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে”। হয়ে-যাওয়া অংশ হারাবে না।</p>
     </div>
   </div>
 
@@ -554,7 +554,7 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
     <div class="progress-wrap" id="audioProgressWrap" role="progressbar" aria-label="অডিও থেকে লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="audioProgressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="audioProgressLabel"></span><span class="cnt" id="audioProgressCount"></span></div>
   </div>
-  <p class="small" style="margin-top:8px">✅ <b>লম্বা অডিও চলবে:</b> ২–৩ ঘণ্টার বড় অডিওও দেওয়া যাবে — নিজে ভাগ করতে হবে না। বড় ফাইল নিজে নিজে Google-এ আপলোড হয়ে অংশে অংশে শুনে পুরো লেখা তৈরি হবে। আপলোড ও শোনার সময় <b>পেজ খোলা রাখুন</b> এবং ইন্টারনেট চালু রাখুন; সময় লাগতে পারে। শুনে লেখা Gemini দিয়েই হয় (OpenRouter দিয়ে হয় না)।</p>
+  <p class="small" style="margin-top:8px">✅ <b>লম্বা অডিও চলবে:</b> ২–৩ ঘণ্টার বড় অডিওও দেওয়া যাবে — নিজে ভাগ করতে হবে না। বড় ফাইল নিজে নিজে Google-এ আপলোড হয়ে অংশে অংশে শুনে পুরো লেখা তৈরি হবে। Google সার্ভারে ভিড় (503) হলে নিজে নিজে অপেক্ষা করে আবার চেষ্টা করবে, অংশ ছোট করে ভাগ করবে, দরকারে বিকল্প মডেল/অন্য Key নেবে — আপনাকে বারবার চাপ দিতে হবে না। আপলোড ও শোনার সময় <b>পেজ খোলা রাখুন</b> এবং ইন্টারনেট চালু রাখুন; সময় লাগতে পারে। শুনে লেখা Gemini দিয়েই হয় (OpenRouter দিয়ে হয় না)।</p>
 </section>
 
 <section class="card" aria-label="অডিও ডাউনলোড">
@@ -1158,7 +1158,7 @@ $("kitabName").addEventListener("input",function(){ save("kitab_name",$("kitabNa
 $("translationStyle").addEventListener("change",function(){ save("kitab_style",$("translationStyle").value); });
 $("audienceType").addEventListener("change",function(){ save("kitab_audience",$("audienceType").value); });
 $("glossaryToggle").addEventListener("change",function(){ save("kitab_glossary",$("glossaryToggle").checked?"1":"0"); showNotice($("glossaryToggle").checked?"পরিভাষা সম্প্রসারণ চালু হয়েছে — বাংলা অনুবাদে দরুদ ও সম্মানসূচক বাক্যাংশের অর্থ খুলে লেখা হবে।":"পরিভাষা সম্প্রসারণ বন্ধ করা হয়েছে।","info"); });
-$("modelName").addEventListener("input",function(){ save("kitab_model",$("modelName").value.trim()); });
+$("modelName").addEventListener("input",function(){ save("kitab_model",$("modelName").value.trim()); if(typeof resilientPreferred!=="undefined"){ resilientPreferred.model=""; } });
 $("threadCount").addEventListener("change",function(){ save("kitab_threads",$("threadCount").value); });
 $("promptText").addEventListener("input",function(){ save("kitab_prompt",$("promptText").value); });
 $("resetPrompt").addEventListener("click",function(){ $("promptText").value=DEFAULT_PROMPT; save("kitab_prompt",DEFAULT_PROMPT); showNotice("আসল প্রম্পট ফিরিয়ে আনা হয়েছে।","success"); });
@@ -1345,16 +1345,62 @@ function isDailyQuota(msg){ return /per day|daily/i.test(msg||""); }
 function allExhaustedError(){
   return "সব key-এর আজকের ফ্রি কোটা শেষ হয়ে গেছে (প্রতিটি key-তে দিনে ৫০০টি অনুরোধ)।"+(lastRetryHint?(" Google বলছে প্রায় "+lastRetryHint+" পরে আবার চেষ্টা করা যাবে।"):"")+" কোটা আগামীকাল ("+quotaResetText()+") নতুন করে শুরু হবে — তখন আবার চেষ্টা করুন। এখনই চালাতে চাইলে সেটিংসে অন্য Google অ্যাকাউন্টের আরেকটি key যোগ করুন — অ্যাপ নিজে নিজে সেটায় চলে যাবে।";
 }
-async function geminiCallWithKey(parts, key){
-  var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
+
+/* ===== transient-error resilience: 429/500/502/503/504/network =====
+   Automatic retry with increasing waits, then alternate Gemini model,
+   then another key (where the request is not tied to one key's file).
+   Manual retry buttons only appear after all of this is exhausted. */
+var TRANSIENT_WAITS=[5000,15000,30000,60000];
+var TRANSIENT_WAITS_SHORT=[5000,15000];
+var resilientPreferred={ model:"", keyIndex:-1 };
+function isTransientStatus(status){ return [429,500,502,503,504].indexOf(status)>=0; }
+function fallbackModelList(){
+  var user=getModel();
+  var list=[user,"gemini-3.5-flash","gemini-3.1-flash-lite","gemini-2.5-flash-lite"];
+  var out=[];
+  list.forEach(function(m){ if(m && out.indexOf(m)<0) out.push(m); });
+  if(resilientPreferred.model && resilientPreferred.model!==user && out.indexOf(resilientPreferred.model)>=0){
+    out=[resilientPreferred.model].concat(out.filter(function(m){ return m!==resilientPreferred.model; }));
+  }
+  return out;
+}
+function retryStatusBn(waitMs, attempt, totalAttempts, providerLabel){
+  return (providerLabel||"Google")+" সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে ("+bnNum(Math.round(waitMs/1000))+" সেকেন্ড অপেক্ষা, চেষ্টা "+bnNum(attempt+2)+"/"+bnNum(totalAttempts)+")… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।";
+}
+function notifyRetry(onRetry, waitMs, attempt, totalAttempts, providerLabel){
+  var msg=retryStatusBn(waitMs, attempt, totalAttempts, providerLabel);
+  if(onRetry) onRetry(msg); else showNotice(msg,"info");
+}
+async function sleepWithSignal(ms, signal){
+  var waited=0;
+  while(waited<ms){
+    if(signal && signal.aborted){ var e=new Error("cancelled"); e.name="AbortError"; e.cancelled=true; throw e; }
+    var step=Math.min(500, ms-waited);
+    await sleep(step);
+    waited+=step;
+  }
+  if(signal && signal.aborted){ var e2=new Error("cancelled"); e2.name="AbortError"; e2.cancelled=true; throw e2; }
+}
+function orderedKeyIndexes(fixedKeyIndex){
+  if(fixedKeyIndex!==undefined && fixedKeyIndex!==null && fixedKeyIndex>=0) return [fixedKeyIndex];
+  var order=[];
+  if(resilientPreferred.keyIndex>=0 && keyUsable(resilientPreferred.keyIndex)) order.push(resilientPreferred.keyIndex);
+  var ai=activeKeyIndex(); if(ai>=0 && order.indexOf(ai)<0) order.push(ai);
+  for(var i=0;i<keyEntries.length;i++){ if(keyUsable(i) && order.indexOf(i)<0) order.push(i); }
+  return order;
+}
+
+async function geminiCallWithKey(parts, key, opts){
+  opts=opts||{};
+  var waits=opts.waits||TRANSIENT_WAITS, model=opts.model||getModel(), onRetry=opts.onRetry||null;
   var lastStatus=0, lastError=null;
-  for(var attempt=0; attempt<4; attempt++){
+  for(var attempt=0; attempt<=waits.length; attempt++){
     try{
-      var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
+      var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
         body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
-      }, 90000);
+      }, 90000, opts.signal||null);
       lastStatus = res.status;
       if(res.ok){
         var data = await res.json();
@@ -1375,9 +1421,9 @@ async function geminiCallWithKey(parts, key){
         if(isDailyQuota(ge.message)){
           return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, dailyQuota:true };
         }
-        if(attempt<quotaWaits.length){
-          showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(quotaWaits[attempt]/1000)+" সেকেন্ড)…","info");
-          await sleep(quotaWaits[attempt]);
+        if(attempt<waits.length){
+          notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
+          await sleepWithSignal(waits[attempt], opts.signal||null);
           continue;
         }
         return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true };
@@ -1385,11 +1431,20 @@ async function geminiCallWithKey(parts, key){
       if(res.status===400||res.status===401||res.status===403||res.status===404){
         return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
       }
-      if(res.status>=500 && attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      if(isTransientStatus(res.status) && attempt<waits.length){
+        notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
+        await sleepWithSignal(waits[attempt], opts.signal||null);
+        continue;
+      }
       return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
     }catch(err){
+      if((opts.signal && opts.signal.aborted) || (err&&err.cancelled)) return { error:"থামানো হয়েছে।", status:0, cancelled:true };
       lastError = { status:0, message:(err&&err.message)||"", gstatus:(err&&err.name)||"" };
-      if(attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      if(attempt<waits.length){
+        notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
+        try{ await sleepWithSignal(waits[attempt], opts.signal||null); }catch(e2){ return { error:"থামানো হয়েছে।", status:0, cancelled:true }; }
+        continue;
+      }
       var isTimeout = err && (err.name==="AbortError");
       return { error: isTimeout ? "সময় শেষ — ৯০ সেকেন্ডেও Google সার্ভার সাড়া দেয়নি। ইন্টারনেট ধীর হতে পারে; আবার চেষ্টা করুন।" : ("অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।"+((err&&err.message)?(" বিস্তারিত: "+err.message):"")), status:0 };
     }
@@ -1422,11 +1477,11 @@ function partsToOpenRouterContent(parts){
   }
   return content.length ? content : null;
 }
-async function openRouterRawOnce(parts, timeoutMs){
+async function openRouterRawOnce(parts, timeoutMs, onRetry){
   var content=partsToOpenRouterContent(parts);
   if(!content) return { error:"এই কাজটি OpenRouter দিয়ে হয় না (YouTube/অডিও শুনে লেখা বের করা)। সেটিংসে Gemini বেছে নিয়ে করুন।", status:0 };
-  var waits=[5000,15000];
-  for(var attempt=0; attempt<3; attempt++){
+  var waits=TRANSIENT_WAITS;
+  for(var attempt=0; attempt<=waits.length; attempt++){
     try{
       var res=await fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions",{
         method:"POST",
@@ -1441,25 +1496,24 @@ async function openRouterRawOnce(parts, timeoutMs){
         return { error:"OpenRouter খালি উত্তর দিয়েছে — আবার চেষ্টা করুন।", status:res.status };
       }
       var msg=""; try{ var ej=await res.json(); if(ej&&ej.error) msg=ej.error.message||""; }catch(e){}
-      if(res.status===429 && attempt<waits.length){ showNotice("ফ্রি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(waits[attempt]/1000)+" সেকেন্ড)…","info"); await sleep(waits[attempt]); continue; }
-      if(res.status>=500 && attempt<waits.length){ await sleep(waits[attempt]); continue; }
+      if(isTransientStatus(res.status) && attempt<waits.length){ notifyRetry(onRetry, waits[attempt], attempt, waits.length+1, "OpenRouter"); await sleep(waits[attempt]); continue; }
       return { error:openRouterErrorBn(res.status,msg), status:res.status, quota:res.status===429 };
     }catch(err){
-      if(attempt<waits.length){ await sleep(waits[attempt]); continue; }
+      if(attempt<waits.length){ notifyRetry(onRetry, waits[attempt], attempt, waits.length+1, "OpenRouter"); await sleep(waits[attempt]); continue; }
       var isTimeout=err&&(err.name==="AbortError");
       return { error:isTimeout ? "সময় শেষ — OpenRouter সাড়া দেয়নি। ইন্টারনেট ধীর হতে পারে; আবার চেষ্টা করুন।" : "OpenRouter-এর সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:0 };
     }
   }
   return { error:openRouterErrorBn(0,""), status:0 };
 }
-function openRouterRawCall(parts, timeoutMs){
-  var run=function(){ return openRouterRawOnce(parts, timeoutMs); };
+function openRouterRawCall(parts, timeoutMs, onRetry){
+  var run=function(){ return openRouterRawOnce(parts, timeoutMs, onRetry); };
   var result=orQueue.then(run, run);
   orQueue=result.then(function(){},function(){});
   return result;
 }
-async function openRouterCall(parts){
-  var r=await openRouterRawCall(parts, 120000);
+async function openRouterCall(parts, onRetry){
+  var r=await openRouterRawCall(parts, 120000, onRetry);
   if(r.error) return r;
   var parsed=null;
   try{ parsed=JSON.parse(r.text); }catch(e){ var m=String(r.text).match(/\{[\s\S]*\}/); if(m){ try{ parsed=JSON.parse(m[0]); }catch(e2){} } }
@@ -1469,43 +1523,58 @@ async function openRouterCall(parts){
   return { error:"OpenRouter-এর উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।", status:0 };
 }
 
-/* key rotation wrapper: on a key's daily-quota 429, mark that key exhausted
-   for today and retry the same request with the next key automatically */
-async function geminiCall(parts){
+/* Resilient wrapper: user's model first with backoff retries; on repeated
+   transient errors (429/5xx/network) rotate to other keys, then to
+   alternate Gemini models. Daily-quota keys are marked and skipped. */
+async function geminiCall(parts, opts){
+  opts=opts||{};
   if(getProvider()==="openrouter"){
     if(!getOrKey()) return { error:"আগে OpenRouter API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।", status:0 };
-    return openRouterCall(parts);
+    return openRouterCall(parts, opts.onRetry||null);
   }
   if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।", status:0 };
-  var tried={}, lastQuotaResult=null;
-  while(true){
-    var idx=-1;
-    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
-    if(idx<0){
-      if(lastQuotaResult && !allKeysExhausted()) return lastQuotaResult;
-      return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
+  var models=fallbackModelList(), lastResult=null;
+  for(var mi=0; mi<models.length; mi++){
+    var keyOrder=orderedKeyIndexes(null);
+    for(var ki=0; ki<keyOrder.length; ki++){
+      var idx=keyOrder[ki];
+      if(!keyUsable(idx)) continue;
+      if(mi>0 || ki>0){
+        var msg="Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে ("+(mi>0?("বিকল্প মডেল "+models[mi]):("Key "+bnNum(idx+1)))+" দিয়ে)… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।";
+        if(opts.onRetry) opts.onRetry(msg); else showNotice(msg,"info");
+      }
+      var r=await geminiCallWithKey(parts, keyEntries[idx].k, {
+        model:models[mi], onRetry:opts.onRetry||null, signal:opts.signal||null,
+        waits:(mi===0&&ki===0)?(opts.waits||TRANSIENT_WAITS):TRANSIENT_WAITS_SHORT
+      });
+      if(r && !r.error){ resilientPreferred.model=models[mi]; resilientPreferred.keyIndex=idx; return r; }
+      lastResult=r;
+      if(r && r.cancelled) return r;
+      if(r && r.dailyQuota){
+        markKeyExhausted(idx);
+        var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
+        continue;
+      }
+      if(r && r.status===404) break;
+      if(r && (isTransientStatus(r.status) || r.status===0 || r.status===401 || r.status===403)) continue;
+      return r;
     }
-    tried[idx]=true;
-    var r=await geminiCallWithKey(parts, keyEntries[idx].k);
-    if(r&&r.dailyQuota){
-      markKeyExhausted(idx);
-      var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
-      continue;
-    }
-    if(r&&r.quota){ lastQuotaResult=r; continue; }
-    return r;
+    if(allKeysExhausted()) break;
   }
+  if(allKeysExhausted()) return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
+  return lastResult || { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
 }
 
 /* raw-text variant of geminiCall: same key rotation, quota waits and Bengali
    error messages, but returns the model's raw text (used by YouTube mode,
    which asks for a JSON array rather than the {source,translation} object) */
-async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal){
-  var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
+async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal, opts){
+  opts=opts||{};
+  var waits=opts.waits||TRANSIENT_WAITS, model=opts.model||getModel(), onRetry=opts.onRetry||null;
   var lastStatus=0, lastError=null;
-  for(var attempt=0; attempt<4; attempt++){
+  for(var attempt=0; attempt<=waits.length; attempt++){
     try{
-      var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
+      var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
         body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
@@ -1526,9 +1595,9 @@ async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal){
         if(isDailyQuota(ge.message)){
           return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, dailyQuota:true };
         }
-        if(attempt<quotaWaits.length){
-          showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(quotaWaits[attempt]/1000)+" সেকেন্ড)…","info");
-          await sleep(quotaWaits[attempt]);
+        if(attempt<waits.length){
+          notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
+          await sleepWithSignal(waits[attempt], externalSignal||null);
           continue;
         }
         return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true };
@@ -1536,11 +1605,20 @@ async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal){
       if(res.status===400||res.status===401||res.status===403||res.status===404){
         return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
       }
-      if(res.status>=500 && attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      if(isTransientStatus(res.status) && attempt<waits.length){
+        notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
+        await sleepWithSignal(waits[attempt], externalSignal||null);
+        continue;
+      }
       return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
     }catch(err){
+      if((externalSignal && externalSignal.aborted) || (err&&err.cancelled)) return { error:"থামানো হয়েছে।", status:0, cancelled:true };
       lastError = { status:0, message:(err&&err.message)||"", gstatus:(err&&err.name)||"" };
-      if(attempt<otherWaits.length){ await sleep(otherWaits[attempt]); continue; }
+      if(attempt<waits.length){
+        notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
+        try{ await sleepWithSignal(waits[attempt], externalSignal||null); }catch(e2){ return { error:"থামানো হয়েছে।", status:0, cancelled:true }; }
+        continue;
+      }
       var isTimeout = err && (err.name==="AbortError");
       return { error: isTimeout ? "সময় শেষ — অনেকক্ষণ অপেক্ষা করেও Google সার্ভার সাড়া দেয়নি। ভিডিও লম্বা হলে এমন হতে পারে; আবার চেষ্টা করুন।" : ("সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।"+((err&&err.message)?(" বিস্তারিত: "+err.message):"")), status:0 };
     }
@@ -1548,30 +1626,44 @@ async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal){
   if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
   return { error:"সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
-async function geminiRawCall(parts, timeoutMs){
+async function geminiRawCall(parts, timeoutMs, opts){
+  opts=opts||{};
   if(getProvider()==="openrouter"){
     if(!getOrKey()) return { error:"আগে OpenRouter API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
-    return openRouterRawCall(parts, timeoutMs);
+    return openRouterRawCall(parts, timeoutMs, opts.onRetry||null);
   }
   if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
-  var tried={}, lastQuotaResult=null;
-  while(true){
-    var idx=-1;
-    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
-    if(idx<0){
-      if(lastQuotaResult && !allKeysExhausted()) return lastQuotaResult;
-      return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
+  var models=fallbackModelList(), lastResult=null;
+  for(var mi=0; mi<models.length; mi++){
+    var keyOrder=orderedKeyIndexes(opts.fixedKeyIndex);
+    for(var ki=0; ki<keyOrder.length; ki++){
+      var idx=keyOrder[ki];
+      if(!keyEntries[idx]) continue;
+      if(mi>0 || ki>0){
+        var msg="Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে ("+(mi>0?("বিকল্প মডেল "+models[mi]):("Key "+bnNum(idx+1)))+" দিয়ে)… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।";
+        if(opts.onRetry) opts.onRetry(msg); else showNotice(msg,"info");
+      }
+      var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs, opts.signal||null, {
+        model:models[mi], onRetry:opts.onRetry||null,
+        waits:(mi===0&&ki===0)?(opts.waits||TRANSIENT_WAITS):TRANSIENT_WAITS_SHORT
+      });
+      if(r && !r.error){ resilientPreferred.model=models[mi]; resilientPreferred.keyIndex=idx; r.modelUsed=models[mi]; r.keyIndexUsed=idx; return r; }
+      lastResult=r;
+      if(r && r.cancelled) return r;
+      if(r && r.dailyQuota){
+        markKeyExhausted(idx);
+        if(opts.fixedKeyIndex!==undefined && opts.fixedKeyIndex!==null && opts.fixedKeyIndex>=0) return r;
+        var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
+        continue;
+      }
+      if(r && r.status===404) break;
+      if(r && (isTransientStatus(r.status) || r.status===0 || r.status===401 || r.status===403)) continue;
+      return r;
     }
-    tried[idx]=true;
-    var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs);
-    if(r&&r.dailyQuota){
-      markKeyExhausted(idx);
-      var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
-      continue;
-    }
-    if(r&&r.quota){ lastQuotaResult=r; continue; }
-    return r;
+    if(allKeysExhausted()) break;
   }
+  if(allKeysExhausted() && !(opts.fixedKeyIndex>=0)) return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
+  return lastResult || { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
 }
 
 /* adaptive bulk runner: items -> translateFn(item) returns {ok, quota} */
@@ -2207,7 +2299,7 @@ async function ytDoTranscript(){
   ytBusy=true; ytSetBusy(true);
   ytProgressStart("🎧 বয়ান শোনা হচ্ছে");
   ytSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো বয়ান শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
-  var result=await geminiRawCall([ { text: $("ytTranscriptPrompt").value }, { fileData:{ fileUri:url } } ], 300000);
+  var result=await geminiRawCall([ { text: $("ytTranscriptPrompt").value }, { fileData:{ fileUri:url } } ], 300000, { onRetry:function(msg){ ytSetStatus(msg,"info"); } });
   ytBusy=false; ytSetBusy(false);
   if(result.error){ ytProgressFinish(false,""); ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
   var segs=parseSegmentsJson(result.text);
@@ -2228,7 +2320,7 @@ async function ytDoTranslate(){
   ytProgressStart("🌐 অনুবাদ চলছে");
   ytSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(ytSegments.length)+"টি অংশ অনুবাদ হচ্ছে। কিছুটা সময় লাগতে পারে…","info");
   var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en);
-  var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(ytSegments) } ], 240000);
+  var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(ytSegments) } ], 240000, { onRetry:function(msg){ ytSetStatus(msg,"info"); } });
   ytBusy=false; ytSetBusy(false);
   if(result.error){ ytProgressFinish(false,""); ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
   var segs=parseSegmentsJson(result.text);
@@ -2303,6 +2395,16 @@ function longMediaNormalizeSegments(segs, offsetSec, endSec){
   out.forEach(function(sg){ delete sg._st; });
   return out;
 }
+function longMediaSplitRange(seg){
+  if(!seg || seg.end===null || seg.end===undefined) return null;
+  var dur=seg.end-seg.start;
+  if(dur<=5*60+1) return null;
+  var mid=seg.start+dur/2;
+  return [
+    { index:seg.index, start:seg.start, end:mid },
+    { index:seg.index, start:mid, end:seg.end }
+  ];
+}
 function longMediaMergeChunks(chunkMap, plan){
   var merged=[], seen={};
   (plan||[]).forEach(function(seg){
@@ -2334,8 +2436,9 @@ function longMediaUploadReducer(state, event){
 
 function longMediaNewJob(){
   return { cancelled:false, xhr:null, controller:null, upload:null, keyIndex:-1,
-           plan:null, chunks:{}, failed:[], duration:null, fileSig:"",
-           uploadState:longMediaUploadReducer(null,null), translateChunks:{}, translateSig:"" };
+           plan:null, chunks:{}, subChunks:{}, failed:[], duration:null, fileSig:"",
+           triedUploadKeys:{},
+           uploadState:longMediaUploadReducer(null,null), translateChunks:{}, translateSubChunks:{}, translatePartial:{}, translateSig:"" };
 }
 function longMediaFileSig(file){ return file ? (file.name+"|"+file.size+"|"+(file.lastModified||0)) : ""; }
 function longMediaSleep(ms, job){
@@ -2430,14 +2533,18 @@ function longMediaUploadChunk(uploadUrl, blob, offset, isLast, job, onProgress){
     xhr.send(blob);
   });
 }
-async function longMediaUpload(file, mime, job, onProgress){
+async function longMediaUpload(file, mime, job, onProgress, forcedIdx){
   /* Try usable keys in order for the upload session; segment calls
      must reuse the same key (file lives in that key's project). */
   var tried={}, lastErr=null;
   while(true){
     if(job.cancelled) throw { cancelled:true };
     var idx=-1;
-    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
+    if(forcedIdx!==undefined && forcedIdx!==null && forcedIdx>=0){
+      if(!tried[forcedIdx] && keyEntries[forcedIdx]) idx=forcedIdx;
+    }else{
+      for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
+    }
     if(idx<0) throw lastErr || { status:429, message2:"", quota:true };
     tried[idx]=true;
     try{
@@ -2516,8 +2623,9 @@ async function longMediaTranscribe(opts){
   var job=opts.job, file=opts.file;
   job.cancelled=false; job.failed=[];
   if(job.fileSig!==longMediaFileSig(file)){
-    job.fileSig=longMediaFileSig(file); job.upload=null; job.plan=null; job.chunks={}; job.duration=null;
-    job.translateChunks={}; job.translateSig="";
+    job.fileSig=longMediaFileSig(file); job.upload=null; job.plan=null; job.chunks={}; job.subChunks={}; job.duration=null;
+    job.triedUploadKeys={};
+    job.translateChunks={}; job.translateSubChunks={}; job.translatePartial={}; job.translateSig="";
   }
   if(!job.duration){
     opts.setStatus("⏳ ফাইলের দৈর্ঘ্য দেখা হচ্ছে…","info");
@@ -2543,14 +2651,54 @@ async function longMediaTranscribe(opts){
   }
   if(!job.plan) job.plan=longMediaPlan(job.duration);
   var plan=job.plan, total=plan.length;
-  var key=keyEntries[job.upload.keyIndex].k;
-  for(var i=0;i<plan.length;i++){
-    var seg=plan[i];
-    if(job.chunks[seg.index]) continue;
-    if(job.cancelled) throw { cancelled:true };
-    var label = total>1 ? ("অংশ "+bnNum(i+1)+"/"+bnNum(total)+" ("+longMediaClock(seg.start)+"–"+(seg.end?longMediaClock(seg.end):"শেষ")+")") : "পুরো ফাইল";
-    opts.setStatus("🎧 শোনা হচ্ছে — "+label+"। হয়ে-যাওয়া অংশ নিচে দেখা যাচ্ছে; পেজ বন্ধ করবেন না…","info");
-    opts.setProgress(Math.round(Object.keys(job.chunks).length/total*100), label+" শোনা হচ্ছে…");
+  if(!job.subChunks) job.subChunks={};
+  job.triedUploadKeys={};
+  if(job.upload) job.triedUploadKeys[job.upload.keyIndex]=true;
+  function mergedNow(){
+    var map={};
+    plan.forEach(function(seg){
+      if(job.chunks[seg.index]){ map[seg.index]=job.chunks[seg.index]; return; }
+      var subs=[];
+      Object.keys(job.subChunks).forEach(function(k){
+        if(k.indexOf(seg.index+":")===0) subs=subs.concat(job.subChunks[k]);
+      });
+      if(subs.length){
+        subs.sort(function(a,b){ return timeToSeconds(a.start)-timeToSeconds(b.start); });
+        map[seg.index]=subs;
+      }
+    });
+    return longMediaMergeChunks(map, plan);
+  }
+  function rangeText(seg){
+    return longMediaClock(seg.start)+"–"+(seg.end?longMediaClock(seg.end):"শেষ");
+  }
+  async function rotateUploadKey(){
+    /* Uploaded file belongs to one key's project, so rotating keys means
+       re-uploading under the next usable key. Bounded: each key once. */
+    var next=-1;
+    for(var i=0;i<keyEntries.length;i++){
+      if(!job.triedUploadKeys[i] && keyUsable(i)){ next=i; break; }
+    }
+    if(next<0) return false;
+    job.triedUploadKeys[next]=true;
+    opts.setStatus("Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে (অন্য Key "+bnNum(next+1)+" দিয়ে; ফাইলটি ওই Key-তে আপলোড হচ্ছে)… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।","info");
+    try{
+      var up=await longMediaUpload(file, opts.mime, job, function(sent,totalBytes){
+        var pct=totalBytes?Math.round(sent/totalBytes*100):0;
+        opts.setProgress(pct, "অন্য Key-তে আপলোড "+bnNum(pct)+"%");
+      }, next);
+      await longMediaWaitActive(up, job, function(){
+        opts.setStatus("⏳ Google ফাইলটি তৈরি করছে — একটু অপেক্ষা করুন, পেজ বন্ধ করবেন না…","info");
+      });
+      job.upload=up;
+      return true;
+    }catch(err){
+      if(err&&err.cancelled) throw err;
+      if(err && err.status===429 && isDailyQuota(err.message2||err.message)) markKeyExhausted(next);
+      return false;
+    }
+  }
+  async function attemptRange(seg, label){
     var prompt=longMediaPrompt(opts.basePrompt, seg, opts.kind);
     function makePart(withMeta){
       var part={ fileData:{ mimeType:job.upload.mimeType||opts.mime, fileUri:job.upload.uri } };
@@ -2562,41 +2710,95 @@ async function longMediaTranscribe(opts){
     }
     var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
     job.controller=ctrl;
-    var result=await geminiRawCallWithKey([{ text:prompt }, makePart(true)], key, 600000, ctrl?ctrl.signal:null);
+    var callOpts={
+      fixedKeyIndex:job.upload.keyIndex,
+      signal:ctrl?ctrl.signal:null,
+      waits:TRANSIENT_WAITS,
+      onRetry:function(msg){ opts.setStatus(msg+" ("+label+")","info"); }
+    };
+    var result=await geminiRawCall([{ text:prompt }, makePart(true)], 600000, callOpts);
     if(job.cancelled) throw { cancelled:true };
     if(result.error && result.status===400 && seg.end!==null && seg.end!==undefined){
-      /* Model may not support clipping metadata — retry naming the range in the prompt only. */
       ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
       job.controller=ctrl;
-      result=await geminiRawCallWithKey([{ text:prompt }, makePart(false)], key, 600000, ctrl?ctrl.signal:null);
+      callOpts.signal=ctrl?ctrl.signal:null;
+      callOpts.waits=TRANSIENT_WAITS_SHORT;
+      result=await geminiRawCall([{ text:prompt }, makePart(false)], 600000, callOpts);
       if(job.cancelled) throw { cancelled:true };
     }
-    if(result.error){
-      if(result.dailyQuota) markKeyExhausted(job.upload.keyIndex);
-      job.failed.push(seg.index);
-      opts.setStatus("✕ "+label+" ব্যর্থ — "+longMediaErrorBn(result.status, result.error),"error");
-      if(opts.onPartial) opts.onPartial(longMediaMergeChunks(job.chunks, plan));
-      return { ok:false, failed:job.failed.slice(), merged:longMediaMergeChunks(job.chunks, plan), error:result.error, status:result.status };
+    return result;
+  }
+  async function transcribeRange(seg, label, depth){
+    var subKey=seg.index+":"+seg.start+"-"+seg.end;
+    if(job.subChunks[subKey]) return { ok:true, segs:job.subChunks[subKey] };
+    if(job.cancelled) throw { cancelled:true };
+    opts.setStatus("🎧 শোনা হচ্ছে — "+label+" ("+rangeText(seg)+")। হয়ে-যাওয়া অংশ নিচে দেখা যাচ্ছে; পেজ বন্ধ করবেন না…","info");
+    opts.setProgress(Math.round(Object.keys(job.chunks).length/total*100), label+" শোনা হচ্ছে…");
+    var result=await attemptRange(seg, label);
+    if(job.cancelled) throw { cancelled:true };
+    if(!result.error){
+      var segs=parseSegmentsJson(result.text);
+      if(segs){
+        var normalized=longMediaNormalizeSegments(segs, seg.start, seg.end);
+        job.subChunks[subKey]=normalized;
+        if(opts.onPartial) opts.onPartial(mergedNow());
+        return { ok:true, segs:normalized };
+      }
+      result={ error:"parse", status:0 };
     }
-    var segs=parseSegmentsJson(result.text);
-    if(!segs){
-      job.failed.push(seg.index);
-      opts.setStatus("✕ "+label+"-এর উত্তর থেকে লেখা পড়া যায়নি — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error");
-      if(opts.onPartial) opts.onPartial(longMediaMergeChunks(job.chunks, plan));
-      return { ok:false, failed:job.failed.slice(), merged:longMediaMergeChunks(job.chunks, plan), error:"parse", status:0 };
+    if(result.dailyQuota) markKeyExhausted(job.upload.keyIndex);
+    var transient = result.error==="parse" || isTransientStatus(result.status) || result.status===0;
+    var halves = transient ? longMediaSplitRange(seg) : null;
+    if(halves){
+      var mins=Math.max(1, Math.round((halves[0].end-halves[0].start)/60));
+      opts.setStatus("Google সার্ভারে ভিড় — অংশটি ছোট করে ভাগ করে নিজে নিজে আবার চেষ্টা হচ্ছে ("+rangeText(seg)+" → "+bnNum(mins)+" মিনিট করে দুই ভাগ)… হয়ে-যাওয়া অংশ হারাবে না, পেজ খোলা রাখুন।","info");
+      var combined=[];
+      for(var h=0; h<halves.length; h++){
+        var sub=await transcribeRange(halves[h], label, depth+1);
+        if(!sub.ok) return sub;
+        combined=combined.concat(sub.segs);
+      }
+      combined.sort(function(a,b){ return timeToSeconds(a.start)-timeToSeconds(b.start); });
+      job.subChunks[subKey]=combined;
+      if(opts.onPartial) opts.onPartial(mergedNow());
+      return { ok:true, segs:combined };
     }
-    job.chunks[seg.index]=longMediaNormalizeSegments(segs, seg.start, seg.end);
-    if(opts.onPartial) opts.onPartial(longMediaMergeChunks(job.chunks, plan));
+    if(transient){
+      var rotated=await rotateUploadKey();
+      if(job.cancelled) throw { cancelled:true };
+      if(rotated) return transcribeRange(seg, label, depth);
+    }
+    return { ok:false, status:result.status||0, error:result.error, label:label, seg:seg };
+  }
+  for(var i=0;i<plan.length;i++){
+    var seg=plan[i];
+    if(job.chunks[seg.index]) continue;
+    if(job.cancelled) throw { cancelled:true };
+    var label = total>1 ? ("অংশ "+bnNum(i+1)+"/"+bnNum(total)) : "পুরো ফাইল";
+    var out=await transcribeRange(seg, label, 0);
+    if(job.cancelled) throw { cancelled:true };
+    if(!out.ok){
+      job.failed.push(seg.index);
+      if(out.error==="parse"){
+        opts.setStatus("✕ "+label+"-এর উত্তর থেকে লেখা পড়া যায়নি — অনেকবার নিজে নিজে চেষ্টা করা হয়েছে। এখন “ব্যর্থ অংশ আবার চেষ্টা” চাপুন; হয়ে-যাওয়া অংশ রয়ে গেছে।","error");
+      }else{
+        opts.setStatus("✕ "+label+" ব্যর্থ — "+longMediaErrorBn(out.status, out.error)+" (নিজে নিজে অনেকবার চেষ্টা, ছোট ভাগ, বিকল্প মডেল/Key — সব করা হয়েছে।)","error");
+      }
+      if(opts.onPartial) opts.onPartial(mergedNow());
+      return { ok:false, failed:job.failed.slice(), merged:mergedNow(), error:out.error, status:out.status };
+    }
+    job.chunks[seg.index]=out.segs;
+    if(opts.onPartial) opts.onPartial(mergedNow());
   }
   job.uploadState=longMediaUploadReducer(job.uploadState,{type:"done"});
   opts.setProgress(100,"সম্পন্ন ✓");
-  return { ok:true, failed:[], merged:longMediaMergeChunks(job.chunks, plan) };
+  return { ok:true, failed:[], merged:mergedNow() };
 }
 async function longMediaTranslateSegments(segments, promptTemplate, job, setStatus, setProgress, onPartial){
-  /* Translate in batches so 2–3 hour transcripts fit; completed
-     batches are kept in the job so a retry resumes. */
   var sig=segments.length+"|"+(segments[0]?segments[0].start:"")+"|"+(segments[segments.length-1]?segments[segments.length-1].end:"")+"|"+promptTemplate.slice(0,80);
-  if(job.translateSig!==sig){ job.translateSig=sig; job.translateChunks={}; }
+  if(job.translateSig!==sig){ job.translateSig=sig; job.translateChunks={}; job.translateSubChunks={}; job.translatePartial={}; }
+  if(!job.translateSubChunks) job.translateSubChunks={};
+  if(!job.translatePartial) job.translatePartial={};
   job.cancelled=false;
   var batches=[], cur=[], curChars=0;
   segments.forEach(function(sg,i){
@@ -2605,34 +2807,66 @@ async function longMediaTranslateSegments(segments, promptTemplate, job, setStat
   });
   if(cur.length) batches.push(cur);
   function mergedNow(){
-    var out=[];
-    batches.forEach(function(b,bi){
-      var done=job.translateChunks[bi];
-      if(done) out=out.concat(done);
-    });
-    return out;
+    return Object.keys(job.translatePartial)
+      .map(function(k){ return parseInt(k,10); })
+      .sort(function(a,b){ return a-b; })
+      .map(function(i){ return job.translatePartial[i]; });
+  }
+  async function translateRange(idxs, label){
+    var subKey=idxs[0]+"-"+idxs[idxs.length-1];
+    if(job.translateSubChunks[subKey]) return { ok:true, segs:job.translateSubChunks[subKey] };
+    if(job.cancelled) throw { cancelled:true };
+    var batchSegs=idxs.map(function(i){ return segments[i]; });
+    var result=await geminiRawCall(
+      [{ text:promptTemplate+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(batchSegs) }],
+      300000,
+      { waits:TRANSIENT_WAITS,
+        onRetry:function(msg){ setStatus(msg+" ("+label+")","info"); } }
+    );
+    if(job.cancelled) throw { cancelled:true };
+    if(!result.error){
+      var segs=parseSegmentsJson(result.text);
+      if(segs){
+        var mapped=(segs.length===batchSegs.length)
+          ? batchSegs.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; })
+          : segs;
+        job.translateSubChunks[subKey]=mapped;
+        if(mapped.length===idxs.length){
+          idxs.forEach(function(segIdx,i){ job.translatePartial[segIdx]=mapped[i]; });
+        }
+        if(onPartial) onPartial(mergedNow());
+        return { ok:true, segs:mapped };
+      }
+      result={ error:"parse", status:0 };
+    }
+    var transient = result.error==="parse" || isTransientStatus(result.status) || result.status===0;
+    if(transient && idxs.length>5){
+      var mid=Math.floor(idxs.length/2);
+      setStatus("Google সার্ভারে ভিড় — অনুবাদের অংশ ছোট করে ভাগ করে নিজে নিজে আবার চেষ্টা হচ্ছে ("+label+")… হয়ে-যাওয়া অনুবাদ হারাবে না, পেজ খোলা রাখুন।","info");
+      var left=await translateRange(idxs.slice(0,mid), label);
+      if(!left.ok) return left;
+      var right=await translateRange(idxs.slice(mid), label);
+      if(!right.ok) return right;
+      var combined=left.segs.concat(right.segs);
+      job.translateSubChunks[subKey]=combined;
+      if(onPartial) onPartial(mergedNow());
+      return { ok:true, segs:combined };
+    }
+    return { ok:false, error:result.error, status:result.status||0 };
   }
   for(var bi=0;bi<batches.length;bi++){
     if(job.translateChunks[bi]) continue;
     if(job.cancelled) throw { cancelled:true };
-    var idxs=batches[bi];
-    var batchSegs=idxs.map(function(i){ return segments[i]; });
+    var label="অনুবাদ অংশ "+bnNum(bi+1)+"/"+bnNum(batches.length);
     setStatus("🌐 অনুবাদ চলছে — অংশ "+bnNum(bi+1)+"/"+bnNum(batches.length)+"…","info");
-    if(setProgress) setProgress(Math.round(bi/batches.length*100), "অনুবাদ অংশ "+bnNum(bi+1)+"/"+bnNum(batches.length));
-    var result=await geminiRawCall([{ text:promptTemplate+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(batchSegs) }], 300000);
+    if(setProgress) setProgress(Math.round(bi/batches.length*100), label);
+    var out=await translateRange(batches[bi], label);
     if(job.cancelled) throw { cancelled:true };
-    if(result.error){
+    if(!out.ok){
       if(onPartial) onPartial(mergedNow());
-      return { ok:false, merged:mergedNow(), error:result.error, status:result.status, failedBatch:bi };
+      return { ok:false, merged:mergedNow(), error:out.error, status:out.status, failedBatch:bi };
     }
-    var segs=parseSegmentsJson(result.text);
-    if(!segs){
-      if(onPartial) onPartial(mergedNow());
-      return { ok:false, merged:mergedNow(), error:"parse", status:0, failedBatch:bi };
-    }
-    job.translateChunks[bi]=(segs.length===batchSegs.length)
-      ? batchSegs.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; })
-      : segs;
+    job.translateChunks[bi]=out.segs;
     if(onPartial) onPartial(mergedNow());
   }
   if(setProgress) setProgress(100,"অনুবাদ সম্পন্ন ✓");
@@ -2815,10 +3049,9 @@ async function audioDoTranscript(){
       catch(e){ audioProgressFinish(false,""); audioSetStatus("✕ অডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
       var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
       audioJob.cancelled=false; audioJob.controller=ctrl;
-      var result=await geminiRawCallWithKey([ { text: prompt }, { inlineData:{ mimeType:audioMime(audioFile), data:data } } ], keyEntries[activeKeyIndex()].k, 600000, ctrl?ctrl.signal:null);
+      var result=await geminiRawCall([ { text: prompt }, { inlineData:{ mimeType:audioMime(audioFile), data:data } } ], 600000, { signal:ctrl?ctrl.signal:null, onRetry:function(msg){ audioSetStatus(msg,"info"); } });
       if(audioJob.cancelled){ audioProgressFinish(false,""); audioSetStatus("■ থামানো হয়েছে। আবার শুরু করতে “শুনে লেখা বের করুন” চাপুন।","info"); return; }
       if(result.error){
-        if(result.dailyQuota) markKeyExhausted(activeKeyIndex());
         audioProgressFinish(false,""); audioSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return;
       }
       var segs=parseSegmentsJson(result.text);
@@ -3359,7 +3592,7 @@ $("extraSummaryBtn").addEventListener("click",async function(){
     "----- লেখা -----",
     text
   ].join("\n");
-  var result=await geminiRawCall([ { text:prompt } ], 180000);
+  var result=await geminiRawCall([ { text:prompt } ], 180000, { onRetry:function(msg){ extraSetStatus(msg,"info"); } });
   btn.disabled=false;
   if(result.error){ extraSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
   var plain="";
@@ -3602,10 +3835,9 @@ async function videoDoTranscript(){
       catch(e){ videoSetStatus("✕ ভিডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
       var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
       videoJob.cancelled=false; videoJob.controller=ctrl;
-      var result=await geminiRawCallWithKey([ { text:prompt }, { inlineData:{ mimeType:videoMime(videoFile), data:data } } ], keyEntries[activeKeyIndex()].k, 600000, ctrl?ctrl.signal:null);
+      var result=await geminiRawCall([ { text:prompt }, { inlineData:{ mimeType:videoMime(videoFile), data:data } } ], 600000, { signal:ctrl?ctrl.signal:null, onRetry:function(msg){ videoSetStatus(msg,"info"); } });
       if(videoJob.cancelled){ videoSetStatus("■ থামানো হয়েছে। আবার শুরু করতে “শুনে লেখা বের করুন” চাপুন।","info"); return; }
       if(result.error){
-        if(result.dailyQuota) markKeyExhausted(activeKeyIndex());
         videoSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return;
       }
       var segs=parseSegmentsJson(result.text);
