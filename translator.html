@@ -148,6 +148,30 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
 .proj-rename{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 260px}
 .proj-rename input{flex:1 1 180px}
 @media(max-width:560px){h1{font-size:1.35rem}.src-text{font-size:1.15rem}}
+/* ---- professional dashboard ---- */
+.wrap{max-width:1080px}
+h1{letter-spacing:-.01em}
+.card{border-radius:18px;padding:20px}
+.tabs{gap:10px}.tab{border-radius:14px;padding:14px 10px;box-shadow:0 1px 3px rgba(20,32,28,.06)}
+.dash{background:linear-gradient(160deg,var(--surface),var(--accent-soft));border:1.5px solid var(--accent);border-radius:20px;padding:22px;margin-bottom:14px;box-shadow:0 8px 28px rgba(15,118,110,.12)}
+.dash h2{font-size:1.35rem;margin:0 0 2px;font-weight:800}
+.dash-sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.dash-file{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.dash-file .ic{font-size:1.5rem;flex:none}
+.dash-file .nm{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-file .pc{font-weight:800;color:var(--accent2);font-size:1.15rem;flex:none}
+.dash .progress-wrap{height:20px}
+.dash-count{font-size:1.15rem;font-weight:800;margin-top:8px}
+.dash-status{color:var(--muted);font-weight:600;margin-top:2px;min-height:1.6em}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dash-actions .btn{flex:1 1 160px;min-height:52px;font-size:1.02rem}
+.list-controls{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.list-controls .lc-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list-controls select,.list-controls input{width:auto;flex:1 1 140px}
+.list-controls .btn{flex:0 1 auto}
+.lc-info{color:var(--muted);font-size:.9rem;font-weight:600}
+.b-waiting{background:var(--warn-bg);color:var(--warn)}
+@media(max-width:560px){.card{padding:16px}.dash{padding:16px}.dash h2{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -254,14 +278,15 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
       <p class="small">ডিফল্ট মডেল <b>gemini-3.5-flash-lite</b>। আগের ডিফল্ট মডেলটি এখন নতুন ব্যবহারকারীদের জন্য আর পাওয়া যায় না (404) — তাই নতুন ডিফল্ট হিসেবে এটি দেওয়া হয়েছে।</p>
     </div>
     <div>
-      <label for="threadCount">একসাথে কয়টি পেজ/অংশ (গতি)</label>
+      <label for="threadCount">গতি (নিরাপদ — কোটা বাঁচিয়ে)</label>
       <select id="threadCount">
-        <option value="5">৫টি করে</option>
-        <option value="10">১০টি করে</option>
-        <option value="20">২০টি করে</option>
-        <option value="30" selected>৩০টি করে — সবচেয়ে দ্রুত</option>
+        <option value="auto" selected>নিজে নিজে ঠিক হবে (সবচেয়ে ভালো)</option>
+        <option value="1">ধীরে — ১টি করে</option>
+        <option value="2">২টি করে</option>
+        <option value="4">৪টি করে</option>
+        <option value="6">৬টি করে (বেশি Key থাকলে)</option>
       </select>
-      <p class="small">Google সার্ভারে ভিড় হলে (429/503 ইত্যাদি) নিজে নিজে ৫ / ১৫ / ৩০ / ৬০ সেকেন্ড অপেক্ষা করে আবার চেষ্টা করবে, দরকারে বিকল্প মডেল ও অন্য Key ব্যবহার করবে, আর লম্বা অডিওর অংশ ছোট করে ভাগ করে নেবে — তখন দেখাবে “Google সার্ভারে ভিড় — নিজে নিজে আবার চেষ্টা হচ্ছে”। হয়ে-যাওয়া অংশ হারাবে না।</p>
+      <p class="small">ফ্রি কোটায় প্রতি মিনিটে সীমিত অনুরোধ যায়, তাই অনুবাদক নিজে গতি মিলিয়ে চলে: প্রতি Key-তে একসাথে সর্বোচ্চ ২টি, অনুরোধের মাঝে ঠিকমতো বিরতি, দরকারে অন্য Key ও বিকল্প মডেল। Google অপেক্ষা করতে বললে (429) সেই সময় মেনে নিজে নিজে আবার চেষ্টা করবে — পৃষ্ঠা “ব্যর্থ” দেখাবে না, দেখাবে “অপেক্ষা করে আবার চেষ্টা হচ্ছে”। হয়ে-যাওয়া পৃষ্ঠা হারাবে না।</p>
     </div>
   </div>
 
@@ -376,12 +401,15 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   </div>
 </section>
 
-<section class="card" aria-label="PDF অনুবাদ">
-  <h2>অনুবাদ ও ডাউনলোড</h2>
-  <div class="toolbar">
-    <button type="button" class="btn btn-primary" id="translateAllBtn">▶ সব পেজ অনুবাদ করুন</button>
-    <button type="button" class="btn btn-danger" id="stopBtn" disabled>■ থামান</button>
-    <button type="button" class="btn btn-ghost" id="retryBtn">↻ ব্যর্থ পেজ আবার চেষ্টা</button>
+<section class="dash" aria-label="PDF অনুবাদ ড্যাশবোর্ড">
+  <h2>অনুবাদ ড্যাশবোর্ড</h2>
+  <p class="dash-sub">বড় কিতাবও (১৫০০–২০০০ পৃষ্ঠা) একসাথে দেওয়া যাবে — অনুবাদক নিজে গতি মিলিয়ে, অপেক্ষা করে, আবার চেষ্টা করে শেষ করবে।</p>
+  <div class="dash-file"><span class="ic">📄</span><span class="nm" id="pdfDashFile">এখনো কোনো ফাইল বেছে নেওয়া হয়নি</span><span class="pc" id="pdfDashPct">০%</span></div>
+  <div class="dash-actions" style="margin-top:0">
+    <button type="button" class="btn btn-primary" id="translateAllBtn">▶ অনুবাদ শুরু করুন</button>
+    <button type="button" class="btn btn-danger" id="stopBtn" disabled>■ থামুন</button>
+    <button type="button" class="btn btn-ghost" id="retryBtn" style="display:none">↻ ব্যর্থ পৃষ্ঠা আবার চেষ্টা</button>
+    <button type="button" class="btn btn-ghost" id="savePdfBtn">⬇ সেভ করুন</button>
   </div>
   <div class="toolbar" style="margin-top:8px">
     <button type="button" class="btn btn-primary" id="exportBothBtn">⬇ মূলসহ ডাউনলোড</button>
@@ -391,17 +419,35 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
     <div class="progress-wrap" id="progressWrap" role="progressbar" aria-label="PDF অনুবাদের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="progressPct">০%</span><span class="cnt" id="progressCount">০ / ০ পৃষ্ঠা</span><span class="state" id="progressState"></span></div>
   </div>
+  <div class="dash-count" id="pdfDashCount">০ / ০ পৃষ্ঠা</div>
+  <div class="dash-status" id="pdfDashStatus" role="status" aria-live="polite"></div>
   <div class="stats">
     <span class="chip" id="statProgress">অগ্রগতি: ০%</span>
     <span class="chip" id="statDone">সম্পন্ন: ০ / ০ পেজ</span>
-    <span class="chip" id="statBatch">বর্তমান ব্যাচ: —</span>
+    <span class="chip hidden" id="pdfDashFailed"></span>
+    <span class="chip" id="statBatch">অবস্থা: —</span>
     <span class="chip" id="statPdf">PDF.js: লোড হচ্ছে…</span>
   </div>
   <p class="small">সব পেজ শেষ হলে মূলসহ HTML নিজে নিজে ডাউনলোড হবে। মাঝপথে থামালেও হয়ে-যাওয়া পেজ ডাউনলোড করা যাবে। ডাউনলোড করা ফাইল <b>বইয়ের ছাঁদে</b> সাজানো: প্রতিটি পৃষ্ঠা <b>A4 সাইজের</b>, শিরোনাম ও হেডলাইন <b>মাঝখানে</b>, মূল লেখা দুই পাশে মেলানো (justify) — প্রিন্ট করলে বা PDF হিসেবে সেভ করলে হুবহু A4 পেজ আসবে, বাংলা হোক বা উর্দূ/আরবি।</p>
 </section>
 
 <section aria-label="PDF পেজের তালিকা">
-  <div id="emptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে নিজের Gemini API key বসান · ২) ভাষা বেছে নিন · ৩) PDF বেছে নিন · ৪) “সব পেজ অনুবাদ করুন” চাপুন।</div>
+  <div id="emptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে নিজের Gemini API key বসান · ২) ভাষা বেছে নিন · ৩) PDF বেছে নিন · ৪) “অনুবাদ শুরু করুন” চাপুন।</div>
+  <div class="list-controls hidden" id="pdfListControls">
+    <div class="lc-row">
+      <button type="button" class="btn btn-ghost" id="pdfListToggle">📋 পৃষ্ঠাগুলো দেখুন</button>
+      <span class="lc-info" id="pdfListInfo"></span>
+    </div>
+    <div class="lc-row hidden" id="pdfListTools" style="margin-top:10px">
+      <select id="pdfListFilter" aria-label="পৃষ্ঠা ছাঁকুন">
+        <option value="all">সব পৃষ্ঠা</option><option value="done">সম্পন্ন</option><option value="error">ব্যর্থ</option><option value="pending">বাকি</option>
+      </select>
+      <input type="number" id="pdfJumpPage" min="1" placeholder="পৃষ্ঠা নম্বর" aria-label="পৃষ্ঠা নম্বর">
+      <button type="button" class="btn btn-ghost" id="pdfJumpBtn">যান</button>
+      <button type="button" class="btn btn-ghost" id="pdfPrevBtn">◀ আগের</button>
+      <button type="button" class="btn btn-ghost" id="pdfNextBtn">পরের ▶</button>
+    </div>
+  </div>
   <div id="pageList"></div>
 </section>
 </div>
@@ -425,12 +471,15 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   <p class="small">“অংশে ভাগ করুন” চাপলে নিচে অংশের তালিকা আসবে — তারপর অনুবাদ শুরু করুন।</p>
 </section>
 
-<section class="card" aria-label="লেখা অনুবাদ">
-  <h2>অনুবাদ ও ডাউনলোড</h2>
-  <div class="toolbar">
-    <button type="button" class="btn btn-primary" id="translateTextAllBtn">▶ সব অংশ অনুবাদ করুন</button>
-    <button type="button" class="btn btn-danger" id="stopTextBtn" disabled>■ থামান</button>
-    <button type="button" class="btn btn-ghost" id="retryTextBtn">↻ ব্যর্থ অংশ আবার চেষ্টা</button>
+<section class="dash" aria-label="লেখা অনুবাদ ড্যাশবোর্ড">
+  <h2>অনুবাদ ড্যাশবোর্ড</h2>
+  <p class="dash-sub">বড় কিতাবের লেখাও একসাথে দেওয়া যাবে — অনুবাদক নিজে গতি মিলিয়ে, অপেক্ষা করে, আবার চেষ্টা করে শেষ করবে।</p>
+  <div class="dash-file"><span class="ic">📖</span><span class="nm" id="textDashFile">এখনো কোনো লেখা তৈরি হয়নি</span><span class="pc" id="textDashPct">০%</span></div>
+  <div class="dash-actions" style="margin-top:0">
+    <button type="button" class="btn btn-primary" id="translateTextAllBtn">▶ অনুবাদ শুরু করুন</button>
+    <button type="button" class="btn btn-danger" id="stopTextBtn" disabled>■ থামুন</button>
+    <button type="button" class="btn btn-ghost" id="retryTextBtn" style="display:none">↻ ব্যর্থ অংশ আবার চেষ্টা</button>
+    <button type="button" class="btn btn-ghost" id="saveTextBtn">⬇ সেভ করুন</button>
   </div>
   <div class="toolbar" style="margin-top:8px">
     <button type="button" class="btn btn-primary" id="exportTextBothBtn">⬇ মূলসহ ডাউনলোড</button>
@@ -440,16 +489,34 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
     <div class="progress-wrap" id="progressWrapText" role="progressbar" aria-label="লেখা অনুবাদের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="progressBarText"></div></div>
     <div class="progress-meta"><span class="pct" id="progressPctText">০%</span><span class="cnt" id="progressCountText">০ / ০ অংশ</span><span class="state" id="progressStateText"></span></div>
   </div>
+  <div class="dash-count" id="textDashCount">০ / ০ অংশ</div>
+  <div class="dash-status" id="textDashStatus" role="status" aria-live="polite"></div>
   <div class="stats">
     <span class="chip" id="statProgressText">অগ্রগতি: ০%</span>
     <span class="chip" id="statDoneText">সম্পন্ন: ০ / ০ অংশ</span>
-    <span class="chip" id="statBatchText">বর্তমান ব্যাচ: —</span>
+    <span class="chip hidden" id="textDashFailed"></span>
+    <span class="chip" id="statBatchText">অবস্থা: —</span>
   </div>
   <p class="small">ডাউনলোড করা ফাইলের গঠন PDF মোডের মতোই (.page / .page-header / .arabic-text / .bangla-text) — তাই সেই ফাইল PDF মোডে রিকভারি হিসেবেও ব্যবহার করা যায়। এটাও <b>বইয়ের ছাঁদে A4 সাইজে</b> সাজানো — শিরোনাম মাঝখানে, লেখা দুই পাশে মেলানো (justify)।</p>
 </section>
 
 <section aria-label="অংশের তালিকা">
   <div id="emptyStateText" class="empty"><strong>এখনো কোনো অংশ তৈরি হয়নি</strong>HTML ফাইল দিন অথবা লেখা পেস্ট করে “অংশে ভাগ করুন” চাপুন।</div>
+  <div class="list-controls hidden" id="textListControls">
+    <div class="lc-row">
+      <button type="button" class="btn btn-ghost" id="textListToggle">📋 অংশগুলো দেখুন</button>
+      <span class="lc-info" id="textListInfo"></span>
+    </div>
+    <div class="lc-row hidden" id="textListTools" style="margin-top:10px">
+      <select id="textListFilter" aria-label="অংশ ছাঁকুন">
+        <option value="all">সব অংশ</option><option value="done">সম্পন্ন</option><option value="error">ব্যর্থ</option><option value="pending">বাকি</option>
+      </select>
+      <input type="number" id="textJumpPage" min="1" placeholder="অংশ নম্বর" aria-label="অংশ নম্বর">
+      <button type="button" class="btn btn-ghost" id="textJumpBtn">যান</button>
+      <button type="button" class="btn btn-ghost" id="textPrevBtn">◀ আগের</button>
+      <button type="button" class="btn btn-ghost" id="textNextBtn">পরের ▶</button>
+    </div>
+  </div>
   <div id="textList"></div>
 </section>
 </div>
@@ -971,6 +1038,7 @@ function badge(st){
   if(st==="done") return '<span class="badge b-done">✓ সম্পন্ন</span>';
   if(st==="loading") return '<span class="badge b-loading">⏳ চলছে…</span>';
   if(st==="error") return '<span class="badge b-error">✕ ব্যর্থ</span>';
+  if(st==="waiting") return '<span class="badge b-waiting">⏳ অপেক্ষা করে আবার চেষ্টা হচ্ছে</span>';
   return '<span class="badge b-idle">বাকি</span>';
 }
 
@@ -1110,7 +1178,7 @@ loadKeyEntries();
 $("apiKeys").value = keyEntries.map(function(e){ return e.k; }).join("\n");
 renderKeyStatus();
 if(load("kitab_model")){ var savedModel=load("kitab_model"); if(savedModel==="gemini-2.5-flash-preview-09-2025"||savedModel==="gemini-2.5-flash"){ savedModel="gemini-3.5-flash-lite"; save("kitab_model",savedModel); } $("modelName").value = savedModel; }
-if(load("kitab_threads")) $("threadCount").value = load("kitab_threads");
+if(load("kitab_threads")){ var _tv=load("kitab_threads"); $("threadCount").value=(["auto","1","2","4","6"].indexOf(_tv)>=0)?_tv:"auto"; }
 if(load("kitab_src")) $("sourceLang").value = load("kitab_src");
 if(load("kitab_tgt")) $("targetLang").value = load("kitab_tgt");
 if(load("kitab_bnfont")) $("bnFont").value = load("kitab_bnfont");
@@ -1321,9 +1389,46 @@ function googleErrorBn(status, gMsg, gStatus){
   return "অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।";
 }
 async function readGoogleError(res){
-  var msg="", st="";
-  try{ var ej=await res.json(); if(ej&&ej.error){ msg=ej.error.message||""; st=ej.error.status||""; } }catch(e){}
-  return { message:msg, status:st };
+  var msg="", st="", retryMs=0;
+  try{ var ej=await res.json(); if(ej&&ej.error){ msg=ej.error.message||""; st=ej.error.status||"";
+    var dets=ej.error.details||[];
+    for(var i=0;i<dets.length;i++){ if(dets[i]&&dets[i].retryDelay){ retryMs=parseRetryDelayMs(String(dets[i].retryDelay)); if(retryMs) break; } }
+  } }catch(e){}
+  if(!retryMs) retryMs=parseRetryDelayMs(msg);
+  return { message:msg, status:st, retryMs:retryMs };
+}
+/* "57.328s" / "retry in 57.3s" / "1m2s" / "2h" -> milliseconds (0 if none) */
+function parseRetryDelayMs(text){
+  var m=String(text||"").match(/(?:retry(?:\s+in|Delay)?[:\s]*)?([0-9]+(?:\.[0-9]+)?)\s*h(?:\s*([0-9]+(?:\.[0-9]+)?)\s*m)?(?:\s*([0-9]+(?:\.[0-9]+)?)\s*s)?/i);
+  if(m && /h/i.test(m[0])) return Math.round(((parseFloat(m[1])||0)*3600+(parseFloat(m[2])||0)*60+(parseFloat(m[3])||0))*1000);
+  m=String(text||"").match(/(?:retry(?:\s+in|Delay)?[:\s]*)?([0-9]+(?:\.[0-9]+)?)\s*m(?:in)?(?:\s*([0-9]+(?:\.[0-9]+)?)\s*s)?/i);
+  if(m && /m/i.test(m[0]) && !/ms/i.test(m[0])) return Math.round(((parseFloat(m[1])||0)*60+(parseFloat(m[2])||0))*1000);
+  m=String(text||"").match(/(?:retry(?:\s+in|Delay)?[:\s]*)?([0-9]+(?:\.[0-9]+)?)\s*s/i);
+  if(m) return Math.round((parseFloat(m[1])||0)*1000);
+  return 0;
+}
+/* Per key+model pacing: free tier allows ~15 requests/minute per model,
+   so space request starts ~4.2s apart per key+model. Different keys and
+   fallback models have separate buckets and spread the quota. */
+var rateBuckets={};
+function acquireRateSlot(key, model, signal){
+  var id=hashStr(key)+"|"+model, now=Date.now();
+  var bucket=rateBuckets[id]||(rateBuckets[id]={next:0, chain:Promise.resolve()});
+  var start=Math.max(now, bucket.next);
+  bucket.next=start+4200;
+  var wait=start-now;
+  if(wait<=0) return Promise.resolve();
+  return sleepWithSignal(wait, signal||null);
+}
+function usableKeyCount(){ var n=0; for(var i=0;i<keyEntries.length;i++) if(keyUsable(i)) n++; return n; }
+function computeConcurrency(){
+  if(getProvider()==="openrouter") return 1;
+  var keys=Math.max(1, usableKeyCount());
+  var cap=Math.min(6, keys*2);
+  var sel=$("threadCount")?$("threadCount").value:"auto";
+  if(sel==="auto") return cap;
+  var want=parseInt(sel,10)||cap;
+  return Math.max(1, Math.min(cap, want));
 }
 function fetchWithTimeout(url, options, timeoutMs, externalSignal){
   var ctrl = (typeof AbortController!=="undefined") ? new AbortController() : null;
@@ -1391,11 +1496,13 @@ function orderedKeyIndexes(fixedKeyIndex){
 }
 
 async function geminiCallWithKey(parts, key, opts){
+  var externalSignal=null;
   opts=opts||{};
   var waits=opts.waits||TRANSIENT_WAITS, model=opts.model||getModel(), onRetry=opts.onRetry||null;
   var lastStatus=0, lastError=null;
   for(var attempt=0; attempt<=waits.length; attempt++){
     try{
+      await acquireRateSlot(key, model, opts.signal||externalSignal||null);
       var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
@@ -1422,11 +1529,12 @@ async function geminiCallWithKey(parts, key, opts){
           return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, dailyQuota:true };
         }
         if(attempt<waits.length){
-          notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
-          await sleepWithSignal(waits[attempt], opts.signal||null);
+          var wait429=Math.max(waits[attempt], Math.min(ge.retryMs||0, 180000));
+          notifyRetry(onRetry, wait429, attempt, waits.length+1);
+          await sleepWithSignal(wait429, opts.signal||null);
           continue;
         }
-        return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true };
+        return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, retryMs:ge.retryMs||0 };
       }
       if(res.status===400||res.status===401||res.status===403||res.status===404){
         return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
@@ -1574,6 +1682,7 @@ async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal, opts)
   var lastStatus=0, lastError=null;
   for(var attempt=0; attempt<=waits.length; attempt++){
     try{
+      await acquireRateSlot(key, model, opts.signal||externalSignal||null);
       var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
@@ -1596,11 +1705,12 @@ async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal, opts)
           return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, dailyQuota:true };
         }
         if(attempt<waits.length){
-          notifyRetry(onRetry, waits[attempt], attempt, waits.length+1);
-          await sleepWithSignal(waits[attempt], externalSignal||null);
+          var wait429b=Math.max(waits[attempt], Math.min(ge.retryMs||0, 180000));
+          notifyRetry(onRetry, wait429b, attempt, waits.length+1);
+          await sleepWithSignal(wait429b, externalSignal||null);
           continue;
         }
-        return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true };
+        return { error: googleErrorBn(429, ge.message, ge.status), status:429, quota:true, retryMs:ge.retryMs||0 };
       }
       if(res.status===400||res.status===401||res.status===403||res.status===404){
         return { error: googleErrorBn(res.status, ge.message, ge.status), status:res.status };
@@ -1666,36 +1776,43 @@ async function geminiRawCall(parts, timeoutMs, opts){
   return lastResult || { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
 }
 
-/* adaptive bulk runner: items -> translateFn(item) returns {ok, quota} */
+/* adaptive bulk runner: worker pool sized to keys (max ~2/key, cap 6).
+   Quota/transient failures are requeued with backoff and shown as
+   "waiting", never as permanent failure, until rounds are exhausted. */
 async function runAdaptive(items, translateFn, hooks){
-  var concurrency = parseInt($("threadCount").value,10)||30;
-  hooks.batch("একসাথে "+concurrency+"টি করে চলছে");
-  var guard=0;
-  while(!hooks.stopped() && guard<80){
-    guard++;
-    var pending = items.filter(function(it){ return it.translation.status!=="done" && it.translation.status!=="loading"; });
-    if(!pending.length) break;
-    var hitQuota=false;
-    for(var i=0;i<pending.length;i+=concurrency){
-      if(hooks.stopped()) break;
-      var batch = pending.slice(i,i+concurrency);
-      hooks.batch(batch.length+"টি চলছে (একসাথে "+concurrency+"টি)");
-      var results = await Promise.all(batch.map(function(it){ return translateFn(it); }));
-      var fatalHit=false;
-      results.forEach(function(r){ if(r&&(r.quota||r.status===429)) hitQuota=true; if(r&&r.fatal) fatalHit=true; });
+  var concurrency=computeConcurrency();
+  hooks.batch("নিরাপদ গতিতে চলছে — একসাথে "+bnNum(concurrency)+"টি");
+  var queue=items.filter(function(it){ return it.translation.status!=="done" && it.translation.status!=="loading"; });
+  queue.forEach(function(it){ it._rounds=0; });
+  var fatal=false;
+  async function worker(){
+    while(!hooks.stopped() && !fatal){
+      var it=queue.shift();
+      if(!it) return;
+      var r=await translateFn(it);
       hooks.progress();
-      if(fatalHit){ showNotice("সব key-এর আজকের কোটা শেষ — অনুবাদ থামানো হলো। হয়ে-যাওয়া পেজ সংরক্ষিত আছে; কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে, অথবা নতুন key যোগ করে বাকিটা এখনই শুরু করুন।","error"); return; }
-      if(hitQuota){
-        if(concurrency>5) concurrency = concurrency>15?15:(concurrency>8?8:5);
-        hooks.batch("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে (একসাথে "+concurrency+"টি)");
-        showNotice("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে। গতি কমিয়ে একসাথে "+concurrency+"টি করে চলবে — কাজ নষ্ট হয়নি।","info");
-        await sleep(5000);
+      if(r && r.fatal){ fatal=true; return; }
+      if(r && r.retry && !hooks.stopped()){
+        it._rounds=(it._rounds||0)+1;
+        if(it._rounds<=6){
+          var waitMs=Math.min(Math.max((r.retryMs||0)+2000, 15000*Math.pow(2,it._rounds-1)), 180000);
+          it.translation.status="waiting";
+          it.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+          hooks.batch("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+bnNum(Math.round(waitMs/1000))+" সেকেন্ড)");
+          hooks.progress();
+          await sleep(waitMs);
+          if(!hooks.stopped() && !fatal){ it.translation.status="idle"; queue.push(it); }
+          continue;
+        }
+        it.translation.status="error";
+        hooks.progress();
       }
     }
-    var remaining = items.filter(function(it){ return it.translation.status!=="done" && it.translation.status!=="loading"; });
-    if(!remaining.length || hooks.stopped()) break;
-    await sleep(2000);
   }
+  var workers=[];
+  for(var i=0;i<concurrency;i++) workers.push(worker());
+  await Promise.all(workers);
+  if(fatal) showNotice("সব key-এর আজকের কোটা শেষ — অনুবাদ থামানো হলো। হয়ে-যাওয়া পৃষ্ঠা সংরক্ষিত আছে; কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে, অথবা নতুন key যোগ করে বাকিটা এখনই শুরু করুন।","error");
 }
 
 /* ================= export builder ================= */
@@ -1824,16 +1941,47 @@ async function handlePdfUpload(ev){
   if(newSections.length) showNotice("ফাইল গৃহীত হয়েছে — "+bnNum(newSections.length)+"টি পেজ তৈরি"+(totalRecovered?(" — "+totalRecovered+"টি আগের HTML থেকে ফিরে এসেছে।"):"")+(restoredSaved?(" — "+restoredSaved+"টি পেজ সংরক্ষিত কাজ থেকে ফিরে এসেছে; অনুবাদ বাকি পেজ থেকে আবার শুরু হবে।"):"।")+" এবার অনুবাদ শুরু করুন।","success");
 }
 
+var LIST_PAGE_SIZE=50;
+var pdfListState={open:false,filter:"all",page:0};
+var textListState={open:false,filter:"all",page:0};
+function listFiltered(items, filter){
+  if(filter==="done") return items.filter(function(x){ return x.translation.status==="done"; });
+  if(filter==="error") return items.filter(function(x){ return x.translation.status==="error"; });
+  if(filter==="pending") return items.filter(function(x){ return x.translation.status!=="done"&&x.translation.status!=="error"; });
+  return items;
+}
+function listSlice(items, state){
+  var filtered=listFiltered(items, state.filter);
+  var pages=Math.max(1, Math.ceil(filtered.length/LIST_PAGE_SIZE));
+  if(state.page>=pages) state.page=pages-1;
+  if(state.page<0) state.page=0;
+  return { filtered:filtered, pages:pages, slice:filtered.slice(state.page*LIST_PAGE_SIZE,(state.page+1)*LIST_PAGE_SIZE) };
+}
 function renderPdfList(){
   var list=$("pageList"), s=srcLang(), t=tgtLang();
   $("emptyState").style.display = pdfSections.length?"none":"block";
+  var controls=$("pdfListControls");
+  if(controls) controls.classList.toggle("hidden", !pdfSections.length);
   if(!pdfSections.length){ list.innerHTML=""; return; }
-  list.innerHTML = pdfSections.map(function(sec){
+  var doneN=pdfSections.filter(function(x){ return x.translation.status==="done"; }).length;
+  var info=$("pdfListInfo");
+  if(info) info.textContent=bnNum(doneN)+" / "+bnNum(pdfSections.length)+" পৃষ্ঠা সম্পন্ন"+(pdfListState.open?"":" — তালিকা ভাঁজ করা আছে, ড্যাশবোর্ডেই সব দেখা যাচ্ছে");
+  var tools=$("pdfListTools"); if(tools) tools.classList.toggle("hidden", !pdfListState.open);
+  var tog=$("pdfListToggle"); if(tog) tog.textContent=pdfListState.open?"📋 পৃষ্ঠার তালিকা লুকান":"📋 পৃষ্ঠাগুলো দেখুন";
+  if(!pdfListState.open){ list.innerHTML=""; return; }
+  var view=listSlice(pdfSections, pdfListState);
+  if(info) info.textContent="দেখানো হচ্ছে "+bnNum(view.slice.length)+"টি (মোট "+bnNum(view.filtered.length)+"টি) · তালিকার পাতা "+bnNum(pdfListState.page+1)+"/"+bnNum(view.pages);
+  var prev=$("pdfPrevBtn"), next=$("pdfNextBtn");
+  if(prev) prev.disabled=pdfListState.page<=0;
+  if(next) next.disabled=pdfListState.page>=view.pages-1;
+  list.innerHTML = view.slice.map(function(sec){
     var tr=sec.translation, body="";
     if(sec.open && tr.status==="done"){
       body='<div class="page-body"><div class="src-text" '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(s)+'">'+tr.source+'</div><hr class="divider"><div class="tgt-text" '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(t)+'">'+tr.translation+'</div></div>';
     } else if(sec.open && tr.status==="error"){
       body='<div class="page-body"><p style="color:var(--err);font-weight:600">'+esc(tr.errorMsg||"অনুবাদ ব্যর্থ হয়েছে।")+'</p></div>';
+    } else if(sec.open && tr.status==="waiting"){
+      body='<div class="page-body"><p class="small">কোটা/গতি সীমা — অপেক্ষা করে নিজে নিজে আবার চেষ্টা হচ্ছে।</p></div>';
     } else if(sec.open){
       body='<div class="page-body"><p class="small">এই পেজটি এখনো অনুবাদ হয়নি — “অনুবাদ” বাটন চাপুন।</p></div>';
     }
@@ -1841,7 +1989,7 @@ function renderPdfList(){
     return '<div class="page-item"><div class="page-item-head"><span class="ttl">'+esc(sec.fileName)+' — পৃষ্ঠা '+sec.pageNumber+'</span>'+badge(tr.status)+'<span class="meta">'+el+'</span>'
       +'<button type="button" class="btn btn-primary btn-sm" data-act="one" data-id="'+sec.id+'" '+(tr.status==="loading"?"disabled":"")+'>অনুবাদ</button>'
       +'<button type="button" class="btn btn-ghost btn-sm" data-act="view" data-id="'+sec.id+'">'+(sec.open?"লুকান":"দেখুন")+'</button></div>'+body+'</div>';
-  }).join("");
+  }).join("") || '<div class="empty">এই ছাঁকনিতে কোনো পৃষ্ঠা নেই।</div>';
 }
 $("pageList").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
@@ -1849,6 +1997,17 @@ $("pageList").addEventListener("click",function(e){
   var sec=pdfSections.find(function(x){ return x.id===id; }); if(!sec) return;
   if(btn.getAttribute("data-act")==="view"){ sec.open=!sec.open; renderPdfList(); }
   else { if(!requireKey()) return; translatePdfSection(sec).then(function(){ renderPdfList(); renderPdfStats(); }); }
+});
+$("pdfListToggle").addEventListener("click",function(){ pdfListState.open=!pdfListState.open; renderPdfList(); });
+$("pdfListFilter").addEventListener("change",function(){ pdfListState.filter=$("pdfListFilter").value; pdfListState.page=0; renderPdfList(); });
+$("pdfPrevBtn").addEventListener("click",function(){ pdfListState.page--; renderPdfList(); });
+$("pdfNextBtn").addEventListener("click",function(){ pdfListState.page++; renderPdfList(); });
+$("pdfJumpBtn").addEventListener("click",function(){
+  var n=parseInt(banglaDigits($("pdfJumpPage").value),10); if(!n) return;
+  var idx=pdfSections.findIndex(function(x){ return x.pageNumber===n; });
+  if(idx<0){ showNotice(bnNum(n)+" নম্বর পৃষ্ঠা পাওয়া যায়নি।","error"); return; }
+  pdfListState.open=true; pdfListState.filter="all"; $("pdfListFilter").value="all";
+  pdfListState.page=Math.floor(idx/LIST_PAGE_SIZE); pdfSections[idx].open=true; renderPdfList();
 });
 function renderPdfStats(){
   var inRange=pdfSections.filter(function(x){ return isPageInRange(x.pageNumber); });
@@ -1861,6 +2020,26 @@ function renderPdfStats(){
   var st=$("progressState"); if(st) st.textContent=(typeof pdfTranslating!=="undefined"&&pdfTranslating)?"অনুবাদ চলছে…":((inRange.length&&done===inRange.length)?"সব পৃষ্ঠা সম্পন্ন ✓":"");
   $("statProgress").textContent="অগ্রগতি: "+bnNum(pct)+"%";
   $("statDone").textContent="সম্পন্ন: "+bnNum(done)+" / "+bnNum(inRange.length)+" পেজ";
+  var failed=inRange.filter(function(x){ return x.translation.status==="error"; }).length;
+  var waiting=inRange.filter(function(x){ return x.translation.status==="waiting"; }).length;
+  var loading=inRange.filter(function(x){ return x.translation.status==="loading"; }).length;
+  var dashFile=$("pdfDashFile");
+  if(dashFile) dashFile.textContent=pdfFiles.length?pdfFiles.map(function(f){ return f.name; }).join(" · "):"এখনো কোনো ফাইল বেছে নেওয়া হয়নি";
+  var dashPct=$("pdfDashPct"); if(dashPct) dashPct.textContent=bnNum(pct)+"%";
+  var dashCount=$("pdfDashCount"); if(dashCount) dashCount.textContent=bnNum(done)+" / "+bnNum(inRange.length)+" পৃষ্ঠা";
+  var dashStatus=$("pdfDashStatus");
+  if(dashStatus){
+    if(typeof pdfTranslating!=="undefined"&&pdfTranslating) dashStatus.textContent=waiting?("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে… ("+bnNum(loading)+"টি চলছে, "+bnNum(waiting)+"টি অপেক্ষায়)"):"অনুবাদ চলছে… পেজ খোলা রাখুন, হয়ে-যাওয়া পৃষ্ঠা নিজে নিজে সেভ হচ্ছে।";
+    else if(inRange.length&&done===inRange.length) dashStatus.textContent="সব পৃষ্ঠা সম্পন্ন ✓ — ডাউনলোড করুন।";
+    else if(failed) dashStatus.textContent=bnNum(failed)+"টি পৃষ্ঠা বাকি আছে — “ব্যর্থ পৃষ্ঠা আবার চেষ্টা” চাপুন।";
+    else if(done>0) dashStatus.textContent="মাঝপথে থেমে আছে — “চালিয়ে যান” চাপলে বাকি পৃষ্ঠা থেকে চলবে।";
+    else dashStatus.textContent=inRange.length?"শুরু করতে “অনুবাদ শুরু করুন” চাপুন।":"";
+  }
+  var failChip=$("pdfDashFailed");
+  if(failChip){ failChip.classList.toggle("hidden", !failed); failChip.textContent=failed?("বাকি/ব্যর্থ: "+bnNum(failed)+"টি"):""; }
+  var retryB=$("retryBtn"); if(retryB) retryB.style.display=(failed&&!(typeof pdfTranslating!=="undefined"&&pdfTranslating))?"":"none";
+  var startB=$("translateAllBtn");
+  if(startB && !(typeof pdfTranslating!=="undefined"&&pdfTranslating)) startB.textContent=(done>0&&done<inRange.length)?"▶ চালিয়ে যান":"▶ অনুবাদ শুরু করুন";
 }
 async function extractPageImage(doc, pageNum){
   var page=await doc.getPage(pageNum);
@@ -1881,16 +2060,18 @@ async function translatePdfSection(sec){
     sec.translation.elapsed=(performance.now()-started)/1000;
     if(result && !result.error){ sec.translation.source=result.source; sec.translation.translation=result.translation; sec.translation.status="done"; storePut(pdfSaveKey(sec.fileName, sec.pageNumber), {source:result.source, translation:result.translation, fileName:sec.fileName, page:sec.pageNumber});
       var inR=pdfSections.filter(function(x){ return isPageInRange(x.pageNumber); }); var dn=inR.filter(function(x){ return x.translation.status==="done"; }).length;
-      showToast("পৃষ্ঠা "+bnNum(sec.pageNumber)+" অনুবাদ হয়েছে ("+bnNum(dn)+"/"+bnNum(inR.length)+" পৃষ্ঠা)","success",{key:"pdf-page-done",duration:3500});
+      if(dn%25===0||dn===inR.length) showToast(bnNum(dn)+"/"+bnNum(inR.length)+" পৃষ্ঠা অনুবাদ হয়েছে","success",{key:"pdf-page-done",duration:3500});
       return { ok:true }; }
+    if(result && (result.quota||isTransientStatus(result.status)||result.status===0) && !result.allExhausted){
+      sec.translation.status="waiting"; sec.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+      return { ok:false, retry:true, quota:true, status:result.status, retryMs:result.retryMs||0 };
+    }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
-    showToast("পৃষ্ঠা "+bnNum(sec.pageNumber)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ পেজ আবার চেষ্টা” চাপুন।","error",{key:"pdf-page-fail"});
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
-    sec.translation.status="error"; sec.translation.errorMsg="পেজের ছবি তৈরি ব্যর্থ হয়েছে।";
-    showToast("পৃষ্ঠা "+bnNum(sec.pageNumber)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ পেজ আবার চেষ্টা” চাপুন।","error",{key:"pdf-page-fail"});
-    return { ok:false };
+    sec.translation.status="waiting"; sec.translation.errorMsg="অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+    return { ok:false, retry:true, status:0 };
   }finally{ renderPdfList(); renderPdfStats(); }
 }
 async function runPdfBulk(onlyFailed){
@@ -1903,11 +2084,11 @@ async function runPdfBulk(onlyFailed){
   if(onlyFailed) items.forEach(function(x){ if(x.translation.status==="error") x.translation.status="idle"; });
   await runAdaptive(items, translatePdfSection, {
     stopped:function(){ return pdfStop; },
-    batch:function(txt){ $("statBatch").textContent="বর্তমান ব্যাচ: "+txt; },
+    batch:function(txt){ $("statBatch").textContent="অবস্থা: "+txt; var ds=$("pdfDashStatus"); if(ds) ds.textContent=txt; },
     progress:renderPdfStats
   });
   pdfTranslating=false; $("translateAllBtn").disabled=false; $("stopBtn").disabled=true;
-  $("statBatch").textContent="বর্তমান ব্যাচ: —"; renderPdfList(); renderPdfStats();
+  $("statBatch").textContent="অবস্থা: —"; renderPdfList(); renderPdfStats();
   var done=items.filter(function(x){ return x.translation.status==="done"; }).length;
   if(!pdfStop && items.length && done===items.length){ showNotice("সব পেজ অনুবাদ সম্পন্ন! মূলসহ HTML ডাউনলোড হচ্ছে…","success"); setTimeout(function(){ exportPdf(true); },800); }
   else if(pdfStop) showNotice("থামানো হয়েছে। হয়ে-যাওয়া "+done+"টি পেজ ডাউনলোড করা যাবে।","info");
@@ -1939,6 +2120,7 @@ function exportPdf(includeSource){
   if(exported) showNotice("ডাউনলোড তৈরি — "+bnNum(exported)+"টি HTML ফাইল ডাউনলোড হচ্ছে।","success"); else showNotice("নির্বাচিত রেঞ্জে কোনো পেজ নেই।","error");
 }
 $("exportBothBtn").addEventListener("click",function(){ exportPdf(true); });
+$("savePdfBtn").addEventListener("click",function(){ exportPdf(true); });
 $("exportTargetBtn").addEventListener("click",function(){ exportPdf(false); });
 
 /* ============================================================= */
@@ -2042,19 +2224,32 @@ $("htmlFileInput").addEventListener("change",function(){ if($("htmlFileInput").f
 function renderTextList(){
   var list=$("textList"), s=srcLang(), t=tgtLang();
   $("emptyStateText").style.display = textSections.length?"none":"block";
+  var controls=$("textListControls");
+  if(controls) controls.classList.toggle("hidden", !textSections.length);
   if(!textSections.length){ list.innerHTML=""; return; }
-  list.innerHTML = textSections.map(function(sec){
+  var doneN=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
+  var info=$("textListInfo");
+  if(info) info.textContent=bnNum(doneN)+" / "+bnNum(textSections.length)+" অংশ সম্পন্ন"+(textListState.open?"":" — তালিকা ভাঁজ করা আছে, ড্যাশবোর্ডেই সব দেখা যাচ্ছে");
+  var tools=$("textListTools"); if(tools) tools.classList.toggle("hidden", !textListState.open);
+  var tog=$("textListToggle"); if(tog) tog.textContent=textListState.open?"📋 অংশের তালিকা লুকান":"📋 অংশগুলো দেখুন";
+  if(!textListState.open){ list.innerHTML=""; return; }
+  var view=listSlice(textSections, textListState);
+  if(info) info.textContent="দেখানো হচ্ছে "+bnNum(view.slice.length)+"টি (মোট "+bnNum(view.filtered.length)+"টি) · তালিকার পাতা "+bnNum(textListState.page+1)+"/"+bnNum(view.pages);
+  var prev=$("textPrevBtn"), next=$("textNextBtn");
+  if(prev) prev.disabled=textListState.page<=0;
+  if(next) next.disabled=textListState.page>=view.pages-1;
+  list.innerHTML = view.slice.map(function(sec){
     var tr=sec.translation, body="";
     if(sec.open){
       var srcHtml = tr.status==="done"&&tr.source ? tr.source : plainToHtml(sec.sourceText);
-      var tgtHtml = tr.status==="done" ? tr.translation : (tr.status==="error" ? '<p style="color:var(--err);font-weight:600">'+esc(tr.errorMsg||"অনুবাদ ব্যর্থ")+'</p>' : '<p class="small">এখনো অনুবাদ হয়নি।</p>');
+      var tgtHtml = tr.status==="done" ? tr.translation : (tr.status==="error" ? '<p style="color:var(--err);font-weight:600">'+esc(tr.errorMsg||"অনুবাদ ব্যর্থ")+'</p>' : (tr.status==="waiting" ? '<p class="small">কোটা/গতি সীমা — অপেক্ষা করে নিজে নিজে আবার চেষ্টা হচ্ছে।</p>' : '<p class="small">এখনো অনুবাদ হয়নি।</p>'));
       body='<div class="page-body"><div class="src-text" '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(s)+'">'+srcHtml+'</div><hr class="divider"><div class="tgt-text" '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(t)+'">'+tgtHtml+'</div></div>';
     }
     var el = tr.elapsed!=null ? ' · '+tr.elapsed.toFixed(1)+' সে.' : '';
     return '<div class="page-item"><div class="page-item-head"><span class="ttl">'+esc(sec.title)+' · '+sec.sourceText.length+' অক্ষর</span>'+badge(tr.status)+'<span class="meta">'+el+'</span>'
       +'<button type="button" class="btn btn-primary btn-sm" data-tact="one" data-id="'+sec.id+'" '+(tr.status==="loading"?"disabled":"")+'>অনুবাদ</button>'
       +'<button type="button" class="btn btn-ghost btn-sm" data-tact="view" data-id="'+sec.id+'">'+(sec.open?"লুকান":"দেখুন")+'</button></div>'+body+'</div>';
-  }).join("");
+  }).join("") || '<div class="empty">এই ছাঁকনিতে কোনো অংশ নেই।</div>';
 }
 $("textList").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-tact]"); if(!btn) return;
@@ -2062,6 +2257,15 @@ $("textList").addEventListener("click",function(e){
   var sec=textSections.find(function(x){ return x.id===id; }); if(!sec) return;
   if(btn.getAttribute("data-tact")==="view"){ sec.open=!sec.open; renderTextList(); }
   else { if(!requireKey()) return; translateTextSection(sec).then(function(){ renderTextList(); renderTextStats(); }); }
+});
+$("textListToggle").addEventListener("click",function(){ textListState.open=!textListState.open; renderTextList(); });
+$("textListFilter").addEventListener("change",function(){ textListState.filter=$("textListFilter").value; textListState.page=0; renderTextList(); });
+$("textPrevBtn").addEventListener("click",function(){ textListState.page--; renderTextList(); });
+$("textNextBtn").addEventListener("click",function(){ textListState.page++; renderTextList(); });
+$("textJumpBtn").addEventListener("click",function(){
+  var n=parseInt(banglaDigits($("textJumpPage").value),10); if(!n||n<1||n>textSections.length){ showNotice("সঠিক অংশ নম্বর দিন।","error"); return; }
+  textListState.open=true; textListState.filter="all"; $("textListFilter").value="all";
+  textListState.page=Math.floor((n-1)/LIST_PAGE_SIZE); textSections[n-1].open=true; renderTextList();
 });
 function renderTextStats(){
   var done=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
@@ -2073,6 +2277,25 @@ function renderTextStats(){
   var st=$("progressStateText"); if(st) st.textContent=(typeof textTranslating!=="undefined"&&textTranslating)?"অনুবাদ চলছে…":((textSections.length&&done===textSections.length)?"সব অংশ সম্পন্ন ✓":"");
   $("statProgressText").textContent="অগ্রগতি: "+bnNum(pct)+"%";
   $("statDoneText").textContent="সম্পন্ন: "+bnNum(done)+" / "+bnNum(textSections.length)+" অংশ";
+  var failed=textSections.filter(function(x){ return x.translation.status==="error"; }).length;
+  var waiting=textSections.filter(function(x){ return x.translation.status==="waiting"; }).length;
+  var loading=textSections.filter(function(x){ return x.translation.status==="loading"; }).length;
+  var dashFile=$("textDashFile"); if(dashFile) dashFile.textContent=textSections.length?(textTitle||"লেখা অনুবাদ"):"এখনো কোনো লেখা তৈরি হয়নি";
+  var dashPct=$("textDashPct"); if(dashPct) dashPct.textContent=bnNum(pct)+"%";
+  var dashCount=$("textDashCount"); if(dashCount) dashCount.textContent=bnNum(done)+" / "+bnNum(textSections.length)+" অংশ";
+  var dashStatus=$("textDashStatus");
+  if(dashStatus){
+    if(typeof textTranslating!=="undefined"&&textTranslating) dashStatus.textContent=waiting?("কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে… ("+bnNum(loading)+"টি চলছে, "+bnNum(waiting)+"টি অপেক্ষায়)"):"অনুবাদ চলছে… পেজ খোলা রাখুন, হয়ে-যাওয়া অংশ নিজে নিজে সেভ হচ্ছে।";
+    else if(textSections.length&&done===textSections.length) dashStatus.textContent="সব অংশ সম্পন্ন ✓ — ডাউনলোড করুন।";
+    else if(failed) dashStatus.textContent=bnNum(failed)+"টি অংশ বাকি আছে — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।";
+    else if(done>0) dashStatus.textContent="মাঝপথে থেমে আছে — “চালিয়ে যান” চাপলে বাকি অংশ থেকে চলবে।";
+    else dashStatus.textContent=textSections.length?"শুরু করতে “অনুবাদ শুরু করুন” চাপুন।":"";
+  }
+  var failChip=$("textDashFailed");
+  if(failChip){ failChip.classList.toggle("hidden", !failed); failChip.textContent=failed?("বাকি/ব্যর্থ: "+bnNum(failed)+"টি"):""; }
+  var retryB=$("retryTextBtn"); if(retryB) retryB.style.display=(failed&&!(typeof textTranslating!=="undefined"&&textTranslating))?"":"none";
+  var startB=$("translateTextAllBtn");
+  if(startB && !(typeof textTranslating!=="undefined"&&textTranslating)) startB.textContent=(done>0&&done<textSections.length)?"▶ চালিয়ে যান":"▶ অনুবাদ শুরু করুন";
 }
 async function translateTextSection(sec){
   var started=performance.now();
@@ -2087,17 +2310,19 @@ async function translateTextSection(sec){
       storePut(txtSaveKey(sec.sourceText), {source:sec.translation.source, translation:sec.translation.translation, fileName:textTitle, page:0});
       saveTextSession();
       var dn2=textSections.filter(function(x){ return x.translation.status==="done"; }).length;
-      showToast(bnNum(sec.title)+" অনুবাদ হয়েছে ("+bnNum(dn2)+"/"+bnNum(textSections.length)+" অংশ)","success",{key:"text-part-done",duration:3500});
+      if(dn2%25===0||dn2===textSections.length) showToast(bnNum(dn2)+"/"+bnNum(textSections.length)+" অংশ অনুবাদ হয়েছে","success",{key:"text-part-done",duration:3500});
       return { ok:true };
     }
+    if(result && (result.quota||isTransientStatus(result.status)||result.status===0) && !result.allExhausted){
+      sec.translation.status="waiting"; sec.translation.errorMsg="কোটা/গতি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+      return { ok:false, retry:true, quota:true, status:result.status, retryMs:result.retryMs||0 };
+    }
     sec.translation.status="error"; sec.translation.errorMsg=(result&&result.error)||"অজানা ত্রুটি";
-    showToast(bnNum(sec.title)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error",{key:"text-part-fail"});
     return { ok:false, quota:!!(result&&result.quota), status:result&&result.status, fatal:!!(result&&result.allExhausted) };
   }catch(e){
     sec.translation.elapsed=(performance.now()-started)/1000;
-    sec.translation.status="error"; sec.translation.errorMsg="অনুবাদ ব্যর্থ হয়েছে।";
-    showToast(bnNum(sec.title)+" অনুবাদ ব্যর্থ হয়েছে — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error",{key:"text-part-fail"});
-    return { ok:false };
+    sec.translation.status="waiting"; sec.translation.errorMsg="অপেক্ষা করে আবার চেষ্টা হচ্ছে…";
+    return { ok:false, retry:true, status:0 };
   }finally{ renderTextList(); renderTextStats(); }
 }
 async function runTextBulk(onlyFailed){
@@ -2110,11 +2335,11 @@ async function runTextBulk(onlyFailed){
   if(onlyFailed) items.forEach(function(x){ if(x.translation.status==="error") x.translation.status="idle"; });
   await runAdaptive(items, translateTextSection, {
     stopped:function(){ return textStop; },
-    batch:function(txt){ $("statBatchText").textContent="বর্তমান ব্যাচ: "+txt; },
+    batch:function(txt){ $("statBatchText").textContent="অবস্থা: "+txt; var ds=$("textDashStatus"); if(ds) ds.textContent=txt; },
     progress:renderTextStats
   });
   textTranslating=false; $("translateTextAllBtn").disabled=false; $("stopTextBtn").disabled=true;
-  $("statBatchText").textContent="বর্তমান ব্যাচ: —"; renderTextList(); renderTextStats();
+  $("statBatchText").textContent="অবস্থা: —"; renderTextList(); renderTextStats();
   var done=items.filter(function(x){ return x.translation.status==="done"; }).length;
   if(!textStop && items.length && done===items.length){ showNotice("সব অংশ অনুবাদ সম্পন্ন! মূলসহ HTML ডাউনলোড হচ্ছে…","success"); setTimeout(function(){ exportText(true); },800); }
   else if(textStop) showNotice("থামানো হয়েছে। হয়ে-যাওয়া "+done+"টি অংশ ডাউনলোড করা যাবে।","info");
@@ -2138,6 +2363,7 @@ function exportText(includeSource){
   showNotice("ডাউনলোড তৈরি — HTML ফাইল ডাউনলোড হচ্ছে।","success");
 }
 $("exportTextBothBtn").addEventListener("click",function(){ exportText(true); });
+$("saveTextBtn").addEventListener("click",function(){ exportText(true); });
 $("exportTextTargetBtn").addEventListener("click",function(){ exportText(false); });
 
 /* ============================================================= */
