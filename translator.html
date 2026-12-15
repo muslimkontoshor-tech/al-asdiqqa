@@ -811,6 +811,14 @@ h1{letter-spacing:-.01em}
     <button type="button" class="btn btn-ghost" id="extraWordBtn">⬇ Word ফাইল (.doc)</button>
     <button type="button" class="btn btn-ghost" id="extraEpubBtn">⬇ ই-বুক (EPUB)</button>
   </div>
+  <div id="dlChoiceBox" class="hidden" style="margin-top:12px;border:2px solid var(--accent);border-radius:14px;padding:14px;background:var(--accent-soft)">
+    <p style="font-weight:800;font-size:1.1rem;margin:0 0 10px;text-align:center" id="dlChoiceTitle">কীভাবে ডাউনলোড করবেন?</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="dlOnlyBtn" style="min-height:58px;font-size:1.05rem">শুধুমাত্র বাংলা ডাউনলোড করুন</button>
+      <button type="button" class="btn btn-ghost" id="dlWithSourceBtn" style="min-height:58px;font-size:1.05rem">আরবি/মূলসহ ডাউনলোড করুন</button>
+    </div>
+    <button type="button" class="btn btn-ghost" id="dlCancelBtn" style="width:100%;margin-top:8px">বাতিল</button>
+  </div>
   <div class="toolbar" style="margin-top:8px">
     <button type="button" class="btn btn-primary" id="extraSummaryBtn">📝 সারাংশ ও প্রশ্ন তৈরি করুন</button>
   </div>
@@ -3805,12 +3813,12 @@ $("extraListenBtn").addEventListener("click",function(){
 $("extraStopListenBtn").addEventListener("click",function(){ stopListening(false); });
 
 /* ---- 5. Word (.doc) + EPUB ---- */
-$("extraWordBtn").addEventListener("click",function(){
+function downloadWordFile(includeSource){
   var g=requireGathered(); if(!g) return;
   var t=tgtLang(), s=srcLang();
   var body=g.pages.map(function(p){
     return '<h2 style="text-align:center">'+esc(p.header)+'</h2>'
-      +(p.sourceHtml?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-size:16pt;line-height:2;text-align:justify">'+p.sourceHtml+'</div><hr>'):"")
+      +((includeSource&&p.sourceHtml)?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-size:16pt;line-height:2;text-align:justify">'+p.sourceHtml+'</div><hr>'):"")
       +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-size:14pt;line-height:2;text-align:justify">'+p.translationHtml+'</div>';
   }).join('<br clear="all" style="page-break-before:always">');
   var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
@@ -3820,8 +3828,8 @@ $("extraWordBtn").addEventListener("click",function(){
     +'<style>@page{size:A4;margin:2cm}body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:14pt;line-height:2}h1,h2,h3,h4{text-align:center;line-height:1.55;margin:1em auto .6em}p:has(>strong:only-child){text-align:center}</style></head>'
     +'<body><h1>'+esc(g.title)+'</h1>'+body+'</body></html>';
   downloadBinary(safeFileBase(g.title,"onubad")+".doc", new Blob(["\ufeff"+doc],{type:"application/msword;charset=utf-8"}));
-  extraSetStatus("✓ Word ফাইল (.doc) ডাউনলোড হচ্ছে — Microsoft Word বা Google Docs-এ খুলবে।","success");
-});
+  extraSetStatus("✓ Word ফাইল (.doc) ডাউনলোড হচ্ছে — Microsoft Word বা Google Docs-এ খুলে সম্পাদনা করা যাবে।","success");
+}
 var CRC_TABLE=null;
 function crc32(bytes){
   if(!CRC_TABLE){ CRC_TABLE=[]; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); CRC_TABLE[n]=c>>>0; } }
@@ -3862,12 +3870,12 @@ function zipStoreBlob(files, mime){
 function xhtmlSafe(html){
   return String(html||"").replace(/<br\s*>/gi,"<br/>").replace(/<hr\s*>/gi,"<hr/>");
 }
-function makeEpubBlob(title, pages){
+function makeEpubBlob(title, pages, includeSource){
   var uid="urn:uuid:al-asdiqqa-"+Date.now().toString(36);
   var chapters=pages.map(function(p,i){
     var t=tgtLang(), s=srcLang();
     var body='<h2 style="text-align:center">'+esc(p.header)+'</h2>'
-      +(p.sourceHtml?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="line-height:2;text-align:justify">'+xhtmlSafe(p.sourceHtml)+'</div><hr/>'):"")
+      +((includeSource&&p.sourceHtml)?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="line-height:2;text-align:justify">'+xhtmlSafe(p.sourceHtml)+'</div><hr/>'):"")
       +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="line-height:1.9;text-align:justify">'+xhtmlSafe(p.translationHtml)+'</div>';
     return { name:"OEBPS/ch"+(i+1)+".xhtml",
       data:'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>'+esc(p.header)+'</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>'+body+'</body></html>' };
@@ -3884,13 +3892,30 @@ function makeEpubBlob(title, pages){
   ].concat(chapters);
   return zipStoreBlob(files,"application/epub+zip");
 }
-$("extraEpubBtn").addEventListener("click",function(){
+function downloadEpubFile(includeSource){
   var g=requireGathered(); if(!g) return;
   try{
-    downloadBinary(safeFileBase(g.title,"onubad")+".epub", makeEpubBlob(g.title, g.pages));
+    downloadBinary(safeFileBase(g.title,"onubad")+".epub", makeEpubBlob(g.title, g.pages, includeSource));
     extraSetStatus("✓ ই-বুক (EPUB) ডাউনলোড হচ্ছে — যেকোনো ই-বুক অ্যাপে খুলবে।","success");
   }catch(e){ extraSetStatus("✕ ই-বুক বানানো যায়নি — আবার চেষ্টা করুন।","error"); }
-});
+}
+/* download choice: translation only vs original+translation */
+var pendingDlKind=null;
+function askDlChoice(kind){
+  var g=requireGathered(); if(!g) return;
+  pendingDlKind=kind;
+  $("dlChoiceTitle").textContent=(kind==="word"?"Word ফাইল":"ই-বুক (EPUB)")+" — কীভাবে ডাউনলোড করবেন?";
+  $("dlOnlyBtn").textContent="শুধুমাত্র "+tgtLang().short+" ডাউনলোড করুন";
+  $("dlWithSourceBtn").textContent=srcLang().short+"/মূলসহ ডাউনলোড করুন";
+  $("dlChoiceBox").classList.remove("hidden");
+  $("dlChoiceBox").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function closeDlChoice(){ pendingDlKind=null; $("dlChoiceBox").classList.add("hidden"); }
+$("extraWordBtn").addEventListener("click",function(){ askDlChoice("word"); });
+$("extraEpubBtn").addEventListener("click",function(){ askDlChoice("epub"); });
+$("dlCancelBtn").addEventListener("click",closeDlChoice);
+$("dlOnlyBtn").addEventListener("click",function(){ var k=pendingDlKind; closeDlChoice(); if(k==="word") downloadWordFile(false); else if(k==="epub") downloadEpubFile(false); });
+$("dlWithSourceBtn").addEventListener("click",function(){ var k=pendingDlKind; closeDlChoice(); if(k==="word") downloadWordFile(true); else if(k==="epub") downloadEpubFile(true); });
 
 /* ---- 6. summary + questions ---- */
 var extraSummaryPlain="";
