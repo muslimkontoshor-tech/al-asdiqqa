@@ -219,12 +219,12 @@ h1{letter-spacing:-.01em}
   <label for="providerSelect">কোন সেবা দিয়ে অনুবাদ চলবে?</label>
   <select id="providerSelect">
     <option value="gemini" selected>Gemini (Google)</option>
-    <option value="openrouter">OpenRouter — Muse Ember 1.1 ফ্রি</option>
+    <option value="openrouter" id="openrouterOption">OpenRouter — Muse Ember 1.1 ফ্রি</option>
   </select>
 
   <div id="openrouterPanel" class="hidden" style="margin-top:12px;border:2px solid var(--accent,#7c3aed);border-radius:12px;padding:14px">
-    <h3 style="margin-top:0">OpenRouter — Muse Ember 1.1 ফ্রি</h3>
-    <p class="small" style="font-weight:700">⚠ ফ্রি অফার শেষ: ১৬ ডিসেম্বর ২০২৬, দুপুর ১টা ৫৯ মিনিট (বাংলাদেশ সময়)। দিনে সীমিত সংখ্যক অনুবাদ চলবে (ফ্রি সীমা)। কার্ড লাগবে না, টাকা কাটবে না।</p>
+    <h3 style="margin-top:0" id="openrouterTitle">OpenRouter — Muse Ember 1.1 ফ্রি</h3>
+    <p class="small" style="font-weight:700" id="emberFreeNote">⚠ ফ্রি অফার শেষ: ১৬ ডিসেম্বর ২০২৬, দুপুর ১টা ৫৯ মিনিট (বাংলাদেশ সময়)। দিনে সীমিত সংখ্যক অনুবাদ চলবে (ফ্রি সীমা)। কার্ড লাগবে না, টাকা কাটবে না।</p>
     <p class="small">Base URL: <b>https://openrouter.ai/api/v1</b><br>Model: <b>meta/muse-ember-1.1:free</b></p>
     <label for="orKey">OpenRouter API Key</label>
     <input type="password" id="orKey" placeholder="sk-or-… দিয়ে শুরু হওয়া key বসান" autocomplete="off" spellcheck="false">
@@ -1221,10 +1221,18 @@ if(load("kitab_style")) $("translationStyle").value = load("kitab_style");
 if(load("kitab_audience")) $("audienceType").value = load("kitab_audience");
 $("glossaryToggle").checked = load("kitab_glossary")!=="0";
 /* ================= provider choice: Gemini / OpenRouter Muse Ember ================= */
-function getProvider(){ var el=$("providerSelect"); return (el&&el.value==="openrouter") ? "openrouter" : "gemini"; }
+var EMBER_FREE_END = Date.parse("2026-12-16T13:59:00+06:00");
+function emberFreeEnded(){ return Date.now() >= EMBER_FREE_END; }
+function getProvider(){ if(emberFreeEnded()) return "gemini"; var el=$("providerSelect"); return (el&&el.value==="openrouter") ? "openrouter" : "gemini"; }
 function getOrKey(){ var el=$("orKey"); return el ? el.value.trim() : ""; }
 function orStatus(msg, kind){ var el=$("orKeyStatus"); if(!el) return; el.textContent=msg; el.style.color = kind==="success" ? "var(--ok)" : (kind==="error" ? "var(--err)" : "var(--muted)"); }
 function applyProviderUI(){
+  if(emberFreeEnded()){
+    var opt=$("openrouterOption"); if(opt) opt.textContent="OpenRouter — Muse Ember 1.1 (ফ্রি সময় শেষ)";
+    var ttl=$("openrouterTitle"); if(ttl) ttl.textContent="OpenRouter — Muse Ember 1.1 (ফ্রি সময় শেষ)";
+    var note=$("emberFreeNote"); if(note) note.textContent="⚠ Muse Ember 1.1-এর ফ্রি সময় শেষ হয়ে গেছে (১৬ ডিসেম্বর ২০২৬, দুপুর ১টা ৫৯ মিনিট)। কার্ড দেবেন না, টাকা দিয়ে চালাবেন না — অনুবাদ Gemini দিয়েই চলবে।";
+    if($("providerSelect").value==="openrouter"){ $("providerSelect").value="gemini"; save("kitab_provider","gemini"); }
+  }
   var or = getProvider()==="openrouter";
   $("openrouterPanel").classList.toggle("hidden", !or);
   $("geminiKeyBlock").classList.toggle("hidden", or);
@@ -1232,7 +1240,7 @@ function applyProviderUI(){
 }
 if(load("kitab_provider")==="openrouter") $("providerSelect").value="openrouter";
 if(load("kitab_openrouter_key")) $("orKey").value=load("kitab_openrouter_key");
-$("providerSelect").addEventListener("change",function(){ save("kitab_provider",getProvider()); applyProviderUI(); showNotice(getProvider()==="openrouter" ? "এখন অনুবাদ চলবে OpenRouter — Muse Ember 1.1 ফ্রি দিয়ে।" : "এখন অনুবাদ চলবে Gemini দিয়ে।","info"); });
+$("providerSelect").addEventListener("change",function(){ if(emberFreeEnded() && $("providerSelect").value==="openrouter"){ applyProviderUI(); showNotice("Muse Ember 1.1-এর ফ্রি সময় শেষ — কার্ড দেবেন না। অনুবাদ Gemini দিয়ে চলবে।","info"); return; } save("kitab_provider",getProvider()); applyProviderUI(); showNotice(getProvider()==="openrouter" ? "এখন অনুবাদ চলবে OpenRouter — Muse Ember 1.1 ফ্রি দিয়ে।" : "এখন অনুবাদ চলবে Gemini দিয়ে।","info"); });
 $("orKey").addEventListener("input",function(){ save("kitab_openrouter_key",getOrKey()); orStatus(getOrKey() ? "✓ Key সেভ হয়েছে এই ডিভাইসে।" : "OpenRouter Key বসান।", getOrKey()?"success":"info"); });
 $("orToggleKey").addEventListener("click",function(){ var el=$("orKey"); var show=el.type==="password"; el.type=show?"text":"password"; $("orToggleKey").textContent=show?"🙈 Key লুকান":"👁 Key দেখুন"; });
 $("orClearKey").addEventListener("click",function(){ $("orKey").value=""; save("kitab_openrouter_key",""); orStatus("OpenRouter Key মুছে ফেলা হয়েছে।","info"); });
@@ -1351,6 +1359,7 @@ $("keyList").addEventListener("click", async function(ev){
 function getModel(){ return $("modelName").value.trim() || "gemini-3.5-flash-lite"; }
 function requireKey(){
   if(getProvider()==="openrouter"){
+    if(emberFreeEnded()){ applyProviderUI(); }
     if(!getOrKey()){ showNotice("আগে OpenRouter API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
     return true;
   }
