@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</title>
+<title>সব ভাষার কিতাব অনুবাদক — যেকোনো ভাষা থেকে যেকোনো ভাষা</title>
+<meta name="description" content="সব ভাষার কিতাব অনুবাদক — আরবি, উর্দু, ইংরেজি, বাংলা যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ। PDF, ছবি, অডিও, ভিডিও ও YouTube বয়ান থেকে লেখা, অনুবাদ ও সাবটাইটেল।">
+<meta property="og:title" content="সব ভাষার কিতাব অনুবাদক">
+<meta property="og:description" content="যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ — PDF, ছবি, লেখা, অডিও, ভিডিও ও YouTube বয়ান।">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Baloo+Da+2:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
@@ -149,8 +153,8 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
 <body>
 <div class="wrap">
 
-<h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
-<p class="lead">এক জায়গাতেই চারটি সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
+<h1>সব ভাষার কিতাব অনুবাদক</h1>
+<p class="lead"><b>যেকোনো ভাষা থেকে যেকোনো ভাষায়</b> অনুবাদ — আরবি, উর্দু, ইংরেজি, বাংলা, ফার্সিসহ সব ভাষা। এক জায়গাতেই: <b>PDF</b>, <b>HTML / লেখা</b>, <b>বইয়ের পৃষ্ঠার ছবি</b>, <b>YouTube বয়ান</b>, <b>অডিও</b> ও <b>ভিডিও ফাইল</b> থেকে লেখা, অনুবাদ ও SRT সাবটাইটেল; <b>অডিও থেকে ভিডিও</b> বানানো; অনুবাদ শোনা, Word ও ই-বুক (EPUB) ডাউনলোড, সারাংশ ও প্রশ্ন।</p>
 
 <!-- ============ key-less translators (inside Gemini) ============ -->
 <section class="card" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
@@ -237,6 +241,10 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
       <select id="targetLang"></select>
       <input type="text" id="targetCustom" class="hidden" placeholder="অন্য ভাষার নাম লিখুন (English-এ)" style="margin-top:8px">
     </div>
+  </div>
+
+  <div style="margin-top:12px">
+    <button type="button" class="btn btn-ghost" id="swapLangBtn" style="width:100%;min-height:52px;font-size:1.05rem">⇄ ভাষা উল্টান (এক চাপে মূল ↔ অনুবাদের ভাষা বদল)</button>
   </div>
 
   <div class="row">
@@ -343,6 +351,9 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   <button type="button" class="tab" id="tabTextBtn" role="tab">📖 HTML / লেখা অনুবাদক</button>
   <button type="button" class="tab" id="tabYtBtn" role="tab">▶️ YouTube বয়ান</button>
   <button type="button" class="tab" id="tabAudioBtn" role="tab">🎙️ অডিও থেকে লেখা</button>
+  <button type="button" class="tab" id="tabPhotoBtn" role="tab">📷 ছবি থেকে অনুবাদ</button>
+  <button type="button" class="tab" id="tabVideoBtn" role="tab">🎬 ভিডিও ফাইল</button>
+  <button type="button" class="tab" id="tabMakeVideoBtn" role="tab">🎞️ অডিও থেকে ভিডিও</button>
 </div>
 
 <!-- ============ MODE 1: PDF ============ -->
@@ -569,6 +580,153 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে সেটিংসে নিজের Gemini API key বসান · ২) অডিও ফাইল দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
 </section>
 </div>
+
+<!-- ============ MODE 5: Photo / image ============ -->
+<div id="panelPhoto" class="hidden">
+<section class="card" aria-label="ছবি থেকে অনুবাদ">
+  <h2>📷 ছবি থেকে অনুবাদ — বইয়ের পৃষ্ঠার ছবি দিন</h2>
+  <p class="hint">কিতাবের পৃষ্ঠার ছবি তুলে বা গ্যালারি থেকে বেছে দিন (একসাথে কয়েকটি ছবি দেওয়া যাবে)। ছবির লেখা পড়ে মূল লেখা ও অনুবাদ — দুটোই দেখানো হবে। ভাষা উপরের সেটিংস থেকে বেছে নিন (যেকোনো ভাষা থেকে যেকোনো ভাষা)। ছবি পরিষ্কার ও সোজা হলে লেখা ভালো পড়া যাবে।</p>
+  <div class="drop">
+    <strong>📷 বইয়ের পৃষ্ঠার ছবি সিলেক্ট করুন</strong>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="photoFileInput" accept="image/*" multiple></div>
+  </div>
+  <p id="photoFileInfo" class="small" style="margin-top:8px;font-weight:700"></p>
+  <div class="toolbar" style="margin-top:12px">
+    <button type="button" class="btn btn-primary" id="photoTranslateBtn">📷 ছবি পড়ে অনুবাদ করুন</button>
+  </div>
+  <p id="photoStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <div class="toolbar" style="margin-top:8px">
+    <button type="button" class="btn btn-ghost" id="photoDlTxt" disabled>⬇ লেখা ডাউনলোড (.txt)</button>
+    <button type="button" class="btn btn-primary" id="photoDlHtml" disabled>⬇ বইয়ের ছাঁদে ডাউনলোড (HTML)</button>
+  </div>
+</section>
+<section aria-label="ছবির অনুবাদ ফলাফল">
+  <div id="photoResults"></div>
+  <div id="photoEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে সেটিংসে ভাষা ও Key ঠিক করুন · ২) বইয়ের পৃষ্ঠার ছবি দিন · ৩) “ছবি পড়ে অনুবাদ করুন” চাপুন।</div>
+</section>
+</div>
+
+<!-- ============ MODE 6: Video file ============ -->
+<div id="panelVideo" class="hidden">
+<section class="card" aria-label="ভিডিও ফাইল">
+  <h2>🎬 ভিডিও ফাইল — কথা শুনে লেখা / অনুবাদ / সাবটাইটেল</h2>
+  <p class="hint">বয়ানের ভিডিও ফাইল (MP4, WebM, MOV ইত্যাদি) দিলে Gemini ভিডিওর কথা শুনে পুরো লেখা (ট্রান্সক্রিপ্ট, সময়সহ), অনুবাদ ও SRT সাবটাইটেল দেবে। ভিডিও থেকে শুধু <b>অডিও (WAV)</b> আলাদা করে ডাউনলোডও করা যাবে।</p>
+  <p class="small">⚠ <b>আকারের সীমা:</b> শুনে লেখার জন্য ভিডিও <b>১৮ MB-এর নিচে</b> হতে হবে — বড় ভিডিও ভাগ করে ছোট অংশে দিন, অথবা আগে “অডিও বের করুন” দিয়ে অডিও বের করে অডিও ট্যাবে দিন। শুনে লেখা Gemini দিয়েই হয়; OpenRouter বেছে থাকলে সেটিংসে Gemini বেছে নিন (অনুবাদের ধাপ OpenRouter-এও চলবে)।</p>
+  <div class="drop">
+    <strong>🎬 ভিডিও ফাইল সিলেক্ট করুন</strong>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="videoFileInput" accept="video/*,.mp4,.webm,.mov,.mkv,.avi,.mpg,.mpeg,.3gp"></div>
+  </div>
+  <p id="videoFileInfo" class="small" style="margin-top:8px;font-weight:700"></p>
+  <div class="row">
+    <div>
+      <label for="videoLang">বক্তব্যের ভাষা</label>
+      <select id="videoLang"></select>
+      <input type="text" id="videoLangCustom" class="hidden" placeholder="অন্য ভাষার নাম লিখুন (English-এ)" style="margin-top:8px">
+    </div>
+    <div>
+      <label for="videoTargetLang">অনুবাদের ভাষা</label>
+      <select id="videoTargetLang"></select>
+      <input type="text" id="videoTargetCustom" class="hidden" placeholder="অন্য ভাষার নাম লিখুন (English-এ)" style="margin-top:8px">
+    </div>
+  </div>
+  <div class="toolbar" style="margin-top:14px">
+    <button type="button" class="btn btn-primary" id="videoTranscriptBtn">🎧 শুনে লেখা বের করুন</button>
+    <button type="button" class="btn btn-primary" id="videoTranslateBtn" disabled>🌐 অনুবাদ করুন</button>
+    <button type="button" class="btn btn-ghost" id="videoExtractAudioBtn">🎵 অডিও বের করুন (WAV)</button>
+  </div>
+  <p id="videoStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+</section>
+<section class="card" aria-label="ভিডিও ডাউনলোড">
+  <h2>ডাউনলোড</h2>
+  <div class="toolbar">
+    <button type="button" class="btn btn-ghost" id="videoDlTranscriptTxt" disabled>⬇ ট্রান্সক্রিপ্ট (.txt)</button>
+    <button type="button" class="btn btn-ghost" id="videoDlTranslationTxt" disabled>⬇ অনুবাদ (.txt)</button>
+  </div>
+  <div class="toolbar" style="margin-top:8px">
+    <button type="button" class="btn btn-primary" id="videoDlSrtOrig" disabled>⬇ মূল ভাষার সাবটাইটেল (.srt)</button>
+    <button type="button" class="btn btn-primary" id="videoDlSrtTrans" disabled>⬇ অনুবাদের সাবটাইটেল (.srt)</button>
+  </div>
+</section>
+<section aria-label="ভিডিও ট্রান্সক্রিপ্ট ফলাফল">
+  <div id="videoTranscriptBox" class="hidden">
+    <h3 style="margin:4px 0 8px">🎧 ট্রান্সক্রিপ্ট (মূল ভাষায়) <span class="small" id="videoTranscriptCount" style="color:var(--muted)"></span></h3>
+    <div id="videoTranscriptList"></div>
+  </div>
+  <div id="videoTranslationBox" class="hidden">
+    <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="videoTranslationCount" style="color:var(--muted)"></span></h3>
+    <div id="videoTranslationList"></div>
+  </div>
+  <div id="videoEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) সেটিংসে Gemini Key বসান · ২) ভিডিও ফাইল দিন (১৮ MB-এর নিচে) · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে অনুবাদ ও .srt ডাউনলোড করুন।</div>
+</section>
+</div>
+
+<!-- ============ MODE 7: Audio to video ============ -->
+<div id="panelMakeVideo" class="hidden">
+<section class="card" aria-label="অডিও থেকে ভিডিও">
+  <h2>🎞️ অডিও থেকে ভিডিও বানান</h2>
+  <p class="hint">অডিও ফাইল দিলে তার উপর শিরোনাম, পেছনের ছবি (চাইলে) ও বড় সাবটাইটেল বসিয়ে ভিডিও তৈরি হবে। সত্যি কথা: এটা <b>স্লাইডশো ধরনের ভিডিও</b> — ছবি স্থির থাকবে, মানুষ নড়াচড়া করবে না; কথা ও সাবটাইটেল চলবে।</p>
+  <p class="small">⚠ ভিডিও বানাতে অডিওর সমান সময় লাগবে (যেমন ৩ মিনিটের অডিও = প্রায় ৩ মিনিট) — এই সময় পেজ বন্ধ বা অন্য ট্যাবে যাবেন না। সর্বোচ্চ <b>১০ মিনিটের</b> অডিও নেওয়া হবে; লম্বা হলে ভাগ করে বানান।</p>
+  <div class="drop">
+    <strong>🎙️ অডিও ফাইল সিলেক্ট করুন (MP3 / WAV / M4A)</strong>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="mvAudioInput" accept="audio/*,.mp3,.wav,.m4a"></div>
+  </div>
+  <p id="mvAudioInfo" class="small" style="margin-top:8px;font-weight:700"></p>
+  <label for="mvTitle">ভিডিওর শিরোনাম</label>
+  <input type="text" id="mvTitle" placeholder="যেমন: মোবাইলের ফিতনা থেকে বাঁচার উপায়">
+  <label for="mvBgInput">পেছনের ছবি (ঐচ্ছিক — না দিলে সুন্দর রঙের পেছন হবে)</label>
+  <input type="file" id="mvBgInput" accept="image/*">
+  <label for="mvSubs">সাবটাইটেল (ঐচ্ছিক)</label>
+  <textarea id="mvSubs" rows="6" placeholder="SRT সাবটাইটেল পেস্ট করুন, অথবা প্রতি লাইনে একটি করে বাক্য লিখুন — লাইনগুলো অডিওর সময়ে সমানভাবে ভাগ হয়ে বসবে। খালি রাখলে শুধু শিরোনাম দেখাবে।"></textarea>
+  <p class="small">টিপস: অডিও / ভিডিও / YouTube ট্যাবে ট্রান্সক্রিপ্ট বের করে তার .srt ডাউনলোড করে এখানে পেস্ট করলে সাবটাইটেল সময়মতো বসবে।</p>
+  <div class="toolbar" style="margin-top:12px">
+    <button type="button" class="btn btn-primary" id="mvMakeBtn">🎞️ ভিডিও বানান</button>
+    <button type="button" class="btn btn-danger" id="mvStopBtn" disabled>■ থামান</button>
+  </div>
+  <p id="mvStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <div id="mvResult" class="hidden" style="margin-top:12px">
+    <video id="mvPreview" controls playsinline style="width:100%;max-width:420px;border-radius:12px;background:#000"></video>
+    <div class="toolbar" style="margin-top:10px">
+      <a class="btn btn-primary" id="mvDownload" href="#" download style="text-decoration:none">⬇ ভিডিও ডাউনলোড করুন</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============ extras for completed translation ============ -->
+<section class="card" aria-label="অনুবাদের বাড়তি সুবিধা" style="margin-top:14px;border:2px solid var(--accent)">
+  <h2>✨ হয়ে-যাওয়া অনুবাদের বাড়তি সুবিধা</h2>
+  <p class="hint">যেকোনো ট্যাবে অনুবাদ শেষ হলে এখান থেকে অনুবাদ <b>শুনতে</b>, <b>Word ফাইল</b>, <b>ই-বুক (EPUB)</b> ডাউনলোড করতে, আর <b>সারাংশ ও প্রশ্ন</b> বানাতে পারবেন।</p>
+  <label for="extraSource">কোন অনুবাদটা নেবেন?</label>
+  <select id="extraSource">
+    <option value="auto" selected>নিজে নিজে খুঁজে নিন (যেটা হয়ে আছে)</option>
+    <option value="text">HTML / লেখা অনুবাদক</option>
+    <option value="pdf">PDF অনুবাদক</option>
+    <option value="photo">ছবি থেকে অনুবাদ</option>
+    <option value="video">ভিডিও ফাইলের অনুবাদ</option>
+    <option value="audio">অডিওর অনুবাদ</option>
+    <option value="yt">YouTube বয়ানের অনুবাদ</option>
+  </select>
+  <div class="toolbar" style="margin-top:12px">
+    <button type="button" class="btn btn-primary" id="extraListenBtn">🔊 অনুবাদ শুনুন</button>
+    <button type="button" class="btn btn-danger" id="extraStopListenBtn" disabled>■ শোনা থামান</button>
+  </div>
+  <div class="toolbar" style="margin-top:8px">
+    <button type="button" class="btn btn-ghost" id="extraWordBtn">⬇ Word ফাইল (.doc)</button>
+    <button type="button" class="btn btn-ghost" id="extraEpubBtn">⬇ ই-বুক (EPUB)</button>
+  </div>
+  <div class="toolbar" style="margin-top:8px">
+    <button type="button" class="btn btn-primary" id="extraSummaryBtn">📝 সারাংশ ও প্রশ্ন তৈরি করুন</button>
+  </div>
+  <p id="extraStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <div id="extraSummaryBox" class="hidden" style="margin-top:10px">
+    <h3>📝 সারাংশ ও প্রশ্ন</h3>
+    <div id="extraSummaryText" class="tgt-text" style="white-space:pre-wrap"></div>
+    <div class="toolbar" style="margin-top:10px">
+      <button type="button" class="btn btn-ghost" id="extraSummaryCopyBtn">📋 কপি করুন</button>
+      <button type="button" class="btn btn-primary" id="extraSummaryDlBtn">⬇ ডাউনলোড (.txt)</button>
+    </div>
+  </div>
+</section>
 
 <!-- ============ projects library ============ -->
 <section class="card" aria-label="আমার প্রজেক্ট" style="margin-top:14px">
@@ -1127,7 +1285,7 @@ toggleCustom(); applyFontVars(); refreshExportLabels();
 
 /* ================= tabs ================= */
 function showTab(which){
-  var map={ pdf:[$("tabPdfBtn"),$("panelPdf")], text:[$("tabTextBtn"),$("panelText")], yt:[$("tabYtBtn"),$("panelYt")], audio:[$("tabAudioBtn"),$("panelAudio")] };
+  var map={ pdf:[$("tabPdfBtn"),$("panelPdf")], text:[$("tabTextBtn"),$("panelText")], yt:[$("tabYtBtn"),$("panelYt")], audio:[$("tabAudioBtn"),$("panelAudio")], photo:[$("tabPhotoBtn"),$("panelPhoto")], video:[$("tabVideoBtn"),$("panelVideo")], makevideo:[$("tabMakeVideoBtn"),$("panelMakeVideo")] };
   Object.keys(map).forEach(function(k){
     var on = k===which;
     map[k][0].classList.toggle("active", on);
@@ -1138,6 +1296,9 @@ $("tabPdfBtn").addEventListener("click",function(){ showTab("pdf"); });
 $("tabTextBtn").addEventListener("click",function(){ showTab("text"); });
 $("tabYtBtn").addEventListener("click",function(){ showTab("yt"); });
 $("tabAudioBtn").addEventListener("click",function(){ showTab("audio"); });
+$("tabPhotoBtn").addEventListener("click",function(){ showTab("photo"); });
+$("tabVideoBtn").addEventListener("click",function(){ showTab("video"); });
+$("tabMakeVideoBtn").addEventListener("click",function(){ showTab("makevideo"); });
 
 /* ================= Gemini call ================= */
 function googleErrorBn(status, gMsg, gStatus){
@@ -2458,7 +2619,760 @@ $("projList").addEventListener("click",function(e){
 renderProjects();
 
 /* warn only while a batch is actively running; saved work itself survives reload */
-window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||(typeof videoBusy!=="undefined"&&videoBusy)||(typeof mvBusy!=="undefined"&&mvBusy)||(typeof photoBusy!=="undefined"&&photoBusy)){ e.preventDefault(); e.returnValue=""; } });
+
+/* ============================================================= */
+/* ============ NEW: swap / photo / video / make-video / extras = */
+/* ============================================================= */
+function htmlToPlain(html){
+  var d=document.createElement("div");
+  d.innerHTML=String(html||"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n\n").replace(/<hr[^>]*>/gi,"\n\n");
+  return (d.textContent||"").replace(/\n{3,}/g,"\n\n").trim();
+}
+function safeFileBase(name, fallback){
+  var b=String(name||"").replace(/[\\/:*?"<>|]/g,"_").trim();
+  return b||fallback||"onubad";
+}
+function downloadBinary(name, blob){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a"); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },6000);
+}
+
+/* ---- 2. swap languages ---- */
+$("swapLangBtn").addEventListener("click",function(){
+  var s=$("sourceLang"), t=$("targetLang"), sc=$("sourceCustom"), tc=$("targetCustom");
+  var sv=s.value, tv=t.value, scv=sc.value, tcv=tc.value;
+  if(sv==="auto"){
+    /* auto cannot be a target: source becomes old target, target becomes Bangla (or Arabic if target was Bangla) */
+    s.value=tv; sc.value=tcv;
+    t.value=(tv==="bangla")?"arabic":"bangla"; tc.value="";
+    showNotice("মূল ভাষা “নিজে নিজে শনাক্ত” ছিল, তাই উল্টে মূল ভাষা করা হলো আগের অনুবাদের ভাষা। দরকার হলে ভাষা বদলে নিন।","info");
+  } else {
+    s.value=tv; sc.value=tcv;
+    t.value=sv; tc.value=scv;
+    showNotice("ভাষা উল্টে গেছে — এখন "+srcLang().bn+" থেকে "+tgtLang().bn+" অনুবাদ হবে।","success");
+  }
+  toggleCustom(); refreshExportLabels();
+  save("kitab_src",s.value); save("kitab_tgt",t.value);
+  renderPdfList(); renderTextList();
+});
+
+/* ---- shared: gather completed translation ---- */
+var photoResults=[];
+function gatherTranslation(which){
+  var kitabNm=$("kitabName").value.trim();
+  function fromSections(secs, title, isPdf){
+    var done=secs.filter(function(x){ return x.translation && x.translation.status==="done" && x.translation.translation; });
+    if(!done.length) return null;
+    return {
+      title: kitabNm||title||"অনুবাদ",
+      sourceHtml: done.map(function(x){ return x.translation.source||""; }).join("\n"),
+      translationHtml: done.map(function(x){ return x.translation.translation; }).join("\n"),
+      pages: done.map(function(x,i){ return { header:(isPdf?("পৃষ্ঠা "+x.pageNumber):("অংশ "+(i+1))), sourceHtml:x.translation.source||"", translationHtml:x.translation.translation }; })
+    };
+  }
+  function fromSegs(segs, title){
+    if(!segs||!segs.length) return null;
+    var txt=segs.map(function(sg){ return sg.text; }).join("\n");
+    return { title:kitabNm||title, sourceHtml:"", translationHtml:plainToHtml(txt),
+      pages:[{ header:title, sourceHtml:"", translationHtml:plainToHtml(txt) }] };
+  }
+  function fromPhoto(){
+    var done=photoResults.filter(function(r){ return r.status==="done"; });
+    if(!done.length) return null;
+    return { title:kitabNm||"ছবি থেকে অনুবাদ",
+      sourceHtml:done.map(function(r){ return r.source; }).join("\n"),
+      translationHtml:done.map(function(r){ return r.translation; }).join("\n"),
+      pages:done.map(function(r,i){ return { header:"ছবি "+(i+1)+" — "+r.name, sourceHtml:r.source, translationHtml:r.translation }; }) };
+  }
+  var getters={
+    text:function(){ return fromSections(textSections, textTitle, false); },
+    pdf:function(){ return fromSections(pdfSections, (pdfFiles[0]?pdfFiles[0].name.replace(/\.pdf$/i,""):"PDF অনুবাদ"), true); },
+    photo:fromPhoto,
+    video:function(){ return fromSegs(videoTranslated,"ভিডিও বয়ানের অনুবাদ"); },
+    audio:function(){ return fromSegs(audioTranslated,"অডিও বয়ানের অনুবাদ"); },
+    yt:function(){ return fromSegs(ytTranslated,"YouTube বয়ানের অনুবাদ"); }
+  };
+  if(which && which!=="auto" && getters[which]) return getters[which]();
+  var order=["text","pdf","photo","video","audio","yt"];
+  for(var i=0;i<order.length;i++){ var g=getters[order[i]](); if(g) return g; }
+  return null;
+}
+function extraSetStatus(msg, kind){
+  var el=$("extraStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":"var(--accent2)");
+}
+function requireGathered(){
+  var g=gatherTranslation($("extraSource").value);
+  if(!g){ extraSetStatus("✕ এখনো কোনো অনুবাদ হয়ে নেই — আগে যেকোনো ট্যাবে অনুবাদ শেষ করুন, তারপর এখানে আসুন।","error"); showNotice("আগে অনুবাদ শেষ করুন — হয়ে-যাওয়া অনুবাদ পাওয়া যায়নি।","error"); return null; }
+  return g;
+}
+
+/* ---- 4. listen (speechSynthesis) ---- */
+var SPEECH_LANG={bangla:"bn-BD",arabic:"ar-SA",urdu:"ur-PK",english:"en-US",hindi:"hi-IN",persian:"fa-IR",turkish:"tr-TR",malay:"ms-MY",french:"fr-FR",spanish:"es-ES",german:"de-DE",russian:"ru-RU",chinese:"zh-CN",japanese:"ja-JP",korean:"ko-KR",pashto:"ps-AF",sindhi:"sd-PK",punjabi:"pa-IN"};
+function speechLangCode(){
+  var v=$("targetLang").value;
+  if(v==="custom"){
+    var c=$("targetCustom").value.trim().toLowerCase();
+    for(var k in SPEECH_LANG){ var l=langByVal(k); if(l && (c.indexOf(l.en.toLowerCase().split(" ")[0])>=0)) return SPEECH_LANG[k]; }
+    return "bn-BD";
+  }
+  return SPEECH_LANG[v]||"bn-BD";
+}
+var listenChunks=[], listenIdx=0, listenActive=false;
+function stopListening(silent){
+  listenActive=false; listenChunks=[]; listenIdx=0;
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  $("extraStopListenBtn").disabled=true;
+  if(!silent) extraSetStatus("শোনা থামানো হয়েছে।","info");
+}
+function speakNextChunk(){
+  if(!listenActive) return;
+  if(listenIdx>=listenChunks.length){ stopListening(true); extraSetStatus("✓ শোনা শেষ হয়েছে।","success"); return; }
+  var u=new SpeechSynthesisUtterance(listenChunks[listenIdx]);
+  u.lang=speechLangCode(); u.rate=0.95;
+  var voices=speechSynthesis.getVoices()||[];
+  var pref=u.lang.split("-")[0];
+  var voice=null;
+  for(var i=0;i<voices.length;i++){ if(voices[i].lang && voices[i].lang.toLowerCase().indexOf(pref)===0){ voice=voices[i]; break; } }
+  if(voice) u.voice=voice;
+  u.onend=function(){ listenIdx++; speakNextChunk(); };
+  u.onerror=function(){ listenIdx++; speakNextChunk(); };
+  speechSynthesis.speak(u);
+}
+$("extraListenBtn").addEventListener("click",function(){
+  if(!("speechSynthesis" in window)){ extraSetStatus("✕ এই ব্রাউজারে শোনার সুবিধা (speech) নেই — অন্য ব্রাউজারে (Chrome) চেষ্টা করুন।","error"); return; }
+  var g=requireGathered(); if(!g) return;
+  var text=htmlToPlain(g.translationHtml);
+  if(!text){ extraSetStatus("✕ অনুবাদের লেখা খালি — শোনার মতো কিছু নেই।","error"); return; }
+  var code=speechLangCode(), pref=code.split("-")[0];
+  var start=function(){
+    var voices=speechSynthesis.getVoices()||[];
+    var has=voices.some(function(v){ return v.lang && v.lang.toLowerCase().indexOf(pref)===0; });
+    if(voices.length && !has){
+      extraSetStatus("⚠ এই ফোন/ব্রাউজারে "+tgtLang().bn+" ভাষার কণ্ঠ নেই, তাই শোনানো যাচ্ছে না। ফোনের সেটিংসে ওই ভাষার কণ্ঠ (Text-to-speech) যোগ করলে চলবে।","error");
+      showNotice("এই ডিভাইসে "+tgtLang().bn+" কণ্ঠ নেই — শোনানো যাচ্ছে না।","error");
+      return;
+    }
+    stopListening(true);
+    var sentences=text.replace(/\s+/g," ").match(/[^।.!?\n]+[।.!?]?/g)||[text];
+    listenChunks=[]; var cur="";
+    sentences.forEach(function(s){ s=s.trim(); if(!s) return; if(cur && (cur.length+s.length)>180){ listenChunks.push(cur); cur=s; } else cur=cur?cur+" "+s:s; });
+    if(cur) listenChunks.push(cur);
+    listenIdx=0; listenActive=true;
+    $("extraStopListenBtn").disabled=false;
+    extraSetStatus("🔊 অনুবাদ শোনানো হচ্ছে ("+tgtLang().bn+") — থামাতে “শোনা থামান” চাপুন।","info");
+    speakNextChunk();
+  };
+  if(!(speechSynthesis.getVoices()||[]).length){
+    var done=false;
+    speechSynthesis.onvoiceschanged=function(){ if(!done){ done=true; start(); } };
+    setTimeout(function(){ if(!done){ done=true; start(); } },1200);
+  } else start();
+});
+$("extraStopListenBtn").addEventListener("click",function(){ stopListening(false); });
+
+/* ---- 5. Word (.doc) + EPUB ---- */
+$("extraWordBtn").addEventListener("click",function(){
+  var g=requireGathered(); if(!g) return;
+  var t=tgtLang(), s=srcLang();
+  var body=g.pages.map(function(p){
+    return '<h2 style="text-align:center">'+esc(p.header)+'</h2>'
+      +(p.sourceHtml?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-size:16pt;line-height:2;text-align:justify">'+p.sourceHtml+'</div><hr>'):"")
+      +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-size:13pt;line-height:1.9;text-align:justify">'+p.translationHtml+'</div>';
+  }).join('<br clear="all" style="page-break-before:always">');
+  var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
+    +'<head><meta charset="utf-8"><title>'+esc(g.title)+'</title>'
+    +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->'
+    +'<style>@page{size:A4;margin:2cm}body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.9}h1{text-align:center}</style></head>'
+    +'<body><h1>'+esc(g.title)+'</h1>'+body+'</body></html>';
+  downloadBinary(safeFileBase(g.title,"onubad")+".doc", new Blob(["\ufeff"+doc],{type:"application/msword;charset=utf-8"}));
+  extraSetStatus("✓ Word ফাইল (.doc) ডাউনলোড হচ্ছে — Microsoft Word বা Google Docs-এ খুলবে।","success");
+});
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){ CRC_TABLE=[]; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); CRC_TABLE[n]=c>>>0; } }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+/* minimal ZIP writer (stored, no compression) — enough for a valid EPUB */
+function zipStoreBlob(files, mime){
+  var enc=new TextEncoder();
+  var chunks=[], central=[], offset=0;
+  files.forEach(function(f){
+    var nameBytes=enc.encode(f.name);
+    var data=(typeof f.data==="string")?enc.encode(f.data):f.data;
+    var crc=crc32(data);
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true); local.setUint16(4,20,true); local.setUint16(6,0x0800,true);
+    local.setUint16(8,0,true); local.setUint16(10,0,true); local.setUint16(12,0x21,true);
+    local.setUint32(14,crc,true); local.setUint32(18,data.length,true); local.setUint32(22,data.length,true);
+    local.setUint16(26,nameBytes.length,true); local.setUint16(28,0,true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true); cen.setUint16(4,20,true); cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true); cen.setUint16(10,0,true); cen.setUint16(12,0,true); cen.setUint16(14,0x21,true);
+    cen.setUint32(16,crc,true); cen.setUint32(20,data.length,true); cen.setUint32(24,data.length,true);
+    cen.setUint16(28,nameBytes.length,true);
+    cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset+=30+nameBytes.length+data.length;
+  });
+  var centralSize=central.reduce(function(a,c){ return a+c.length; },0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true); end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true); end.setUint32(16,offset,true);
+  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:mime||"application/zip"});
+}
+function xhtmlSafe(html){
+  return String(html||"").replace(/<br\s*>/gi,"<br/>").replace(/<hr\s*>/gi,"<hr/>");
+}
+function makeEpubBlob(title, pages){
+  var uid="urn:uuid:al-asdiqqa-"+Date.now().toString(36);
+  var chapters=pages.map(function(p,i){
+    var t=tgtLang(), s=srcLang();
+    var body='<h2 style="text-align:center">'+esc(p.header)+'</h2>'
+      +(p.sourceHtml?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="line-height:2;text-align:justify">'+xhtmlSafe(p.sourceHtml)+'</div><hr/>'):"")
+      +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="line-height:1.9;text-align:justify">'+xhtmlSafe(p.translationHtml)+'</div>';
+    return { name:"OEBPS/ch"+(i+1)+".xhtml",
+      data:'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>'+esc(p.header)+'</title></head><body>'+body+'</body></html>' };
+  });
+  var manifest=chapters.map(function(c,i){ return '<item id="ch'+(i+1)+'" href="ch'+(i+1)+'.xhtml" media-type="application/xhtml+xml"/>'; }).join("");
+  var spine=chapters.map(function(c,i){ return '<itemref idref="ch'+(i+1)+'"/>'; }).join("");
+  var navItems=pages.map(function(p,i){ return '<li><a href="ch'+(i+1)+'.xhtml">'+esc(p.header)+'</a></li>'; }).join("");
+  var files=[
+    { name:"mimetype", data:"application/epub+zip" },
+    { name:"META-INF/container.xml", data:'<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' },
+    { name:"OEBPS/content.opf", data:'<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+uid+'</dc:identifier><dc:title>'+esc(title)+'</dc:title><dc:language>bn</dc:language><meta property="dcterms:modified">'+new Date().toISOString().replace(/\.\d+Z$/,"Z")+'</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>'+manifest+'</manifest><spine>'+spine+'</spine></package>' },
+    { name:"OEBPS/nav.xhtml", data:'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>'+esc(title)+'</title></head><body><nav epub:type="toc"><h1>'+esc(title)+'</h1><ol>'+navItems+'</ol></nav></body></html>' }
+  ].concat(chapters);
+  return zipStoreBlob(files,"application/epub+zip");
+}
+$("extraEpubBtn").addEventListener("click",function(){
+  var g=requireGathered(); if(!g) return;
+  try{
+    downloadBinary(safeFileBase(g.title,"onubad")+".epub", makeEpubBlob(g.title, g.pages));
+    extraSetStatus("✓ ই-বুক (EPUB) ডাউনলোড হচ্ছে — যেকোনো ই-বুক অ্যাপে খুলবে।","success");
+  }catch(e){ extraSetStatus("✕ ই-বুক বানানো যায়নি — আবার চেষ্টা করুন।","error"); }
+});
+
+/* ---- 6. summary + questions ---- */
+var extraSummaryPlain="";
+$("extraSummaryBtn").addEventListener("click",async function(){
+  var g=requireGathered(); if(!g) return;
+  if(!requireKey()) return;
+  var text=htmlToPlain(g.translationHtml);
+  var truncated=text.length>30000;
+  if(truncated) text=text.slice(0,30000);
+  var btn=$("extraSummaryBtn"); btn.disabled=true;
+  extraSetStatus("📝 সারাংশ ও প্রশ্ন তৈরি হচ্ছে… একটু অপেক্ষা করুন।","info");
+  var prompt=[
+    "নিচের অনুবাদ করা লেখাটি পড়ে সহজ বাংলায় দুটি জিনিস তৈরি করুন:",
+    "১) সারাংশ — মূল কথাগুলো সংক্ষেপে, সহজ ভাষায় (৫–১০টি বাক্য)।",
+    "২) প্রশ্ন — লেখাটি থেকে ৫টি প্রশ্ন, প্রতিটির নিচে সংক্ষিপ্ত উত্তর।",
+    "শুধু লেখায় যা আছে তাই ব্যবহার করুন, বাইরে থেকে কিছু যোগ করবেন না।",
+    'উত্তর দিন শুধু এই JSON আকারে: {"summary":"...","questions":[{"q":"...","a":"..."}]}',
+    "",
+    "----- লেখা -----",
+    text
+  ].join("\n");
+  var result=await geminiRawCall([ { text:prompt } ], 180000);
+  btn.disabled=false;
+  if(result.error){ extraSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  var plain="";
+  var parsed=null;
+  try{ parsed=JSON.parse(result.text); }catch(e){ var m=String(result.text).match(/\{[\s\S]*\}/); if(m){ try{ parsed=JSON.parse(m[0]); }catch(e2){} } }
+  if(parsed && (parsed.summary||parsed.questions)){
+    plain="সারাংশ:\n"+(parsed.summary||"")+"\n\nপ্রশ্ন ও উত্তর:\n"
+      +(parsed.questions||[]).map(function(x,i){ return (i+1)+". "+(x.q||"")+"\nউত্তর: "+(x.a||""); }).join("\n\n");
+  } else plain=String(result.text||"").trim();
+  if(!plain){ extraSetStatus("✕ সারাংশ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  extraSummaryPlain=plain;
+  $("extraSummaryText").textContent=plain;
+  $("extraSummaryBox").classList.remove("hidden");
+  extraSetStatus("✓ সারাংশ ও প্রশ্ন তৈরি হয়েছে।"+(truncated?" (লেখা খুব বড় বলে প্রথম অংশ থেকে করা হয়েছে।)":""),"success");
+});
+$("extraSummaryCopyBtn").addEventListener("click",async function(){
+  if(!extraSummaryPlain) return;
+  try{ await navigator.clipboard.writeText(extraSummaryPlain); extraSetStatus("✓ কপি হয়েছে।","success"); }
+  catch(e){ extraSetStatus("✕ কপি করা যায়নি — লেখাটা চেপে ধরে নিজে কপি করুন।","error"); }
+});
+$("extraSummaryDlBtn").addEventListener("click",function(){
+  if(extraSummaryPlain) downloadBlob("saransho-proshno.txt", extraSummaryPlain+"\n");
+});
+
+/* ---- 3. photo / image translation ---- */
+var photoFiles=[], photoBusy=false;
+function photoSetStatus(msg, kind){
+  var el=$("photoStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":"var(--accent2)");
+}
+$("photoFileInput").addEventListener("change",function(){
+  photoFiles=Array.from($("photoFileInput").files||[]).filter(function(f){ return /^image\//.test(f.type||""); });
+  $("photoFileInfo").textContent=photoFiles.length
+    ? ("✓ "+bnNum(photoFiles.length)+"টি ছবি গৃহীত হয়েছে: "+photoFiles.map(function(f){ return f.name; }).join(", ")+" — এবার “ছবি পড়ে অনুবাদ করুন” চাপুন।")
+    : "";
+  if(photoFiles.length) showNotice(bnNum(photoFiles.length)+"টি ছবি গৃহীত হয়েছে।","success");
+});
+function imageFileToJpeg(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var maxSide=1600, scale=Math.min(1, maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+        canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        URL.revokeObjectURL(url);
+        var dataUrl=canvas.toDataURL("image/jpeg",0.85);
+        resolve({ data:dataUrl.split(",")[1], mime:"image/jpeg" });
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("img")); };
+    img.src=url;
+  });
+}
+function renderPhotoResults(){
+  var s=srcLang(), t=tgtLang();
+  $("photoEmptyState").style.display=photoResults.length?"none":"block";
+  var hasDone=photoResults.some(function(r){ return r.status==="done"; });
+  $("photoDlTxt").disabled=!hasDone;
+  $("photoDlHtml").disabled=!hasDone;
+  $("photoResults").innerHTML=photoResults.map(function(r,i){
+    var body="";
+    if(r.status==="done"){
+      body='<div class="page-body"><div class="src-text" '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(s)+'">'+r.source+'</div><hr class="divider"><div class="tgt-text" '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-family:'+fontForLang(t)+'">'+r.translation+'</div></div>';
+    } else if(r.status==="error"){
+      body='<div class="page-body"><p style="color:var(--err);font-weight:600">'+esc(r.errorMsg||"অনুবাদ ব্যর্থ")+'</p></div>';
+    }
+    return '<div class="page-item"><div class="page-item-head"><span class="ttl">ছবি '+(i+1)+' — '+esc(r.name)+'</span>'+badge(r.status)+'</div>'+body+'</div>';
+  }).join("");
+}
+$("photoTranslateBtn").addEventListener("click",async function(){
+  if(photoBusy) return;
+  if(!photoFiles.length){ photoSetStatus("✕ আগে বইয়ের পৃষ্ঠার ছবি দিন।","error"); showNotice("আগে ছবি দিন।","error"); return; }
+  if(!requireKey()) return;
+  photoBusy=true; $("photoTranslateBtn").disabled=true;
+  photoResults=photoFiles.map(function(f){ return { name:f.name, status:"idle", source:"", translation:"", errorMsg:"" }; });
+  renderPhotoResults();
+  var doneCount=0;
+  for(var i=0;i<photoFiles.length;i++){
+    photoResults[i].status="loading"; renderPhotoResults();
+    photoSetStatus("📷 ছবি "+bnNum(i+1)+"/"+bnNum(photoFiles.length)+" পড়া ও অনুবাদ হচ্ছে…","info");
+    try{
+      var img=await imageFileToJpeg(photoFiles[i]);
+      var result=await geminiCall([ { text:buildPrompt() }, { inlineData:{ mimeType:img.mime, data:img.data } } ]);
+      if(result && !result.error){
+        photoResults[i].source=result.source; photoResults[i].translation=result.translation; photoResults[i].status="done"; doneCount++;
+      } else {
+        photoResults[i].status="error"; photoResults[i].errorMsg=(result&&result.error)||"অজানা ত্রুটি";
+      }
+    }catch(e){
+      photoResults[i].status="error"; photoResults[i].errorMsg="ছবিটি পড়া যায়নি — অন্য ছবি দিয়ে চেষ্টা করুন।";
+    }
+    renderPhotoResults();
+  }
+  photoBusy=false; $("photoTranslateBtn").disabled=false;
+  if(doneCount===photoFiles.length){ photoSetStatus("✓ সব ছবির অনুবাদ হয়ে গেছে। নিচে মূল লেখা ও অনুবাদ দেখুন, চাইলে ডাউনলোড করুন।","success"); showNotice("ছবির অনুবাদ সম্পন্ন হয়েছে।","success"); }
+  else if(doneCount>0) photoSetStatus("কিছু ছবি হয়েছে ("+bnNum(doneCount)+"/"+bnNum(photoFiles.length)+"), বাকিগুলো ব্যর্থ — ছবি পরিষ্কার করে আবার চেষ্টা করুন।","error");
+  else photoSetStatus("✕ কোনো ছবির অনুবাদ হয়নি — উপরের ভুলের লেখা দেখুন।","error");
+});
+$("photoDlTxt").addEventListener("click",function(){
+  var done=photoResults.filter(function(r){ return r.status==="done"; });
+  if(!done.length) return;
+  var txt=done.map(function(r,i){ return "=== ছবি "+(i+1)+" ("+r.name+") ===\n\n[মূল লেখা]\n"+htmlToPlain(r.source)+"\n\n[অনুবাদ]\n"+htmlToPlain(r.translation); }).join("\n\n");
+  downloadBlob("chobi-onubad.txt", txt+"\n");
+});
+$("photoDlHtml").addEventListener("click",function(){
+  var done=photoResults.filter(function(r){ return r.status==="done"; });
+  if(!done.length) return;
+  var title=($("kitabName").value.trim()||"ছবি থেকে অনুবাদ");
+  var pages=done.map(function(r,i){ return { header:"ছবি "+(i+1), sourceHtml:r.source, translationHtml:r.translation }; });
+  downloadFile(safeFileBase(title,"chobi-onubad")+".html", exportHtmlDoc(title, pages, true));
+});
+
+/* ---- 7. video file tab ---- */
+var videoFile=null, videoSegments=[], videoTranslated=[], videoBusy=false;
+fillLangSelect($("videoLang"), true, load("kitab_video_lang")||"auto");
+fillLangSelect($("videoTargetLang"), false, load("kitab_video_tgt")||"bangla");
+function videoToggleCustom(){
+  $("videoLangCustom").classList.toggle("hidden", $("videoLang").value!=="custom");
+  $("videoTargetCustom").classList.toggle("hidden", $("videoTargetLang").value!=="custom");
+}
+$("videoLang").addEventListener("change",function(){ videoToggleCustom(); save("kitab_video_lang",$("videoLang").value); });
+$("videoTargetLang").addEventListener("change",function(){ videoToggleCustom(); save("kitab_video_tgt",$("videoTargetLang").value); });
+videoToggleCustom();
+function videoSrcLang(){
+  var sel=$("videoLang");
+  if(sel.value==="auto") return { en:"auto-detect", bn:"নিজে নিজে শনাক্ত", auto:true };
+  if(sel.value==="custom"){ var c=$("videoLangCustom").value.trim(); return { en:c||"auto-detect", bn:c||"নিজে নিজে শনাক্ত", auto:!c }; }
+  var l=langByVal(sel.value); return l?{ en:l.en, bn:l.bn, auto:false }:{ en:"auto-detect", bn:"নিজে নিজে শনাক্ত", auto:true };
+}
+function videoTgtLang(){
+  var sel=$("videoTargetLang");
+  if(sel.value==="custom"){ var c=$("videoTargetCustom").value.trim(); return { en:c||"Bengali (Bangla)", bn:c||"বাংলা" }; }
+  var l=langByVal(sel.value); return l?{ en:l.en, bn:l.bn }:{ en:"Bengali (Bangla)", bn:"বাংলা" };
+}
+function videoMime(file){
+  var n=(file.name||"").toLowerCase();
+  if(n.endsWith(".mp4")||n.endsWith(".m4v")) return "video/mp4";
+  if(n.endsWith(".webm")) return "video/webm";
+  if(n.endsWith(".mov")) return "video/mov";
+  if(n.endsWith(".avi")) return "video/avi";
+  if(n.endsWith(".mpg")||n.endsWith(".mpeg")) return "video/mpeg";
+  if(n.endsWith(".3gp")) return "video/3gpp";
+  if(n.endsWith(".flv")) return "video/x-flv";
+  if(n.endsWith(".wmv")) return "video/x-ms-wmv";
+  return file.type||"video/mp4";
+}
+function videoSetStatus(msg, kind){
+  var el=$("videoStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":"var(--accent2)");
+}
+$("videoFileInput").addEventListener("change",function(){
+  var f=$("videoFileInput").files[0]; if(!f) return;
+  videoFile=f;
+  var mb=f.size/1048576;
+  $("videoFileInfo").textContent="✓ ফাইল গৃহীত হয়েছে: "+f.name+" ("+bnNum(mb.toFixed(1))+" MB)"
+    +(mb>18?" ⚠ ১৮ MB-এর বেশি — শুনে লেখা নাও হতে পারে; ভাগ করে দিন অথবা অডিও বের করে অডিও ট্যাবে দিন।":" — এবার “শুনে লেখা বের করুন” চাপুন।");
+  showNotice("ভিডিও ফাইল গৃহীত হয়েছে: "+f.name,"success");
+});
+function videoFileBase(){
+  var n=videoFile?videoFile.name.replace(/\.[^.]+$/,""):"video_bayan";
+  return safeFileBase(n,"video_bayan");
+}
+function renderVideoResults(){
+  var hasT=videoSegments.length>0, hasTr=videoTranslated.length>0;
+  $("videoTranscriptBox").classList.toggle("hidden", !hasT);
+  $("videoTranslationBox").classList.toggle("hidden", !hasTr);
+  $("videoEmptyState").style.display=(hasT||hasTr)?"none":"block";
+  $("videoTranslateBtn").disabled=!hasT||videoBusy;
+  $("videoDlTranscriptTxt").disabled=!hasT;
+  $("videoDlSrtOrig").disabled=!hasT;
+  $("videoDlTranslationTxt").disabled=!hasTr;
+  $("videoDlSrtTrans").disabled=!hasTr;
+  if(hasT){
+    $("videoTranscriptCount").textContent="— মোট "+bnNum(videoSegments.length)+"টি অংশ";
+    $("videoTranscriptList").innerHTML=videoSegments.map(function(sg){
+      return '<div class="page-item"><div class="page-item-head"><span class="chip">'+esc(sg.start)+" – "+esc(sg.end)+'</span></div><div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div></div>';
+    }).join("");
+  }
+  if(hasTr){
+    $("videoTranslationCount").textContent="— "+esc(videoTgtLang().bn)+", মোট "+bnNum(videoTranslated.length)+"টি অংশ";
+    $("videoTranslationList").innerHTML=videoTranslated.map(function(sg){
+      return '<div class="page-item"><div class="page-item-head"><span class="chip">'+esc(sg.start)+" – "+esc(sg.end)+'</span></div><div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div></div>';
+    }).join("");
+  }
+}
+$("videoTranscriptBtn").addEventListener("click",async function(){
+  if(videoBusy) return;
+  if(!videoFile){ videoSetStatus("✕ আগে ভিডিও ফাইল দিন।","error"); showNotice("আগে ভিডিও ফাইল দিন।","error"); return; }
+  if(videoFile.size>18*1048576){ videoSetStatus("✕ ফাইলটি ১৮ MB-এর বেশি বড় — ভিডিওটা ভাগ করে ছোট অংশে দিন, অথবা “অডিও বের করুন” দিয়ে অডিও বের করে অডিও ট্যাবে দিন।","error"); showNotice("ফাইলটি খুব বড় — ভাগ করে ছোট অংশে দিন।","error"); return; }
+  if(getProvider()==="openrouter"){ videoSetStatus("✕ ভিডিও শুনে লেখা বের করা OpenRouter দিয়ে হয় না — সেটিংসে Gemini বেছে নিয়ে করুন।","error"); showNotice("ভিডিও শুনে লেখা Gemini দিয়ে করতে হবে — সেটিংসে Gemini বেছে নিন।","error"); return; }
+  if(!requireKey()) return;
+  var src=videoSrcLang();
+  var langLine=src.auto?"Detect the spoken language(s) automatically.":"The main spoken language is "+src.en+", but the speech may mix in other languages.";
+  var prompt=[
+    "You are an expert transcriber. Listen to the speech in this video carefully and transcribe EVERYTHING that is spoken, word for word. Do NOT translate.",
+    langLine,
+    "MIXED LANGUAGE RULE: The speech may mix Bengali, Arabic, Urdu and English. Keep each part in its ORIGINAL language and script exactly as spoken.",
+    "ARABIC QUOTATIONS: Qur'an verses, hadith texts, duas and other Arabic quotations must stay untranslated, written in Arabic script.",
+    "UNCLEAR PARTS: Where speech is unclear or inaudible, write [অস্পষ্ট] in place of that part instead of guessing.",
+    "",
+    "OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary.",
+    "Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken (use HH:MM:SS if longer than one hour).",
+    "Split the speech into natural segments of roughly 5–15 seconds each. Cover the WHOLE video from beginning to end. Do not summarize or skip anything."
+  ].join("\n");
+  videoBusy=true; $("videoTranscriptBtn").disabled=true; renderVideoResults();
+  videoSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো কথা শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
+  var data;
+  try{ data=await readFileBase64(videoFile); }
+  catch(e){ videoBusy=false; $("videoTranscriptBtn").disabled=false; renderVideoResults(); videoSetStatus("✕ ভিডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
+  var result=await geminiRawCall([ { text:prompt }, { inlineData:{ mimeType:videoMime(videoFile), data:data } } ], 300000);
+  videoBusy=false; $("videoTranscriptBtn").disabled=false;
+  if(result.error){ renderVideoResults(); videoSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  var segs=parseSegmentsJson(result.text);
+  if(!segs){ renderVideoResults(); videoSetStatus("✕ উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  videoSegments=segs; videoTranslated=[];
+  saveVoiceProject("audio",videoFile.name,videoSegments,videoTranslated,null,"");
+  renderVideoResults();
+  videoSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা .txt / .srt ডাউনলোড করুন।","success");
+  showNotice("ভিডিওর ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
+});
+$("videoTranslateBtn").addEventListener("click",async function(){
+  if(videoBusy) return;
+  if(!videoSegments.length){ showNotice("আগে “শুনে লেখা বের করুন” চেপে ট্রান্সক্রিপ্ট বের করুন।","error"); return; }
+  if(!requireKey()) return;
+  var t=videoTgtLang();
+  videoBusy=true; renderVideoResults();
+  videoSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(videoSegments.length)+"টি অংশ অনুবাদ হচ্ছে…","info");
+  var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en);
+  var result=await geminiRawCall([ { text:prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(videoSegments) } ], 240000);
+  videoBusy=false;
+  if(result.error){ renderVideoResults(); videoSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  var segs=parseSegmentsJson(result.text);
+  if(!segs){ renderVideoResults(); videoSetStatus("✕ উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+  videoTranslated=(segs.length===videoSegments.length)
+    ? videoSegments.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; })
+    : segs;
+  saveVoiceProject("audio",videoFile?videoFile.name:"ভিডিও বয়ান",videoSegments,videoTranslated,null,"");
+  renderVideoResults();
+  videoSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(videoTranslated.length)+"টি অংশ। নিচে থেকে .txt বা .srt ডাউনলোড করুন।","success");
+  showNotice("ভিডিওর অনুবাদ তৈরি হয়েছে।","success");
+});
+$("videoDlTranscriptTxt").addEventListener("click",function(){ if(videoSegments.length) downloadBlob(videoFileBase()+"_transcript.txt", buildSegTxt(videoSegments)); });
+$("videoDlTranslationTxt").addEventListener("click",function(){ if(videoTranslated.length) downloadBlob(videoFileBase()+"_translation.txt", buildSegTxt(videoTranslated)); });
+$("videoDlSrtOrig").addEventListener("click",function(){ if(videoSegments.length) downloadBlob(videoFileBase()+"_original.srt", buildSrt(videoSegments), "application/x-subrip"); });
+$("videoDlSrtTrans").addEventListener("click",function(){ if(videoTranslated.length) downloadBlob(videoFileBase()+"_translated.srt", buildSrt(videoTranslated), "application/x-subrip"); });
+/* extract audio as WAV via WebAudio decode */
+function audioBufferToWavBlob(buffer){
+  var numCh=Math.min(2,buffer.numberOfChannels), rate=buffer.sampleRate, len=buffer.length;
+  var bytesPerSample=2, blockAlign=numCh*bytesPerSample;
+  var dataSize=len*blockAlign;
+  var ab=new ArrayBuffer(44+dataSize), view=new DataView(ab);
+  function wstr(off,str){ for(var i=0;i<str.length;i++) view.setUint8(off+i,str.charCodeAt(i)); }
+  wstr(0,"RIFF"); view.setUint32(4,36+dataSize,true); wstr(8,"WAVE"); wstr(12,"fmt ");
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,numCh,true);
+  view.setUint32(24,rate,true); view.setUint32(28,rate*blockAlign,true);
+  view.setUint16(32,blockAlign,true); view.setUint16(34,16,true);
+  wstr(36,"data"); view.setUint32(40,dataSize,true);
+  var channels=[]; for(var c=0;c<numCh;c++) channels.push(buffer.getChannelData(c));
+  var off=44;
+  for(var i=0;i<len;i++){
+    for(var ch=0;ch<numCh;ch++){
+      var s=Math.max(-1,Math.min(1,channels[ch][i]));
+      view.setInt16(off, s<0?s*0x8000:s*0x7FFF, true); off+=2;
+    }
+  }
+  return new Blob([ab],{type:"audio/wav"});
+}
+$("videoExtractAudioBtn").addEventListener("click",async function(){
+  if(!videoFile){ videoSetStatus("✕ আগে ভিডিও ফাইল দিন।","error"); showNotice("আগে ভিডিও ফাইল দিন।","error"); return; }
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){ videoSetStatus("✕ এই ব্রাউজারে অডিও বের করার সুবিধা নেই — Chrome ব্রাউজারে চেষ্টা করুন।","error"); return; }
+  if(videoFile.size>120*1048576){ videoSetStatus("✕ ফাইলটি খুব বড় (১২০ MB-এর বেশি) — ব্রাউজারে অডিও বের করা যাবে না। ভিডিও ভাগ করে ছোট অংশে দিন।","error"); return; }
+  var btn=$("videoExtractAudioBtn"); btn.disabled=true;
+  videoSetStatus("🎵 অডিও বের করা হচ্ছে… বড় ফাইল হলে একটু সময় লাগবে।","info");
+  try{
+    var ctx=new AC();
+    var buf=await videoFile.arrayBuffer();
+    var audioBuf=await ctx.decodeAudioData(buf);
+    var blob=audioBufferToWavBlob(audioBuf);
+    downloadBinary(videoFileBase()+".wav", blob);
+    videoSetStatus("✓ অডিও বের হয়েছে — WAV ফাইল ডাউনলোড হচ্ছে। এই অডিও অডিও ট্যাবে দিয়ে শুনে লেখাও বের করতে পারবেন।","success");
+    showNotice("অডিও (WAV) ডাউনলোড হচ্ছে।","success");
+    try{ ctx.close(); }catch(e){}
+  }catch(e){
+    videoSetStatus("✕ এই ভিডিও থেকে ব্রাউজারে অডিও বের করা যায়নি (ফরম্যাট সমর্থিত নয় হতে পারে)। MP4/WebM ভিডিও দিয়ে চেষ্টা করুন।","error");
+  }
+  btn.disabled=false;
+});
+renderVideoResults();
+
+/* ---- 8. audio to video maker ---- */
+var mvAudioFile=null, mvBgImage=null, mvBusy=false, mvStopFlag=false;
+function mvSetStatus(msg, kind){
+  var el=$("mvStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":"var(--accent2)");
+}
+$("mvAudioInput").addEventListener("change",function(){
+  var f=$("mvAudioInput").files[0]; if(!f) return;
+  mvAudioFile=f;
+  $("mvAudioInfo").textContent="✓ অডিও গৃহীত হয়েছে: "+f.name+" ("+bnNum((f.size/1048576).toFixed(1))+" MB) — শিরোনাম লিখে “ভিডিও বানান” চাপুন।";
+  if(!$("mvTitle").value.trim()) $("mvTitle").value=f.name.replace(/\.[^.]+$/,"");
+});
+$("mvBgInput").addEventListener("change",function(){
+  var f=$("mvBgInput").files[0]; if(!f){ mvBgImage=null; return; }
+  var url=URL.createObjectURL(f), img=new Image();
+  img.onload=function(){ mvBgImage=img; mvSetStatus("✓ পেছনের ছবি গৃহীত হয়েছে।","success"); };
+  img.onerror=function(){ mvBgImage=null; mvSetStatus("✕ ছবিটি পড়া যায়নি — অন্য ছবি দিন।","error"); };
+  img.src=url;
+});
+function parseSubtitleInput(text, duration){
+  text=String(text||"").trim();
+  if(!text) return [];
+  var segs=[];
+  var blocks=text.split(/\n\s*\n/);
+  var isSrt=/-->\s*\d/.test(text);
+  if(isSrt){
+    blocks.forEach(function(b){
+      var lines=b.split("\n").filter(function(l){ return l.trim()!==""; });
+      var timeLine=null, txtLines=[];
+      lines.forEach(function(l){
+        if(l.indexOf("-->")>=0) timeLine=l;
+        else if(!/^\d+$/.test(l.trim())) txtLines.push(l.trim());
+      });
+      if(timeLine && txtLines.length){
+        var parts=timeLine.split("-->");
+        var st=timeToSeconds(parts[0].trim().replace(",",".").replace(/\.\d+$/,""));
+        var en=timeToSeconds(parts[1].trim().replace(",",".").replace(/\.\d+$/,""));
+        segs.push({ start:st, end:Math.max(en,st+1), text:txtLines.join(" ") });
+      }
+    });
+    return segs;
+  }
+  var lines=text.split("\n").map(function(l){ return l.trim(); }).filter(function(l){ return l; });
+  if(!lines.length || !duration) return [];
+  var each=duration/lines.length;
+  return lines.map(function(l,i){ return { start:i*each, end:(i+1)*each, text:l }; });
+}
+function wrapCanvasText(ctx, text, maxWidth){
+  var words=String(text).split(/\s+/), lines=[], cur="";
+  words.forEach(function(w){
+    var test=cur?cur+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth && cur){ lines.push(cur); cur=w; }
+    else cur=test;
+  });
+  if(cur) lines.push(cur);
+  return lines.slice(0,4);
+}
+$("mvStopBtn").addEventListener("click",function(){ mvStopFlag=true; mvSetStatus("থামানো হচ্ছে…","info"); });
+$("mvMakeBtn").addEventListener("click",async function(){
+  if(mvBusy) return;
+  if(!mvAudioFile){ mvSetStatus("✕ আগে অডিও ফাইল দিন।","error"); showNotice("আগে অডিও ফাইল দিন।","error"); return; }
+  if(typeof MediaRecorder==="undefined"){ mvSetStatus("✕ এই ব্রাউজারে ভিডিও বানানোর সুবিধা নেই — Chrome ব্রাউজারে চেষ্টা করুন।","error"); return; }
+  var audioUrl=URL.createObjectURL(mvAudioFile);
+  var audio=new Audio(); audio.src=audioUrl; audio.preload="auto";
+  var duration=await new Promise(function(resolve){
+    audio.onloadedmetadata=function(){ resolve(audio.duration||0); };
+    audio.onerror=function(){ resolve(0); };
+    setTimeout(function(){ resolve(audio.duration||0); },8000);
+  });
+  if(!duration || !isFinite(duration)){ mvSetStatus("✕ অডিওটি পড়া যায়নি — MP3/WAV/M4A ফাইল দিয়ে চেষ্টা করুন।","error"); URL.revokeObjectURL(audioUrl); return; }
+  if(duration>600){ mvSetStatus("✕ অডিওটি ১০ মিনিটের বেশি লম্বা ("+bnNum(Math.round(duration/60))+" মিনিট) — ভাগ করে ১০ মিনিটের নিচের অংশ দিয়ে বানান।","error"); URL.revokeObjectURL(audioUrl); return; }
+  var title=$("mvTitle").value.trim()||"আল আছদিক্বা";
+  var subs=parseSubtitleInput($("mvSubs").value, duration);
+  var W=720,H=1280;
+  var canvas=document.createElement("canvas"); canvas.width=W; canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var actx=new AC();
+  var source=actx.createMediaElementSource(audio);
+  var analyser=actx.createAnalyser(); analyser.fftSize=256;
+  var dest=actx.createMediaStreamDestination();
+  source.connect(analyser); analyser.connect(dest);
+  var stream=new MediaStream();
+  canvas.captureStream(30).getVideoTracks().forEach(function(tr){ stream.addTrack(tr); });
+  dest.stream.getAudioTracks().forEach(function(tr){ stream.addTrack(tr); });
+  var mime="";
+  var candidates=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+  for(var ci=0;ci<candidates.length;ci++){ if(MediaRecorder.isTypeSupported(candidates[ci])){ mime=candidates[ci]; break; } }
+  var recorder;
+  try{ recorder=new MediaRecorder(stream, mime?{ mimeType:mime, videoBitsPerSecond:2500000 }:{ videoBitsPerSecond:2500000 }); }
+  catch(e){ mvSetStatus("✕ এই ব্রাউজারে ভিডিও রেকর্ড করা যাচ্ছে না — Chrome-এ চেষ্টা করুন।","error"); URL.revokeObjectURL(audioUrl); return; }
+  var ext=(recorder.mimeType||mime).indexOf("mp4")>=0?"mp4":"webm";
+  var chunks=[];
+  recorder.ondataavailable=function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+  var freq=new Uint8Array(analyser.frequencyBinCount);
+  function drawFrame(){
+    var t=audio.currentTime||0;
+    /* background */
+    if(mvBgImage){
+      var iw=mvBgImage.naturalWidth, ih=mvBgImage.naturalHeight;
+      var scale=Math.max(W/iw,H/ih), dw=iw*scale, dh=ih*scale;
+      ctx.drawImage(mvBgImage,(W-dw)/2,(H-dh)/2,dw,dh);
+      ctx.fillStyle="rgba(6,24,20,0.55)"; ctx.fillRect(0,0,W,H);
+    } else {
+      var grad=ctx.createLinearGradient(0,0,0,H);
+      grad.addColorStop(0,"#0b3d36"); grad.addColorStop(0.6,"#0f766e"); grad.addColorStop(1,"#06231f");
+      ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+    }
+    /* brand */
+    ctx.textAlign="center";
+    ctx.fillStyle="rgba(255,255,255,0.92)";
+    ctx.font="700 34px 'Noto Sans Bengali',sans-serif";
+    ctx.fillText("আল আছদিক্বা / Al Asdiqqa / الأصدقاء", W/2, 84);
+    /* title */
+    ctx.fillStyle="#ffffff";
+    ctx.font="800 52px 'Noto Sans Bengali',sans-serif";
+    var titleLines=wrapCanvasText(ctx,title,W-90);
+    titleLines.forEach(function(l,i){ ctx.fillText(l,W/2,210+i*68); });
+    /* waveform bars */
+    analyser.getByteFrequencyData(freq);
+    var bars=36, bw=12, gap=(W-120-bars*bw)/(bars-1), baseY=760;
+    ctx.fillStyle="rgba(255,235,150,0.95)";
+    for(var b=0;b<bars;b++){
+      var v=freq[Math.floor(b/bars*freq.length*0.7)]/255;
+      var bh=14+v*150;
+      ctx.fillRect(60+b*(bw+gap), baseY-bh/2, bw, bh);
+    }
+    /* subtitle */
+    var cur=null;
+    for(var si=0;si<subs.length;si++){ if(t>=subs[si].start && t<subs[si].end){ cur=subs[si]; break; } }
+    if(cur){
+      ctx.font="800 46px 'Noto Sans Bengali',sans-serif";
+      var lines=wrapCanvasText(ctx,cur.text,W-100);
+      var boxH=lines.length*62+36, boxY=H-150-boxH;
+      ctx.fillStyle="rgba(0,0,0,0.62)";
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(30,boxY,W-60,boxH,18); else ctx.rect(30,boxY,W-60,boxH);
+      ctx.fill();
+      ctx.fillStyle="#ffe45e";
+      lines.forEach(function(l,i){ ctx.fillText(l,W/2,boxY+58+i*62); });
+    }
+    /* progress */
+    ctx.fillStyle="rgba(255,255,255,0.35)"; ctx.fillRect(0,H-14,W,14);
+    ctx.fillStyle="#ffe45e"; ctx.fillRect(0,H-14,W*Math.min(1,t/duration),14);
+  }
+  mvBusy=true; mvStopFlag=false;
+  $("mvMakeBtn").disabled=true; $("mvStopBtn").disabled=false;
+  $("mvResult").classList.add("hidden");
+  drawFrame();
+  var rafId=null;
+  var loop=function(){ drawFrame(); if(mvBusy) rafId=requestAnimationFrame(loop); };
+  var finished=new Promise(function(resolve){ recorder.onstop=resolve; });
+  try{ await actx.resume(); }catch(e){}
+  recorder.start(1000);
+  loop();
+  mvSetStatus("🎞️ ভিডিও বানানো হচ্ছে… অডিও চলছে ("+bnNum(Math.ceil(duration))+" সেকেন্ড) — পেজ বন্ধ বা অন্য ট্যাবে যাবেন না।","info");
+  try{ await audio.play(); }
+  catch(e){
+    mvBusy=false; cancelAnimationFrame(rafId);
+    try{ recorder.stop(); }catch(e2){}
+    $("mvMakeBtn").disabled=false; $("mvStopBtn").disabled=true;
+    mvSetStatus("✕ অডিও চালানো যায়নি — আবার চেষ্টা করুন।","error");
+    URL.revokeObjectURL(audioUrl); return;
+  }
+  await new Promise(function(resolve){
+    var check=setInterval(function(){
+      var remain=Math.max(0,Math.ceil(duration-(audio.currentTime||0)));
+      mvSetStatus("🎞️ ভিডিও বানানো হচ্ছে… আর প্রায় "+bnNum(remain)+" সেকেন্ড বাকি — পেজ বন্ধ করবেন না।","info");
+      if(mvStopFlag || audio.ended || (audio.currentTime>=duration-0.05)){ clearInterval(check); resolve(); }
+    },500);
+    audio.onended=function(){ clearInterval(check); resolve(); };
+  });
+  var stoppedEarly=mvStopFlag;
+  try{ audio.pause(); }catch(e){}
+  try{ recorder.stop(); }catch(e){}
+  await finished;
+  mvBusy=false; cancelAnimationFrame(rafId);
+  $("mvMakeBtn").disabled=false; $("mvStopBtn").disabled=true;
+  URL.revokeObjectURL(audioUrl);
+  try{ actx.close(); }catch(e){}
+  if(stoppedEarly){ mvSetStatus("থামানো হয়েছে — ভিডিও বানানো বাতিল। আবার বানাতে “ভিডিও বানান” চাপুন।","info"); return; }
+  var blob=new Blob(chunks,{type:recorder.mimeType||("video/"+ext)});
+  if(!blob.size){ mvSetStatus("✕ ভিডিও তৈরি হয়নি — আবার চেষ্টা করুন।","error"); return; }
+  var outUrl=URL.createObjectURL(blob);
+  $("mvPreview").src=outUrl;
+  var dl=$("mvDownload");
+  dl.href=outUrl;
+  dl.download=safeFileBase(title,"al-asdiqqa-video")+"."+ext;
+  $("mvResult").classList.remove("hidden");
+  mvSetStatus("✓ ভিডিও তৈরি হয়েছে ("+ext.toUpperCase()+", "+bnNum((blob.size/1048576).toFixed(1))+" MB) — উপরে দেখে নিন, তারপর ডাউনলোড করুন।","success");
+  showNotice("ভিডিও তৈরি হয়েছে — ডাউনলোড করুন।","success");
+});
 
 renderPdfStats(); renderTextStats();
 })();
