@@ -254,6 +254,18 @@ h1{letter-spacing:-.01em}
 
   </div><!-- /geminiKeyBlock -->
 
+  <div style="margin-top:14px;border:2px solid var(--accent,#7c3aed);border-radius:12px;padding:14px">
+    <h3 style="margin-top:0">🔐 Key ব্যাকআপ — মোবাইল থেকে ল্যাপটপে নিন</h3>
+    <p class="small">Key প্রতিটি ডিভাইসের ব্রাউজারে আলাদা সেভ থাকে, তাই নতুন ডিভাইসে আবার চায়। যেই ডিভাইসে Key বসানো আছে সেখান থেকে <b>ব্যাকআপ ফাইল নামান</b>, তারপর অন্য ডিভাইসে এই পেজ খুলে <b>ব্যাকআপ ফাইল তুলুন</b> — সব Key একসাথে বসে যাবে, আর লিখতে হবে না।</p>
+    <p class="small" style="font-weight:700">⚠ এই ফাইলে আপনার গোপন Key থাকে। ফাইলটা কাউকে পাঠাবেন না, কোথাও আপলোড করবেন না — শুধু নিজের ডিভাইসে রাখুন।</p>
+    <div class="row" style="margin-top:6px">
+      <button type="button" class="btn btn-primary btn-sm" id="keyBackupExport">⬇ ব্যাকআপ ফাইল নামান</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="keyBackupImportBtn">⬆ ব্যাকআপ ফাইল তুলুন</button>
+      <input type="file" id="keyBackupImport" accept=".json,application/json" class="hidden">
+    </div>
+    <p id="keyBackupStatus" class="small" role="status" aria-live="polite" style="margin-top:8px;font-weight:700"></p>
+  </div>
+
   <div class="row">
     <div>
       <label for="sourceLang">মূল ভাষা (যে ভাষা থেকে)</label>
@@ -1341,6 +1353,48 @@ $("testKey").addEventListener("click", async function(){
   var msg=r.ok?(r.msg+" এখন অনুবাদ শুরু করতে পারবেন।"):r.msg;
   setKeyTestResult(msg, r.ok?"success":"error"); showNotice(msg, r.ok?"success":"error");
   btn.disabled=false; btn.textContent=oldTxt;
+});
+
+
+/* ================= key backup export / import (mobile <-> laptop) ================= */
+function keyBackupStatus(msg, ok){ var el=$("keyBackupStatus"); if(!el) return; el.textContent=msg; el.style.color=ok?"var(--ok)":"var(--err)"; }
+$("keyBackupExport").addEventListener("click", function(){
+  var data={ app:"al-asdiqqa-translator", version:1, savedAt:new Date().toISOString(),
+    geminiKeys:keyEntries.map(function(e){ return e.k; }),
+    openrouterKey:getOrKey(), provider:getProvider(),
+    model:$("modelName").value.trim(), sourceLang:$("sourceLang").value, targetLang:$("targetLang").value };
+  if(!data.geminiKeys.length && !data.openrouterKey){ keyBackupStatus("✕ এই ডিভাইসে কোনো Key বসানো নেই — আগে Key বসান, তারপর ব্যাকআপ নামান।", false); return; }
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="al-asdiqqa-key-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  keyBackupStatus("✓ ব্যাকআপ ফাইল নেমেছে। এবার ফাইলটা নিজের অন্য ডিভাইসে নিয়ে সেখানে “ব্যাকআপ ফাইল তুলুন” চাপুন। ফাইলটা কাউকে পাঠাবেন না।", true);
+});
+$("keyBackupImportBtn").addEventListener("click", function(){ $("keyBackupImport").click(); });
+$("keyBackupImport").addEventListener("change", function(){
+  var f=this.files && this.files[0]; this.value="";
+  if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(String(reader.result||""));
+      if(!data || data.app!=="al-asdiqqa-translator") throw new Error("bad file");
+      var incoming=(Array.isArray(data.geminiKeys)?data.geminiKeys:[]).map(function(k){ return String(k||"").trim(); }).filter(Boolean);
+      var seen={}; keyEntries.forEach(function(e){ seen[e.k]=1; });
+      var added=0;
+      incoming.forEach(function(k){ if(!seen[k]){ keyEntries.push({k:k, ex:null, test:""}); seen[k]=1; added++; } });
+      if(incoming.length){ $("apiKeys").value=keyEntries.map(function(e){ return e.k; }).join("\n"); saveKeyEntries(); renderKeyStatus(); }
+      var orAdded=false;
+      if(data.openrouterKey && String(data.openrouterKey).trim()){ $("orKey").value=String(data.openrouterKey).trim(); save("kitab_openrouter_key",getOrKey()); orAdded=true; }
+      if(data.provider==="openrouter"||data.provider==="gemini"){ $("providerSelect").value=data.provider; save("kitab_provider",data.provider); }
+      if(data.model){ $("modelName").value=String(data.model); save("kitab_model",String(data.model)); }
+      applyProviderUI();
+      if(!incoming.length && !orAdded){ keyBackupStatus("✕ এই ব্যাকআপ ফাইলে কোনো Key পাওয়া যায়নি।", false); return; }
+      keyBackupStatus("✓ হয়ে গেছে — Gemini Key "+bnNum(keyEntries.length)+"টি"+(orAdded?" ও OpenRouter Key":"")+" এই ডিভাইসে সেভ হয়েছে। এই ব্রাউজারে আর Key চাইবে না।", true);
+      showNotice("✓ Key ব্যাকআপ থেকে বসে গেছে — এখন অনুবাদ শুরু করতে পারবেন।","success");
+    }catch(e){ keyBackupStatus("✕ ফাইলটা পড়া যায়নি — সঠিক al-asdiqqa-key-backup.json ফাইলটাই তুলুন।", false); }
+  };
+  reader.readAsText(f);
 });
 
 /* export button labels */
