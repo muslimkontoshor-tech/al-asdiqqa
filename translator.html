@@ -183,8 +183,32 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
 
 <!-- ============ shared settings ============ -->
 <section class="card" aria-label="সেটিংস">
-  <h2>সেটিংস · আপনার Gemini API Key, ভাষা ও ফন্ট</h2>
-  <p class="hint">এই key শুধু এই ডিভাইসের ব্রাউজারেই থাকে। অনুবাদের লেখা/পেজের ছবি সরাসরি আপনার ব্রাউজার থেকে Google-এর কাছে যায় — অন্য কোনো সার্ভারে কিছু আপলোড হয় না। Key না বসালে অনুবাদ শুরু হবে না।</p>
+  <h2>সেটিংস · API Key, ভাষা ও ফন্ট</h2>
+  <p class="hint">Key শুধু এই ডিভাইসের ব্রাউজারেই থাকে। অনুবাদের লেখা/পেজের ছবি সরাসরি আপনার ব্রাউজার থেকে বেছে নেওয়া সেবার কাছে যায় — অন্য কোনো সার্ভারে কিছু আপলোড হয় না। Key না বসালে অনুবাদ শুরু হবে না।</p>
+
+  <label for="providerSelect">কোন সেবা দিয়ে অনুবাদ চলবে?</label>
+  <select id="providerSelect">
+    <option value="gemini" selected>Gemini (Google)</option>
+    <option value="openrouter">OpenRouter — Muse Ember 1.1 ফ্রি</option>
+  </select>
+
+  <div id="openrouterPanel" class="hidden" style="margin-top:12px;border:2px solid var(--accent,#7c3aed);border-radius:12px;padding:14px">
+    <h3 style="margin-top:0">OpenRouter — Muse Ember 1.1 ফ্রি</h3>
+    <p class="small" style="font-weight:700">⚠ ফ্রি অফার শেষ: ১৬ ডিসেম্বর ২০২৬, দুপুর ১টা ৫৯ মিনিট (বাংলাদেশ সময়)। দিনে সীমিত সংখ্যক অনুবাদ চলবে (ফ্রি সীমা)। কার্ড লাগবে না, টাকা কাটবে না।</p>
+    <p class="small">Base URL: <b>https://openrouter.ai/api/v1</b><br>Model: <b>meta/muse-ember-1.1:free</b></p>
+    <label for="orKey">OpenRouter API Key</label>
+    <input type="password" id="orKey" placeholder="sk-or-… দিয়ে শুরু হওয়া key বসান" autocomplete="off" spellcheck="false">
+    <div class="row" style="margin-top:6px">
+      <button type="button" class="btn btn-ghost btn-sm" id="orToggleKey">👁 Key দেখুন</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="orPasteKey">📋 পেস্ট করুন</button>
+      <button type="button" class="btn btn-primary btn-sm" id="orTestKey">✓ Key টেস্ট করুন</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="orClearKey">মুছে ফেলুন</button>
+    </div>
+    <p id="orKeyStatus" class="small" role="status" aria-live="polite" style="margin-top:8px;font-weight:700"></p>
+    <p class="small">এই Key শুধু এই ফোন/কম্পিউটারের ব্রাউজারে সেভ থাকে, আর অনুবাদের সময় সরাসরি OpenRouter-এর কাছেই যায় — অন্য কোথাও পাঠানো হয় না। Key কাউকে দেবেন না, স্ক্রিনশটে দেখাবেন না। লেখা অনুবাদ ও PDF পেজ অনুবাদ দুটোই এই মডেলে চলবে; YouTube/অডিও শুনে লেখা বের করা Gemini দিয়েই করতে হবে। ফ্রি সীমার কারণে OpenRouter-এ একটা একটা করে অনুবাদ চলবে, তাই ধীর হতে পারে।</p>
+  </div>
+
+  <div id="geminiKeyBlock">
 
   <label for="apiKeys">Gemini API Key — একাধিক key দেওয়া যায় (প্রতি লাইনে একটি করে)</label>
   <textarea id="apiKeys" rows="3" class="keys-masked" placeholder="AIza… দিয়ে শুরু হওয়া key — প্রতি লাইনে একটি করে বসান" autocomplete="off" spellcheck="false"></textarea>
@@ -199,6 +223,8 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   <p id="keyTestResult" class="small" role="status" aria-live="polite" style="margin-top:6px;font-weight:700"></p>
   <p class="small">একটা key-তে দিনে ৫০০ পৃষ্ঠা। বেশি কাজের জন্য আলাদা Google অ্যাকাউন্ট থেকে আরেকটা key বানিয়ে এখানে যোগ করুন — একটা শেষ হলে অ্যাপ নিজে নিজে পরেরটায় চলে যাবে।</p>
   <p class="small">Key পাবেন: Google AI Studio (aistudio.google.com) → Get API key। অনুবাদ শুরুর আগে “Key টেস্ট করুন” চাপলে ছোট্ট একটি পরীক্ষা-অনুরোধ পাঠিয়ে বর্তমান সক্রিয় Key ও মডেল ঠিক আছে কি না জানিয়ে দেবে। প্রতিটি key-র পাশের “টেস্ট” বাটন দিয়ে আলাদাভাবেও যাচাই করা যায়।</p>
+
+  </div><!-- /geminiKeyBlock -->
 
   <div class="row">
     <div>
@@ -557,7 +583,7 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   <div id="projPreview" class="hidden" style="margin-top:14px"></div>
 </section>
 
-<p class="small" style="text-align:center;margin-top:20px">গোপনীয়তা: আপনার ফাইল এই পেজের বাইরে কোথাও যায় না। শুধু অনুবাদের সময় লেখা / পেজের ছবি আপনার নিজের API key দিয়ে সরাসরি Google Gemini-তে পাঠানো হয়।</p>
+<p class="small" style="text-align:center;margin-top:20px">গোপনীয়তা: আপনার ফাইল এই পেজের বাইরে কোথাও যায় না। শুধু অনুবাদের সময় লেখা / পেজের ছবি আপনার নিজের API key দিয়ে সরাসরি বেছে নেওয়া সেবায় (Google Gemini অথবা OpenRouter) পাঠানো হয়।</p>
 
 </div>
 
@@ -928,6 +954,40 @@ if(load("kitab_name")!=null) $("kitabName").value = load("kitab_name");
 if(load("kitab_style")) $("translationStyle").value = load("kitab_style");
 if(load("kitab_audience")) $("audienceType").value = load("kitab_audience");
 $("glossaryToggle").checked = load("kitab_glossary")!=="0";
+/* ================= provider choice: Gemini / OpenRouter Muse Ember ================= */
+function getProvider(){ var el=$("providerSelect"); return (el&&el.value==="openrouter") ? "openrouter" : "gemini"; }
+function getOrKey(){ var el=$("orKey"); return el ? el.value.trim() : ""; }
+function orStatus(msg, kind){ var el=$("orKeyStatus"); if(!el) return; el.textContent=msg; el.style.color = kind==="success" ? "var(--ok)" : (kind==="error" ? "var(--err)" : "var(--muted)"); }
+function applyProviderUI(){
+  var or = getProvider()==="openrouter";
+  $("openrouterPanel").classList.toggle("hidden", !or);
+  $("geminiKeyBlock").classList.toggle("hidden", or);
+  if(or) orStatus(getOrKey() ? "✓ OpenRouter Key বসানো আছে — এখন লেখা বা PDF অনুবাদ শুরু করতে পারবেন।" : "OpenRouter Key বসান — Key ছাড়া অনুবাদ শুরু হবে না।", getOrKey()?"success":"info");
+}
+if(load("kitab_provider")==="openrouter") $("providerSelect").value="openrouter";
+if(load("kitab_openrouter_key")) $("orKey").value=load("kitab_openrouter_key");
+$("providerSelect").addEventListener("change",function(){ save("kitab_provider",getProvider()); applyProviderUI(); showNotice(getProvider()==="openrouter" ? "এখন অনুবাদ চলবে OpenRouter — Muse Ember 1.1 ফ্রি দিয়ে।" : "এখন অনুবাদ চলবে Gemini দিয়ে।","info"); });
+$("orKey").addEventListener("input",function(){ save("kitab_openrouter_key",getOrKey()); orStatus(getOrKey() ? "✓ Key সেভ হয়েছে এই ডিভাইসে।" : "OpenRouter Key বসান।", getOrKey()?"success":"info"); });
+$("orToggleKey").addEventListener("click",function(){ var el=$("orKey"); var show=el.type==="password"; el.type=show?"text":"password"; $("orToggleKey").textContent=show?"🙈 Key লুকান":"👁 Key দেখুন"; });
+$("orClearKey").addEventListener("click",function(){ $("orKey").value=""; save("kitab_openrouter_key",""); orStatus("OpenRouter Key মুছে ফেলা হয়েছে।","info"); });
+$("orPasteKey").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.readText){ navigator.clipboard.readText().then(function(t){ if(t&&t.trim()){ $("orKey").value=t.trim(); save("kitab_openrouter_key",getOrKey()); orStatus("✓ Key পেস্ট ও সেভ হয়েছে।","success"); } }).catch(function(){ orStatus("পেস্ট করা যায়নি — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error"); }); }
+  else orStatus("এই ব্রাউজারে সরাসরি পেস্ট হয় না — ঘরে লম্বা চাপ দিয়ে Paste করুন।","error");
+});
+$("orTestKey").addEventListener("click", async function(){
+  var btn=$("orTestKey");
+  if(!getOrKey()){ orStatus("✕ আগে OpenRouter Key বসান।","error"); return; }
+  btn.disabled=true; var old=btn.textContent; btn.textContent="⏳ টেস্ট চলছে…";
+  orStatus("Key টেস্ট চলছে — OpenRouter-এ যাচাই হচ্ছে…","info");
+  try{
+    var res=await fetchWithTimeout("https://openrouter.ai/api/v1/auth/key",{ method:"GET", headers:{ "Authorization":"Bearer "+getOrKey() } },30000);
+    if(res.ok){ orStatus("✓ Key ঠিক আছে — এখন অনুবাদ শুরু করতে পারবেন।","success"); showNotice("✓ OpenRouter Key ঠিক আছে।","success"); }
+    else if(res.status===401||res.status===403){ orStatus("✕ Key গ্রহণ হয়নি — সঠিক OpenRouter Key বসিয়েছেন কি না দেখুন।","error"); }
+    else { orStatus("✕ টেস্ট হয়নি (HTTP "+res.status+") — কিছুক্ষণ পর আবার চেষ্টা করুন।","error"); }
+  }catch(e){ orStatus("✕ OpenRouter-এর সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।","error"); }
+  btn.disabled=false; btn.textContent=old;
+});
+applyProviderUI();
 $("kitabName").addEventListener("input",function(){ save("kitab_name",$("kitabName").value); });
 $("translationStyle").addEventListener("change",function(){ save("kitab_style",$("translationStyle").value); });
 $("audienceType").addEventListener("change",function(){ save("kitab_audience",$("audienceType").value); });
@@ -1024,6 +1084,10 @@ $("keyList").addEventListener("click", async function(ev){
 });
 function getModel(){ return $("modelName").value.trim() || "gemini-3.5-flash-lite"; }
 function requireKey(){
+  if(getProvider()==="openrouter"){
+    if(!getOrKey()){ showNotice("আগে OpenRouter API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
+    return true;
+  }
   if(!keyEntries.length){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
   if(allKeysExhausted()){ showNotice("সব key-এর আজকের কোটা শেষ — কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে। এখনই চালাতে সেটিংসে অন্য Google অ্যাকাউন্টের নতুন key যোগ করুন।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
   return true;
@@ -1158,9 +1222,85 @@ async function geminiCallWithKey(parts, key){
   if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
   return { error:"অনুবাদ সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
+/* ================= OpenRouter (Muse Ember 1.1 free) call =================
+   OpenAI-compatible chat completions. Key comes only from the user's own
+   browser storage and is sent only to openrouter.ai. Calls are serialized
+   to respect the free per-minute limit. */
+var orQueue = Promise.resolve();
+function openRouterErrorBn(status, msg){
+  var detail = msg ? (": "+msg) : "";
+  if(status===401||status===403) return "OpenRouter Key গ্রহণ হয়নি (HTTP "+status+")"+detail+" — সঠিক Key বসিয়েছেন কি না দেখুন। Key ভুল হলে অনুবাদ হবে না।";
+  if(status===402) return "এই মডেল এখন ফ্রিতে পাওয়া যাচ্ছে না (HTTP 402)"+detail+" — ফ্রি অফার শেষ হয়ে থাকতে পারে। কার্ড দেবেন না; Gemini বেছে নিয়ে অনুবাদ করুন।";
+  if(status===404) return "মডেল পাওয়া যায়নি (HTTP 404)"+detail+" — Muse Ember 1.1 ফ্রি মডেলটি এখন পাওয়া যাচ্ছে না। কিছুক্ষণ পর চেষ্টা করুন, অথবা Gemini বেছে নিন।";
+  if(status===429) return "ফ্রি সীমা শেষ (HTTP 429)"+detail+" — আজকের ফ্রি অনুবাদের সীমা শেষ হয়ে গেছে, অথবা এক মিনিটে বেশি অনুরোধ গেছে। কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন; আজ আর না চললে আগামীকাল চলবে, অথবা Gemini বেছে নিন।";
+  if(status>=500) return "OpenRouter সার্ভারে সাময়িক সমস্যা (HTTP "+status+")"+detail+" — কিছুক্ষণ পর আবার চেষ্টা করুন।";
+  if(status) return "OpenRouter ত্রুটি (HTTP "+status+")"+detail;
+  return "OpenRouter-এর সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।";
+}
+function partsToOpenRouterContent(parts){
+  var content=[];
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    if(p.text) content.push({ type:"text", text:p.text });
+    else if(p.inlineData && /^image\//.test(p.inlineData.mimeType||"")) content.push({ type:"image_url", image_url:{ url:"data:"+p.inlineData.mimeType+";base64,"+p.inlineData.data } });
+    else return null;
+  }
+  return content.length ? content : null;
+}
+async function openRouterRawOnce(parts, timeoutMs){
+  var content=partsToOpenRouterContent(parts);
+  if(!content) return { error:"এই কাজটি OpenRouter দিয়ে হয় না (YouTube/অডিও শুনে লেখা বের করা)। সেটিংসে Gemini বেছে নিয়ে করুন।", status:0 };
+  var waits=[5000,15000];
+  for(var attempt=0; attempt<3; attempt++){
+    try{
+      var res=await fetchWithTimeout("https://openrouter.ai/api/v1/chat/completions",{
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "Authorization":"Bearer "+getOrKey(), "X-Title":"Al Asdiqqa Kitab Translator" },
+        body: JSON.stringify({ model:"meta/muse-ember-1.1:free", messages:[{ role:"user", content:content }] })
+      }, timeoutMs||120000);
+      if(res.ok){
+        var data=await res.json();
+        var text=data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+        if(typeof text!=="string" && text) text=JSON.stringify(text);
+        if(text) return { text:text };
+        return { error:"OpenRouter খালি উত্তর দিয়েছে — আবার চেষ্টা করুন।", status:res.status };
+      }
+      var msg=""; try{ var ej=await res.json(); if(ej&&ej.error) msg=ej.error.message||""; }catch(e){}
+      if(res.status===429 && attempt<waits.length){ showNotice("ফ্রি সীমা — অপেক্ষা করে আবার চেষ্টা হচ্ছে ("+Math.round(waits[attempt]/1000)+" সেকেন্ড)…","info"); await sleep(waits[attempt]); continue; }
+      if(res.status>=500 && attempt<waits.length){ await sleep(waits[attempt]); continue; }
+      return { error:openRouterErrorBn(res.status,msg), status:res.status, quota:res.status===429 };
+    }catch(err){
+      if(attempt<waits.length){ await sleep(waits[attempt]); continue; }
+      var isTimeout=err&&(err.name==="AbortError");
+      return { error:isTimeout ? "সময় শেষ — OpenRouter সাড়া দেয়নি। ইন্টারনেট ধীর হতে পারে; আবার চেষ্টা করুন।" : "OpenRouter-এর সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:0 };
+    }
+  }
+  return { error:openRouterErrorBn(0,""), status:0 };
+}
+function openRouterRawCall(parts, timeoutMs){
+  var run=function(){ return openRouterRawOnce(parts, timeoutMs); };
+  var result=orQueue.then(run, run);
+  orQueue=result.then(function(){},function(){});
+  return result;
+}
+async function openRouterCall(parts){
+  var r=await openRouterRawCall(parts, 120000);
+  if(r.error) return r;
+  var parsed=null;
+  try{ parsed=JSON.parse(r.text); }catch(e){ var m=String(r.text).match(/\{[\s\S]*\}/); if(m){ try{ parsed=JSON.parse(m[0]); }catch(e2){} } }
+  if(parsed && (parsed.translation||parsed.bangla||parsed.source||parsed.arabic)){
+    return { source: sanitizeHtml(parsed.source||parsed.arabic||""), translation: sanitizeHtml(parsed.translation||parsed.bangla||"") };
+  }
+  return { error:"OpenRouter-এর উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।", status:0 };
+}
+
 /* key rotation wrapper: on a key's daily-quota 429, mark that key exhausted
    for today and retry the same request with the next key automatically */
 async function geminiCall(parts){
+  if(getProvider()==="openrouter"){
+    if(!getOrKey()) return { error:"আগে OpenRouter API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।", status:0 };
+    return openRouterCall(parts);
+  }
   if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।", status:0 };
   var tried={}, lastQuotaResult=null;
   while(true){
@@ -1234,6 +1374,10 @@ async function geminiRawCallWithKey(parts, key, timeoutMs){
   return { error:"সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
 async function geminiRawCall(parts, timeoutMs){
+  if(getProvider()==="openrouter"){
+    if(!getOrKey()) return { error:"আগে OpenRouter API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
+    return openRouterRawCall(parts, timeoutMs);
+  }
   if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
   var tried={}, lastQuotaResult=null;
   while(true){
