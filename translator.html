@@ -78,9 +78,11 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 .page-item-head .ttl{font-weight:700;flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .page-item-head .meta{color:var(--muted);font-size:.85rem}
 .page-body{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
-.src-text{font-size:1.3rem;line-height:2.05;text-align:justify}
-.tgt-text{font-size:1.02rem;line-height:1.9;text-align:justify}
-.src-text h1,.src-text h2,.src-text h3,.src-text h4,.tgt-text h1,.tgt-text h2,.tgt-text h3,.tgt-text h4{text-align:center;line-height:1.5}
+.src-text{font-size:1.4rem;line-height:2.15;text-align:justify}
+.tgt-text{font-size:1.18rem;line-height:2.05;text-align:justify}
+.src-text h1,.src-text h2,.src-text h3,.src-text h4,.tgt-text h1,.tgt-text h2,.tgt-text h3,.tgt-text h4{text-align:center;line-height:1.55;margin:1.1em auto .65em;font-weight:800}
+.src-text h1,.tgt-text h1{font-size:1.55em}.src-text h2,.tgt-text h2{font-size:1.35em}.src-text h3,.tgt-text h3{font-size:1.18em}
+.src-text p:has(>strong:only-child),.tgt-text p:has(>strong:only-child),.src-text center,.tgt-text center{text-align:center;margin:1em auto .6em}
 .src-text p,.tgt-text p{margin:0 0 .7em}
 .src-plain{white-space:pre-wrap;font-size:1.12rem;line-height:2}
 .divider{border:0;border-top:1.5px solid var(--line);margin:14px 0}
@@ -310,7 +312,7 @@ h1{letter-spacing:-.01em}
         <option value="tiro">Tiro Bangla</option>
         <option value="baloo">Baloo Da 2</option>
         <option value="noto-serif">Noto Serif Bengali</option>
-        <option value="sutonny">SutonnyMJ (কম্পিউটারের জন্য)</option>
+        <option value="sutonny">SutonnyMJ — শুধু কম্পিউটারের Word-এর জন্য — ফন্ট না থাকলে ভাঙতে পারে</option>
       </select>
       <p class="small" id="sutonnyNote">SutonnyMJ শুধু যেই কম্পিউটারে ওই ফন্ট ইনস্টল আছে সেখানেই দেখা যাবে; ফোন/ওয়েবে ভেঙে যেতে পারে। বাকি সব ফন্ট ওয়েবফন্ট — সব জায়গায় যুক্তাক্ষর ঠিক থাকে। সব অবস্থাতেই লেখা থাকে খাঁটি Unicode-এ।</p>
     </div>
@@ -1929,13 +1931,13 @@ function exportHtmlDoc(title, pages, includeSource){
     + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     + '<link href="https://fonts.googleapis.com/css2?family='+families.join("&family=")+'&display=swap" rel="stylesheet">\n'
     + '<style>\n@page{size:A4;margin:2cm}\n'
-    + 'body{font-family:'+bnFont().stack+';margin:0;padding:24px 10px 48px;color:#14201c;line-height:1.9;background:#e9edeb}\n'
-    + 'h1{font-size:1.4rem;line-height:1.45;text-align:center;margin:0 0 14px}\n'
+    + 'body{font-family:'+bnFont().stack+';font-size:18px;margin:0;padding:24px 10px 48px;color:#14201c;line-height:2;background:#e9edeb}\n'
+    + 'h1{font-size:1.75rem;line-height:1.5;text-align:center;margin:.4em auto .8em;font-weight:800}\n'
     + '.page{background:#fff;width:21cm;max-width:100%;margin:0 auto 18px;padding:28px 20px;box-sizing:border-box;box-shadow:0 1px 6px rgba(0,0,0,.14)}\n'
     + '.page-header{font-weight:700;color:#0f766e;margin-bottom:14px;font-size:.95rem;text-align:center}\n'
     + '.page-footer{text-align:center;color:#64748b;font-size:.9rem;margin-top:24px}\n'
-    + '.arabic-text{font-size:1.4rem;line-height:2.1;text-align:justify}\n.bangla-text{font-size:1.05rem;line-height:1.95;text-align:justify}\n'
-    + '.arabic-text h1,.arabic-text h2,.arabic-text h3,.arabic-text h4,.bangla-text h1,.bangla-text h2,.bangla-text h3,.bangla-text h4{text-align:center;line-height:1.5}\n'
+    + '.arabic-text{font-size:1.5rem;line-height:2.2;text-align:justify}\n.bangla-text{font-size:1.18rem;line-height:2.05;text-align:justify}\n'
+    + '.arabic-text h1,.arabic-text h2,.arabic-text h3,.arabic-text h4,.bangla-text h1,.bangla-text h2,.bangla-text h3,.bangla-text h4{text-align:center;line-height:1.55;margin:1.1em auto .65em;font-weight:800}\n.arabic-text p:has(>strong:only-child),.bangla-text p:has(>strong:only-child),.arabic-text center,.bangla-text center{text-align:center;margin:1em auto .6em}\n'
     + '.arabic-text p,.bangla-text p{margin:0 0 .7em}\n.divider{border:0;border-top:1.5px solid #cbd5e1;margin:16px 0}\n'
     + '@media(min-width:700px){.page{min-height:29.7cm;padding:2cm}}\n'
     + '@media print{body{background:#fff;padding:0}.page{width:21cm;min-height:29.7cm;margin:-2cm;padding:2cm;box-shadow:none;page-break-after:always;page-break-inside:avoid}.page:last-of-type{page-break-after:auto}}\n</style>\n</head>\n<body>\n'+body+'\n</body>\n</html>';
@@ -3809,12 +3811,13 @@ $("extraWordBtn").addEventListener("click",function(){
   var body=g.pages.map(function(p){
     return '<h2 style="text-align:center">'+esc(p.header)+'</h2>'
       +(p.sourceHtml?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="font-size:16pt;line-height:2;text-align:justify">'+p.sourceHtml+'</div><hr>'):"")
-      +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-size:13pt;line-height:1.9;text-align:justify">'+p.translationHtml+'</div>';
+      +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="font-size:14pt;line-height:2;text-align:justify">'+p.translationHtml+'</div>';
   }).join('<br clear="all" style="page-break-before:always">');
   var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'
     +'<head><meta charset="utf-8"><title>'+esc(g.title)+'</title>'
     +'<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->'
-    +'<style>@page{size:A4;margin:2cm}body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.9}h1{text-align:center}</style></head>'
+    +'<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">'
+    +'<style>@page{size:A4;margin:2cm}body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:14pt;line-height:2}h1,h2,h3,h4{text-align:center;line-height:1.55;margin:1em auto .6em}p:has(>strong:only-child){text-align:center}</style></head>'
     +'<body><h1>'+esc(g.title)+'</h1>'+body+'</body></html>';
   downloadBinary(safeFileBase(g.title,"onubad")+".doc", new Blob(["\ufeff"+doc],{type:"application/msword;charset=utf-8"}));
   extraSetStatus("✓ Word ফাইল (.doc) ডাউনলোড হচ্ছে — Microsoft Word বা Google Docs-এ খুলবে।","success");
@@ -3867,15 +3870,16 @@ function makeEpubBlob(title, pages){
       +(p.sourceHtml?('<div '+(s.script==="arabic"?'dir="rtl"':'')+' style="line-height:2;text-align:justify">'+xhtmlSafe(p.sourceHtml)+'</div><hr/>'):"")
       +'<div '+(t.script==="arabic"?'dir="rtl"':'')+' style="line-height:1.9;text-align:justify">'+xhtmlSafe(p.translationHtml)+'</div>';
     return { name:"OEBPS/ch"+(i+1)+".xhtml",
-      data:'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>'+esc(p.header)+'</title></head><body>'+body+'</body></html>' };
+      data:'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>'+esc(p.header)+'</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>'+body+'</body></html>' };
   });
-  var manifest=chapters.map(function(c,i){ return '<item id="ch'+(i+1)+'" href="ch'+(i+1)+'.xhtml" media-type="application/xhtml+xml"/>'; }).join("");
+  var manifest='<item id="css" href="style.css" media-type="text/css"/>'+chapters.map(function(c,i){ return '<item id="ch'+(i+1)+'" href="ch'+(i+1)+'.xhtml" media-type="application/xhtml+xml"/>'; }).join("");
   var spine=chapters.map(function(c,i){ return '<itemref idref="ch'+(i+1)+'"/>'; }).join("");
   var navItems=pages.map(function(p,i){ return '<li><a href="ch'+(i+1)+'.xhtml">'+esc(p.header)+'</a></li>'; }).join("");
   var files=[
     { name:"mimetype", data:"application/epub+zip" },
     { name:"META-INF/container.xml", data:'<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' },
     { name:"OEBPS/content.opf", data:'<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bookid">'+uid+'</dc:identifier><dc:title>'+esc(title)+'</dc:title><dc:language>bn</dc:language><meta property="dcterms:modified">'+new Date().toISOString().replace(/\.\d+Z$/,"Z")+'</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>'+manifest+'</manifest><spine>'+spine+'</spine></package>' },
+    { name:"OEBPS/style.css", data:'@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap");body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-size:1.12em;line-height:2}h1,h2,h3,h4{text-align:center;line-height:1.55;margin:1.1em auto .65em}p{text-align:justify;margin:0 0 .7em}' },
     { name:"OEBPS/nav.xhtml", data:'<?xml version="1.0" encoding="utf-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>'+esc(title)+'</title></head><body><nav epub:type="toc"><h1>'+esc(title)+'</h1><ol>'+navItems+'</ol></nav></body></html>' }
   ].concat(chapters);
   return zipStoreBlob(files,"application/epub+zip");
