@@ -546,13 +546,15 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
   <div class="toolbar" style="margin-top:14px">
     <button type="button" class="btn btn-primary" id="audioTranscriptBtn">🎧 শুনে লেখা বের করুন</button>
     <button type="button" class="btn btn-primary" id="audioTranslateBtn" disabled>🌐 অনুবাদ করুন</button>
+    <button type="button" class="btn btn-danger hidden" id="audioStopBtn">■ থামান</button>
+    <button type="button" class="btn btn-ghost hidden" id="audioRetryBtn">↻ ব্যর্থ অংশ আবার চেষ্টা</button>
   </div>
   <p id="audioStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
   <div class="progress-block hidden" id="audioProgressBlock">
     <div class="progress-wrap" id="audioProgressWrap" role="progressbar" aria-label="অডিও থেকে লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="audioProgressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="audioProgressLabel"></span><span class="cnt" id="audioProgressCount"></span></div>
   </div>
-  <p class="small" style="margin-top:8px">⚠ <b>লম্বা অডিওর সতর্কতা:</b> খুব লম্বা বা বড় ফাইল (প্রায় ২০ MB-এর বেশি) একবারে নাও যেতে পারে — সেক্ষেত্রে অডিওটা ভাগ করে ছোট ছোট অংশে আলাদা আলাদা করে দিন। প্রতিটি কাজে একটি করেই অনুরোধ যায়।</p>
+  <p class="small" style="margin-top:8px">✅ <b>লম্বা অডিও চলবে:</b> ২–৩ ঘণ্টার বড় অডিওও দেওয়া যাবে — নিজে ভাগ করতে হবে না। বড় ফাইল নিজে নিজে Google-এ আপলোড হয়ে অংশে অংশে শুনে পুরো লেখা তৈরি হবে। আপলোড ও শোনার সময় <b>পেজ খোলা রাখুন</b> এবং ইন্টারনেট চালু রাখুন; সময় লাগতে পারে। শুনে লেখা Gemini দিয়েই হয় (OpenRouter দিয়ে হয় না)।</p>
 </section>
 
 <section class="card" aria-label="অডিও ডাউনলোড">
@@ -611,7 +613,7 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
 <section class="card" aria-label="ভিডিও ফাইল">
   <h2>🎬 ভিডিও ফাইল — কথা শুনে লেখা / অনুবাদ / সাবটাইটেল</h2>
   <p class="hint">বয়ানের ভিডিও ফাইল (MP4, WebM, MOV ইত্যাদি) দিলে Gemini ভিডিওর কথা শুনে পুরো লেখা (ট্রান্সক্রিপ্ট, সময়সহ), অনুবাদ ও SRT সাবটাইটেল দেবে। ভিডিও থেকে শুধু <b>অডিও (WAV)</b> আলাদা করে ডাউনলোডও করা যাবে।</p>
-  <p class="small">⚠ <b>আকারের সীমা:</b> শুনে লেখার জন্য ভিডিও <b>১৮ MB-এর নিচে</b> হতে হবে — বড় ভিডিও ভাগ করে ছোট অংশে দিন, অথবা আগে “অডিও বের করুন” দিয়ে অডিও বের করে অডিও ট্যাবে দিন। শুনে লেখা Gemini দিয়েই হয়; OpenRouter বেছে থাকলে সেটিংসে Gemini বেছে নিন (অনুবাদের ধাপ OpenRouter-এও চলবে)।</p>
+  <p class="small">✅ <b>বড় ভিডিওও চলবে:</b> ২–৩ ঘণ্টার ভিডিও নিজে ভাগ না করেই দেওয়া যাবে — বড় ফাইল নিজে নিজে Google-এ আপলোড হয়ে অংশে অংশে শুনে লেখা তৈরি হবে। আপলোড ও শোনার সময় <b>পেজ খোলা রাখুন</b>, ইন্টারনেট চালু রাখুন। শুনে লেখা Gemini দিয়েই হয়; OpenRouter বেছে থাকলে সেটিংসে Gemini বেছে নিন (অনুবাদের ধাপ OpenRouter-এও চলবে)।</p>
   <div class="drop">
     <strong>🎬 ভিডিও ফাইল সিলেক্ট করুন</strong>
     <div style="margin-top:12px;text-align:left"><input type="file" id="videoFileInput" accept="video/*,.mp4,.webm,.mov,.mkv,.avi,.mpg,.mpeg,.3gp"></div>
@@ -633,6 +635,12 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
     <button type="button" class="btn btn-primary" id="videoTranscriptBtn">🎧 শুনে লেখা বের করুন</button>
     <button type="button" class="btn btn-primary" id="videoTranslateBtn" disabled>🌐 অনুবাদ করুন</button>
     <button type="button" class="btn btn-ghost" id="videoExtractAudioBtn">🎵 অডিও বের করুন (WAV)</button>
+    <button type="button" class="btn btn-danger hidden" id="videoStopBtn">■ থামান</button>
+    <button type="button" class="btn btn-ghost hidden" id="videoRetryBtn">↻ ব্যর্থ অংশ আবার চেষ্টা</button>
+  </div>
+  <div class="progress-block hidden" id="videoProgressBlock">
+    <div class="progress-wrap" id="videoProgressWrap" role="progressbar" aria-label="ভিডিও থেকে লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="videoProgressBar"></div></div>
+    <div class="progress-meta"><span class="pct" id="videoProgressLabel"></span><span class="cnt" id="videoProgressCount"></span></div>
   </div>
   <p id="videoStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
 </section>
@@ -656,7 +664,7 @@ dialog.confirm::backdrop{background:rgba(10,18,15,.55)}
     <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="videoTranslationCount" style="color:var(--muted)"></span></h3>
     <div id="videoTranslationList"></div>
   </div>
-  <div id="videoEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) সেটিংসে Gemini Key বসান · ২) ভিডিও ফাইল দিন (১৮ MB-এর নিচে) · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে অনুবাদ ও .srt ডাউনলোড করুন।</div>
+  <div id="videoEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) সেটিংসে Gemini Key বসান · ২) ভিডিও ফাইল দিন (বড়/লম্বা ভিডিওও চলবে) · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে অনুবাদ ও .srt ডাউনলোড করুন।</div>
 </section>
 </div>
 
@@ -1317,12 +1325,18 @@ async function readGoogleError(res){
   try{ var ej=await res.json(); if(ej&&ej.error){ msg=ej.error.message||""; st=ej.error.status||""; } }catch(e){}
   return { message:msg, status:st };
 }
-function fetchWithTimeout(url, options, timeoutMs){
+function fetchWithTimeout(url, options, timeoutMs, externalSignal){
   var ctrl = (typeof AbortController!=="undefined") ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, timeoutMs||90000) : null;
   var opts = {};
   for(var k in options) opts[k]=options[k];
-  if(ctrl) opts.signal=ctrl.signal;
+  if(ctrl){
+    opts.signal=ctrl.signal;
+    if(externalSignal){
+      if(externalSignal.aborted){ try{ ctrl.abort(); }catch(e){} }
+      else if(externalSignal.addEventListener) externalSignal.addEventListener("abort",function(){ try{ ctrl.abort(); }catch(e){} });
+    }
+  }
   return fetch(url, opts).then(function(r){ if(timer) clearTimeout(timer); return r; }, function(err){ if(timer) clearTimeout(timer); throw err; });
 }
 var lastRetryHint="";
@@ -1486,7 +1500,7 @@ async function geminiCall(parts){
 /* raw-text variant of geminiCall: same key rotation, quota waits and Bengali
    error messages, but returns the model's raw text (used by YouTube mode,
    which asks for a JSON array rather than the {source,translation} object) */
-async function geminiRawCallWithKey(parts, key, timeoutMs){
+async function geminiRawCallWithKey(parts, key, timeoutMs, externalSignal){
   var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
   var lastStatus=0, lastError=null;
   for(var attempt=0; attempt<4; attempt++){
@@ -1495,7 +1509,7 @@ async function geminiRawCallWithKey(parts, key, timeoutMs){
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
         body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
-      }, timeoutMs||240000);
+      }, timeoutMs||240000, externalSignal);
       lastStatus = res.status;
       if(res.ok){
         var data = await res.json();
@@ -2239,10 +2253,406 @@ $("ytDlSrtTrans").addEventListener("click",function(){ if(ytTranslated.length){ 
 renderYtResults();
 
 
+
+/* ============================================================= */
+/* ===== Long audio/video via Gemini Files API (>20 MB) ======= */
+/* Files API: resumable upload (2 GB/file), poll until ACTIVE,   */
+/* then transcribe in ~20-minute time segments and merge with    */
+/* global timestamps. Video uses videoMetadata offsets; audio    */
+/* uses audioMetadata when the model supports it, otherwise the  */
+/* prompt names the exact time range. Uploaded file belongs to   */
+/* the uploading key's project, so segment calls reuse that key. */
+/* ============================================================= */
+/* LONGMEDIA_PURE_START */
+var LONGMEDIA_INLINE_LIMIT = 20*1048576;
+var LONGMEDIA_MAX_BYTES = 2*1024*1024*1024;
+var LONGMEDIA_SEGMENT_SECONDS = 20*60;
+function longMediaPlan(durationSec){
+  var d = Number(durationSec);
+  if(!isFinite(d) || d<=0) return [{ index:0, start:0, end:null }];
+  var plan=[], start=0, idx=0;
+  while(start < d - 0.5){
+    var end = Math.min(d, start + LONGMEDIA_SEGMENT_SECONDS);
+    plan.push({ index:idx, start:start, end:end });
+    start = end; idx++;
+  }
+  if(!plan.length) plan.push({ index:0, start:0, end:d });
+  return plan;
+}
+function longMediaClock(sec){
+  sec = Math.max(0, Math.round(Number(sec)||0));
+  var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  function p(n){ return (n<10?"0":"")+n; }
+  return p(h)+":"+p(m)+":"+p(s);
+}
+function longMediaNormalizeSegments(segs, offsetSec, endSec){
+  var offset = Number(offsetSec)||0;
+  var out=[];
+  (segs||[]).forEach(function(sg){
+    if(!sg || !String(sg.text||"").trim()) return;
+    var st=timeToSeconds(sg.start), en=timeToSeconds(sg.end);
+    /* Prompt asks for segment-relative timestamps; if the model
+       returned global ones instead, keep them as-is. */
+    if(offset>0 && st < offset-2){ st+=offset; en+=offset; }
+    if(en<=st) en=st+2;
+    if(endSec && st>endSec+30) return;
+    if(endSec && en>endSec+30) en=endSec;
+    out.push({ start:longMediaClock(st), end:longMediaClock(en), text:String(sg.text).trim(), _st:st });
+  });
+  out.sort(function(a,b){ return a._st-b._st; });
+  out.forEach(function(sg){ delete sg._st; });
+  return out;
+}
+function longMediaMergeChunks(chunkMap, plan){
+  var merged=[], seen={};
+  (plan||[]).forEach(function(seg){
+    var list = chunkMap ? chunkMap[seg.index] : null;
+    if(!list) return;
+    list.forEach(function(sg){
+      var key=sg.start+"|"+sg.text;
+      if(seen[key]) return;
+      seen[key]=true;
+      merged.push(sg);
+    });
+  });
+  merged.sort(function(a,b){ return timeToSeconds(a.start)-timeToSeconds(b.start); });
+  return merged;
+}
+function longMediaUploadReducer(state, event){
+  var s = { phase:(state&&state.phase)||"idle", sent:(state&&state.sent)||0, total:(state&&state.total)||0 };
+  if(!event) return s;
+  if(event.type==="start"){ s.phase="uploading"; s.sent=0; s.total=event.total||0; }
+  else if(event.type==="progress"){ s.phase="uploading"; s.sent=Math.max(s.sent, Math.min(event.sent||0, s.total||event.sent||0)); }
+  else if(event.type==="uploaded"){ s.phase="processing"; s.sent=s.total; }
+  else if(event.type==="active"){ s.phase="transcribing"; }
+  else if(event.type==="done"){ s.phase="done"; }
+  else if(event.type==="error"){ s.phase="error"; }
+  else if(event.type==="cancel"){ s.phase="cancelled"; }
+  return s;
+}
+/* LONGMEDIA_PURE_END */
+
+function longMediaNewJob(){
+  return { cancelled:false, xhr:null, controller:null, upload:null, keyIndex:-1,
+           plan:null, chunks:{}, failed:[], duration:null, fileSig:"",
+           uploadState:longMediaUploadReducer(null,null), translateChunks:{}, translateSig:"" };
+}
+function longMediaFileSig(file){ return file ? (file.name+"|"+file.size+"|"+(file.lastModified||0)) : ""; }
+function longMediaSleep(ms, job){
+  return new Promise(function(resolve){
+    var t=setTimeout(resolve, ms);
+    if(job){ job._sleepTimer=t; job._sleepResolve=resolve; }
+  }).then(function(){ if(job && job.cancelled) throw { cancelled:true }; });
+}
+function longMediaDuration(file, kind){
+  return new Promise(function(resolve){
+    var el=document.createElement(kind==="video"?"video":"audio");
+    var url=URL.createObjectURL(file);
+    var done=false;
+    function finish(v){ if(done) return; done=true; try{ URL.revokeObjectURL(url); }catch(e){} resolve(v); }
+    el.preload="metadata";
+    el.onloadedmetadata=function(){
+      var d=el.duration;
+      if(isFinite(d) && d>0) finish(d);
+      else{
+        /* Some WebM files report Infinity until seeked. */
+        el.ontimeupdate=function(){ el.ontimeupdate=null; finish(isFinite(el.duration)&&el.duration>0?el.duration:null); };
+        try{ el.currentTime=1e7; }catch(e){ finish(null); }
+        setTimeout(function(){ finish(isFinite(el.duration)&&el.duration>0?el.duration:null); }, 4000);
+      }
+    };
+    el.onerror=function(){ finish(null); };
+    setTimeout(function(){ finish(null); }, 15000);
+    el.src=url;
+  });
+}
+function longMediaErrorBn(status, msg){
+  if(status===429) return "কোটা/গতি সীমা শেষ (HTTP 429)"+(msg?(": "+msg):"")+" — কিছুক্ষণ অপেক্ষা করে “ব্যর্থ অংশ আবার চেষ্টা” চাপুন; হয়ে-যাওয়া অংশ হারাবে না। আজকের ফ্রি কোটা শেষ হলে আগামীকাল চলবে, অথবা সেটিংসে আরেকটি Gemini Key যোগ করুন।";
+  if(status===400) return "ফাইলটি Google গ্রহণ করেনি (HTTP 400)"+(msg?(": "+msg):"")+" — ফরম্যাট সমর্থিত নাও হতে পারে। MP3/M4A/WAV অডিও বা MP4/WebM ভিডিও দিয়ে চেষ্টা করুন।";
+  if(status===401||status===403) return "Gemini Key গ্রহণ হয়নি (HTTP "+status+")"+(msg?(": "+msg):"")+" — সেটিংসে সঠিক Key আছে কি না দেখুন।";
+  if(status===404) return "আপলোড করা ফাইলটি পাওয়া যাচ্ছে না (HTTP 404) — ফাইলটির মেয়াদ শেষ হয়ে থাকতে পারে (৪৮ ঘণ্টা থাকে)। আবার “শুনে লেখা বের করুন” চাপলে নতুন করে আপলোড হবে।";
+  if(status>=500) return "Google সার্ভারে সাময়িক সমস্যা (HTTP "+status+") — কিছুক্ষণ পর “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।";
+  if(status) return "Google ত্রুটি (HTTP "+status+")"+(msg?(": "+msg):"");
+  return "ইন্টারনেট সংযোগে সমস্যা — সংযোগ ঠিক করে “ব্যর্থ অংশ আবার চেষ্টা” চাপুন। হয়ে-যাওয়া অংশ হারাবে না।";
+}
+async function longMediaStartSession(file, mime, key, job){
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  if(job) job.controller=ctrl;
+  var res=await fetch("https://generativelanguage.googleapis.com/upload/v1beta/files",{
+    method:"POST",
+    headers:{
+      "x-goog-api-key":key,
+      "X-Goog-Upload-Protocol":"resumable",
+      "X-Goog-Upload-Command":"start",
+      "X-Goog-Upload-Header-Content-Length":String(file.size),
+      "X-Goog-Upload-Header-Content-Type":mime,
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({ file:{ display_name:(file.name||"bayan").replace(/[^\x20-\x7E]/g,"_").slice(0,100) } }),
+    signal:ctrl?ctrl.signal:undefined
+  });
+  if(!res.ok){
+    var ge=await readGoogleError(res);
+    var err=new Error(ge.message||("HTTP "+res.status));
+    err.status=res.status; err.message2=ge.message;
+    throw err;
+  }
+  var uploadUrl=res.headers.get("x-goog-upload-url")||res.headers.get("X-Goog-Upload-URL");
+  if(!uploadUrl){ var e2=new Error("upload url missing"); e2.status=0; throw e2; }
+  return uploadUrl;
+}
+function longMediaUploadChunk(uploadUrl, blob, offset, isLast, job, onProgress){
+  return new Promise(function(resolve,reject){
+    var xhr=new XMLHttpRequest();
+    if(job) job.xhr=xhr;
+    xhr.open("POST", uploadUrl, true);
+    xhr.setRequestHeader("X-Goog-Upload-Offset", String(offset));
+    xhr.setRequestHeader("X-Goog-Upload-Command", isLast?"upload, finalize":"upload");
+    xhr.upload.onprogress=function(ev){
+      if(ev.lengthComputable && onProgress) onProgress(offset+ev.loaded);
+    };
+    xhr.onload=function(){
+      if(job) job.xhr=null;
+      if(xhr.status>=200 && xhr.status<300){
+        if(onProgress) onProgress(offset+blob.size);
+        var parsed=null;
+        try{ parsed=JSON.parse(xhr.responseText||"null"); }catch(e){}
+        resolve(parsed);
+      }else{
+        var msg="";
+        try{ var ej=JSON.parse(xhr.responseText||"{}"); if(ej&&ej.error) msg=ej.error.message||""; }catch(e){}
+        var err=new Error(msg||("HTTP "+xhr.status)); err.status=xhr.status; err.message2=msg;
+        reject(err);
+      }
+    };
+    xhr.onerror=function(){ if(job) job.xhr=null; var err=new Error("network"); err.status=0; reject(err); };
+    xhr.onabort=function(){ if(job) job.xhr=null; reject({ cancelled:true }); };
+    xhr.send(blob);
+  });
+}
+async function longMediaUpload(file, mime, job, onProgress){
+  /* Try usable keys in order for the upload session; segment calls
+     must reuse the same key (file lives in that key's project). */
+  var tried={}, lastErr=null;
+  while(true){
+    if(job.cancelled) throw { cancelled:true };
+    var idx=-1;
+    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
+    if(idx<0) throw lastErr || { status:429, message2:"", quota:true };
+    tried[idx]=true;
+    try{
+      var uploadUrl=await longMediaStartSession(file, mime, keyEntries[idx].k, job);
+      job.uploadState=longMediaUploadReducer(job.uploadState,{type:"start",total:file.size});
+      var CHUNK=8*1048576, offset=0, finalJson=null;
+      while(offset<file.size){
+        if(job.cancelled) throw { cancelled:true };
+        var end=Math.min(file.size, offset+CHUNK);
+        var isLast=(end>=file.size);
+        finalJson=await longMediaUploadChunk(uploadUrl, file.slice(offset,end), offset, isLast, job, function(sent){
+          job.uploadState=longMediaUploadReducer(job.uploadState,{type:"progress",sent:sent});
+          if(onProgress) onProgress(sent, file.size);
+        });
+        offset=end;
+      }
+      var info=(finalJson&&finalJson.file)?finalJson.file:finalJson;
+      if(!info||!info.uri){ var e3=new Error("file uri missing"); e3.status=0; throw e3; }
+      job.uploadState=longMediaUploadReducer(job.uploadState,{type:"uploaded"});
+      job.keyIndex=idx;
+      return { name:info.name||"", uri:info.uri, mimeType:info.mimeType||mime, state:info.state||"PROCESSING",
+               videoDuration:info.videoDuration||null, keyIndex:idx };
+    }catch(err){
+      if(err&&err.cancelled) throw err;
+      lastErr=err;
+      var st=err&&err.status;
+      if(st===429 && isDailyQuota(err.message2||err.message)){ markKeyExhausted(idx); continue; }
+      if(st===400||st===401||st===403||st===429) continue;
+      throw err;
+    }
+  }
+}
+async function longMediaWaitActive(upload, job, onStatus){
+  var key=keyEntries[upload.keyIndex].k;
+  var deadline=Date.now()+30*60*1000;
+  var state=upload.state;
+  while(state!=="ACTIVE"){
+    if(job.cancelled) throw { cancelled:true };
+    if(state==="FAILED"){ var e=new Error("processing failed"); e.status=400; e.message2="File processing failed"; throw e; }
+    if(Date.now()>deadline){ var e2=new Error("processing timeout"); e2.status=0; throw e2; }
+    if(onStatus) onStatus();
+    await longMediaSleep(5000, job);
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    if(job) job.controller=ctrl;
+    var res;
+    try{
+      res=await fetch("https://generativelanguage.googleapis.com/v1beta/"+upload.name,{
+        headers:{ "x-goog-api-key":key }, signal:ctrl?ctrl.signal:undefined
+      });
+    }catch(err){
+      if(job.cancelled) throw { cancelled:true };
+      continue;
+    }
+    if(!res.ok){
+      var ge=await readGoogleError(res);
+      var e3=new Error(ge.message||("HTTP "+res.status)); e3.status=res.status; e3.message2=ge.message;
+      if(res.status===404||res.status===401||res.status===403) throw e3;
+      continue;
+    }
+    var info=await res.json();
+    state=info.state||state;
+    upload.state=state;
+    if(info.uri) upload.uri=info.uri;
+    if(info.mimeType) upload.mimeType=info.mimeType;
+    if(info.videoDuration) upload.videoDuration=info.videoDuration;
+  }
+  job.uploadState=longMediaUploadReducer(job.uploadState,{type:"active"});
+  return upload;
+}
+function longMediaPrompt(basePrompt, seg, kind){
+  if(!seg || seg.end===null || seg.end===undefined) return basePrompt;
+  return basePrompt+"\n\nIMPORTANT — SEGMENT: This is a long recording. Transcribe ONLY the part from "+longMediaClock(seg.start)+" to "+longMediaClock(seg.end)+" (global time). Ignore everything before and after that range. Timestamps in your JSON must be RELATIVE to the segment start: the segment start is 00:00:00, so every timestamp must be between 00:00:00 and "+longMediaClock(seg.end-seg.start)+". Use HH:MM:SS format. Cover that whole segment without skipping.";
+}
+async function longMediaTranscribe(opts){
+  /* opts: {file, mime, kind, basePrompt, job, setStatus, setProgress, onPartial(merged)} */
+  var job=opts.job, file=opts.file;
+  job.cancelled=false; job.failed=[];
+  if(job.fileSig!==longMediaFileSig(file)){
+    job.fileSig=longMediaFileSig(file); job.upload=null; job.plan=null; job.chunks={}; job.duration=null;
+    job.translateChunks={}; job.translateSig="";
+  }
+  if(!job.duration){
+    opts.setStatus("⏳ ফাইলের দৈর্ঘ্য দেখা হচ্ছে…","info");
+    job.duration=await longMediaDuration(file, opts.kind);
+  }
+  if(job.cancelled) throw { cancelled:true };
+  if(!job.upload){
+    opts.setStatus("⬆️ বড় ফাইল Google-এ আপলোড হচ্ছে — পেজ বন্ধ করবেন না, ইন্টারনেট চালু রাখুন…","info");
+    job.upload=await longMediaUpload(file, opts.mime, job, function(sent,total){
+      var pct=total?Math.round(sent/total*100):0;
+      opts.setProgress(pct, "আপলোড "+bnNum(pct)+"% ("+bnNum((sent/1048576).toFixed(1))+" / "+bnNum((total/1048576).toFixed(1))+" MB)");
+      opts.setStatus("⬆️ আপলোড হচ্ছে "+bnNum(pct)+"% — পেজ বন্ধ করবেন না…","info");
+    });
+    opts.setProgress(100,"আপলোড সম্পন্ন ✓");
+  }
+  await longMediaWaitActive(job.upload, job, function(){
+    opts.setStatus("⏳ Google ফাইলটি তৈরি করছে — একটু অপেক্ষা করুন, পেজ বন্ধ করবেন না…","info");
+    opts.setProgress(null,"Google ফাইল তৈরি করছে…");
+  });
+  if(!job.duration && job.upload.videoDuration){
+    var vd=parseFloat(String(job.upload.videoDuration).replace(/s$/,""));
+    if(isFinite(vd)&&vd>0) job.duration=vd;
+  }
+  if(!job.plan) job.plan=longMediaPlan(job.duration);
+  var plan=job.plan, total=plan.length;
+  var key=keyEntries[job.upload.keyIndex].k;
+  for(var i=0;i<plan.length;i++){
+    var seg=plan[i];
+    if(job.chunks[seg.index]) continue;
+    if(job.cancelled) throw { cancelled:true };
+    var label = total>1 ? ("অংশ "+bnNum(i+1)+"/"+bnNum(total)+" ("+longMediaClock(seg.start)+"–"+(seg.end?longMediaClock(seg.end):"শেষ")+")") : "পুরো ফাইল";
+    opts.setStatus("🎧 শোনা হচ্ছে — "+label+"। হয়ে-যাওয়া অংশ নিচে দেখা যাচ্ছে; পেজ বন্ধ করবেন না…","info");
+    opts.setProgress(Math.round(Object.keys(job.chunks).length/total*100), label+" শোনা হচ্ছে…");
+    var prompt=longMediaPrompt(opts.basePrompt, seg, opts.kind);
+    function makePart(withMeta){
+      var part={ fileData:{ mimeType:job.upload.mimeType||opts.mime, fileUri:job.upload.uri } };
+      if(withMeta && seg.end!==null && seg.end!==undefined){
+        if(opts.kind==="video") part.videoMetadata={ startOffset:Math.floor(seg.start)+"s", endOffset:Math.ceil(seg.end)+"s", fps:0.1 };
+        else part.audioMetadata={ startOffset:Math.floor(seg.start)+"s", endOffset:Math.ceil(seg.end)+"s" };
+      }
+      return part;
+    }
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    job.controller=ctrl;
+    var result=await geminiRawCallWithKey([{ text:prompt }, makePart(true)], key, 600000, ctrl?ctrl.signal:null);
+    if(job.cancelled) throw { cancelled:true };
+    if(result.error && result.status===400 && seg.end!==null && seg.end!==undefined){
+      /* Model may not support clipping metadata — retry naming the range in the prompt only. */
+      ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+      job.controller=ctrl;
+      result=await geminiRawCallWithKey([{ text:prompt }, makePart(false)], key, 600000, ctrl?ctrl.signal:null);
+      if(job.cancelled) throw { cancelled:true };
+    }
+    if(result.error){
+      if(result.dailyQuota) markKeyExhausted(job.upload.keyIndex);
+      job.failed.push(seg.index);
+      opts.setStatus("✕ "+label+" ব্যর্থ — "+longMediaErrorBn(result.status, result.error),"error");
+      if(opts.onPartial) opts.onPartial(longMediaMergeChunks(job.chunks, plan));
+      return { ok:false, failed:job.failed.slice(), merged:longMediaMergeChunks(job.chunks, plan), error:result.error, status:result.status };
+    }
+    var segs=parseSegmentsJson(result.text);
+    if(!segs){
+      job.failed.push(seg.index);
+      opts.setStatus("✕ "+label+"-এর উত্তর থেকে লেখা পড়া যায়নি — “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error");
+      if(opts.onPartial) opts.onPartial(longMediaMergeChunks(job.chunks, plan));
+      return { ok:false, failed:job.failed.slice(), merged:longMediaMergeChunks(job.chunks, plan), error:"parse", status:0 };
+    }
+    job.chunks[seg.index]=longMediaNormalizeSegments(segs, seg.start, seg.end);
+    if(opts.onPartial) opts.onPartial(longMediaMergeChunks(job.chunks, plan));
+  }
+  job.uploadState=longMediaUploadReducer(job.uploadState,{type:"done"});
+  opts.setProgress(100,"সম্পন্ন ✓");
+  return { ok:true, failed:[], merged:longMediaMergeChunks(job.chunks, plan) };
+}
+async function longMediaTranslateSegments(segments, promptTemplate, job, setStatus, setProgress, onPartial){
+  /* Translate in batches so 2–3 hour transcripts fit; completed
+     batches are kept in the job so a retry resumes. */
+  var sig=segments.length+"|"+(segments[0]?segments[0].start:"")+"|"+(segments[segments.length-1]?segments[segments.length-1].end:"")+"|"+promptTemplate.slice(0,80);
+  if(job.translateSig!==sig){ job.translateSig=sig; job.translateChunks={}; }
+  job.cancelled=false;
+  var batches=[], cur=[], curChars=0;
+  segments.forEach(function(sg,i){
+    cur.push(i); curChars+=sg.text.length+30;
+    if(cur.length>=60 || curChars>=10000){ batches.push(cur); cur=[]; curChars=0; }
+  });
+  if(cur.length) batches.push(cur);
+  function mergedNow(){
+    var out=[];
+    batches.forEach(function(b,bi){
+      var done=job.translateChunks[bi];
+      if(done) out=out.concat(done);
+    });
+    return out;
+  }
+  for(var bi=0;bi<batches.length;bi++){
+    if(job.translateChunks[bi]) continue;
+    if(job.cancelled) throw { cancelled:true };
+    var idxs=batches[bi];
+    var batchSegs=idxs.map(function(i){ return segments[i]; });
+    setStatus("🌐 অনুবাদ চলছে — অংশ "+bnNum(bi+1)+"/"+bnNum(batches.length)+"…","info");
+    if(setProgress) setProgress(Math.round(bi/batches.length*100), "অনুবাদ অংশ "+bnNum(bi+1)+"/"+bnNum(batches.length));
+    var result=await geminiRawCall([{ text:promptTemplate+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(batchSegs) }], 300000);
+    if(job.cancelled) throw { cancelled:true };
+    if(result.error){
+      if(onPartial) onPartial(mergedNow());
+      return { ok:false, merged:mergedNow(), error:result.error, status:result.status, failedBatch:bi };
+    }
+    var segs=parseSegmentsJson(result.text);
+    if(!segs){
+      if(onPartial) onPartial(mergedNow());
+      return { ok:false, merged:mergedNow(), error:"parse", status:0, failedBatch:bi };
+    }
+    job.translateChunks[bi]=(segs.length===batchSegs.length)
+      ? batchSegs.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; })
+      : segs;
+    if(onPartial) onPartial(mergedNow());
+  }
+  if(setProgress) setProgress(100,"অনুবাদ সম্পন্ন ✓");
+  return { ok:true, merged:mergedNow() };
+}
+function longMediaCancel(job){
+  if(!job) return;
+  job.cancelled=true;
+  job.uploadState=longMediaUploadReducer(job.uploadState,{type:"cancel"});
+  if(job.xhr){ try{ job.xhr.abort(); }catch(e){} }
+  if(job.controller){ try{ job.controller.abort(); }catch(e){} }
+  if(job._sleepTimer) clearTimeout(job._sleepTimer);
+  if(job._sleepResolve) job._sleepResolve();
+}
+
 /* ============================================================= */
 /* ================= MODE 4: Audio ============================= */
 /* ============================================================= */
 var audioFile=null, audioSegments=[], audioTranslated=[], audioBusy=false, audioProjectId=null;
+var audioJob=longMediaNewJob();
 fillLangSelect($("audioLang"), true, load("kitab_audio_lang")||"auto");
 fillLangSelect($("audioTargetLang"), false, load("kitab_audio_tgt")||"bangla");
 function audioToggleCustom(){
@@ -2277,8 +2687,10 @@ function setAudioFile(file){
   }
   audioFile=file;
   var mb=file.size/1048576;
+  if(longMediaFileSig(file)!==audioJob.fileSig){ audioJob=longMediaNewJob(); }
+  $("audioRetryBtn").classList.add("hidden");
   $("audioFileInfo").textContent="✓ ফাইল গৃহীত হয়েছে: "+file.name+" ("+bnNum(mb.toFixed(1))+" MB) — এবার “শুনে লেখা বের করুন” চাপুন।"
-    +(mb>18?" ⚠ ফাইলটি বড় — না গেলে ভাগ করে ছোট অংশে দিন।":"");
+    +(file.size>LONGMEDIA_INLINE_LIMIT?" বড় ফাইল — নিজে নিজে আপলোড হয়ে অংশে অংশে শোনা হবে, ভাগ করতে হবে না।":"");
   showNotice("অডিও ফাইল গৃহীত হয়েছে: "+file.name,"success");
 }
 $("audioFileInput").addEventListener("change",function(){
@@ -2301,7 +2713,17 @@ function audioSetStatus(msg, kind){
 function audioSetBusy(busy){
   $("audioTranscriptBtn").disabled=busy;
   $("audioFileInput").disabled=busy;
+  $("audioStopBtn").classList.toggle("hidden", !busy);
+  if(busy) $("audioRetryBtn").classList.add("hidden");
   renderAudioResults();
+}
+function audioSetProgress(pct, label){
+  var block=$("audioProgressBlock"); if(block) block.classList.remove("hidden");
+  clearInterval(audioProgressTimer);
+  var bar=$("audioProgressBar");
+  if(bar){ bar.classList.remove("indeterminate"); if(pct!==null&&pct!==undefined) bar.style.width=pct+"%"; }
+  var wrap=$("audioProgressWrap"); if(wrap&&pct!==null&&pct!==undefined) wrap.setAttribute("aria-valuenow",String(pct));
+  var lab=$("audioProgressLabel"); if(lab) lab.textContent=(pct!==null&&pct!==undefined?bnNum(pct)+"% — ":"")+(label||"");
 }
 var audioProgressTimer=null, audioProgressStarted=0;
 function audioProgressStart(label){
@@ -2358,16 +2780,12 @@ function readFileBase64(file){
     r.readAsDataURL(file);
   });
 }
-async function audioDoTranscript(){
-  if(audioBusy) return;
-  if(!audioFile){ audioSetStatus("✕ আগে অডিও ফাইল (MP3/WAV/M4A) দিন।","error"); showNotice("আগে অডিও ফাইল দিন।","error"); return; }
-  if(audioFile.size>20*1048576){ audioSetStatus("✕ ফাইলটি ২০ MB-এর বেশি বড় — অডিওটা ভাগ করে ছোট ছোট অংশে আলাদা করে দিন।","error"); showNotice("ফাইলটি খুব বড় — ভাগ করে ছোট অংশে দিন।","error"); return; }
-  if(!requireKey()) return;
+function audioTranscriptPrompt(){
   var src=audioSrcLang();
   var langLine = src.auto
     ? "Detect the spoken language(s) automatically."
     : "The main spoken language is "+src.en+", but the speech may mix in other languages.";
-  var prompt=[
+  return [
     "You are an expert transcriber. Listen to this audio carefully and transcribe EVERYTHING that is spoken, word for word. Do NOT translate.",
     langLine,
     "MIXED LANGUAGE RULE: The speech may mix Bengali, Arabic, Urdu and English. Keep each part in its ORIGINAL language and script exactly as spoken — never convert one language into another.",
@@ -2379,23 +2797,76 @@ async function audioDoTranscript(){
     "Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment.",
     "Cover the WHOLE audio from beginning to end. Do not summarize, do not skip anything, do not add speaker names or descriptions."
   ].join("\n");
+}
+async function audioDoTranscript(){
+  if(audioBusy) return;
+  if(!audioFile){ audioSetStatus("✕ আগে অডিও ফাইল (MP3/WAV/M4A) দিন।","error"); showNotice("আগে অডিও ফাইল দিন।","error"); return; }
+  if(audioFile.size>LONGMEDIA_MAX_BYTES){ audioSetStatus("✕ ফাইলটি ২ GB-এর বেশি বড় — Google-এর সীমা ২ GB। এর চেয়ে ছোট ফাইল দিন।","error"); return; }
+  if(getProvider()==="openrouter"){ audioSetStatus("✕ অডিও শুনে লেখা বের করা OpenRouter দিয়ে হয় না — সেটিংসে Gemini বেছে নিয়ে করুন। অনুবাদের ধাপ OpenRouter-এও চলবে।","error"); showNotice("অডিও শুনে লেখা Gemini দিয়ে করতে হবে — সেটিংসে Gemini বেছে নিন।","error"); return; }
+  if(!requireKey()) return;
+  var prompt=audioTranscriptPrompt();
   audioBusy=true; audioSetBusy(true);
-  audioProgressStart("🎧 অডিও শোনা হচ্ছে");
-  audioSetStatus("🎧 অডিও শোনা হচ্ছে — Gemini পুরো বক্তব্য শুনে লিখছে। লম্বা অডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
-  var data;
-  try{ data=await readFileBase64(audioFile); }
-  catch(e){ audioBusy=false; audioSetBusy(false); audioProgressFinish(false,""); audioSetStatus("✕ অডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
-  var result=await geminiRawCall([ { text: prompt }, { inlineData:{ mimeType:audioMime(audioFile), data:data } } ], 300000);
-  audioBusy=false; audioSetBusy(false);
-  if(result.error){ audioProgressFinish(false,""); audioSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
-  var segs=parseSegmentsJson(result.text);
-  if(!segs){ audioProgressFinish(false,""); audioSetStatus("✕ Gemini-র উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
-  audioProgressFinish(true,bnNum(segs.length)+"টি অংশ");
-  audioSegments=segs; audioTranslated=[]; audioProjectId=null;
-  audioProjectId=saveVoiceProject("audio",audioFile.name,audioSegments,audioTranslated,null,"");
-  renderAudioResults();
-  audioSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ পাওয়া গেছে। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
-  showNotice("ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
+  try{
+    if(audioFile.size<=LONGMEDIA_INLINE_LIMIT && !audioJob.upload){
+      audioProgressStart("🎧 অডিও শোনা হচ্ছে");
+      audioSetStatus("🎧 অডিও শোনা হচ্ছে — Gemini পুরো বক্তব্য শুনে লিখছে। লম্বা অডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
+      var data;
+      try{ data=await readFileBase64(audioFile); }
+      catch(e){ audioProgressFinish(false,""); audioSetStatus("✕ অডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
+      var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+      audioJob.cancelled=false; audioJob.controller=ctrl;
+      var result=await geminiRawCallWithKey([ { text: prompt }, { inlineData:{ mimeType:audioMime(audioFile), data:data } } ], keyEntries[activeKeyIndex()].k, 600000, ctrl?ctrl.signal:null);
+      if(audioJob.cancelled){ audioProgressFinish(false,""); audioSetStatus("■ থামানো হয়েছে। আবার শুরু করতে “শুনে লেখা বের করুন” চাপুন।","info"); return; }
+      if(result.error){
+        if(result.dailyQuota) markKeyExhausted(activeKeyIndex());
+        audioProgressFinish(false,""); audioSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return;
+      }
+      var segs=parseSegmentsJson(result.text);
+      if(!segs){ audioProgressFinish(false,""); audioSetStatus("✕ Gemini-র উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+      audioProgressFinish(true,bnNum(segs.length)+"টি অংশ");
+      audioSegments=segs; audioTranslated=[]; audioProjectId=null;
+      audioProjectId=saveVoiceProject("audio",audioFile.name,audioSegments,audioTranslated,null,"");
+      renderAudioResults();
+      audioSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ পাওয়া গেছে। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
+      showNotice("ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
+      return;
+    }
+    /* Large file: Files API upload + segmented transcription */
+    var out=await longMediaTranscribe({
+      file:audioFile, mime:audioMime(audioFile), kind:"audio", basePrompt:prompt, job:audioJob,
+      setStatus:audioSetStatus, setProgress:audioSetProgress,
+      onPartial:function(merged){
+        audioSegments=merged; renderAudioResults();
+        if(merged.length) audioProjectId=saveVoiceProject("audio",audioFile.name,audioSegments,audioTranslated,audioProjectId,"");
+      }
+    });
+    audioSegments=out.merged;
+    if(out.ok){
+      audioTranslated=[]; 
+      audioProjectId=saveVoiceProject("audio",audioFile.name,audioSegments,audioTranslated,audioProjectId,"");
+      renderAudioResults();
+      audioSetStatus("✓ পুরো ট্রান্সক্রিপ্ট তৈরি — "+bnNum(audioSegments.length)+"টি অংশ। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা .txt / .srt ডাউনলোড করুন।","success");
+      showNotice("ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(audioSegments.length)+"টি অংশ।","success");
+    }else{
+      renderAudioResults();
+      $("audioRetryBtn").classList.remove("hidden");
+      showNotice("কিছু অংশ ব্যর্থ হয়েছে — হয়ে-যাওয়া অংশ রয়ে গেছে। “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error");
+    }
+  }catch(err){
+    if(err&&err.cancelled){
+      audioSetStatus("■ থামানো হয়েছে। হয়ে-যাওয়া অংশ নিচে রয়ে গেছে — আবার চালাতে “ব্যর্থ অংশ আবার চেষ্টা” বা “শুনে লেখা বের করুন” চাপুন।","info");
+      if(audioJob.plan && Object.keys(audioJob.chunks).length<audioJob.plan.length) $("audioRetryBtn").classList.remove("hidden");
+      renderAudioResults();
+    }else{
+      audioJob.uploadState=longMediaUploadReducer(audioJob.uploadState,{type:"error"});
+      var st=err&&err.status;
+      audioSetStatus("✕ "+longMediaErrorBn(st, err&&(err.message2||err.message)),"error");
+      showNotice("বড় ফাইলের কাজ ব্যর্থ হয়েছে — হয়ে-যাওয়া অংশ হারায়নি।","error");
+      if(audioFile) $("audioRetryBtn").classList.remove("hidden");
+    }
+  }finally{
+    audioBusy=false; audioSetBusy(false); renderAudioResults();
+  }
 }
 async function audioDoTranslate(){
   if(audioBusy) return;
@@ -2403,26 +2874,33 @@ async function audioDoTranslate(){
   if(!requireKey()) return;
   var t=audioTgtLang();
   audioBusy=true; audioSetBusy(true);
-  audioProgressStart("🌐 অনুবাদ চলছে");
-  audioSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(audioSegments.length)+"টি অংশ অনুবাদ হচ্ছে। কিছুটা সময় লাগতে পারে…","info");
+  audioSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(audioSegments.length)+"টি অংশ অনুবাদ হচ্ছে। লম্বা বয়ান হলে অংশে অংশে হবে, সময় লাগতে পারে…","info");
   var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en);
-  var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(audioSegments) } ], 240000);
-  audioBusy=false; audioSetBusy(false);
-  if(result.error){ audioProgressFinish(false,""); audioSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
-  var segs=parseSegmentsJson(result.text);
-  if(!segs){ audioProgressFinish(false,""); audioSetStatus("✕ Gemini-র উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
-  audioProgressFinish(true,bnNum(segs.length)+"টি অংশ");
-  if(segs.length===audioSegments.length){
-    audioTranslated=audioSegments.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; });
-  } else {
-    audioTranslated=segs;
+  try{
+    var out=await longMediaTranslateSegments(audioSegments, prompt, audioJob, audioSetStatus, audioSetProgress, function(merged){
+      audioTranslated=merged; renderAudioResults();
+    });
+    audioTranslated=out.merged;
+    if(out.ok){
+      audioProjectId=saveVoiceProject("audio",audioFile?audioFile.name:"অডিও বয়ান",audioSegments,audioTranslated,audioProjectId,"");
+      renderAudioResults();
+      audioSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(audioTranslated.length)+"টি অংশ। নিচে থেকে অনুবাদের .txt বা .srt ডাউনলোড করুন।","success");
+      showNotice("অনুবাদ তৈরি হয়েছে — "+bnNum(audioTranslated.length)+"টি অংশ।","success");
+    }else{
+      renderAudioResults();
+      audioSetStatus("✕ অনুবাদের একটি অংশ ব্যর্থ হয়েছে — হয়ে-যাওয়া অনুবাদ রয়ে গেছে। আবার “অনুবাদ করুন” চাপলে বাকি অংশ থেকে চলবে। "+(out.error&&out.error!=="parse"?out.error:""),"error");
+    }
+  }catch(err){
+    if(err&&err.cancelled) audioSetStatus("■ অনুবাদ থামানো হয়েছে। হয়ে-যাওয়া অনুবাদ রয়ে গেছে — আবার “অনুবাদ করুন” চাপলে বাকি অংশ থেকে চলবে।","info");
+    else audioSetStatus("✕ অনুবাদে সমস্যা হয়েছে — আবার চেষ্টা করুন।","error");
+    renderAudioResults();
+  }finally{
+    audioBusy=false; audioSetBusy(false); renderAudioResults();
   }
-  audioProjectId=saveVoiceProject("audio",audioFile?audioFile.name:"অডিও বয়ান",audioSegments,audioTranslated,audioProjectId,"");
-  renderAudioResults();
-  audioSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(audioTranslated.length)+"টি অংশ। নিচে থেকে অনুবাদের .txt বা .srt ডাউনলোড করুন।","success");
-  showNotice("অনুবাদ তৈরি হয়েছে — "+bnNum(audioTranslated.length)+"টি অংশ।","success");
 }
 $("audioTranscriptBtn").addEventListener("click", audioDoTranscript);
+$("audioStopBtn").addEventListener("click", function(){ longMediaCancel(audioJob); audioSetStatus("■ থামানো হচ্ছে…","info"); });
+$("audioRetryBtn").addEventListener("click", audioDoTranscript);
 $("audioTranslateBtn").addEventListener("click", audioDoTranslate);
 $("audioDlTranscriptTxt").addEventListener("click",function(){ if(audioSegments.length){ downloadBlob(audioFileBase()+"_transcript.txt", buildSegTxt(audioSegments)); showNotice("ডাউনলোড তৈরি — ট্রান্সক্রিপ্ট .txt ডাউনলোড হচ্ছে।","success"); } });
 $("audioDlTranslationTxt").addEventListener("click",function(){ if(audioTranslated.length){ downloadBlob(audioFileBase()+"_translation.txt", buildSegTxt(audioTranslated)); showNotice("ডাউনলোড তৈরি — অনুবাদ .txt ডাউনলোড হচ্ছে।","success"); } });
@@ -3003,6 +3481,7 @@ $("photoDlHtml").addEventListener("click",function(){
 
 /* ---- 7. video file tab ---- */
 var videoFile=null, videoSegments=[], videoTranslated=[], videoBusy=false;
+var videoJob=longMediaNewJob(), videoProjectId=null;
 fillLangSelect($("videoLang"), true, load("kitab_video_lang")||"auto");
 fillLangSelect($("videoTargetLang"), false, load("kitab_video_tgt")||"bangla");
 function videoToggleCustom(){
@@ -3040,12 +3519,28 @@ function videoSetStatus(msg, kind){
   el.textContent=msg||"";
   el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":"var(--accent2)");
 }
+function videoSetProgress(pct, label){
+  var block=$("videoProgressBlock"); if(block) block.classList.remove("hidden");
+  var bar=$("videoProgressBar");
+  if(bar && pct!==null && pct!==undefined) bar.style.width=pct+"%";
+  var wrap=$("videoProgressWrap"); if(wrap&&pct!==null&&pct!==undefined) wrap.setAttribute("aria-valuenow",String(pct));
+  var lab=$("videoProgressLabel"); if(lab) lab.textContent=(pct!==null&&pct!==undefined?bnNum(pct)+"% — ":"")+(label||"");
+}
+function videoSetBusy(busy){
+  $("videoTranscriptBtn").disabled=busy;
+  $("videoFileInput").disabled=busy;
+  $("videoStopBtn").classList.toggle("hidden", !busy);
+  if(busy) $("videoRetryBtn").classList.add("hidden");
+  renderVideoResults();
+}
 $("videoFileInput").addEventListener("change",function(){
   var f=$("videoFileInput").files[0]; if(!f) return;
   videoFile=f;
+  if(longMediaFileSig(f)!==videoJob.fileSig){ videoJob=longMediaNewJob(); }
+  $("videoRetryBtn").classList.add("hidden");
   var mb=f.size/1048576;
-  $("videoFileInfo").textContent="✓ ফাইল গৃহীত হয়েছে: "+f.name+" ("+bnNum(mb.toFixed(1))+" MB)"
-    +(mb>18?" ⚠ ১৮ MB-এর বেশি — শুনে লেখা নাও হতে পারে; ভাগ করে দিন অথবা অডিও বের করে অডিও ট্যাবে দিন।":" — এবার “শুনে লেখা বের করুন” চাপুন।");
+  $("videoFileInfo").textContent="✓ ফাইল গৃহীত হয়েছে: "+f.name+" ("+bnNum(mb.toFixed(1))+" MB) — এবার “শুনে লেখা বের করুন” চাপুন।"
+    +(f.size>LONGMEDIA_INLINE_LIMIT?" বড় ফাইল — নিজে নিজে আপলোড হয়ে অংশে অংশে শোনা হবে, ভাগ করতে হবে না।":"");
   showNotice("ভিডিও ফাইল গৃহীত হয়েছে: "+f.name,"success");
 });
 function videoFileBase(){
@@ -3075,15 +3570,10 @@ function renderVideoResults(){
     }).join("");
   }
 }
-$("videoTranscriptBtn").addEventListener("click",async function(){
-  if(videoBusy) return;
-  if(!videoFile){ videoSetStatus("✕ আগে ভিডিও ফাইল দিন।","error"); showNotice("আগে ভিডিও ফাইল দিন।","error"); return; }
-  if(videoFile.size>18*1048576){ videoSetStatus("✕ ফাইলটি ১৮ MB-এর বেশি বড় — ভিডিওটা ভাগ করে ছোট অংশে দিন, অথবা “অডিও বের করুন” দিয়ে অডিও বের করে অডিও ট্যাবে দিন।","error"); showNotice("ফাইলটি খুব বড় — ভাগ করে ছোট অংশে দিন।","error"); return; }
-  if(getProvider()==="openrouter"){ videoSetStatus("✕ ভিডিও শুনে লেখা বের করা OpenRouter দিয়ে হয় না — সেটিংসে Gemini বেছে নিয়ে করুন।","error"); showNotice("ভিডিও শুনে লেখা Gemini দিয়ে করতে হবে — সেটিংসে Gemini বেছে নিন।","error"); return; }
-  if(!requireKey()) return;
+function videoTranscriptPrompt(){
   var src=videoSrcLang();
   var langLine=src.auto?"Detect the spoken language(s) automatically.":"The main spoken language is "+src.en+", but the speech may mix in other languages.";
-  var prompt=[
+  return [
     "You are an expert transcriber. Listen to the speech in this video carefully and transcribe EVERYTHING that is spoken, word for word. Do NOT translate.",
     langLine,
     "MIXED LANGUAGE RULE: The speech may mix Bengali, Arabic, Urdu and English. Keep each part in its ORIGINAL language and script exactly as spoken.",
@@ -3094,42 +3584,107 @@ $("videoTranscriptBtn").addEventListener("click",async function(){
     "Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken (use HH:MM:SS if longer than one hour).",
     "Split the speech into natural segments of roughly 5–15 seconds each. Cover the WHOLE video from beginning to end. Do not summarize or skip anything."
   ].join("\n");
-  videoBusy=true; $("videoTranscriptBtn").disabled=true; renderVideoResults();
-  videoSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো কথা শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
-  var data;
-  try{ data=await readFileBase64(videoFile); }
-  catch(e){ videoBusy=false; $("videoTranscriptBtn").disabled=false; renderVideoResults(); videoSetStatus("✕ ভিডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
-  var result=await geminiRawCall([ { text:prompt }, { inlineData:{ mimeType:videoMime(videoFile), data:data } } ], 300000);
-  videoBusy=false; $("videoTranscriptBtn").disabled=false;
-  if(result.error){ renderVideoResults(); videoSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
-  var segs=parseSegmentsJson(result.text);
-  if(!segs){ renderVideoResults(); videoSetStatus("✕ উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
-  videoSegments=segs; videoTranslated=[];
-  saveVoiceProject("audio",videoFile.name,videoSegments,videoTranslated,null,"");
-  renderVideoResults();
-  videoSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা .txt / .srt ডাউনলোড করুন।","success");
-  showNotice("ভিডিওর ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
-});
+}
+async function videoDoTranscript(){
+  if(videoBusy) return;
+  if(!videoFile){ videoSetStatus("✕ আগে ভিডিও ফাইল দিন।","error"); showNotice("আগে ভিডিও ফাইল দিন।","error"); return; }
+  if(videoFile.size>LONGMEDIA_MAX_BYTES){ videoSetStatus("✕ ফাইলটি ২ GB-এর বেশি বড় — Google-এর সীমা ২ GB। এর চেয়ে ছোট ফাইল দিন।","error"); return; }
+  if(getProvider()==="openrouter"){ videoSetStatus("✕ ভিডিও শুনে লেখা বের করা OpenRouter দিয়ে হয় না — সেটিংসে Gemini বেছে নিয়ে করুন।","error"); showNotice("ভিডিও শুনে লেখা Gemini দিয়ে করতে হবে — সেটিংসে Gemini বেছে নিন।","error"); return; }
+  if(!requireKey()) return;
+  var prompt=videoTranscriptPrompt();
+  videoBusy=true; videoSetBusy(true);
+  try{
+    if(videoFile.size<=LONGMEDIA_INLINE_LIMIT && !videoJob.upload){
+      videoSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো কথা শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
+      videoSetProgress(null,"ভিডিও শোনা হচ্ছে…");
+      var data;
+      try{ data=await readFileBase64(videoFile); }
+      catch(e){ videoSetStatus("✕ ভিডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
+      var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+      videoJob.cancelled=false; videoJob.controller=ctrl;
+      var result=await geminiRawCallWithKey([ { text:prompt }, { inlineData:{ mimeType:videoMime(videoFile), data:data } } ], keyEntries[activeKeyIndex()].k, 600000, ctrl?ctrl.signal:null);
+      if(videoJob.cancelled){ videoSetStatus("■ থামানো হয়েছে। আবার শুরু করতে “শুনে লেখা বের করুন” চাপুন।","info"); return; }
+      if(result.error){
+        if(result.dailyQuota) markKeyExhausted(activeKeyIndex());
+        videoSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return;
+      }
+      var segs=parseSegmentsJson(result.text);
+      if(!segs){ videoSetStatus("✕ উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
+      videoSegments=segs; videoTranslated=[];
+      videoProjectId=saveVoiceProject("audio",videoFile.name,videoSegments,videoTranslated,videoProjectId,"");
+      videoSetProgress(100,"সম্পন্ন ✓");
+      renderVideoResults();
+      videoSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা .txt / .srt ডাউনলোড করুন।","success");
+      showNotice("ভিডিওর ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
+      return;
+    }
+    var out=await longMediaTranscribe({
+      file:videoFile, mime:videoMime(videoFile), kind:"video", basePrompt:prompt, job:videoJob,
+      setStatus:videoSetStatus, setProgress:videoSetProgress,
+      onPartial:function(merged){
+        videoSegments=merged; renderVideoResults();
+        if(merged.length) videoProjectId=saveVoiceProject("audio",videoFile.name,videoSegments,videoTranslated,videoProjectId,"");
+      }
+    });
+    videoSegments=out.merged;
+    if(out.ok){
+      videoTranslated=[];
+      videoProjectId=saveVoiceProject("audio",videoFile.name,videoSegments,videoTranslated,videoProjectId,"");
+      renderVideoResults();
+      videoSetStatus("✓ পুরো ট্রান্সক্রিপ্ট তৈরি — "+bnNum(videoSegments.length)+"টি অংশ। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা .txt / .srt ডাউনলোড করুন।","success");
+      showNotice("ভিডিওর ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(videoSegments.length)+"টি অংশ।","success");
+    }else{
+      renderVideoResults();
+      $("videoRetryBtn").classList.remove("hidden");
+      showNotice("কিছু অংশ ব্যর্থ হয়েছে — হয়ে-যাওয়া অংশ রয়ে গেছে। “ব্যর্থ অংশ আবার চেষ্টা” চাপুন।","error");
+    }
+  }catch(err){
+    if(err&&err.cancelled){
+      videoSetStatus("■ থামানো হয়েছে। হয়ে-যাওয়া অংশ নিচে রয়ে গেছে — আবার চালাতে “ব্যর্থ অংশ আবার চেষ্টা” বা “শুনে লেখা বের করুন” চাপুন।","info");
+      if(videoJob.plan && Object.keys(videoJob.chunks).length<videoJob.plan.length) $("videoRetryBtn").classList.remove("hidden");
+      renderVideoResults();
+    }else{
+      videoJob.uploadState=longMediaUploadReducer(videoJob.uploadState,{type:"error"});
+      videoSetStatus("✕ "+longMediaErrorBn(err&&err.status, err&&(err.message2||err.message)),"error");
+      showNotice("বড় ফাইলের কাজ ব্যর্থ হয়েছে — হয়ে-যাওয়া অংশ হারায়নি।","error");
+      if(videoFile) $("videoRetryBtn").classList.remove("hidden");
+    }
+  }finally{
+    videoBusy=false; videoSetBusy(false); renderVideoResults();
+  }
+}
+$("videoTranscriptBtn").addEventListener("click", videoDoTranscript);
+$("videoStopBtn").addEventListener("click", function(){ longMediaCancel(videoJob); videoSetStatus("■ থামানো হচ্ছে…","info"); });
+$("videoRetryBtn").addEventListener("click", videoDoTranscript);
 $("videoTranslateBtn").addEventListener("click",async function(){
   if(videoBusy) return;
   if(!videoSegments.length){ showNotice("আগে “শুনে লেখা বের করুন” চেপে ট্রান্সক্রিপ্ট বের করুন।","error"); return; }
   if(!requireKey()) return;
   var t=videoTgtLang();
-  videoBusy=true; renderVideoResults();
-  videoSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(videoSegments.length)+"টি অংশ অনুবাদ হচ্ছে…","info");
+  videoBusy=true; videoSetBusy(true);
+  videoSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(videoSegments.length)+"টি অংশ অনুবাদ হচ্ছে। লম্বা বয়ান হলে অংশে অংশে হবে…","info");
   var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en);
-  var result=await geminiRawCall([ { text:prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(videoSegments) } ], 240000);
-  videoBusy=false;
-  if(result.error){ renderVideoResults(); videoSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
-  var segs=parseSegmentsJson(result.text);
-  if(!segs){ renderVideoResults(); videoSetStatus("✕ উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
-  videoTranslated=(segs.length===videoSegments.length)
-    ? videoSegments.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; })
-    : segs;
-  saveVoiceProject("audio",videoFile?videoFile.name:"ভিডিও বয়ান",videoSegments,videoTranslated,null,"");
-  renderVideoResults();
-  videoSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(videoTranslated.length)+"টি অংশ। নিচে থেকে .txt বা .srt ডাউনলোড করুন।","success");
-  showNotice("ভিডিওর অনুবাদ তৈরি হয়েছে।","success");
+  try{
+    var out=await longMediaTranslateSegments(videoSegments, prompt, videoJob, videoSetStatus, videoSetProgress, function(merged){
+      videoTranslated=merged; renderVideoResults();
+    });
+    videoTranslated=out.merged;
+    if(out.ok){
+      videoProjectId=saveVoiceProject("audio",videoFile?videoFile.name:"ভিডিও বয়ান",videoSegments,videoTranslated,videoProjectId,"");
+      renderVideoResults();
+      videoSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(videoTranslated.length)+"টি অংশ। নিচে থেকে .txt বা .srt ডাউনলোড করুন।","success");
+      showNotice("ভিডিওর অনুবাদ তৈরি হয়েছে।","success");
+    }else{
+      renderVideoResults();
+      videoSetStatus("✕ অনুবাদের একটি অংশ ব্যর্থ হয়েছে — হয়ে-যাওয়া অনুবাদ রয়ে গেছে। আবার “অনুবাদ করুন” চাপলে বাকি অংশ থেকে চলবে। "+(out.error&&out.error!=="parse"?out.error:""),"error");
+    }
+  }catch(err){
+    if(err&&err.cancelled) videoSetStatus("■ অনুবাদ থামানো হয়েছে। হয়ে-যাওয়া অনুবাদ রয়ে গেছে — আবার “অনুবাদ করুন” চাপলে বাকি অংশ থেকে চলবে।","info");
+    else videoSetStatus("✕ অনুবাদে সমস্যা হয়েছে — আবার চেষ্টা করুন।","error");
+    renderVideoResults();
+  }finally{
+    videoBusy=false; videoSetBusy(false); renderVideoResults();
+  }
 });
 $("videoDlTranscriptTxt").addEventListener("click",function(){ if(videoSegments.length) downloadBlob(videoFileBase()+"_transcript.txt", buildSegTxt(videoSegments)); });
 $("videoDlTranslationTxt").addEventListener("click",function(){ if(videoTranslated.length) downloadBlob(videoFileBase()+"_translation.txt", buildSegTxt(videoTranslated)); });
