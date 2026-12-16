@@ -177,6 +177,51 @@ h1{letter-spacing:-.01em}
 </style>
 </head>
 <body>
+
+<!-- aa-lock: key lock screen -->
+<div id="aa-lock" style="position:fixed;inset:0;z-index:99999;background:var(--bg,#f4f6f5);display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="background:var(--surface,#fff);border:1px solid var(--line,#d9e2de);border-radius:16px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.12)">
+  <div style="font-size:2.6rem">🔒</div>
+  <h2 style="margin:8px 0 4px;font-size:1.3rem">সব ভাষার কিতাব অনুবাদক — কী দিন</h2>
+  <p style="color:var(--muted,#5a6b65);margin:0 0 16px">আল আছদিক্বা / Al Asdiqqa / الأصدقاء</p>
+  <input id="aa-lock-key" type="text" autocomplete="off" placeholder="আপনার কী লিখুন"
+    style="width:100%;padding:13px;border:1px solid var(--line,#d9e2de);border-radius:10px;text-align:center;font-size:1.05rem;background:var(--surface2,#eef3f1)">
+  <button id="aa-lock-btn" style="width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:var(--accent,#0f766e);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer">🔓 খুলুন</button>
+  <p id="aa-lock-err" style="color:var(--err,#b91c1c);min-height:1.4em;margin:10px 0 0"></p>
+  <p style="margin:6px 0 0">কী পেতে মেসেঞ্জারে যোগাযোগ করুন:<br>
+  <a href="https://m.me/61571624134643" target="_blank" rel="noopener">https://m.me/61571624134643</a></p>
+ </div>
+</div>
+<button id="aa-relock" title="লক করুন" style="display:none;position:fixed;bottom:16px;inset-inline-end:16px;z-index:99998;border:1px solid var(--line,#d9e2de);background:var(--surface,#fff);border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:700">🔒 লক করুন</button>
+<script>
+(function(){
+ var ENC=[135, 92, 172, 68, 5, 111, 46, 64, 204, 162, 223, 93, 182, 176, 8, 172, 138, 47, 253, 244, 175, 38, 121, 129],MASK=57,ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+ var lock=document.getElementById('aa-lock'),relock=document.getElementById('aa-relock');
+ function unlock(){try{localStorage.setItem('aa_tr_unlocked','1')}catch(e){}
+   lock.remove();relock.style.display='block';document.body.style.overflow='';}
+ relock.onclick=function(){try{localStorage.removeItem('aa_tr_unlocked')}catch(e){};location.reload();};
+ try{if(localStorage.getItem('aa_tr_unlocked')==='1'){unlock();return;}}catch(e){}
+ document.body.style.overflow='hidden';
+ function secretBytes(){return new Uint8Array(ENC.map(function(b){return b^MASK;}));}
+ async function verify(key){
+   var p=key.replace(/\s+/g,'').toUpperCase().split('-');
+   if(p.length!==4||p[0]!=='AA'||(p[1]!=='MASTER'&&p[1]!=='TRANSLATOR'))return false;
+   var ck=await crypto.subtle.importKey('raw',secretBytes(),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+   var sig=new Uint8Array(await crypto.subtle.sign('HMAC',ck,new TextEncoder().encode(p[1]+':'+p[2])));
+   var check='';for(var i=0;i<6;i++)check+=ALPHA[sig[i]%ALPHA.length];
+   return check===p[3];
+ }
+ async function tryOpen(){
+   var v=document.getElementById('aa-lock-key').value.trim();
+   var err=document.getElementById('aa-lock-err');
+   if(await verify(v)){unlock();}
+   else{err.textContent='❌ কী ঠিক নয়। আবার দেখে লিখুন।';}
+ }
+ document.getElementById('aa-lock-btn').onclick=tryOpen;
+ document.getElementById('aa-lock-key').addEventListener('keydown',function(e){if(e.key==='Enter')tryOpen();});
+})();
+</script>
+<!-- /aa-lock -->
 <div class="wrap">
 
 <h1>সব ভাষার কিতাব অনুবাদক</h1>
