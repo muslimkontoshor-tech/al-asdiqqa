@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>জমির হিসাব ও খতিয়ান ম্যানেজার — ডেমো</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --green:#0b6e3c; --green-dark:#074d29; --green-soft:#e7f4ec; --green-mid:#cfe9d8;
+    --ink:#14261b; --muted:#4c6355; --line:#cfe0d4; --white:#fff; --bg:#f4faf6;
+    --amber:#fff7e0; --amber-line:#ecd28a; --red:#b3261e;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    font-size:18px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  a{color:var(--green-dark);font-weight:600}
+  .wrap{max-width:920px;margin:0 auto;padding:16px 16px 40px}
+
+  /* ---------- গেট ---------- */
+  #gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px;
+    background:linear-gradient(165deg,#0b6e3c 0%,#074d29 70%)}
+  .gate-card{background:#fff;border-radius:22px;padding:32px 26px;max-width:440px;width:100%;
+    box-shadow:0 18px 50px rgba(0,0,0,.28);text-align:center}
+  .gate-card .brand{font-size:15px;color:var(--muted);font-weight:600}
+  .gate-card h1{font-size:30px;line-height:1.3;margin:8px 0 4px;color:var(--green-dark)}
+  .demo-badge{display:inline-block;background:var(--amber);border:1.5px solid var(--amber-line);
+    color:#7a5b00;font-weight:700;border-radius:999px;padding:2px 16px;font-size:15px;margin:8px 0}
+  .gate-card p{color:var(--muted);margin:10px 0 18px}
+  #codeInput{width:100%;text-align:center;font-size:34px;letter-spacing:14px;font-weight:700;
+    padding:12px 8px 12px 22px;border:2.5px solid var(--line);border-radius:14px;outline:none;color:var(--green-dark)}
+  #codeInput:focus{border-color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;
+    background:var(--green);color:#fff;font-weight:700;font-size:20px;padding:15px 26px;min-height:58px;
+    text-decoration:none;transition:background .15s}
+  .btn:hover{background:var(--green-dark)}
+  .btn.full{width:100%}
+  .btn.ghost{background:#fff;color:var(--green-dark);border:2px solid var(--green)}
+  .btn.small{font-size:17px;padding:10px 18px;min-height:48px;border-radius:12px}
+  .btn.danger{background:#fff;color:var(--red);border:2px solid #e3b3b0}
+  #gateError{color:var(--red);font-weight:600;min-height:28px;margin:10px 0 0}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .gate-help{margin-top:18px;font-size:16px;color:var(--muted)}
+
+  /* ---------- অ্যাপ ---------- */
+  #app{display:none}
+  header.top{background:var(--green);color:#fff;padding:14px 16px}
+  .top-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .top .title{font-size:21px;font-weight:700;line-height:1.35;flex:1;min-width:200px}
+  .top .title small{display:block;font-size:14px;font-weight:500;opacity:.88}
+  .home-btn{background:#fff;color:var(--green-dark);border:none;border-radius:12px;font-weight:700;
+    padding:10px 20px;min-height:48px;font-size:17px}
+  .demo-strip{background:var(--amber);border-bottom:1.5px solid var(--amber-line);color:#6d5200;
+    text-align:center;font-weight:600;padding:9px 14px;font-size:16px}
+
+  .hero{text-align:center;padding:26px 6px 8px}
+  .hero h2{font-size:32px;line-height:1.35;margin:0 0 8px;color:var(--green-dark)}
+  .hero p{color:var(--muted);margin:0 auto;max-width:620px;font-size:19px}
+  .big-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 14px}
+  .big-btn{background:#fff;border:2.5px solid var(--green-mid);border-radius:20px;padding:26px 14px;
+    font-size:24px;font-weight:700;color:var(--green-dark);min-height:128px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 3px 12px rgba(11,110,60,.08)}
+  .big-btn:active,.big-btn:hover{border-color:var(--green);background:var(--green-soft)}
+  .big-btn .ico{font-size:40px;line-height:1}
+  .big-btn small{font-size:15.5px;font-weight:500;color:var(--muted);line-height:1.45}
+  .more-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+  .more-btn{background:var(--green-soft);border:2px solid var(--green-mid);border-radius:16px;
+    padding:18px 8px;font-size:18px;font-weight:700;color:var(--green-dark);min-height:96px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .more-btn .ico{font-size:30px;line-height:1}
+  .more-btn:active,.more-btn:hover{background:var(--green-mid)}
+
+  .view{display:none}
+  .view.active{display:block}
+  .view h2.page-title{font-size:29px;color:var(--green-dark);margin:22px 0 4px;line-height:1.35}
+  .view .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;
+    box-shadow:0 2px 10px rgba(11,110,60,.05)}
+  .card h3{margin:0 0 14px;font-size:22px;color:var(--green-dark)}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=number],input[type=tel],select,textarea{
+    width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;
+    font-size:19px;min-height:54px;outline:none;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--green)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .hint{font-size:15.5px;color:var(--muted);margin:6px 0 0}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+  .tab{background:#fff;border:2px solid var(--green-mid);color:var(--green-dark);border-radius:999px;
+    padding:11px 22px;font-weight:700;font-size:18px;min-height:52px}
+  .tab.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .result{background:var(--green-soft);border:2px solid var(--green-mid);border-radius:16px;
+    padding:18px 20px;margin-top:18px;display:none}
+  .result.show{display:block}
+  .result .big{font-size:27px;font-weight:700;color:var(--green-dark);line-height:1.4}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:17.5px}
+  th,td{border-bottom:1.5px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{color:var(--green-dark);background:#f0f8f2}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .steps{margin:12px 0 0;padding-left:26px}
+  .steps li{margin:7px 0}
+  .warn{background:var(--amber);border:1.5px solid var(--amber-line);border-radius:14px;
+    padding:14px 18px;margin:16px 0;font-weight:600;color:#6d5200}
+  .empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:18px}
+  .item{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
+  .item h4{margin:0 0 6px;font-size:20px;color:var(--green-dark)}
+  .item p{margin:3px 0;color:var(--muted)}
+  .item .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{background:var(--green-soft);border:1.5px solid var(--green-mid);border-radius:999px;
+    padding:3px 14px;font-weight:600;font-size:15.5px;color:var(--green-dark)}
+  .chip.temp{background:var(--amber);border-color:var(--amber-line);color:#7a5b00}
+  .type-filter{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 4px}
+  .type-filter button{background:#fff;border:2px solid var(--green-mid);color:var(--green-dark);
+    border-radius:999px;padding:9px 17px;font-weight:700;font-size:16.5px;min-height:48px}
+  .type-filter button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .type-filter button.temp{border-color:var(--amber-line);color:#7a5b00;background:var(--amber)}
+  .type-filter button.temp.on{background:#b8860b;border-color:#b8860b;color:#fff}
+  .type-defs{margin:0;padding-left:24px}
+  .type-defs li{margin:9px 0}
+  .item .actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .summary-bar{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .summary-bar .box{flex:1;min-width:140px;background:var(--green);color:#fff;border-radius:16px;
+    padding:16px;text-align:center}
+  .summary-bar .box b{display:block;font-size:28px;line-height:1.3}
+  .summary-bar .box span{font-size:15.5px;opacity:.92}
+
+  /* বংশবৃক্ষ */
+  .tree{list-style:none;margin:0;padding-left:0}
+  .tree ul{list-style:none;margin:6px 0 6px 14px;padding-left:22px;border-left:3px solid var(--green-mid)}
+  .tree li{margin:10px 0}
+  .person{display:inline-block;background:var(--green-soft);border:2px solid var(--green-mid);
+    border-radius:14px;padding:9px 18px;font-weight:700;color:var(--green-dark);font-size:18px}
+  .person small{display:block;font-weight:500;color:var(--muted);font-size:15px}
+  .person.root{background:var(--green);color:#fff;border-color:var(--green)}
+  .person.root small{color:#d8efe0}
+
+  /* নকশা */
+  #plotSvg{width:100%;height:auto;background:#fff;border:2px solid var(--green-mid);border-radius:16px;
+    touch-action:manipulation;cursor:crosshair;display:block}
+  .tool-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+
+  /* চেকলিস্ট ও গাইড */
+  .check{list-style:none;padding:0;margin:0}
+  .check li{padding:11px 0 11px 42px;position:relative;border-bottom:1.5px solid var(--line)}
+  .check li:last-child{border-bottom:none}
+  .check li::before{content:"☐";position:absolute;left:4px;top:8px;font-size:24px;color:var(--green)}
+  .guide{padding-left:28px;margin:0}
+  .guide li{margin:12px 0}
+
+  .disclaimer{background:#fff;border:2px dashed var(--amber-line);border-radius:16px;
+    padding:18px 20px;margin:26px 0 0;font-size:17px}
+  .disclaimer b{color:#7a5b00}
+  footer{text-align:center;color:var(--muted);padding:30px 16px 10px;font-size:16.5px}
+  footer .brand{font-size:19px;font-weight:700;color:var(--green-dark)}
+  .msg-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff !important;
+    border-radius:999px;padding:13px 28px;font-weight:700;font-size:18px;text-decoration:none;
+    min-height:54px;margin:12px 0 4px}
+  .doc-thumb{max-width:100%;max-height:240px;border-radius:12px;border:1.5px solid var(--line);margin-top:10px}
+
+  @media (max-width:640px){
+    body{font-size:17.5px}
+    .big-grid{grid-template-columns:1fr 1fr;gap:11px}
+    .big-btn{font-size:21px;min-height:118px;padding:20px 10px}
+    .more-grid{grid-template-columns:1fr 1fr}
+    .row,.row3{grid-template-columns:1fr}
+    .hero h2{font-size:27px}
+    th,td{padding:9px 5px;font-size:16.5px}
+    .card{padding:18px 16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= অ্যাক্সেস কোড গেট ================= -->
+<div id="gate">
+  <div class="gate-card" id="gateCard">
+    <div class="brand">আল আছদিক্বা / Al Asdiqqa / الأصدقاء</div>
+    <h1>জমির হিসাব ও<br>খতিয়ান ম্যানেজার</h1>
+    <span class="demo-badge">ডেমো সংস্করণ</span>
+    <p>এই ডেমোটি দেখতে অ্যাক্সেস কোডটি বসান।<br>কোডটি যিনি আপনাকে পাঠিয়েছেন, তাঁর কাছ থেকে নিন।</p>
+    <input id="codeInput" type="tel" inputmode="numeric" autocomplete="off"
+           placeholder="••••" aria-label="অ্যাক্সেস কোড" maxlength="12">
+    <p id="gateError" role="alert"></p>
+    <button class="btn full" id="enterBtn" type="button">ঢুকুন</button>
+    <p class="gate-help">কোড না থাকলে যোগাযোগ করুন:<br>
+      <a href="https://m.me/61571624134643" target="_blank" rel="noopener">Messenger-এ মেসেজ করুন</a>
+    </p>
+  </div>
+</div>
+
+<!-- ================= অ্যাপ ================= -->
+<div id="app">
+  <header class="top">
+    <div class="top-inner">
+      <div class="title">জমির হিসাব ও খতিয়ান ম্যানেজার
+        <small>আল আছদিক্বা / Al Asdiqqa / الأصدقاء</small>
+      </div>
+      <button class="home-btn" type="button" onclick="showView('home')">🏠 হোম</button>
+    </div>
+  </header>
+  <div class="demo-strip">এটি ডেমো সংস্করণ — এখানে বসানো তথ্য সেভ হবে না, পেজ বন্ধ বা রিফ্রেশ করলেই মুছে যাবে।</div>
+
+  <main class="wrap">
+
+    <!-- ===== হোম ===== -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <h2>বাপ-দাদার জমির হিসাব,<br>এখন এক জায়গায়</h2>
+        <p>খতিয়ান ও দাগের হিসাব, জমির একক রূপান্তর, ওয়ারিশ ভাগ, বংশবৃক্ষ আর প্লটের নকশা — সব সহজ বাংলায়, বড় বোতামে।</p>
+      </div>
+
+      <div class="big-grid">
+        <button class="big-btn" type="button" onclick="showView('hisab')">
+          <span class="ico">🧮</span>হিসাব করুন
+          <small>একক রূপান্তর, জমির মাপ, ওয়ারিশ ভাগ</small>
+        </button>
+        <button class="big-btn" type="button" onclick="showView('khatian')">
+          <span class="ico">📜</span>খতিয়ান যোগ করুন
+          <small>সিএস, আরএস, ওয়ার্কিং, ড্রাফটসহ সব ধরন</small>
+        </button>
+        <button class="big-btn" type="button" onclick="showView('tree')">
+          <span class="ico">🌳</span>বংশবৃক্ষ
+          <small>দাদা → বাবা → সন্তান, কে কত পেল</small>
+        </button>
+        <button class="big-btn" type="button" onclick="showView('doc')">
+          <span class="ico">🗂️</span>ডকুমেন্ট
+          <small>দলিল, নামজারি, খাজনার রসিদ</small>
+        </button>
+      </div>
+
+      <div class="more-grid">
+        <button class="more-btn" type="button" onclick="showView('noksha')"><span class="ico">📐</span>নকশা আঁকুন</button>
+        <button class="more-btn" type="button" onclick="showView('hisab','warish')"><span class="ico">⚖️</span>ওয়ারিশ হিসাব</button>
+        <button class="more-btn" type="button" onclick="showView('namjari')"><span class="ico">✅</span>নামজারি চেকলিস্ট</button>
+        <button class="more-btn" type="button" onclick="showView('eporcha')"><span class="ico">🌐</span>ই-পর্চা গাইড</button>
+      </div>
+
+      <div class="disclaimer">
+        <b>সতর্কতা:</b> এটি আইনি পরামর্শ নয়, চূড়ান্ত সিদ্ধান্তের আগে ভূমি অফিস বা আইনজীবীর সাথে যাচাই করুন।
+      </div>
+    </section>
+
+    <!-- ===== হিসাব ===== -->
+    <section class="view" id="view-hisab">
+      <h2 class="page-title">🧮 হিসাব করুন</h2>
+      <p class="sub">নিচের যেকোনো একটি বেছে নিন। প্রতিটি হিসাবের ধাপে ধাপে গণিত দেখানো হবে।</p>
+      <div class="tabs">
+        <button class="tab on" type="button" data-tab="convert" onclick="showTab('convert')">একক রূপান্তর</button>
+        <button class="tab" type="button" data-tab="measure" onclick="showTab('measure')">জমির মাপ</button>
+        <button class="tab" type="button" data-tab="warish" onclick="showTab('warish')">ওয়ারিশ ক্যালকুলেটর</button>
+      </div>
+
+      <!-- একক রূপান্তর -->
+      <div class="tabpane" id="pane-convert">
+        <div class="card">
+          <h3>জমির একক রূপান্তর</h3>
+          <div class="row">
+            <div>
+              <label for="convAmount">পরিমাণ</label>
+              <input id="convAmount" type="text" inputmode="decimal" value="১০" placeholder="যেমন: ১০">
+            </div>
+            <div>
+              <label for="convFrom">কোন এককে আছে?</label>
+              <select id="convFrom">
+                <option value="shotok" selected>শতক (শতাংশ)</option>
+                <option value="katha">কাঠা</option>
+                <option value="bigha">বিঘা</option>
+                <option value="acre">একর</option>
+                <option value="hector">হেক্টর</option>
+                <option value="sqft">বর্গফুট</option>
+                <option value="sqm">বর্গমিটার</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="kathaSqft">আপনার এলাকায় ১ কাঠা = কত বর্গফুট?</label>
+              <input id="kathaSqft" type="text" inputmode="decimal" value="৭২০">
+              <p class="hint">ঢাকাসহ বেশিরভাগ এলাকায় ১ কাঠা = ৭২০ বর্গফুট। আপনার এলাকায় ভিন্ন হলে বদলে দিন।</p>
+            </div>
+            <div>
+              <label for="kathaPerBigha">১ বিঘা = কত কাঠা?</label>
+              <input id="kathaPerBigha" type="text" inputmode="decimal" value="২০">
+              <p class="hint">সাধারণত ১ বিঘা = ২০ কাঠা। এলাকাভেদে ভিন্ন হলে বদলে দিন।</p>
+            </div>
+          </div>
+          <p style="margin:20px 0 0"><button class="btn full" type="button" onclick="doConvert()">হিসাব করুন</button></p>
+          <div class="result" id="convResult"></div>
+        </div>
+      </div>
+
+      <!-- জমির মাপ -->
+      <div class="tabpane" id="pane-measure" hidden>
+        <div class="card">
+          <h3>জমির মাপ (ক্ষেত্রফল)</h3>
+          <label for="shapeType">জমির আকার</label>
+          <select id="shapeType" onchange="shapeChanged()">
+            <option value="rect">আয়তক্ষেত্র (দৈর্ঘ্য × প্রস্থ)</option>
+            <option value="tri">ত্রিভুজ (ভূমি × উচ্চতা ÷ ২)</option>
+            <option value="quad">অনিয়মিত চতুর্ভুজ (গড় পদ্ধতি)</option>
+          </select>
+
+          <div id="shape-rect">
+            <div class="row">
+              <div><label for="mLength">দৈর্ঘ্য (ফুট)</label><input id="mLength" type="text" inputmode="decimal" placeholder="যেমন: ৬০"></div>
+              <div><label for="mWidth">প্রস্থ (ফুট)</label><input id="mWidth" type="text" inputmode="decimal" placeholder="যেমন: ৪০"></div>
+            </div>
+          </div>
+          <div id="shape-tri" hidden>
+            <div class="row">
+              <div><label for="mBase">ভূমি (ফুট)</label><input id="mBase" type="text" inputmode="decimal" placeholder="যেমন: ৫০"></div>
+              <div><label for="mHeight">উচ্চতা (ফুট)</label><input id="mHeight" type="text" inputmode="decimal" placeholder="যেমন: ৩০"></div>
+            </div>
+          </div>
+          <div id="shape-quad" hidden>
+            <div class="row">
+              <div><label for="mL1">এক পাশের দৈর্ঘ্য (ফুট)</label><input id="mL1" type="text" inputmode="decimal"></div>
+              <div><label for="mL2">বিপরীত পাশের দৈর্ঘ্য (ফুট)</label><input id="mL2" type="text" inputmode="decimal"></div>
+              <div><label for="mW1">এক পাশের প্রস্থ (ফুট)</label><input id="mW1" type="text" inputmode="decimal"></div>
+              <div><label for="mW2">বিপরীত পাশের প্রস্থ (ফুট)</label><input id="mW2" type="text" inputmode="decimal"></div>
+            </div>
+            <p class="hint">গড় পদ্ধতি আনুমানিক হিসাব দেয়। নির্ভুল মাপের জন্য আমিন/সার্ভেয়ার দিয়ে মাপান।</p>
+          </div>
+
+          <p style="margin:20px 0 0"><button class="btn full" type="button" onclick="doMeasure()">ক্ষেত্রফল বের করুন</button></p>
+          <div class="result" id="measureResult"></div>
+        </div>
+      </div>
+
+      <!-- ওয়ারিশ -->
+      <div class="tabpane" id="pane-warish" hidden>
+        <div class="card">
+          <h3>ওয়ারিশ ক্যালকুলেটর (ইসলামী ফারায়েজ অনুযায়ী)</h3>
+          <p class="hint" style="margin-bottom:8px">মৃত ব্যক্তির রেখে যাওয়া জমি ও জীবিত ওয়ারিশদের তথ্য বসান। ধাপে ধাপে গণিতসহ প্রত্যেকের অংশ দেখানো হবে।</p>
+          <label for="wTotal">মোট জমি (শতক)</label>
+          <input id="wTotal" type="text" inputmode="decimal" value="১০০" placeholder="যেমন: ১০০">
+          <div class="row">
+            <div>
+              <label for="wSpouse">স্বামী/স্ত্রী জীবিত আছেন?</label>
+              <select id="wSpouse" onchange="spouseChanged()">
+                <option value="none">কেউ নেই</option>
+                <option value="wife" selected>স্ত্রী আছেন</option>
+                <option value="husband">স্বামী আছেন</option>
+              </select>
+            </div>
+            <div id="wifeCountBox">
+              <label for="wWives">স্ত্রীর সংখ্যা</label>
+              <input id="wWives" type="text" inputmode="numeric" value="১">
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="wSons">ছেলের সংখ্যা</label><input id="wSons" type="text" inputmode="numeric" value="২"></div>
+            <div><label for="wDaughters">মেয়ের সংখ্যা</label><input id="wDaughters" type="text" inputmode="numeric" value="১"></div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="wFather">মৃতের বাবা জীবিত?</label>
+              <select id="wFather"><option value="no" selected>না</option><option value="yes">হ্যাঁ</option></select>
+            </div>
+            <div>
+              <label for="wMother">মৃতের মা জীবিত?</label>
+              <select id="wMother"><option value="no" selected>না</option><option value="yes">হ্যাঁ</option></select>
+            </div>
+          </div>
+          <p style="margin:20px 0 0"><button class="btn full" type="button" onclick="doWarish()">ভাগ হিসাব করুন</button></p>
+          <div class="result" id="warishResult"></div>
+          <div class="warn">এটি সাধারণ ক্ষেত্রের হিসাব। ভাই-বোন, নাতি-নাতনি, দাদা-দাদিসহ জটিল ক্ষেত্রে এবং চূড়ান্ত বণ্টনের আগে অবশ্যই আলেম বা আইনজীবী দিয়ে যাচাই করিয়ে নিন।</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== খতিয়ান ===== -->
+    <section class="view" id="view-khatian">
+      <h2 class="page-title">📜 খতিয়ান ও দাগ</h2>
+      <p class="sub">ই-পর্চা বা পুরনো পর্চা দেখে তথ্য এখানে বসান। নাম, খতিয়ান বা দাগ নম্বর দিয়ে খুঁজতে পারবেন।</p>
+      <div class="warn">ডেমো সংস্করণ: এখানে যোগ করা খতিয়ান সেভ হবে না — পেজ রিফ্রেশ বা বন্ধ করলেই মুছে যাবে। আসল সংস্করণে তথ্য স্থায়ীভাবে সংরক্ষিত থাকে।</div>
+
+      <div class="card">
+        <h3>📖 খতিয়ানের ধরনগুলো সহজে বুঝুন</h3>
+        <ul class="type-defs">
+          <li><b>সিএস / এসএ / আরএস / বিএস:</b> বিভিন্ন সময়ের সরকারি জরিপের খতিয়ান। এলাকাভেদে সর্বশেষ জরিপের খতিয়ানই সাধারণত সবচেয়ে গুরুত্বপূর্ণ।</li>
+          <li><b>ওয়ার্কিং খতিয়ান:</b> জরিপের কাজ চলার সময় মাঠপর্যায়ে তৈরি কার্যকরী/অস্থায়ী খতিয়ান। এটি চূড়ান্ত নয় — পরে তথ্য বদলাতে পারে।</li>
+          <li><b>ড্রাফট (খসড়া) খতিয়ান:</b> খসড়া প্রকাশনার খতিয়ান। এতে ভুল থাকলে আপত্তি/আপিলের সুযোগ থাকে, তাই এটিও চূড়ান্ত নয়।</li>
+          <li><b>চূড়ান্ত খতিয়ান:</b> আপত্তি ও আপিলের ধাপ শেষে চূড়ান্তভাবে প্রকাশিত খতিয়ান।</li>
+          <li><b>নামজারি খতিয়ান:</b> কেনা বা ওয়ারিশ সূত্রে পাওয়া জমি নিজের নামে নামজারির পর তৈরি খতিয়ান।</li>
+        </ul>
+        <div class="warn" style="margin-bottom:0">⚠ শুধু ওয়ার্কিং বা ড্রাফট খতিয়ান দেখে জমি কেনাবেচা করবেন না। চূড়ান্ত খতিয়ান, দলিলের ধারাবাহিকতা ও ভূমি অফিসে যাচাই করে তবেই সিদ্ধান্ত নিন।</div>
+      </div>
+
+      <div class="card">
+        <h3>নতুন খতিয়ান যোগ করুন</h3>
+        <div class="row">
+          <div><label for="kDistrict">জেলা</label><input id="kDistrict" type="text" placeholder="যেমন: সিলেট"></div>
+          <div><label for="kUpazila">উপজেলা</label><input id="kUpazila" type="text" placeholder="যেমন: সিলেট সদর"></div>
+        </div>
+        <div class="row">
+          <div><label for="kMouza">মৌজা</label><input id="kMouza" type="text" placeholder="মৌজার নাম"></div>
+          <div><label for="kType">খতিয়ানের ধরন</label>
+            <select id="kType" onchange="kTypeChanged()">
+              <option>আরএস</option><option>বিএস</option><option>এসএ</option><option>সিএস</option>
+              <option>ওয়ার্কিং</option><option>ড্রাফট</option><option>চূড়ান্ত</option>
+              <option>নামজারি</option><option>অন্যান্য</option>
+            </select>
+            <p class="hint" id="kTypeHint"></p>
+          </div>
+        </div>
+        <div class="row">
+          <div><label for="kKhatianNo">খতিয়ান নম্বর</label><input id="kKhatianNo" type="text" placeholder="যেমন: ১২৩"></div>
+          <div><label for="kDagNo">দাগ নম্বর</label><input id="kDagNo" type="text" placeholder="যেমন: ৪৫৬"></div>
+        </div>
+        <div class="row">
+          <div><label for="kOwner">মালিকের নাম</label><input id="kOwner" type="text" placeholder="মালিকের পুরো নাম"></div>
+          <div><label for="kFather">পিতা/স্বামীর নাম</label><input id="kFather" type="text" placeholder="পিতা বা স্বামীর নাম"></div>
+        </div>
+        <div class="row">
+          <div><label for="kAmount">জমির পরিমাণ (শতক)</label><input id="kAmount" type="text" inputmode="decimal" placeholder="যেমন: ২৫.৫"></div>
+          <div><label for="kClass">জমির শ্রেণি</label>
+            <select id="kClass">
+              <option>নাল/কৃষি</option><option>ভিটা/বসত</option><option>পুকুর</option>
+              <option>বাগান</option><option>দোকান/বাণিজ্যিক</option><option>অন্যান্য</option>
+            </select>
+          </div>
+        </div>
+        <label for="kNote">নোট (ঐচ্ছিক)</label>
+        <input id="kNote" type="text" placeholder="যেমন: দাদার আমলের জমি, নামজারি বাকি">
+        <p style="margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" type="button" onclick="addKhatian()">➕ খতিয়ান যোগ করুন</button>
+          <button class="btn ghost" type="button" onclick="addSampleKhatian()">উদাহরণ দেখুন</button>
+        </p>
+      </div>
+
+      <div class="summary-bar">
+        <div class="box"><b id="kCount">০</b><span>মোট খতিয়ান এন্ট্রি</span></div>
+        <div class="box"><b id="kTotal">০ শতক</b><span>সব মিলিয়ে মোট জমি</span></div>
+      </div>
+
+      <label>ধরন অনুযায়ী তালিকা দেখুন</label>
+      <div class="type-filter" id="kTypeFilter"></div>
+      <label for="kSearch">🔍 খুঁজুন (নাম / খতিয়ান / দাগ / মৌজা / ধরন)</label>
+      <input id="kSearch" type="text" placeholder="লিখলেই তালিকা ছোট হয়ে আসবে" oninput="renderKhatian()">
+      <div id="kList" style="margin-top:14px"></div>
+    </section>
+
+    <!-- ===== বংশবৃক্ষ ===== -->
+    <section class="view" id="view-tree">
+      <h2 class="page-title">🌳 বংশবৃক্ষ</h2>
+      <p class="sub">মূল ব্যক্তি থেকে শুরু করে সন্তানদের যোগ করুন — কে কতটুকু জমি পেয়েছে গাছের আকারে দেখা যাবে।</p>
+      <div class="warn">ডেমো সংস্করণ: বংশবৃক্ষ সেভ হবে না — পেজ রিফ্রেশ করলেই মুছে যাবে।</div>
+
+      <div class="card">
+        <h3>সদস্য যোগ করুন</h3>
+        <div class="row">
+          <div><label for="tName">নাম</label><input id="tName" type="text" placeholder="যেমন: আব্দুল করিম"></div>
+          <div><label for="tParent">কার সন্তান?</label><select id="tParent"></select></div>
+        </div>
+        <div class="row">
+          <div><label for="tShare">প্রাপ্ত জমি (শতক, ঐচ্ছিক)</label><input id="tShare" type="text" inputmode="decimal" placeholder="যেমন: ২৫"></div>
+          <div><label for="tNote">সম্পর্ক/নোট (ঐচ্ছিক)</label><input id="tNote" type="text" placeholder="যেমন: বড় ছেলে"></div>
+        </div>
+        <p style="margin:20px 0 0;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" type="button" onclick="addMember()">➕ যোগ করুন</button>
+          <button class="btn ghost" type="button" onclick="sampleTree()">উদাহরণ দেখুন</button>
+          <button class="btn danger" type="button" onclick="clearTree()">সব মুছুন</button>
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>পরিবারের গাছ</h3>
+        <div id="treeBox"><p class="empty">এখনো কেউ যোগ করা হয়নি।<br>প্রথমে মূল ব্যক্তি (যেমন দাদা) যোগ করুন, অথবা "উদাহরণ দেখুন" চাপুন।</p></div>
+        <div id="treeWarn"></div>
+      </div>
+    </section>
+
+    <!-- ===== ডকুমেন্ট ===== -->
+    <section class="view" id="view-doc">
+      <h2 class="page-title">🗂️ ডকুমেন্ট</h2>
+      <p class="sub">দলিল, নামজারি, খাজনার রসিদ, পর্চার ছবি — সব কাগজ এক জায়গায় গুছিয়ে রাখার জায়গা।</p>
+      <div class="warn">ডেমো সংস্করণ: এখানে যোগ করা ছবি/ফাইল সেভ হবে না — শুধু এই পেজ খোলা থাকা পর্যন্ত দেখা যাবে। আসল সংস্করণে ডকুমেন্ট স্থায়ীভাবে সংরক্ষিত থাকে।</div>
+
+      <div class="card">
+        <h3>ডকুমেন্ট যোগ করুন</h3>
+        <div class="row">
+          <div><label for="dTitle">শিরোনাম</label><input id="dTitle" type="text" placeholder="যেমন: আরএস পর্চা — খতিয়ান ১২৩"></div>
+          <div><label for="dType">ধরন</label>
+            <select id="dType">
+              <option>খতিয়ান/পর্চা</option><option>ওয়ার্কিং খতিয়ান</option><option>ড্রাফট খতিয়ান</option>
+              <option>চূড়ান্ত খতিয়ান</option><option>দলিল</option><option>নামজারি</option>
+              <option>খাজনার রসিদ</option><option>ওয়ারিশ সনদ</option><option>নকশা/ম্যাপ</option><option>অন্যান্য</option>
+            </select>
+          </div>
+        </div>
+        <label for="dFile">ছবি বা PDF বেছে নিন (ঐচ্ছিক)</label>
+        <input id="dFile" type="file" accept="image/*,.pdf" style="padding:12px">
+        <label for="dNote">নোট (ঐচ্ছিক)</label>
+        <input id="dNote" type="text" placeholder="যেমন: মূল কপি বাড়িতে আছে">
+        <p style="margin:20px 0 0"><button class="btn" type="button" onclick="addDoc()">➕ ডকুমেন্ট যোগ করুন</button></p>
+      </div>
+
+      <div id="docList"></div>
+    </section>
+
+    <!-- ===== নকশা ===== -->
+    <section class="view" id="view-noksha">
+      <h2 class="page-title">📐 জমির নকশা আঁকুন</h2>
+      <p class="sub">নিচের ঘরকাটা জায়গায় একে একে কোণাগুলোতে চাপ (ক্লিক/ট্যাপ) দিন। আকৃতি বন্ধ করলেই ক্ষেত্রফল ও পরিসীমা হিসাব হয়ে যাবে।</p>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <label for="scaleFeet">প্রতি ঘর (ছোট বর্গ) = কত ফুট?</label>
+            <input id="scaleFeet" type="text" inputmode="decimal" value="১০" oninput="drawPlot()">
+            <p class="hint">স্কেল বদলালে মাপও বদলে যাবে। যেমন প্রতি ঘর ১০ ফুট হলে ৬ ঘর লম্বা বাহু = ৬০ ফুট।</p>
+          </div>
+          <div>
+            <label>সরঞ্জাম</label>
+            <div class="tool-row" style="margin:0">
+              <button class="btn small ghost" type="button" onclick="undoPoint()">↩ শেষ বিন্দু মুছুন</button>
+              <button class="btn small ghost" type="button" onclick="toggleClose()" id="closeBtn">আকৃতি বন্ধ করুন</button>
+              <button class="btn small danger" type="button" onclick="clearPlot()">সব মুছুন</button>
+              <button class="btn small" type="button" onclick="samplePlot()">আয়তক্ষেত্রের উদাহরণ</button>
+            </div>
+          </div>
+        </div>
+        <p style="margin:16px 0 10px"><svg id="plotSvg" viewBox="0 0 400 300" role="img" aria-label="জমির নকশা আঁকার জায়গা"></svg></p>
+        <div class="result" id="plotResult"></div>
+      </div>
+    </section>
+
+    <!-- ===== নামজারি ===== -->
+    <section class="view" id="view-namjari">
+      <h2 class="page-title">✅ নামজারি / মিউটেশন চেকলিস্ট</h2>
+      <p class="sub">জমি কেনা বা ওয়ারিশ সূত্রে পাওয়ার পর নিজের নামে নামজারি করতে যা যা লাগবে।</p>
+
+      <div class="card">
+        <h3>প্রয়োজনীয় কাগজপত্র</h3>
+        <ul class="check">
+          <li>আবেদনকারীর জাতীয় পরিচয়পত্র (NID) ও ছবি</li>
+          <li>মূল দলিলের কপি; ওয়ারিশ সূত্রে হলে ওয়ারিশ সনদ ও বণ্টননামা (থাকলে)</li>
+          <li>সর্বশেষ খতিয়ানের কপি (আরএস/বিএস) ও আগের খতিয়ানের ধারাবাহিকতা — হাতে শুধু ওয়ার্কিং/ড্রাফট থাকলে চূড়ান্ত প্রকাশনা হয়েছে কিনা ভূমি অফিসে যাচাই করুন</li>
+          <li>খাজনা পরিশোধের সর্বশেষ রসিদ (হাল সন পর্যন্ত)</li>
+          <li>দাগ ও খতিয়ান নম্বরসহ জমির বিবরণ</li>
+          <li>অনলাইন আবেদনের ফি ও কোর্ট ফি (প্রযোজ্য ক্ষেত্রে)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>ধাপে ধাপে করণীয়</h3>
+        <ol class="guide">
+          <li>ভূমি মন্ত্রণালয়ের অনলাইন পোর্টালে (land.gov.bd) গিয়ে নামজারির আবেদন করুন, অথবা উপজেলা ভূমি অফিসে যোগাযোগ করুন।</li>
+          <li>আবেদনের সাথে উপরের কাগজপত্রের স্ক্যান কপি আপলোড করুন ও ফি পরিশোধ করুন।</li>
+          <li>ইউনিয়ন ভূমি অফিস থেকে তদন্ত/শুনানির তারিখ জানানো হবে — মূল কাগজ নিয়ে উপস্থিত থাকুন।</li>
+          <li>সহকারী কমিশনার (ভূমি) অনুমোদন দিলে নামজারি খতিয়ান ও ডিসিআর সংগ্রহ করুন।</li>
+          <li>নতুন খতিয়ান অনুযায়ী হোল্ডিং খুলে নিয়মিত খাজনা পরিশোধ করুন এবং রসিদ সংরক্ষণ করুন।</li>
+        </ol>
+        <div class="warn">নিয়ম ও ফি সময়ে সময়ে বদলায়। আবেদনের আগে উপজেলা ভূমি অফিস বা land.gov.bd থেকে সর্বশেষ তথ্য যাচাই করুন।</div>
+      </div>
+    </section>
+
+    <!-- ===== ই-পর্চা ===== -->
+    <section class="view" id="view-eporcha">
+      <h2 class="page-title">🌐 ই-পর্চা গাইড</h2>
+      <p class="sub">সরকারি ডাটাবেস থেকে এই অ্যাপ তথ্য টানে না। আপনি নিজে ই-পর্চা থেকে খতিয়ান দেখে এখানে এন্ট্রি করবেন, অথবা ছবি/PDF ডকুমেন্টে রেখে দেবেন।</p>
+
+      <div class="card">
+        <h3>খতিয়ান খোঁজার ধাপ</h3>
+        <ol class="guide">
+          <li>ই-পর্চা ওয়েবসাইটে যান:
+            <a href="https://eporcha.gov.bd" target="_blank" rel="noopener">eporcha.gov.bd</a></li>
+          <li>বিভাগ → জেলা → উপজেলা → মৌজা বাছুন, খতিয়ানের ধরন (সিএস/এসএ/আরএস/বিএস) বাছুন।</li>
+          <li>খতিয়ান নম্বর, দাগ নম্বর অথবা মালিকের নাম দিয়ে খুঁজুন।</li>
+          <li>পর্চা দেখে খতিয়ান নম্বর, মালিক ও পিতা/স্বামীর নাম, দাগ ও পরিমাণ এই অ্যাপের
+            <a href="#" onclick="showView('khatian');return false">খতিয়ান অংশে</a> বসান;
+            চাইলে পর্চার ছবি/PDF <a href="#" onclick="showView('doc');return false">ডকুমেন্টে</a> রাখুন।</li>
+          <li>ভূমিসেবা ও নামজারির জন্য ভূমি মন্ত্রণালয়ের পোর্টাল:
+            <a href="https://land.gov.bd" target="_blank" rel="noopener">land.gov.bd</a></li>
+        </ol>
+        <div class="warn">প্রত্যয়িত কপি (সার্টিফাইড কপি) লাগলে ই-পর্চা থেকে অনলাইনে আবেদন করতে হয় এবং সরকারি ফি প্রযোজ্য।</div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <b>ডিসক্লেইমার:</b> এটি আইনি পরামর্শ নয়, চূড়ান্ত সিদ্ধান্তের আগে ভূমি অফিস বা আইনজীবীর সাথে যাচাই করুন।
+    </div>
+  </main>
+
+  <footer>
+    <div class="brand">আল আছদিক্বা / Al Asdiqqa / الأصدقاء</div>
+    <div>জমির হিসাব ও খতিয়ান ম্যানেজার — ডেমো সংস্করণ</div>
+    <a class="msg-btn" href="https://m.me/61571624134643" target="_blank" rel="noopener">💬 Messenger-এ যোগাযোগ করুন</a>
+    <div>আসল সংস্করণ ও অন্যান্য সেবার জন্য মেসেজ করুন।</div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   অ্যাক্সেস কোডের SHA-256 হ্যাশ (আসল কোড পেজে লেখা নেই)।
+   মালিক কোড বদলাতে চাইলে নতুন কোডের হ্যাশ বসালেই আগের
+   কোডে আর কেউ ঢুকতে পারবে না (এভাবেই ডেমো ব্লক হবে)।
+   ============================================================ */
+var ACCESS_CODE_HASH = "a1fb4e703a9ef1fa4936801721ff285a97ac85330856674412e054892afe6972";
+
+/* ---------- সাহায্যকারী ---------- */
+var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+function bn(x){
+  return String(x).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; });
+}
+function parseNum(v){
+  if(v === null || v === undefined) return NaN;
+  var s = String(v).replace(/[০-৯]/g, function(d){ return BN_DIGITS.indexOf(d); })
+                   .replace(/,/g,"").trim();
+  return parseFloat(s);
+}
+function fmt(n, dec){
+  if(!isFinite(n)) return "—";
+  if(dec === undefined) dec = 4;
+  var s = n.toFixed(dec);
+  if(s.indexOf(".") >= 0) s = s.replace(/0+$/,"").replace(/\.$/,"");
+  var parts = s.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return bn(parts.join("."));
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function $(id){ return document.getElementById(id); }
+
+/* এককের বর্গফুট মান (কাঠা/বিঘা কাস্টম) */
+function unitSqft(kathaSqft, kathaPerBigha){
+  return {
+    shotok: 435.6,
+    katha:  kathaSqft,
+    bigha:  kathaSqft * kathaPerBigha,
+    acre:   43560,
+    hector: 107639.104,
+    sqft:   1,
+    sqm:    10.7639104
+  };
+}
+var UNIT_NAMES = {shotok:"শতক",katha:"কাঠা",bigha:"বিঘা",acre:"একর",hector:"হেক্টর",sqft:"বর্গফুট",sqm:"বর্গমিটার"};
+
+/* ---------- গেট ---------- */
+function sha256Hex(text){
+  var data = new TextEncoder().encode(text);
+  return crypto.subtle.digest("SHA-256", data).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  });
+}
+function tryEnter(){
+  var code = $("codeInput").value.replace(/[০-৯]/g,function(d){return BN_DIGITS.indexOf(d);}).trim();
+  sha256Hex(code).then(function(hash){
+    if(hash === ACCESS_CODE_HASH){
+      $("gate").style.display = "none";
+      $("app").style.display = "block";
+      window.scrollTo(0,0);
+    } else {
+      $("gateError").textContent = "কোডটি ঠিক নয়। আবার চেষ্টা করুন, অথবা যিনি পাঠিয়েছেন তাঁর কাছ থেকে সঠিক কোডটি নিন।";
+      var card = $("gateCard");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      $("codeInput").select();
+    }
+  }).catch(function(){
+    $("gateError").textContent = "কোড যাচাই করা যাচ্ছে না। পেজটি আবার খুলে চেষ্টা করুন।";
+  });
+}
+$("enterBtn").addEventListener("click", tryEnter);
+$("codeInput").addEventListener("keydown", function(e){ if(e.key === "Enter") tryEnter(); });
+
+/* ---------- নেভিগেশন ---------- */
+function showView(name, tab){
+  var views = document.querySelectorAll(".view");
+  for(var i=0;i<views.length;i++) views[i].classList.remove("active");
+  $("view-" + name).classList.add("active");
+  if(tab) showTab(tab);
+  window.scrollTo(0,0);
+}
+function showTab(tab){
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle("on", tabs[i].getAttribute("data-tab") === tab);
+  ["convert","measure","warish"].forEach(function(t){
+    $("pane-" + t).hidden = (t !== tab);
+  });
+}
+
+/* ---------- একক রূপান্তর ---------- */
+function doConvert(){
+  var amount = parseNum($("convAmount").value);
+  var from = $("convFrom").value;
+  var kathaSqft = parseNum($("kathaSqft").value);
+  var kathaPerBigha = parseNum($("kathaPerBigha").value);
+  var box = $("convResult");
+  if(!(amount > 0) || !(kathaSqft > 0) || !(kathaPerBigha > 0)){
+    box.className = "result show";
+    box.innerHTML = "<div class='big'>সঠিক সংখ্যা বসান</div><p>পরিমাণ, কাঠার মাপ ও বিঘার কাঠা — তিনটিই শূন্যের বেশি হতে হবে।</p>";
+    return;
+  }
+  var u = unitSqft(kathaSqft, kathaPerBigha);
+  var sqft = amount * u[from];
+  var rows = "";
+  ["shotok","katha","bigha","acre","hector","sqft","sqm"].forEach(function(k){
+    rows += "<tr" + (k===from ? " style='font-weight:700'" : "") + "><td>" + UNIT_NAMES[k] +
+            "</td><td class='num'>" + fmt(sqft / u[k], k==="sqft" ? 2 : 4) + " " + UNIT_NAMES[k] + "</td></tr>";
+  });
+  box.className = "result show";
+  box.innerHTML =
+    "<div class='big'>" + fmt(amount) + " " + UNIT_NAMES[from] + " = " + fmt(sqft/u.shotok) + " শতক</div>" +
+    "<table><tr><th>একক</th><th class='num'>পরিমাণ</th></tr>" + rows + "</table>" +
+    "<ol class='steps'>" +
+    "<li>ধাপ ১: ১ " + UNIT_NAMES[from] + " = " + fmt(u[from],2) + " বর্গফুট" +
+      (from==="katha" ? " (আপনার বসানো এলাকার মাপ)" : from==="bigha" ? " (" + fmt(kathaPerBigha) + " কাঠা × " + fmt(kathaSqft) + " বর্গফুট)" : "") + "।</li>" +
+    "<li>ধাপ ২: মোট বর্গফুট = " + fmt(amount) + " × " + fmt(u[from],2) + " = " + fmt(sqft,2) + " বর্গফুট।</li>" +
+    "<li>ধাপ ৩: শতকে নিতে ৪৩৫.৬ দিয়ে ভাগ: " + fmt(sqft,2) + " ÷ ৪৩৫.৬ = " + fmt(sqft/u.shotok) + " শতক।</li>" +
+    "<li>একইভাবে কাঠা = বর্গফুট ÷ " + fmt(kathaSqft) + ", বিঘা = বর্গফুট ÷ " + fmt(u.bigha,2) + ", একর = বর্গফুট ÷ ৪৩,৫৬০।</li>" +
+    "</ol>";
+}
+
+/* ---------- জমির মাপ ---------- */
+function shapeChanged(){
+  var t = $("shapeType").value;
+  ["rect","tri","quad"].forEach(function(s){ $("shape-"+s).hidden = (s !== t); });
+}
+function doMeasure(){
+  var t = $("shapeType").value, sqft = NaN, steps = "";
+  if(t === "rect"){
+    var L = parseNum($("mLength").value), W = parseNum($("mWidth").value);
+    if(L > 0 && W > 0){ sqft = L * W;
+      steps = "<li>ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ = " + fmt(L) + " × " + fmt(W) + " = " + fmt(sqft,2) + " বর্গফুট।</li>"; }
+  } else if(t === "tri"){
+    var B = parseNum($("mBase").value), H = parseNum($("mHeight").value);
+    if(B > 0 && H > 0){ sqft = B * H / 2;
+      steps = "<li>ক্ষেত্রফল = ভূমি × উচ্চতা ÷ ২ = " + fmt(B) + " × " + fmt(H) + " ÷ ২ = " + fmt(sqft,2) + " বর্গফুট।</li>"; }
+  } else {
+    var L1=parseNum($("mL1").value), L2=parseNum($("mL2").value),
+        W1=parseNum($("mW1").value), W2=parseNum($("mW2").value);
+    if(L1>0 && L2>0 && W1>0 && W2>0){
+      var avgL=(L1+L2)/2, avgW=(W1+W2)/2; sqft = avgL*avgW;
+      steps = "<li>গড় দৈর্ঘ্য = (" + fmt(L1) + " + " + fmt(L2) + ") ÷ ২ = " + fmt(avgL,2) + " ফুট।</li>" +
+              "<li>গড় প্রস্থ = (" + fmt(W1) + " + " + fmt(W2) + ") ÷ ২ = " + fmt(avgW,2) + " ফুট।</li>" +
+              "<li>ক্ষেত্রফল ≈ " + fmt(avgL,2) + " × " + fmt(avgW,2) + " = " + fmt(sqft,2) + " বর্গফুট (আনুমানিক)।</li>";
+    }
+  }
+  var box = $("measureResult");
+  box.className = "result show";
+  if(!(sqft > 0)){
+    box.innerHTML = "<div class='big'>সব ঘরে সঠিক মাপ বসান</div><p>প্রতিটি মাপ শূন্যের বেশি হতে হবে।</p>";
+    return;
+  }
+  var u = unitSqft(720, 20);
+  box.innerHTML =
+    "<div class='big'>ক্ষেত্রফল ≈ " + fmt(sqft/u.shotok) + " শতক</div>" +
+    "<table><tr><th>একক</th><th class='num'>পরিমাণ</th></tr>" +
+    "<tr><td>বর্গফুট</td><td class='num'>" + fmt(sqft,2) + "</td></tr>" +
+    "<tr><td>শতক</td><td class='num'>" + fmt(sqft/u.shotok) + "</td></tr>" +
+    "<tr><td>কাঠা (১ কাঠা = ৭২০ বর্গফুট ধরে)</td><td class='num'>" + fmt(sqft/u.katha) + "</td></tr>" +
+    "<tr><td>বিঘা (২০ কাঠা ধরে)</td><td class='num'>" + fmt(sqft/u.bigha) + "</td></tr>" +
+    "<tr><td>একর</td><td class='num'>" + fmt(sqft/u.acre) + "</td></tr></table>" +
+    "<ol class='steps'>" + steps +
+    "<li>শতকে নিতে বর্গফুটকে ৪৩৫.৬ দিয়ে ভাগ করা হয়েছে: " + fmt(sqft,2) + " ÷ ৪৩৫.৬ = " + fmt(sqft/u.shotok) + " শতক।</li></ol>";
+}
+
+/* ---------- ওয়ারিশ ---------- */
+function spouseChanged(){
+  $("wifeCountBox").style.display = ($("wSpouse").value === "wife") ? "" : "none";
+}
+function fracText(f){
+  var known = [[1,2,"১/২"],[1,3,"১/৩"],[2,3,"২/৩"],[1,4,"১/৪"],[1,6,"১/৬"],[1,8,"১/৮"]];
+  for(var i=0;i<known.length;i++)
+    if(Math.abs(f - known[i][0]/known[i][1]) < 1e-9) return known[i][2];
+  return fmt(f*100,2) + "%";
+}
+function doWarish(){
+  var total = parseNum($("wTotal").value);
+  var spouse = $("wSpouse").value;
+  var wives = Math.max(1, Math.round(parseNum($("wWives").value) || 1));
+  var sons = Math.max(0, Math.round(parseNum($("wSons").value) || 0));
+  var daughters = Math.max(0, Math.round(parseNum($("wDaughters").value) || 0));
+  var father = $("wFather").value === "yes";
+  var mother = $("wMother").value === "yes";
+  var box = $("warishResult");
+  box.className = "result show";
+  if(!(total > 0)){
+    box.innerHTML = "<div class='big'>মোট জমির পরিমাণ বসান</div><p>শতকে মোট জমি শূন্যের বেশি হতে হবে।</p>";
+    return;
+  }
+  if(spouse==="none" && !sons && !daughters && !father && !mother){
+    box.innerHTML = "<div class='big'>কোনো ওয়ারিশ বসানো হয়নি</div><p>অন্তত একজন ওয়ারিশের তথ্য দিন।</p>";
+    return;
+  }
+  var children = (sons + daughters) > 0;
+  var entries = [];   /* {label,count,share,reason} share = মোট অংশ (সবার মিলিয়ে) */
+  var steps = [];
+
+  /* স্বামী/স্ত্রী */
+  var spouseShare = 0;
+  if(spouse === "wife"){
+    spouseShare = children ? 1/8 : 1/4;
+    entries.push({label:"স্ত্রী", count:wives, share:spouseShare,
+      reason:"সন্তান " + (children ? "থাকায় স্ত্রী পান ১/৮" : "না থাকায় স্ত্রী পান ১/৪") +
+             (wives>1 ? " — " + fmt(wives,0) + " স্ত্রী মিলে এই অংশ, সমান ভাগে" : "")});
+  } else if(spouse === "husband"){
+    spouseShare = children ? 1/4 : 1/2;
+    entries.push({label:"স্বামী", count:1, share:spouseShare,
+      reason:"সন্তান " + (children ? "থাকায় স্বামী পান ১/৪" : "না থাকায় স্বামী পান ১/২")});
+  }
+
+  /* মা */
+  var motherShare = 0;
+  if(mother){
+    if(children){ motherShare = 1/6; }
+    else if(spouse !== "none" && father){ motherShare = (1 - spouseShare) / 3; }
+    else { motherShare = 1/3; }
+    entries.push({label:"মা", count:1, share:motherShare,
+      reason: children ? "সন্তান থাকায় মা পান ১/৬"
+        : (spouse!=="none" && father) ? "স্বামী/স্ত্রী ও বাবা থাকায় মা পান অবশিষ্টের ১/৩"
+        : "সন্তান না থাকায় মা পান ১/৩"});
+  }
+
+  /* বাবা (নির্ধারিত অংশ) */
+  var fatherEntry = null;
+  if(father && children){
+    fatherEntry = {label:"বাবা", count:1, share:1/6, reason:"সন্তান থাকায় বাবা পান ১/৬"};
+    entries.push(fatherEntry);
+  }
+
+  /* শুধু মেয়ে থাকলে নির্ধারিত অংশ */
+  var daughterEntry = null;
+  if(sons === 0 && daughters > 0){
+    daughterEntry = {label:"মেয়ে", count:daughters, share:(daughters===1 ? 1/2 : 2/3),
+      reason: daughters===1 ? "ছেলে না থাকায় এক মেয়ে পান ১/২"
+                            : "ছেলে না থাকায় মেয়েরা মিলে পান ২/৩, সমান ভাগে"};
+    entries.push(daughterEntry);
+  }
+
+  var fixedSum = entries.reduce(function(s,e){ return s + e.share; }, 0);
+  var leftover = 0;
+
+  if(fixedSum > 1 + 1e-9){
+    /* আউল: আনুপাতিক হারে কমবে */
+    steps.push("নির্ধারিত অংশের যোগফল পুরো সম্পত্তির বেশি (" + fmt(fixedSum*100,2) + "%) — তাই 'আউল' পদ্ধতিতে সবার অংশ আনুপাতিক হারে কমানো হয়েছে।");
+    entries.forEach(function(e){ e.share = e.share / fixedSum; });
+    fixedSum = 1;
+  } else {
+    var residue = 1 - fixedSum;
+    if(sons > 0 && residue > 1e-9){
+      var units = sons*2 + daughters;
+      entries.push({label:"ছেলে", count:sons, share:residue * (2*sons)/units,
+        reason:"নির্ধারিত অংশের পর অবশিষ্ট ছেলে-মেয়ে ২ : ১ অনুপাতে পান (ছেলে মেয়ের দ্বিগুণ)"});
+      if(daughters > 0)
+        entries.push({label:"মেয়ে", count:daughters, share:residue * daughters/units,
+          reason:"ছেলের সাথে মেয়ে অবশিষ্টের ভাগ পান ২ : ১ অনুপাতে"});
+      steps.push("নির্ধারিত অংশ বাদে অবশিষ্ট " + fmt(residue*100,2) + "% ছেলে-মেয়ের মধ্যে ২ : ১ অনুপাতে ভাগ হয়েছে।");
+    } else if(father && residue > 1e-9){
+      if(fatherEntry){
+        fatherEntry.share += residue;
+        fatherEntry.reason += ", এবং মেয়েদের নির্ধারিত অংশের পর অবশিষ্টটুকুও বাবা পান (আসাবা হিসেবে)";
+      } else {
+        entries.push({label:"বাবা", count:1, share:residue,
+          reason:"সন্তান না থাকায় নির্ধারিত অংশের পর অবশিষ্ট সবটুকু বাবা পান (আসাবা হিসেবে)"});
+      }
+      steps.push("অবশিষ্ট " + fmt(residue*100,2) + "% বাবা পেয়েছেন।");
+    } else if(residue > 1e-9){
+      /* রদ: স্বামী/স্ত্রী ছাড়া নির্ধারিত অংশধারীদের মধ্যে ফেরত */
+      var raddBase = entries.filter(function(e){ return e.label !== "স্ত্রী" && e.label !== "স্বামী"; });
+      var raddSum = raddBase.reduce(function(s,e){ return s + e.share; }, 0);
+      if(raddSum > 1e-9){
+        raddBase.forEach(function(e){ e.share += residue * (e.share / raddSum); });
+        steps.push("অবশিষ্ট " + fmt(residue*100,2) + "% 'রদ' পদ্ধতিতে স্বামী/স্ত্রী ছাড়া বাকি নির্ধারিত অংশধারীদের মধ্যে আনুপাতিক হারে ফেরত দেওয়া হয়েছে।");
+      } else {
+        leftover = residue;
+        steps.push("অবশিষ্ট " + fmt(residue*100,2) + "%-এর কোনো ওয়ারিশ এই হিসাবে নেই — এ বিষয়ে আলেম/আইনজীবীর পরামর্শ নিন।");
+      }
+    }
+  }
+
+  var rows = "", sumShotok = 0;
+  entries.forEach(function(e){
+    var perPerson = e.share / e.count;
+    var shotokEach = total * perPerson;
+    sumShotok += total * e.share;
+    rows += "<tr><td><b>" + e.label + "</b>" + (e.count>1 ? " (" + fmt(e.count,0) + " জন)" : "") +
+      "<br><span style='color:var(--muted);font-size:15.5px'>" + e.reason + "</span></td>" +
+      "<td class='num'>" + fracText(perPerson) +
+      (fracText(perPerson).indexOf("%") >= 0 ? "" : "<br>(" + fmt(perPerson*100,2) + "%)") + "</td>" +
+      "<td class='num'><b>" + fmt(shotokEach) + " শতক</b>" +
+      (e.count>1 ? "<br><span style='color:var(--muted);font-size:15.5px'>প্রত্যেকে</span>" : "") + "</td></tr>";
+  });
+
+  var stepList = entries.map(function(e){
+    return "<li>" + e.label + ": " + e.reason + " → মোট অংশ " + fracText(e.share) +
+           " = " + fmt(total*e.share) + " শতক" +
+           (e.count>1 ? ", প্রত্যেকে " + fmt(total*e.share/e.count) + " শতক" : "") + "।</li>";
+  }).join("") + steps.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+
+  box.innerHTML =
+    "<div class='big'>মোট " + fmt(total) + " শতক জমির ভাগ</div>" +
+    "<table><tr><th>ওয়ারিশ</th><th class='num'>অংশ</th><th class='num'>জমি</th></tr>" + rows + "</table>" +
+    "<p style='margin:12px 0 0'><b>যোগফল যাচাই:</b> সব অংশ মিলে " + fmt(sumShotok) + " শতক" +
+      (leftover > 1e-9 ? " (অবশিষ্ট " + fmt(total*leftover) + " শতক বণ্টন হয়নি)" : " — মোট জমির সমান ✓") + "</p>" +
+    "<h3 style='margin:18px 0 4px;font-size:20px;color:var(--green-dark)'>ধাপে ধাপে গণিত</h3>" +
+    "<ol class='steps'>" + stepList + "</ol>";
+}
+
+/* ---------- খতিয়ান (শুধু ব্রাউজারের মেমোরিতে — ডেমো) ---------- */
+var khatians = [];
+var KHATIAN_TYPES = ["সিএস","এসএ","আরএস","বিএস","ওয়ার্কিং","ড্রাফট","চূড়ান্ত","নামজারি","অন্যান্য"];
+var TEMP_TYPES = ["ওয়ার্কিং","ড্রাফট"];
+var TYPE_HINTS = {
+  "সিএস":"সিএস: সবচেয়ে পুরনো জরিপের খতিয়ান (ক্যাডাস্ট্রাল সার্ভে)।",
+  "এসএ":"এসএ: জমিদারি উচ্ছেদের পরের জরিপের খতিয়ান (স্টেট অ্যাকুইজিশন)।",
+  "আরএস":"আরএস: রিভিশনাল জরিপের খতিয়ান — অনেক এলাকায় এটিই সর্বশেষ।",
+  "বিএস":"বিএস: বাংলাদেশ জরিপের খতিয়ান — যেখানে হয়েছে, সেখানে এটিই সর্বশেষ।",
+  "ওয়ার্কিং":"ওয়ার্কিং খতিয়ান: জরিপ চলাকালীন মাঠপর্যায়ের অস্থায়ী খতিয়ান — চূড়ান্ত নয়, বদলাতে পারে। শুধু এটি দেখে কেনাবেচা করবেন না।",
+  "ড্রাফট":"ড্রাফট (খসড়া) খতিয়ান: খসড়া প্রকাশনার খতিয়ান — আপত্তি/আপিল বাকি থাকতে পারে, চূড়ান্ত নয়। শুধু এটি দেখে কেনাবেচা করবেন না।",
+  "চূড়ান্ত":"চূড়ান্ত খতিয়ান: আপত্তি ও আপিল শেষে চূড়ান্তভাবে প্রকাশিত খতিয়ান।",
+  "নামজারি":"নামজারি খতিয়ান: নিজের নামে নামজারির পর তৈরি খতিয়ান।",
+  "অন্যান্য":"অন্যান্য ধরনের খতিয়ান হলে নোটে বিস্তারিত লিখে রাখুন।"
+};
+var kTypeFilter = "সব";
+function kTypeChanged(){
+  $("kTypeHint").textContent = TYPE_HINTS[$("kType").value] || "";
+}
+function setKTypeFilter(t){ kTypeFilter = t; renderKhatian(); }
+function renderTypeFilter(){
+  var counts = {};
+  khatians.forEach(function(k){ counts[k.type] = (counts[k.type]||0) + 1; });
+  var html = "<button type='button' class='" + (kTypeFilter==="সব"?"on":"") +
+    "' onclick='setKTypeFilter(\"সব\")'>সব (" + bn(khatians.length) + ")</button>";
+  KHATIAN_TYPES.forEach(function(t){
+    html += "<button type='button' class='" + (TEMP_TYPES.indexOf(t)>=0 ? "temp " : "") +
+      (kTypeFilter===t ? "on" : "") + "' onclick='setKTypeFilter(\"" + t + "\")'>" +
+      t + " (" + bn(counts[t]||0) + ")</button>";
+  });
+  $("kTypeFilter").innerHTML = html;
+}
+function addKhatian(){
+  var owner = $("kOwner").value.trim();
+  var kno = $("kKhatianNo").value.trim();
+  if(!owner && !kno){ alertBn("অন্তত মালিকের নাম বা খতিয়ান নম্বর বসান।"); return; }
+  khatians.unshift({
+    district:$("kDistrict").value.trim(), upazila:$("kUpazila").value.trim(),
+    mouza:$("kMouza").value.trim(), type:$("kType").value,
+    kno:kno, dag:$("kDagNo").value.trim(), owner:owner,
+    father:$("kFather").value.trim(), amount:parseNum($("kAmount").value),
+    cls:$("kClass").value, note:$("kNote").value.trim()
+  });
+  ["kKhatianNo","kDagNo","kOwner","kFather","kAmount","kNote"].forEach(function(id){ $(id).value=""; });
+  renderKhatian();
+}
+function addSampleKhatian(){
+  khatians.unshift(
+    {district:"সিলেট",upazila:"সিলেট সদর",mouza:"উদাহরণ মৌজা",type:"আরএস",
+     kno:"১২৩",dag:"৪৫৬",owner:"উদাহরণ: আব্দুল করিম",father:"মৃত আব্দুর রহিম",
+     amount:25.5,cls:"নাল/কৃষি",note:"এটি শুধু উদাহরণ এন্ট্রি"},
+    {district:"সিলেট",upazila:"সিলেট সদর",mouza:"উদাহরণ মৌজা",type:"ওয়ার্কিং",
+     kno:"৭৮৯",dag:"৪৫৬",owner:"উদাহরণ: আব্দুল করিম",father:"মৃত আব্দুর রহিম",
+     amount:25.5,cls:"নাল/কৃষি",note:"জরিপ চলাকালীন ওয়ার্কিং খতিয়ান — চূড়ান্ত নয় (উদাহরণ)"},
+    {district:"সিলেট",upazila:"সিলেট সদর",mouza:"উদাহরণ মৌজা",type:"ড্রাফট",
+     kno:"৭৯০",dag:"৪৫৬",owner:"উদাহরণ: আব্দুল করিম",father:"মৃত আব্দুর রহিম",
+     amount:25.5,cls:"নাল/কৃষি",note:"খসড়া প্রকাশনার ড্রাফট খতিয়ান — আপত্তির সময় বাকি (উদাহরণ)"}
+  );
+  renderKhatian();
+}
+function deleteKhatian(i){ khatians.splice(i,1); renderKhatian(); }
+function renderKhatian(){
+  renderTypeFilter();
+  var q = $("kSearch").value.trim().toLowerCase();
+  var total = khatians.reduce(function(s,k){ return s + (k.amount>0 ? k.amount : 0); }, 0);
+  $("kCount").textContent = bn(khatians.length);
+  $("kTotal").textContent = fmt(total,2) + " শতক";
+  var html = "", shown = 0;
+  khatians.forEach(function(k,i){
+    if(kTypeFilter !== "সব" && k.type !== kTypeFilter) return;
+    var hay = [k.owner,k.father,k.kno,k.dag,k.mouza,k.district,k.upazila,k.type].join(" ").toLowerCase();
+    if(q && hay.indexOf(q) < 0) return;
+    shown++;
+    html += "<div class='item'><h4>" + esc(k.owner || "নাম নেই") +
+      (k.kno ? " — খতিয়ান " + esc(k.kno) : "") + "</h4>" +
+      (k.father ? "<p>পিতা/স্বামী: " + esc(k.father) + "</p>" : "") +
+      "<p>" + esc([k.mouza && ("মৌজা: "+k.mouza), k.upazila, k.district].filter(Boolean).join(", ")) + "</p>" +
+      "<div class='meta'>" +
+      "<span class='chip" + (TEMP_TYPES.indexOf(k.type)>=0 ? " temp" : "") + "'>" + esc(k.type) + " খতিয়ান</span>" +
+      (k.dag ? "<span class='chip'>দাগ " + esc(k.dag) + "</span>" : "") +
+      (k.amount>0 ? "<span class='chip'>" + fmt(k.amount,2) + " শতক</span>" : "") +
+      "<span class='chip'>" + esc(k.cls) + "</span></div>" +
+      (TEMP_TYPES.indexOf(k.type)>=0 ? "<p style='margin-top:8px;color:#7a5b00;font-weight:600'>⚠ এটি চূড়ান্ত খতিয়ান নয় — যাচাই ছাড়া কেনাবেচা করবেন না।</p>" : "") +
+      (k.note ? "<p style='margin-top:8px'>নোট: " + esc(k.note) + "</p>" : "") +
+      "<div class='actions'><button class='btn small danger' type='button' onclick='deleteKhatian(" + i + ")'>মুছে ফেলুন</button></div></div>";
+  });
+  $("kList").innerHTML = html || "<p class='empty'>" +
+    (khatians.length ? "এই ধরন/খোঁজার সাথে মিলে এমন খতিয়ান নেই।" :
+     "এখনো কোনো খতিয়ান যোগ করা হয়নি।<br>উপরে তথ্য বসিয়ে যোগ করুন, অথবা উদাহরণ দেখুন।") + "</p>";
+}
+
+/* ---------- বংশবৃক্ষ (মেমোরিতে) ---------- */
+var members = [], memberSeq = 0;
+function refreshParentSelect(){
+  var sel = $("tParent");
+  var html = "<option value='0'>— মূল ব্যক্তি (সবার উপরে) —</option>";
+  members.forEach(function(m){ html += "<option value='" + m.id + "'>" + esc(m.name) + "</option>"; });
+  sel.innerHTML = html;
+}
+function addMember(){
+  var name = $("tName").value.trim();
+  if(!name){ alertBn("নাম বসান।"); return; }
+  members.push({id:++memberSeq, name:name, parent:+$("tParent").value,
+    share:parseNum($("tShare").value), note:$("tNote").value.trim()});
+  $("tName").value=""; $("tShare").value=""; $("tNote").value="";
+  refreshParentSelect(); renderTree();
+}
+function sampleTree(){
+  members = [
+    {id:1,name:"দাদা (উদাহরণ)",parent:0,share:100,note:"মূল মালিক — মোট ১০০ শতক"},
+    {id:2,name:"বড় ছেলে",parent:1,share:40,note:""},
+    {id:3,name:"ছোট ছেলে",parent:1,share:40,note:""},
+    {id:4,name:"মেয়ে",parent:1,share:20,note:""},
+    {id:5,name:"নাতি",parent:2,share:20,note:"বড় ছেলের ছেলে"},
+    {id:6,name:"নাতনি",parent:2,share:10,note:"বড় ছেলের মেয়ে"}
+  ];
+  memberSeq = 6;
+  refreshParentSelect(); renderTree();
+}
+function clearTree(){ members=[]; memberSeq=0; refreshParentSelect(); renderTree(); }
+function renderTree(){
+  var box = $("treeBox"), warn = $("treeWarn");
+  warn.innerHTML = "";
+  if(!members.length){
+    box.innerHTML = "<p class='empty'>এখনো কেউ যোগ করা হয়নি।<br>প্রথমে মূল ব্যক্তি (যেমন দাদা) যোগ করুন, অথবা \"উদাহরণ দেখুন\" চাপুন।</p>";
+    return;
+  }
+  function childrenOf(id){ return members.filter(function(m){ return m.parent === id; }); }
+  function renderList(list, isRoot){
+    var html = "<ul class='tree'>";
+    list.forEach(function(m){
+      var kids = childrenOf(m.id);
+      var kidShare = kids.reduce(function(s,k){ return s + (k.share>0?k.share:0); },0);
+      html += "<li><span class='person" + (isRoot?" root":"") + "'>" + esc(m.name) +
+        ((m.share>0 || m.note) ? "<small>" +
+          (m.share>0 ? fmt(m.share,2) + " শতক" : "") +
+          (m.share>0 && m.note ? " · " : "") + esc(m.note) + "</small>" : "") +
+        "</span>";
+      if(m.share>0 && kidShare > m.share + 1e-9)
+        warn.innerHTML += "<div class='warn'>⚠ সতর্কতা: " + esc(m.name) + "-এর সন্তানদের মোট অংশ (" +
+          fmt(kidShare,2) + " শতক) তাঁর নিজের অংশের (" + fmt(m.share,2) + " শতক) চেয়ে বেশি — হিসাব যাচাই করুন।</div>";
+      if(kids.length) html += renderList(kids,false);
+      html += "</li>";
+    });
+    return html + "</ul>";
+  }
+  box.innerHTML = renderList(childrenOf(0), true);
+}
+
+/* ---------- ডকুমেন্ট (মেমোরিতে) ---------- */
+var docs = [];
+function addDoc(){
+  var title = $("dTitle").value.trim();
+  if(!title){ alertBn("ডকুমেন্টের শিরোনাম বসান।"); return; }
+  var file = $("dFile").files[0];
+  var doc = {title:title, type:$("dType").value, note:$("dNote").value.trim(),
+             fileName:file ? file.name : "", imgUrl:""};
+  if(file && file.type.indexOf("image/") === 0) doc.imgUrl = URL.createObjectURL(file);
+  docs.unshift(doc);
+  $("dTitle").value=""; $("dNote").value=""; $("dFile").value="";
+  renderDocs();
+}
+function deleteDoc(i){
+  if(docs[i] && docs[i].imgUrl) URL.revokeObjectURL(docs[i].imgUrl);
+  docs.splice(i,1); renderDocs();
+}
+function renderDocs(){
+  if(!docs.length){
+    $("docList").innerHTML = "<p class='empty'>এখনো কোনো ডকুমেন্ট যোগ করা হয়নি।</p>";
+    return;
+  }
+  $("docList").innerHTML = docs.map(function(d,i){
+    return "<div class='item'><h4>" + esc(d.title) + "</h4>" +
+      "<div class='meta'><span class='chip'>" + esc(d.type) + "</span>" +
+      (d.fileName ? "<span class='chip'>📎 " + esc(d.fileName) + "</span>" : "") + "</div>" +
+      (d.note ? "<p style='margin-top:8px'>নোট: " + esc(d.note) + "</p>" : "") +
+      (d.imgUrl ? "<img class='doc-thumb' src='" + d.imgUrl + "' alt='" + esc(d.title) + "'>" : "") +
+      "<div class='actions'><button class='btn small danger' type='button' onclick='deleteDoc(" + i + ")'>মুছে ফেলুন</button></div></div>";
+  }).join("");
+}
+
+/* ---------- নকশা ---------- */
+var plotPoints = [], plotClosed = false;
+var GRID = 20; /* px প্রতি ঘর */
+function feetPerPx(){
+  var f = parseNum($("scaleFeet").value);
+  return (f > 0 ? f : 10) / GRID;
+}
+function drawPlot(){
+  var svg = $("plotSvg"), s = "";
+  for(var x=0;x<=400;x+=GRID)
+    s += "<line x1='"+x+"' y1='0' x2='"+x+"' y2='300' stroke='"+(x%100===0?"#bcd8c6":"#e3efe7")+"' stroke-width='1'/>";
+  for(var y=0;y<=300;y+=GRID)
+    s += "<line x1='0' y1='"+y+"' x2='400' y2='"+y+"' stroke='"+(y%100===0?"#bcd8c6":"#e3efe7")+"' stroke-width='1'/>";
+  /* উত্তর দিকের তীর */
+  s += "<g transform='translate(372,34)'><polygon points='0,-16 7,6 0,1 -7,6' fill='#0b6e3c'/>" +
+       "<text x='0' y='24' text-anchor='middle' font-size='14' font-weight='700' fill='#074d29'>উত্তর</text></g>";
+  if(plotPoints.length){
+    var pts = plotPoints.map(function(p){ return p.x+","+p.y; }).join(" ");
+    if(plotClosed && plotPoints.length >= 3)
+      s += "<polygon points='"+pts+"' fill='rgba(11,110,60,.16)' stroke='#0b6e3c' stroke-width='3' stroke-linejoin='round'/>";
+    else
+      s += "<polyline points='"+pts+"' fill='none' stroke='#0b6e3c' stroke-width='3' stroke-linejoin='round'/>";
+    var fpp = feetPerPx(), n = plotPoints.length;
+    var segCount = plotClosed && n>=3 ? n : n-1;
+    for(var i=0;i<segCount;i++){
+      var a=plotPoints[i], b=plotPoints[(i+1)%n];
+      var len=Math.hypot(b.x-a.x,b.y-a.y)*fpp;
+      s += "<text x='"+((a.x+b.x)/2)+"' y='"+((a.y+b.y)/2-6)+"' text-anchor='middle' font-size='14' " +
+           "font-weight='700' fill='#074d29' stroke='#fff' stroke-width='3' paint-order='stroke'>" +
+           bn(len.toFixed(1)) + " ফুট</text>";
+    }
+    plotPoints.forEach(function(p,i){
+      s += "<circle cx='"+p.x+"' cy='"+p.y+"' r='6' fill='#fff' stroke='#0b6e3c' stroke-width='3'/>" +
+           "<text x='"+p.x+"' y='"+(p.y-12)+"' text-anchor='middle' font-size='13' font-weight='700' fill='#074d29'>" +
+           bn(i+1) + "</text>";
+    });
+  }
+  svg.innerHTML = s;
+  updatePlotResult();
+}
+function updatePlotResult(){
+  var box = $("plotResult"), fpp = feetPerPx(), n = plotPoints.length;
+  box.className = "result show";
+  if(n < 2){
+    box.innerHTML = "<p style='margin:0'>কোণাগুলোতে একে একে চাপ দিন। অন্তত ৩টি বিন্দু দিয়ে আকৃতি বন্ধ করলেই ক্ষেত্রফল পাবেন।</p>";
+    return;
+  }
+  var per = 0, segCount = plotClosed && n>=3 ? n : n-1;
+  for(var i=0;i<segCount;i++){
+    var a=plotPoints[i], b=plotPoints[(i+1)%n];
+    per += Math.hypot(b.x-a.x,b.y-a.y)*fpp;
+  }
+  if(plotClosed && n >= 3){
+    var area2 = 0;
+    for(var j=0;j<n;j++){
+      var p=plotPoints[j], q=plotPoints[(j+1)%n];
+      area2 += p.x*q.y - q.x*p.y;
+    }
+    var sqft = Math.abs(area2)/2 * fpp * fpp;
+    var u = unitSqft(720,20);
+    box.innerHTML = "<div class='big'>ক্ষেত্রফল ≈ " + fmt(sqft/u.shotok) + " শতক</div>" +
+      "<table><tr><th>বিষয়</th><th class='num'>মান</th></tr>" +
+      "<tr><td>বর্গফুট</td><td class='num'>" + fmt(sqft,2) + "</td></tr>" +
+      "<tr><td>শতক</td><td class='num'>" + fmt(sqft/u.shotok) + "</td></tr>" +
+      "<tr><td>কাঠা (৭২০ বর্গফুট ধরে)</td><td class='num'>" + fmt(sqft/u.katha) + "</td></tr>" +
+      "<tr><td>পরিসীমা (চারদিকের মোট দৈর্ঘ্য)</td><td class='num'>" + fmt(per,1) + " ফুট</td></tr></table>" +
+      "<p class='hint'>স্কেল: প্রতি ঘর = " + fmt(parseNum($("scaleFeet").value)||10) + " ফুট। এটি আনুমানিক নকশা — দলিল/নামজারির জন্য আমিনের মাপ ও সরকারি নকশা যাচাই করুন।</p>";
+  } else {
+    box.innerHTML = "<p style='margin:0'><b>" + bn(n) + "টি বিন্দু</b> বসানো হয়েছে, এখন পর্যন্ত রেখার দৈর্ঘ্য " +
+      fmt(per,1) + " ফুট। ক্ষেত্রফল পেতে অন্তত ৩টি বিন্দু বসিয়ে \"আকৃতি বন্ধ করুন\" চাপুন।</p>";
+  }
+}
+$("plotSvg").addEventListener("click", function(e){
+  var r = this.getBoundingClientRect();
+  var x = (e.clientX - r.left) * 400 / r.width;
+  var y = (e.clientY - r.top) * 300 / r.height;
+  x = Math.round(x/5)*5; y = Math.round(y/5)*5;   /* হালকা স্ন্যাপ */
+  plotPoints.push({x:x, y:y});
+  drawPlot();
+});
+function undoPoint(){ plotPoints.pop(); if(plotPoints.length<3) plotClosed=false; syncCloseBtn(); drawPlot(); }
+function toggleClose(){
+  if(plotPoints.length < 3){ alertBn("আকৃতি বন্ধ করতে অন্তত ৩টি বিন্দু বসান।"); return; }
+  plotClosed = !plotClosed; syncCloseBtn(); drawPlot();
+}
+function syncCloseBtn(){ $("closeBtn").textContent = plotClosed ? "আকৃতি খুলুন" : "আকৃতি বন্ধ করুন"; }
+function clearPlot(){ plotPoints=[]; plotClosed=false; syncCloseBtn(); drawPlot(); }
+function samplePlot(){
+  plotPoints = [{x:80,y:60},{x:320,y:60},{x:320,y:240},{x:80,y:240}];
+  plotClosed = true; syncCloseBtn(); drawPlot();
+}
+
+/* ---------- সাধারণ বার্তা (alert-এর বদলে পেজের ভিতরে) ---------- */
+function alertBn(msg){
+  var old = $("toast"); if(old) old.remove();
+  var t = document.createElement("div");
+  t.id = "toast";
+  t.textContent = msg;
+  t.setAttribute("role","alert");
+  t.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));" +
+    "background:#074d29;color:#fff;font-weight:700;font-size:17px;padding:14px 24px;border-radius:14px;" +
+    "box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:99;max-width:92vw;text-align:center";
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3400);
+}
+
+/* ---------- শুরু ---------- */
+refreshParentSelect();
+kTypeChanged();
+renderKhatian();
+renderDocs();
+drawPlot();
+spouseChanged();
+</script>
+</body>
+</html>
