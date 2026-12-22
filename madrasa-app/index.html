@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>মাদরাসা অ্যাপ — আল আছদিক্বা</title>
+<style>
+  :root{--bg:#eef5f1;--surface:#ffffff;--ink:#12312a;--muted:#5b7269;--line:#cfe0d6;--teal:#0b6b57;--teal2:#0a5445;--gold:#c9920e;--bad:#c0392b;--good:#178a4c}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c1a16;--surface:#152b24;--ink:#e8f3ee;--muted:#9db8ad;--line:#2a463c;--teal:#2fbf9b;--teal2:#25a583}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px 16px;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif}
+  .card{width:100%;max-width:440px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;
+    padding:26px 22px;box-shadow:0 10px 28px rgba(10,70,55,.14);text-align:center}
+  .brand{font-weight:800;font-size:15px;margin:0 0 4px}
+  .brand .ar{font-size:17px}
+  h1{font-size:24px;margin:10px 0 6px;line-height:1.4}
+  .price{color:var(--muted);font-weight:700;font-size:15px;line-height:1.7;margin:0 0 18px;white-space:pre-line}
+  label{display:block;text-align:left;font-weight:700;font-size:14px;margin:0 0 6px}
+  input{width:100%;font:inherit;font-size:17px;font-weight:700;letter-spacing:1px;text-align:center;text-transform:uppercase;
+    padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+  input:focus{outline:3px solid var(--gold);outline-offset:1px}
+  .btn{display:block;width:100%;font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;
+    padding:14px 12px;margin-top:12px;cursor:pointer;text-decoration:none;text-align:center;min-height:52px}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.primary:disabled{opacity:.55}
+  .btn.secondary{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+  .status{min-height:24px;font-size:14.5px;font-weight:700;line-height:1.65;margin:14px 0 0}
+  .status.bad{color:var(--bad)}
+  .status.good{color:var(--good)}
+  .note{color:var(--muted);font-size:13px;line-height:1.7;margin:16px 0 0}
+</style>
+<script>window.APP_CONFIG = {"app": "madrasa", "titleBn": "মাদরাসা অ্যাপ", "priceBn": "প্রথমে ৩,০০০ টাকা, তারপর মাসে ১,০০০ টাকা\nএকটি কোডে ৩টি ডিভাইসে চলবে", "target": "madrasa/index.html", "freeTrial": false, "version": "1.3"};</script>
+<script src="gate.js"></script>
+</head>
+<body>
+<main class="card">
+  <p class="brand">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></p>
+  <h1 id="gate-title"></h1>
+  <p class="price" id="gate-price"></p>
+  <form id="gate-form">
+    <label for="gate-code">আপনার কোড লিখুন</label>
+    <input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA-XXXX-XXXX-XXXX">
+    <button class="btn primary" id="gate-submit" type="submit">কোড দিয়ে খুলুন</button>
+  </form>
+  <button class="btn secondary" id="gate-free" type="button" hidden>পাঠ ১ ফ্রি খেলুন</button>
+  <a class="btn secondary" id="gate-messenger" href="https://m.me/61571624134643" target="_blank" rel="noopener">কিনতে চাই — Messenger-এ যোগাযোগ করুন</a>
+  <p class="status" id="gate-status" role="alert" aria-live="polite"></p>
+  <p class="note" id="gate-version"></p>
+  <p class="note">টাকা আগে, কোড পরে — Messenger-এ টাকা পাঠালে আপনার নিজের কোড দেওয়া হবে। কোড এই ডিভাইসের সঙ্গেই বাঁধা থাকবে, অন্য ডিভাইসে চলবে না।</p>
+</main>
+</body>
+</html>
