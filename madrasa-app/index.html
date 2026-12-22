@@ -24,6 +24,7 @@
   input{width:100%;font:inherit;font-size:17px;font-weight:700;letter-spacing:1px;text-align:center;text-transform:uppercase;
     padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
   input:focus{outline:3px solid var(--gold);outline-offset:1px}
+  [hidden]{display:none!important}
   .btn{display:block;width:100%;font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;
     padding:14px 12px;margin-top:12px;cursor:pointer;text-decoration:none;text-align:center;min-height:52px}
   .btn.primary{background:var(--teal);color:#fff}
@@ -84,7 +85,7 @@ if ("serviceWorker" in navigator) {
   btn.addEventListener("click", function () {
     btn.disabled = true;
     btn.textContent = "APK ডাউনলোড হচ্ছে…";
-    fetch("madrasa-app-v1.3.apk.b64").then(function (r) {
+    fetch("madrasa-app-v1.4.apk.b64").then(function (r) {
       if (!r.ok) throw new Error("download failed");
       return r.text();
     }).then(function (b64) {
@@ -94,7 +95,7 @@ if ("serviceWorker" in navigator) {
       var blob = new Blob([bytes], { type: "application/vnd.android.package-archive" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "madrasa-app-v1.3.apk";
+      a.download = "madrasa-app-v1.4.apk";
       document.body.appendChild(a);
       a.click();
       a.remove();
