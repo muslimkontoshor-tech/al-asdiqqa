@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b6b57">
 <title>মাদরাসা অ্যাপ — আল আছদিক্বা</title>
 <style>
   :root{--bg:#eef5f1;--surface:#ffffff;--ink:#12312a;--muted:#5b7269;--line:#cfe0d6;--teal:#0b6b57;--teal2:#0a5445;--gold:#c9920e;--bad:#c0392b;--good:#178a4c}
@@ -47,9 +49,62 @@
   </form>
   <button class="btn secondary" id="gate-free" type="button" hidden>পাঠ ১ ফ্রি খেলুন</button>
   <a class="btn secondary" id="gate-messenger" href="https://m.me/61571624134643" target="_blank" rel="noopener">কিনতে চাই — Messenger-এ যোগাযোগ করুন</a>
+  <button class="btn secondary" id="apk-download" type="button">অ্যান্ড্রয়েড মোবাইলে ইনস্টল করুন (APK ডাউনলোড)</button>
+  <button class="btn secondary" id="pwa-install" type="button" hidden>ল্যাপটপে ইনস্টল করুন</button>
+  <p class="note">ল্যাপটপে ইনস্টল: Chrome-এ এই পেজ খুলে ঠিকানা বারের ডান পাশের ইনস্টল আইকনে চাপ দিন, তাহলে অ্যাপটা ল্যাপটপে ইনস্টল হয়ে যাবে।</p>
   <p class="status" id="gate-status" role="alert" aria-live="polite"></p>
   <p class="note" id="gate-version"></p>
   <p class="note">টাকা আগে, কোড পরে — Messenger-এ টাকা পাঠালে আপনার নিজের কোড দেওয়া হবে। কোড এই ডিভাইসের সঙ্গেই বাঁধা থাকবে, অন্য ডিভাইসে চলবে না।</p>
 </main>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+(function () {
+  var deferred = null;
+  var btn = document.getElementById("pwa-install");
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (btn) btn.hidden = false;
+  });
+  if (btn) btn.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+  });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("apk-download");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    btn.disabled = true;
+    btn.textContent = "APK ডাউনলোড হচ্ছে…";
+    fetch("madrasa-app-v1.3.apk.b64").then(function (r) {
+      if (!r.ok) throw new Error("download failed");
+      return r.text();
+    }).then(function (b64) {
+      var bin = atob(b64.replace(/\s/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var blob = new Blob([bytes], { type: "application/vnd.android.package-archive" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "madrasa-app-v1.3.apk";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+      btn.textContent = "ডাউনলোড শেষে ফাইলটায় চাপ দিয়ে Install করুন";
+    }).catch(function () {
+      btn.textContent = "ডাউনলোড হয়নি, আবার চাপ দিন";
+    }).then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
