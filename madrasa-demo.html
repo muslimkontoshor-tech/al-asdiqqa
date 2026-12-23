@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>মাদরাসা অ্যাপ — ফ্রি ডেমো</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f0; --surface:#ffffff; --surface2:#e3efe7; --ink:#12291d; --muted:#4b6455;
+  --green:#0b6b3a; --green-d:#074d29; --gold:#c99700; --gold-bg:#fff6d9;
+  --red:#b42318; --red-bg:#fdecea; --blue:#175cd3; --blue-bg:#eaf1fe;
+  --line:#cfe0d4; --shadow:0 8px 24px rgba(7,77,41,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1711; --surface:#14231a; --surface2:#1b2f22; --ink:#eaf5ee; --muted:#a9c2b2;
+    --green:#2ea866; --green-d:#0b6b3a; --gold:#e3b93c; --gold-bg:#2c270f;
+    --red:#ff8a7a; --red-bg:#331a16; --blue:#8db4ff; --blue-bg:#16263f;
+    --line:#2a4233; --shadow:0 8px 24px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 48px}
+
+/* Header */
+header{background:linear-gradient(160deg,var(--green-d),var(--green) 70%);color:#fff;text-align:center;
+  padding:28px 16px 30px;border-bottom:5px solid var(--gold)}
+.brand{font-size:clamp(22px,5vw,32px);font-weight:700;letter-spacing:.2px}
+.brand .ar{font-family:"Amiri",serif;font-size:1.15em}
+.brand small{display:block;font-size:13px;font-weight:500;opacity:.88;margin-top:2px;letter-spacing:2px}
+h1{font-size:clamp(30px,7.5vw,46px);margin:16px 0 6px;line-height:1.25}
+.sub{font-size:clamp(16px,4vw,19px);opacity:.95;margin:0 auto;max-width:640px}
+.demo-banner{margin:18px auto 0;max-width:680px;background:var(--gold-bg);color:#5c4700;
+  border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;font-weight:700;font-size:16.5px}
+@media (prefers-color-scheme: dark){.demo-banner{color:#f2d98c}}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;color:var(--green-d);
+  font-weight:700;font-size:18px;padding:14px 28px;border-radius:999px;text-decoration:none;min-height:52px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hero-note{font-size:14px;opacity:.9;margin-top:10px}
+
+/* Nav grid */
+h2.sec-title{font-size:clamp(22px,5.5vw,28px);margin:30px 0 6px}
+.sec-lead{color:var(--muted);margin:0 0 16px;font-size:16px}
+.nav-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.nav-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.nav-grid{grid-template-columns:repeat(5,1fr)}}
+.nav-btn{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px 8px;
+  min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-weight:700;font-size:16.5px;color:var(--ink);transition:border-color .15s,background .15s}
+.nav-btn .ico{font-size:30px;line-height:1}
+.nav-btn:hover{border-color:var(--green)}
+.nav-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* Panels */
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:20px 16px;margin-top:18px;box-shadow:var(--shadow)}
+.panel.show{display:block}
+.panel h3{font-size:23px;margin:0 0 4px}
+.panel .lead{color:var(--muted);margin:0 0 16px}
+.try{background:var(--gold-bg);border-radius:12px;padding:10px 14px;font-weight:600;margin:0 0 16px}
+@media (prefers-color-scheme: dark){.try{color:#f2d98c}}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface2);border-radius:16px;padding:16px 12px;text-align:center}
+.card .ico{font-size:30px}
+.card .num{font-size:27px;font-weight:700;line-height:1.2}
+.card .lbl{color:var(--muted);font-weight:600;font-size:15px}
+.card.warn{background:var(--red-bg)} .card.warn .num{color:var(--red)}
+.card.goldc{background:var(--gold-bg)}
+
+/* Chart */
+.chart{margin-top:20px}
+.chart h4{margin:0 0 4px;font-size:18px}
+.legend{display:flex;gap:18px;font-size:14.5px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:170px;
+  border-bottom:2px solid var(--line);padding:0 2px}
+.bar-group{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:100%}
+.bar{width:38%;max-width:26px;border-radius:6px 6px 0 0;min-height:6px}
+.bar.in{background:var(--green)} .bar.out{background:var(--gold)}
+.bar-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center;
+  color:var(--muted);font-size:14px;margin-top:6px}
+
+/* Lists / rows */
+.row{display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:none}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.row .main{flex:1;min-width:140px}
+.row .name{font-weight:700;font-size:17px}
+.row .meta{color:var(--muted);font-size:14.5px}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.pill.ok{background:var(--surface2);color:var(--green)}
+.pill.due{background:var(--red-bg);color:var(--red)}
+.pill.goldp{background:var(--gold-bg);color:#7a5c00}
+@media (prefers-color-scheme: dark){.pill.goldp{color:#f2d98c}}
+.amt{font-weight:700;font-size:17px;white-space:nowrap}
+.amt.plus{color:var(--green)} .amt.minus{color:var(--red)}
+
+/* Buttons & forms */
+.btn{background:var(--green);color:#fff;border:none;border-radius:12px;padding:12px 22px;
+  font-weight:700;font-size:16.5px;min-height:50px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--surface);color:var(--green);border:2px solid var(--green)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.small{padding:9px 16px;min-height:44px;font-size:15.5px}
+.btn:disabled{opacity:.55;cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:999px;
+  padding:9px 18px;font-weight:700;min-height:44px;font-size:15.5px}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:block;font-weight:700;margin:12px 0 5px}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;padding:12px 14px;
+  border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:50px;font-size:16.5px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.grid2{display:grid;gap:0 14px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.success{background:var(--surface2);border:2px solid var(--green);border-radius:14px;padding:14px 16px;margin-top:16px;display:none}
+.success.show{display:block}
+
+/* Attendance */
+.method-grid{display:grid;gap:10px;margin-bottom:18px}
+@media(min-width:640px){.method-grid{grid-template-columns:repeat(3,1fr)}}
+.method{background:var(--surface2);border-radius:16px;padding:16px;text-align:center}
+.method .ico{font-size:38px}
+.method b{display:block;font-size:17.5px;margin:6px 0 4px}
+.method p{margin:0;color:var(--muted);font-size:14.5px}
+.att-btns{display:flex;gap:8px}
+.att-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;
+  padding:9px 16px;font-weight:700;min-height:44px;min-width:76px}
+.att-btn.present.on{background:var(--green);border-color:var(--green);color:#fff}
+.att-btn.absent.on{background:var(--red);border-color:var(--red);color:#fff}
+.att-summary{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.att-summary .box{flex:1;min-width:100px;text-align:center;background:var(--surface2);border-radius:14px;padding:12px}
+.att-summary .n{font-size:26px;font-weight:700}
+
+/* Receipt */
+.receipt{display:none;margin-top:18px;border:2px dashed var(--gold);border-radius:16px;padding:20px 18px;background:var(--gold-bg)}
+.receipt.show{display:block}
+@media (prefers-color-scheme: dark){.receipt{color:#f5e9c4}}
+.receipt h4{text-align:center;margin:0;font-size:20px}
+.receipt .rsub{text-align:center;opacity:.85;margin:2px 0 12px;font-size:14.5px}
+.receipt table{width:100%;border-collapse:collapse;font-size:16px}
+.receipt td{padding:6px 2px}
+.receipt td:last-child{text-align:right;font-weight:700}
+.receipt .total td{border-top:2px solid var(--gold);font-size:19px;padding-top:10px}
+.receipt .stamp{text-align:center;margin-top:12px;font-weight:700;color:var(--green)}
+
+/* Tables */
+.tbl-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.data{width:100%;border-collapse:collapse;font-size:14.5px}
+table.data th{background:var(--green);color:#fff;padding:10px 6px;text-align:center;font-weight:700}
+table.data td{padding:9px 6px;text-align:center;border-top:1px solid var(--line)}
+table.data td:first-child,table.data th:first-child{text-align:left;padding-left:12px}
+table.data tr:nth-child(even) td{background:var(--surface2)}
+@media(max-width:480px){table.data{font-size:12.5px}table.data th,table.data td{padding:7px 3px}
+  table.data td:first-child,table.data th:first-child{padding-left:8px}}
+.rank{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.rank.r2{background:#9aa5a0}.rank.r3{background:#b07a3f}
+
+/* Question paper */
+.paper{border:2px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:16px;background:var(--surface)}
+.paper h4{text-align:center;margin:0;font-size:20px}
+.paper .psub{text-align:center;color:var(--muted);margin:2px 0 14px}
+.paper ol{margin:0;padding-left:22px}
+.paper li{margin:10px 0;font-size:16.5px}
+.paper .ar{font-family:"Amiri",serif;font-size:21px;direction:rtl;text-align:right;display:block;margin:6px 0;line-height:1.9}
+.paper .marks{color:var(--muted);font-size:14px}
+
+/* Fund tabs / balance */
+.fund-bal{text-align:center;background:var(--green);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.fund-bal .n{font-size:32px;font-weight:700;line-height:1.2}
+.fund-bal .l{opacity:.9;font-weight:600}
+
+/* Phone mockup */
+.phone{max-width:340px;margin:0 auto;border:3px solid var(--line);border-radius:28px;padding:16px 14px;background:var(--surface2)}
+.phone .notif{background:var(--surface);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.phone .notif b{display:block}
+.phone .notif span{color:var(--muted);font-size:14.5px}
+.phone .notif .time{float:right;font-size:12.5px}
+.wa-box{background:#e7f6ec;border:1px solid #b7e2c6;border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:15.5px;color:#12351f}
+@media (prefers-color-scheme: dark){.wa-box{background:#12291a;border-color:#245233;color:#d6efdd}}
+.honest{background:var(--blue-bg);border-radius:14px;padding:14px 16px;margin-top:16px}
+.honest b{color:var(--blue)}
+
+/* Range */
+input[type=range]{width:100%;height:44px;accent-color:var(--green)}
+.calc-out{text-align:center;background:var(--surface2);border-radius:16px;padding:16px;margin-top:8px}
+.calc-out .n{font-size:30px;font-weight:700;color:var(--green)}
+
+/* Price */
+.price-grid{display:grid;gap:12px;margin-top:16px}
+@media(min-width:700px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+.price-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
+.price-card.hot{border-color:var(--gold);background:var(--gold-bg)}
+@media (prefers-color-scheme: dark){.price-card.hot{color:#f5e9c4}}
+.price-card .tag{font-weight:700;color:var(--green)}
+.price-card.hot .tag{color:#8a6800}
+@media (prefers-color-scheme: dark){.price-card.hot .tag{color:#f2d98c}}
+.price-card .big{font-size:34px;font-weight:700;line-height:1.25;margin:6px 0 2px}
+.price-card p{color:var(--muted);margin:6px 0 0}
+.price-card.hot p{color:inherit;opacity:.85}
+.includes{display:grid;gap:8px;margin-top:18px}
+@media(min-width:640px){.includes{grid-template-columns:1fr 1fr}}
+.includes div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:600}
+.contact{display:grid;gap:12px;margin-top:20px}
+@media(min-width:640px){.contact{grid-template-columns:1fr 1fr}}
+.contact a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+  font-weight:700;font-size:18px;padding:17px;border-radius:16px;min-height:60px;text-align:center}
+.contact .msg{background:var(--green);color:#fff}
+.contact .web{background:var(--surface);color:var(--green);border:2px solid var(--green)}
+footer{text-align:center;color:var(--muted);margin-top:36px;font-size:15px}
+footer .ar{font-family:"Amiri",serif;font-size:19px}
+.next-btn{margin-top:20px;width:100%}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span>
+    <small>MADRASA APP</small>
+  </div>
+  <h1>🎁 মাদরাসা অ্যাপ — ফ্রি ডেমো</h1>
+  <p class="sub">কোড ছাড়াই নমুনা মাদরাসা ঘুরে দেখুন। ছাত্র, হাজিরা, বেতন, রেজাল্ট, হিসাব — সব বিভাগ নিজে চেপে চেষ্টা করুন।</p>
+  <div class="demo-banner">⚠️ এটি ডেমো — নমুনা তথ্য, আসল তথ্য নয়, এখানে কিছু সেভ হবে না</div>
+  <a class="hero-cta" href="#demo">👇 ডেমো শুরু করুন</a>
+  <div class="hero-note">কোনো টাকা লাগবে না • সাইন আপ লাগবে না • মোবাইলেই চলবে</div>
+</header>
+
+<div class="wrap" id="demo">
+  <h2 class="sec-title">কোন বিভাগ দেখতে চান?</h2>
+  <p class="sec-lead">বড় বোতামে চাপ দিন — নিচে সেই বিভাগ খুলে যাবে। সব জায়গায় নমুনা তথ্য দিয়ে চেষ্টা করা যাবে।</p>
+
+  <nav class="nav-grid" aria-label="ডেমো বিভাগ">
+    <button class="nav-btn active" data-sec="dashboard"><span class="ico">🏠</span>ড্যাশবোর্ড</button>
+    <button class="nav-btn" data-sec="students"><span class="ico">🎓</span>ছাত্র ও ভর্তি</button>
+    <button class="nav-btn" data-sec="attendance"><span class="ico">✅</span>হাজিরা</button>
+    <button class="nav-btn" data-sec="fees"><span class="ico">🧾</span>বেতন ও রশিদ</button>
+    <button class="nav-btn" data-sec="routine"><span class="ico">🗓️</span>ক্লাস রুটিন</button>
+    <button class="nav-btn" data-sec="result"><span class="ico">🏆</span>রেজাল্ট</button>
+    <button class="nav-btn" data-sec="question"><span class="ico">📝</span>প্রশ্ন তৈরি</button>
+    <button class="nav-btn" data-sec="accounts"><span class="ico">💰</span>আয়-ব্যয় হিসাব</button>
+    <button class="nav-btn" data-sec="boarding"><span class="ico">🛏️</span>আবাসিক বোর্ডিং</button>
+    <button class="nav-btn" data-sec="alert"><span class="ico">📩</span>অভিভাবক এলার্ট</button>
+  </nav>
+
+  <!-- ড্যাশবোর্ড -->
+  <section class="panel show" id="sec-dashboard">
+    <h3>🏠 ড্যাশবোর্ড</h3>
+    <p class="lead">নমুনা দারুল উলুম মাদরাসা — এক নজরে পুরো মাদরাসার অবস্থা।</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🎓</div><div class="num">২৪৮</div><div class="lbl">মোট ছাত্র</div></div>
+      <div class="card"><div class="ico">👨‍🏫</div><div class="num">১৮</div><div class="lbl">শিক্ষক</div></div>
+      <div class="card goldc"><div class="ico">💰</div><div class="num">৳১,৮৬,৫০০</div><div class="lbl">এ মাসের আয়</div></div>
+      <div class="card warn"><div class="ico">⚠️</div><div class="num" id="dashDue">৳৩২,৪০০</div><div class="lbl">বকেয়া বেতন</div></div>
+    </div>
+    <div class="chart">
+      <h4>📊 গত ৬ মাসের আয়-ব্যয়</h4>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--green)"></span>আয়</span>
+        <span><span class="dot" style="background:var(--gold)"></span>ব্যয়</span>
+      </div>
+      <div class="bars" id="chartBars"></div>
+      <div class="bar-labels"><span>জুলাই</span><span>আগস্ট</span><span>সেপ্টে.</span><span>অক্টো.</span><span>নভে.</span><span>ডিসে.</span></div>
+    </div>
+    <div class="row"><div class="avatar">✅</div><div class="main"><div class="name">আজকের হাজিরা</div><div class="meta">২৩১ জন উপস্থিত, ১৭ জন অনুপস্থিত</div></div><span class="pill ok">৯৩%</span></div>
+    <div class="row"><div class="avatar">🧾</div><div class="main"><div class="name">আজ বেতন আদায়</div><div class="meta">৪২ জন ছাত্রের বেতন জমা হয়েছে</div></div><span class="amt plus">৳২১,০০০</span></div>
+    <button class="btn next-btn" data-goto="students">পরের বিভাগ: ছাত্র ও ভর্তি →</button>
+  </section>
+
+  <!-- ছাত্র -->
+  <section class="panel" id="sec-students">
+    <h3>🎓 ছাত্র তালিকা ও ভর্তি</h3>
+    <p class="lead">সব ছাত্রের তথ্য এক জায়গায় — ক্লাস অনুযায়ী খুঁজুন, নতুন ভর্তিও চেষ্টা করুন।</p>
+    <p class="try">👉 চেষ্টা করুন: ক্লাসের বোতাম চেপে তালিকা বদলান, নিচে নমুনা ভর্তি ফরম পূরণ করুন।</p>
+    <div class="chips" id="classChips">
+      <button class="chip active" data-cls="সব">সব ক্লাস</button>
+      <button class="chip" data-cls="হিফজ">হিফজ</button>
+      <button class="chip" data-cls="নাজেরা">নাজেরা</button>
+      <button class="chip" data-cls="কিতাব">কিতাব বিভাগ</button>
+    </div>
+    <div id="studentList"></div>
+
+    <h4 style="font-size:19px;margin:24px 0 0">➕ নতুন ছাত্র ভর্তি (নমুনা)</h4>
+    <form id="admitForm">
+      <div class="grid2">
+        <div><label class="f" for="adName">ছাত্রের নাম</label><input type="text" id="adName" placeholder="যেমন: মুহাম্মাদ ইউসুফ" required></div>
+        <div><label class="f" for="adClass">ক্লাস</label>
+          <select id="adClass"><option>নাজেরা</option><option>হিফজ</option><option>কিতাব বিভাগ</option><option>মক্তব</option></select></div>
+        <div><label class="f" for="adFather">পিতার নাম</label><input type="text" id="adFather" placeholder="পিতার নাম লিখুন"></div>
+        <div><label class="f" for="adType">আবাসিক / অনাবাসিক</label>
+          <select id="adType"><option>আবাসিক</option><option>অনাবাসিক</option><option>লিল্লাহ বোর্ডিং</option></select></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:16px;width:100%">ভর্তি করুন (ডেমো)</button>
+    </form>
+    <div class="success" id="admitOk"></div>
+    <button class="btn next-btn" data-goto="attendance">পরের বিভাগ: হাজিরা →</button>
+  </section>
+
+  <!-- হাজিরা -->
+  <section class="panel" id="sec-attendance">
+    <h3>✅ হাজিরা</h3>
+    <p class="lead">তিনভাবে হাজিরা নেওয়া যায় — যেভাবে আপনার মাদরাসার সুবিধা।</p>
+    <div class="method-grid">
+      <div class="method"><div class="ico">📷</div><b>QR কোড</b><p>ছাত্রের কার্ডের QR স্ক্যান করলেই হাজিরা হয়ে যায়। দ্রুততম পদ্ধতি।</p></div>
+      <div class="method"><div class="ico">👆</div><b>নাম চেপে</b><p>তালিকায় নামের পাশে উপস্থিত / অনুপস্থিত চাপলেই হবে।</p></div>
+      <div class="method"><div class="ico">🖼️</div><b>ছবি দেখে</b><p>ছাত্রের ছবি দেখে চিনে হাজিরা — ছোট ছাত্রদের জন্য সহজ।</p></div>
+    </div>
+    <p class="try">👉 চেষ্টা করুন: নিচে উপস্থিত / অনুপস্থিত চাপুন — হিসাব সাথে সাথে বদলাবে।</p>
+    <div class="att-summary">
+      <div class="box"><div class="n" id="attPresent" style="color:var(--green)">৬</div>উপস্থিত</div>
+      <div class="box"><div class="n" id="attAbsent" style="color:var(--red)">২</div>অনুপস্থিত</div>
+      <div class="box"><div class="n" id="attPct">৭৫%</div>উপস্থিতির হার</div>
+    </div>
+    <div id="attList"></div>
+    <p style="color:var(--muted)">অনুপস্থিত ছাত্রের অভিভাবকের কাছে এলার্ট পাঠানোর ব্যবস্থা আছে — শেষ বিভাগে দেখুন।</p>
+    <button class="btn next-btn" data-goto="fees">পরের বিভাগ: বেতন ও রশিদ →</button>
+  </section>
+
+  <!-- বেতন -->
+  <section class="panel" id="sec-fees">
+    <h3>🧾 বেতন, রশিদ ও বকেয়া</h3>
+    <p class="lead">কার বেতন বকেয়া, এক নজরেই দেখা যায়। আদায় করলেই অটোমেটিক রশিদ তৈরি হয়।</p>
+    <p class="try">👉 চেষ্টা করুন: যেকোনো ছাত্রের পাশে “আদায় করুন” চাপুন — রশিদ দেখাবে।</p>
+    <div class="cards" style="grid-template-columns:1fr 1fr">
+      <div class="card warn"><div class="ico">⚠️</div><div class="num" id="feeDueTotal">৳৩২,৪০০</div><div class="lbl">মোট বকেয়া (নমুনা)</div></div>
+      <div class="card"><div class="ico">✅</div><div class="num" id="feeCollected">৳০</div><div class="lbl">এই ডেমোতে আদায়</div></div>
+    </div>
+    <div id="dueList" style="margin-top:10px"></div>
+    <div class="receipt" id="receipt" aria-live="polite"></div>
+    <button class="btn next-btn" data-goto="routine">পরের বিভাগ: ক্লাস রুটিন →</button>
+  </section>
+
+  <!-- রুটিন -->
+  <section class="panel" id="sec-routine">
+    <h3>🗓️ ক্লাস রুটিন</h3>
+    <p class="lead">সপ্তাহের ছক — কোন বারে কোন পিরিয়ডে কোন কিতাব, কোন শিক্ষক।</p>
+    <p class="try">👉 চেষ্টা করুন: বারের বোতাম চেপে প্রতিদিনের রুটিন দেখুন।</p>
+    <div class="chips" id="dayChips"></div>
+    <div id="routineList"></div>
+    <p style="color:var(--muted)">আসল অ্যাপে এক বারের রুটিন অন্য বারে কপি করা যায়, প্রিন্ট / PDF-ও করা যায়।</p>
+    <button class="btn next-btn" data-goto="result">পরের বিভাগ: রেজাল্ট →</button>
+  </section>
+
+  <!-- রেজাল্ট -->
+  <section class="panel" id="sec-result">
+    <h3>🏆 রেজাল্ট ট্যাবুলেশন ও মেধাক্রম</h3>
+    <p class="lead">নম্বর বসালেই মোট, গড় ও মেধাক্রম অটোমেটিক হিসাব হয়ে যায় — খাতায় যোগ করার ঝামেলা নেই।</p>
+    <h4 style="margin:0 0 10px;font-size:18px">📋 ট্যাবুলেশন শিট — কিতাব বিভাগ, ১ম সাময়িক (নমুনা)</h4>
+    <div class="tbl-wrap"><table class="data" id="resultTable"></table></div>
+    <h4 style="margin:22px 0 6px;font-size:18px">🥇 মেধাক্রম</h4>
+    <div id="meritList"></div>
+    <button class="btn next-btn" data-goto="question">পরের বিভাগ: প্রশ্ন তৈরি →</button>
+  </section>
+
+  <!-- প্রশ্ন -->
+  <section class="panel" id="sec-question">
+    <h3>📝 প্রশ্ন তৈরি</h3>
+    <p class="lead">এবারত, অঙ্কসহ নানা ধরনের প্রশ্ন সাজিয়ে সুন্দর প্রশ্নপত্র তৈরি করা যায়।</p>
+    <p class="try">👉 চেষ্টা করুন: বিষয় বেছে “প্রশ্নপত্র তৈরি করুন” চাপুন।</p>
+    <div class="grid2">
+      <div><label class="f" for="qSubject">বিষয়</label>
+        <select id="qSubject"><option value="ebarat">আরবি এবারত</option><option value="math">অঙ্ক</option><option value="fiqh">ফিকহ</option></select></div>
+      <div><label class="f" for="qClass">ক্লাস</label>
+        <select id="qClass"><option>কিতাব বিভাগ — ১ম বর্ষ</option><option>কিতাব বিভাগ — ২য় বর্ষ</option><option>নাজেরা</option></select></div>
+    </div>
+    <button class="btn gold" id="makePaper" style="margin-top:16px;width:100%">📄 প্রশ্নপত্র তৈরি করুন</button>
+    <div id="paperOut"></div>
+    <button class="btn next-btn" data-goto="accounts">পরের বিভাগ: আয়-ব্যয় হিসাব →</button>
+  </section>
+
+  <!-- হিসাব -->
+  <section class="panel" id="sec-accounts">
+    <h3>💰 আয়-ব্যয় ও তহবিল</h3>
+    <p class="lead">সাধারণ তহবিল, যাকাত ও লিল্লাহ — প্রতিটি তহবিলের হিসাব সম্পূর্ণ আলাদা। যাকাতের টাকা যাকাতের খাতেই খরচ, হিসাব স্বচ্ছ।</p>
+    <p class="try">👉 চেষ্টা করুন: তহবিলের বোতাম চেপে আলাদা হিসাব দেখুন, নিচে নমুনা আয় যোগ করুন।</p>
+    <div class="chips" id="fundChips">
+      <button class="chip active" data-fund="general">সাধারণ তহবিল</button>
+      <button class="chip" data-fund="zakat">যাকাত তহবিল</button>
+      <button class="chip" data-fund="lillah">লিল্লাহ তহবিল</button>
+    </div>
+    <div class="fund-bal"><div class="l" id="fundName">সাধারণ তহবিল — বর্তমান ব্যালেন্স</div><div class="n" id="fundBal">৳৮৪,২০০</div></div>
+    <div id="fundList"></div>
+    <h4 style="font-size:18px;margin:22px 0 0">➕ নমুনা আয় যোগ করুন</h4>
+    <form id="incomeForm">
+      <div class="grid2">
+        <div><label class="f" for="incTitle">বিবরণ</label><input type="text" id="incTitle" placeholder="যেমন: দান পাওয়া গেছে" required></div>
+        <div><label class="f" for="incAmt">টাকার পরিমাণ</label><input type="number" id="incAmt" placeholder="5000" min="1" required></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:14px;width:100%">যোগ করুন (ডেমো)</button>
+    </form>
+    <div class="success" id="incOk"></div>
+    <button class="btn next-btn" data-goto="boarding">পরের বিভাগ: আবাসিক বোর্ডিং →</button>
+  </section>
+
+  <!-- বোর্ডিং -->
+  <section class="panel" id="sec-boarding">
+    <h3>🛏️ আবাসিক ও লিল্লাহ বোর্ডিং</h3>
+    <p class="lead">আবাসিক ছাত্র ও লিল্লাহ বোর্ডিংয়ের ছাত্র — খাবার ও থাকার হিসাব আলাদাভাবে রাখা যায়।</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🛏️</div><div class="num">১৪৬</div><div class="lbl">আবাসিক ছাত্র</div></div>
+      <div class="card goldc"><div class="ico">🤲</div><div class="num">৩৮</div><div class="lbl">লিল্লাহ বোর্ডিং</div></div>
+      <div class="card"><div class="ico">🏠</div><div class="num">৬৪</div><div class="lbl">অনাবাসিক</div></div>
+      <div class="card"><div class="ico">🍚</div><div class="num">৳২,৪০০</div><div class="lbl">জনপ্রতি মাসিক খাবার</div></div>
+    </div>
+    <h4 style="font-size:18px;margin:22px 0 0">🧮 মাসিক খাবার খরচের হিসাব (চেষ্টা করুন)</h4>
+    <label class="f" for="boardCount">আবাসিক ছাত্র সংখ্যা: <span id="boardCountLbl">১৪৬</span> জন</label>
+    <input type="range" id="boardCount" min="10" max="400" value="146">
+    <label class="f" for="boardCost">জনপ্রতি মাসিক খাবার খরচ: <span id="boardCostLbl">৳২,৪০০</span></label>
+    <input type="range" id="boardCost" min="1000" max="5000" step="100" value="2400">
+    <div class="calc-out">মোট মাসিক খাবার খরচ<div class="n" id="boardTotal">৳৩,৫০,৪০০</div>
+      <div style="color:var(--muted)">লিল্লাহ বোর্ডিংয়ের খরচ লিল্লাহ তহবিল থেকে আলাদা হিসাব হয়</div></div>
+    <button class="btn next-btn" data-goto="alert">পরের বিভাগ: অভিভাবক এলার্ট →</button>
+  </section>
+
+  <!-- এলার্ট -->
+  <section class="panel" id="sec-alert">
+    <h3>📩 অভিভাবক এলার্ট</h3>
+    <p class="lead">ছেলে অনুপস্থিত থাকলে, রেজাল্ট বের হলে বা বেতন বকেয়া হলে — অভিভাবক খবর পেয়ে যান।</p>
+    <div class="phone" aria-label="নমুনা নোটিফিকেশন">
+      <div class="notif"><span class="time">সকাল ৮:১৫</span><b>✅ হাজিরা</b><span>আপনার সন্তান মুহাম্মাদ আব্দুল্লাহ আজ মাদরাসায় উপস্থিত হয়েছে।</span></div>
+      <div class="notif"><span class="time">গতকাল</span><b>🏆 রেজাল্ট প্রকাশ</b><span>১ম সাময়িক পরীক্ষায় মেধাক্রম ৩য়, মোট নম্বর ৪৬২/৫০০।</span></div>
+      <div class="notif"><span class="time">৩ দিন আগে</span><b>🧾 বেতন স্মরণ</b><span>ডিসেম্বর মাসের বেতন ৳১,৫০০ বকেয়া আছে।</span></div>
+    </div>
+    <h4 style="font-size:18px;margin:22px 0 8px">💬 WhatsApp-এ পাঠানোর তৈরি লেখা</h4>
+    <div class="wa-box" id="waText">আসসালামু আলাইকুম। আপনার সন্তান মুহাম্মাদ আব্দুল্লাহ আজ মাদরাসায় অনুপস্থিত ছিল। অনুগ্রহ করে কারণ জানাবেন। — নমুনা দারুল উলুম মাদরাসা</div>
+    <button class="btn secondary" id="copyWa" style="margin-top:12px;width:100%">📋 লেখাটি কপি করুন</button>
+    <div class="success" id="copyOk">✅ কপি হয়েছে — এখন WhatsApp-এ পেস্ট করে পাঠাতে পারবেন।</div>
+    <div class="honest">
+      <b>সৎ কথা:</b> অ্যাপের ভিতরে নোটিফিকেশন সম্পূর্ণ ফ্রি, আর WhatsApp-এ পাঠানোর জন্য তৈরি লেখা অ্যাপ বানিয়ে দেয়।
+      তবে বাটন ফোনে সরাসরি SMS পাঠাতে আলাদা SMS সার্ভিসের খরচ লাগে — অ্যাপ নিজে SMS পাঠাতে পারে না। এই খরচ ছাড়া SMS-এর মিথ্যা দাবি আমরা করি না।
+    </div>
+  </section>
+
+  <!-- দাম ও যোগাযোগ -->
+  <h2 class="sec-title" style="margin-top:44px">💵 দাম ও যোগাযোগ</h2>
+  <p class="sec-lead">ডেমো ভালো লাগলে আপনার মাদরাসার জন্য আসল অ্যাপ নিন — সব বিভাগে আপনার নিজের মাদরাসার আসল তথ্য থাকবে।</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="tag">শুরুতে একবার</div>
+      <div class="big">৳৩,০০০</div>
+      <p>প্রথমে একসাথে ৩,০০০ টাকা — অ্যাপ চালু ও সেটআপসহ</p>
+    </div>
+    <div class="price-card hot">
+      <div class="tag">⭐ মাসিক</div>
+      <div class="big">৳১,০০০<span style="font-size:18px">/মাস</span></div>
+      <p>তারপর প্রতি মাসে ১,০০০ টাকা<br>১ কোডে ৩টি ডিভাইস (মোবাইল / ল্যাপটপ)</p>
+    </div>
+    <div class="price-card">
+      <div class="tag">আজীবন</div>
+      <div class="big">৳৩০,০০০</div>
+      <p>একবারে ৩০,০০০ টাকা দিলে আজীবন — আর মাসিক টাকা নেই</p>
+    </div>
+  </div>
+  <div class="includes">
+    <div>✅ ছাত্র-শিক্ষক ব্যবস্থাপনা ও ভর্তি</div>
+    <div>✅ হাজিরা — QR, নাম ও ছবি পদ্ধতি</div>
+    <div>✅ বেতন, অটো রশিদ ও বকেয়া তালিকা</div>
+    <div>✅ ক্লাস রুটিন, প্রিন্ট / PDF</div>
+    <div>✅ রেজাল্ট ট্যাবুলেশন ও মেধাক্রম</div>
+    <div>✅ প্রশ্ন তৈরি — এবারত ও অঙ্ক</div>
+    <div>✅ আয়-ব্যয়, যাকাত / লিল্লাহ আলাদা তহবিল</div>
+    <div>✅ আবাসিক ও লিল্লাহ বোর্ডিং হিসাব</div>
+    <div>✅ অভিভাবক এলার্ট ও WhatsApp তৈরি লেখা</div>
+    <div>✅ সহজ বাংলা — স্মার্টফোন জানলেই চলবে</div>
+  </div>
+  <div class="contact">
+    <a class="msg" href="https://m.me/61571624134643" target="_blank" rel="noopener">💬 Messenger-এ যোগাযোগ করুন</a>
+    <a class="web" href="https://muslimkontoshor-tech.github.io/al-asdiqqa/" target="_blank" rel="noopener">🌐 আমাদের ওয়েবসাইট দেখুন</a>
+  </div>
+
+  <footer>
+    <div class="ar">الأصدقاء</div>
+    আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span><br>
+    এই পেজটি ফ্রি ডেমো — সব তথ্য নমুনা, এখানে কিছু সেভ হয় না।
+  </footer>
+</div>
+
+<script>
+var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+function taka(n){ return '৳' + bn(n.toLocaleString('en-IN')); }
+function $(id){ return document.getElementById(id); }
+
+/* ---------- Section switching ---------- */
+var navBtns = document.querySelectorAll('.nav-btn');
+function showSection(name, scroll){
+  navBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.sec === name); });
+  document.querySelectorAll('.panel').forEach(function(p){
+    p.classList.toggle('show', p.id === 'sec-' + name);
+  });
+  if(scroll){
+    var el = $('sec-' + name);
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 12, behavior:'smooth' });
+  }
+}
+navBtns.forEach(function(b){ b.addEventListener('click', function(){ showSection(b.dataset.sec, true); }); });
+document.querySelectorAll('[data-goto]').forEach(function(b){
+  b.addEventListener('click', function(){ showSection(b.dataset.goto, true); });
+});
+
+/* ---------- Dashboard chart ---------- */
+var months = [ [152,138],[161,142],[158,150],[172,149],[179,155],[186,161] ];
+var maxV = 200;
+$('chartBars').innerHTML = months.map(function(m){
+  return '<div class="bar-group">' +
+    '<div class="bar in" style="height:' + (m[0]/maxV*100) + '%" title="আয় ৳' + bn(m[0]) + ' হাজার"></div>' +
+    '<div class="bar out" style="height:' + (m[1]/maxV*100) + '%" title="ব্যয় ৳' + bn(m[1]) + ' হাজার"></div></div>';
+}).join('');
+
+/* ---------- Students ---------- */
+var students = [
+  {name:'মুহাম্মাদ আব্দুল্লাহ', cls:'কিতাব', meta:'কিতাব বিভাগ • রোল ৩ • আবাসিক', pill:'ok', pillTxt:'বেতন পরিশোধ'},
+  {name:'আব্দুর রহমান', cls:'হিফজ', meta:'হিফজ • ১৮ পারা • আবাসিক', pill:'ok', pillTxt:'বেতন পরিশোধ'},
+  {name:'ইবরাহিম খলিল', cls:'নাজেরা', meta:'নাজেরা • রোল ৭ • অনাবাসিক', pill:'due', pillTxt:'বকেয়া ৳১,৫০০'},
+  {name:'মুহাম্মাদ ইউসুফ', cls:'কিতাব', meta:'কিতাব বিভাগ • রোল ১ • লিল্লাহ বোর্ডিং', pill:'goldp', pillTxt:'লিল্লাহ বোর্ডিং'},
+  {name:'আব্দুল করিম', cls:'হিফজ', meta:'হিফজ • ৯ পারা • আবাসিক', pill:'due', pillTxt:'বকেয়া ৳৩,০০০'},
+  {name:'মুহাম্মাদ হাসান', cls:'নাজেরা', meta:'নাজেরা • রোল ১২ • অনাবাসিক', pill:'ok', pillTxt:'বেতন পরিশোধ'},
+  {name:'আব্দুল্লাহ আল মামুন', cls:'কিতাব', meta:'কিতাব বিভাগ • রোল ৫ • আবাসিক', pill:'ok', pillTxt:'বেতন পরিশোধ'},
+  {name:'মুহাম্মাদ সাকিব', cls:'হিফজ', meta:'হিফজ • ২৫ পারা • আবাসিক', pill:'ok', pillTxt:'বেতন পরিশোধ'}
+];
+function renderStudents(cls){
+  var list = students.filter(function(s){ return cls === 'সব' || s.cls === cls; });
+  $('studentList').innerHTML = list.map(function(s){
+    return '<div class="row"><div class="avatar">' + s.name.charAt(0) + '</div>' +
+      '<div class="main"><div class="name">' + s.name + '</div><div class="meta">' + s.meta + '</div></div>' +
+      '<span class="pill ' + s.pill + '">' + s.pillTxt + '</span></div>';
+  }).join('') || '<p style="color:var(--muted)">এই ক্লাসে নমুনা ছাত্র নেই।</p>';
+}
+renderStudents('সব');
+$('classChips').addEventListener('click', function(e){
+  if(!e.target.dataset.cls) return;
+  this.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  e.target.classList.add('active');
+  renderStudents(e.target.dataset.cls);
+});
+$('admitForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = $('adName').value.trim() || 'নমুনা ছাত্র';
+  var ok = $('admitOk');
+  ok.innerHTML = '✅ <b>ভর্তি সম্পন্ন (ডেমো)!</b><br>ছাত্র: <b>' + name + '</b> • ক্লাস: ' + $('adClass').value +
+    ' • ' + $('adType').value + '<br>আসল অ্যাপে এই ছাত্র তালিকায় যোগ হয়ে যেত এবং QR কার্ড তৈরি হতো। এখানে কিছু সেভ হয়নি।';
+  ok.classList.add('show');
+  ok.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ---------- Attendance ---------- */
+var att = [
+  {name:'মুহাম্মাদ আব্দুল্লাহ', meta:'কিতাব বিভাগ • রোল ৩', present:true},
+  {name:'আব্দুর রহমান', meta:'হিফজ • ১৮ পারা', present:true},
+  {name:'ইবরাহিম খলিল', meta:'নাজেরা • রোল ৭', present:false},
+  {name:'মুহাম্মাদ ইউসুফ', meta:'কিতাব বিভাগ • রোল ১', present:true},
+  {name:'আব্দুল করিম', meta:'হিফজ • ৯ পারা', present:true},
+  {name:'মুহাম্মাদ হাসান', meta:'নাজেরা • রোল ১২', present:true},
+  {name:'আব্দুল্লাহ আল মামুন', meta:'কিতাব বিভাগ • রোল ৫', present:false},
+  {name:'মুহাম্মাদ সাকিব', meta:'হিফজ • ২৫ পারা', present:true}
+];
+function renderAtt(){
+  $('attList').innerHTML = att.map(function(s, i){
+    return '<div class="row"><div class="avatar">' + s.name.charAt(0) + '</div>' +
+      '<div class="main"><div class="name">' + s.name + '</div><div class="meta">' + s.meta + '</div></div>' +
+      '<div class="att-btns">' +
+      '<button class="att-btn present' + (s.present ? ' on' : '') + '" data-i="' + i + '" data-v="1">উপস্থিত</button>' +
+      '<button class="att-btn absent' + (!s.present ? ' on' : '') + '" data-i="' + i + '" data-v="0">অনুপস্থিত</button>' +
+      '</div></div>';
+  }).join('');
+  var p = att.filter(function(s){ return s.present; }).length;
+  $('attPresent').textContent = bn(p);
+  $('attAbsent').textContent = bn(att.length - p);
+  $('attPct').textContent = bn(Math.round(p / att.length * 100)) + '%';
+}
+renderAtt();
+$('attList').addEventListener('click', function(e){
+  if(e.target.dataset.i === undefined) return;
+  att[+e.target.dataset.i].present = e.target.dataset.v === '1';
+  renderAtt();
+});
+
+/* ---------- Fees / receipt ---------- */
+var dues = [
+  {name:'ইবরাহিম খলিল', meta:'নাজেরা • ডিসেম্বর মাসের বেতন', amt:1500, paid:false},
+  {name:'আব্দুল করিম', meta:'হিফজ • নভেম্বর + ডিসেম্বর', amt:3000, paid:false},
+  {name:'মুহাম্মাদ রফিক', meta:'কিতাব বিভাগ • ডিসেম্বর মাসের বেতন', amt:2000, paid:false},
+  {name:'আব্দুস সালাম', meta:'নাজেরা • খাবার খরচ বকেয়া', amt:2400, paid:false},
+  {name:'মুহাম্মাদ তানভীর', meta:'হিফজ • ডিসেম্বর মাসের বেতন', amt:1800, paid:false}
+];
+var feeBaseDue = 32400, feeCollectedAmt = 0, receiptNo = 1042;
+function renderDues(){
+  $('dueList').innerHTML = dues.map(function(d, i){
+    return '<div class="row"><div class="avatar">' + d.name.charAt(0) + '</div>' +
+      '<div class="main"><div class="name">' + d.name + '</div><div class="meta">' + d.meta + '</div></div>' +
+      (d.paid
+        ? '<span class="pill ok">✅ আদায় হয়েছে</span>'
+        : '<span class="amt" style="color:var(--red)">' + taka(d.amt) + '</span>' +
+          '<button class="btn small" data-collect="' + i + '">আদায় করুন</button>') +
+      '</div>';
+  }).join('');
+  $('feeDueTotal').textContent = taka(feeBaseDue - feeCollectedAmt);
+  $('feeCollected').textContent = taka(feeCollectedAmt);
+  $('dashDue').textContent = taka(feeBaseDue - feeCollectedAmt);
+}
+renderDues();
+$('dueList').addEventListener('click', function(e){
+  if(e.target.dataset.collect === undefined) return;
+  var d = dues[+e.target.dataset.collect];
+  if(d.paid) return;
+  d.paid = true;
+  feeCollectedAmt += d.amt;
+  receiptNo++;
+  renderDues();
+  var r = $('receipt');
+  r.innerHTML =
+    '<h4>🧾 বেতন আদায়ের রশিদ</h4>' +
+    '<div class="rsub">নমুনা দারুল উলুম মাদরাসা • রশিদ নং ' + bn(receiptNo) + ' (ডেমো)</div>' +
+    '<table>' +
+    '<tr><td>ছাত্রের নাম</td><td>' + d.name + '</td></tr>' +
+    '<tr><td>বিবরণ</td><td>' + d.meta + '</td></tr>' +
+    '<tr><td>আদায়ের মাধ্যম</td><td>নগদ</td></tr>' +
+    '<tr class="total"><td>মোট আদায়</td><td>' + taka(d.amt) + '</td></tr>' +
+    '</table>' +
+    '<div class="stamp">✅ আদায় সম্পন্ন — জাযাকাল্লাহু খাইরান</div>' +
+    '<div style="text-align:center;opacity:.8;font-size:14px;margin-top:4px">আসল অ্যাপে এই রশিদ প্রিন্ট / PDF করে অভিভাবককে দেওয়া যায়।</div>';
+  r.classList.add('show');
+  r.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ---------- Routine ---------- */
+var routine = {
+  'শনিবার': [['সকাল ৮:০০','নাহু — হেদায়াতুন্নাহু','মাওলানা আব্দুল হক'],['সকাল ৯:০০','সরফ — মীযানুস সরফ','মাওলানা রফিকুল ইসলাম'],['সকাল ১০:০০','ফিকহ — কুদুরী','মুফতি আব্দুল্লাহ'],['বেলা ১১:০০','আরবি সাহিত্য','মাওলানা হাবিবুর রহমান']],
+  'রবিবার': [['সকাল ৮:০০','নাহু — হেদায়াতুন্নাহু','মাওলানা আব্দুল হক'],['সকাল ৯:০০','তাফসীর — জালালাইন','মুফতি আব্দুল্লাহ'],['সকাল ১০:০০','ফিকহ — কুদুরী','মুফতি আব্দুল্লাহ'],['বেলা ১১:০০','হাদীস — মিশকাত','মাওলানা আব্দুল হক']],
+  'সোমবার': [['সকাল ৮:০০','সরফ — মীযানুস সরফ','মাওলানা রফিকুল ইসলাম'],['সকাল ৯:০০','নাহু — কাফিয়া','মাওলানা আব্দুল হক'],['সকাল ১০:০০','উসূলুল ফিকহ','মুফতি আব্দুল্লাহ'],['বেলা ১১:০০','বাংলা ও অঙ্ক','মাওলানা হাবিবুর রহমান']],
+  'মঙ্গলবার': [['সকাল ৮:০০','নাহু — হেদায়াতুন্নাহু','মাওলানা আব্দুল হক'],['সকাল ৯:০০','ফিকহ — কুদুরী','মুফতি আব্দুল্লাহ'],['সকাল ১০:০০','তাফসীর — জালালাইন','মুফতি আব্দুল্লাহ'],['বেলা ১১:০০','আরবি সাহিত্য','মাওলানা হাবিবুর রহমান']],
+  'বুধবার': [['সকাল ৮:০০','সরফ — মীযানুস সরফ','মাওলানা রফিকুল ইসলাম'],['সকাল ৯:০০','হাদীস — মিশকাত','মাওলানা আব্দুল হক'],['সকাল ১০:০০','নাহু — কাফিয়া','মাওলানা আব্দুল হক'],['বেলা ১১:০০','বাংলা ও অঙ্ক','মাওলানা হাবিবুর রহমান']],
+  'বৃহস্পতিবার': [['সকাল ৮:০০','নাহু — হেদায়াতুন্নাহু','মাওলানা আব্দুল হক'],['সকাল ৯:০০','ফিকহ — কুদুরী','মুফতি আব্দুল্লাহ'],['সকাল ১০:০০','সাপ্তাহিক পরীক্ষা','সকল শিক্ষক'],['বেলা ১১:০০','আদব ও আখলাক','মুফতি আব্দুল্লাহ']]
+};
+var days = Object.keys(routine);
+$('dayChips').innerHTML = days.map(function(d, i){
+  return '<button class="chip' + (i === 0 ? ' active' : '') + '" data-day="' + d + '">' + d + '</button>';
+}).join('');
+function renderRoutine(day){
+  $('routineList').innerHTML = routine[day].map(function(p, i){
+    return '<div class="row"><div class="avatar">' + bn(i + 1) + '</div>' +
+      '<div class="main"><div class="name">' + p[1] + '</div><div class="meta">' + p[2] + '</div></div>' +
+      '<span class="pill ok">' + p[0] + '</span></div>';
+  }).join('');
+}
+renderRoutine(days[0]);
+$('dayChips').addEventListener('click', function(e){
+  if(!e.target.dataset.day) return;
+  this.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  e.target.classList.add('active');
+  renderRoutine(e.target.dataset.day);
+});
+
+/* ---------- Result ---------- */
+var subjects = ['নাহু','সরফ','ফিকহ','তাফসীর','হাদীস'];
+var results = [
+  {name:'মুহাম্মাদ ইউসুফ', marks:[96,94,95,93,92]},
+  {name:'মুহাম্মাদ আব্দুল্লাহ', marks:[92,90,94,91,89]},
+  {name:'আব্দুল্লাহ আল মামুন', marks:[88,91,87,90,86]},
+  {name:'মুহাম্মাদ রফিক', marks:[84,82,88,85,83]},
+  {name:'আব্দুস সালাম', marks:[79,83,80,78,81]},
+  {name:'মুহাম্মাদ তানভীর', marks:[74,76,72,77,73]}
+];
+results.forEach(function(r){ r.total = r.marks.reduce(function(a,b){ return a+b; }, 0); });
+var sorted = results.slice().sort(function(a,b){ return b.total - a.total; });
+$('resultTable').innerHTML =
+  '<tr><th>ছাত্র</th>' + subjects.map(function(s){ return '<th>' + s + '</th>'; }).join('') + '<th>মোট</th></tr>' +
+  results.map(function(r){
+    return '<tr><td><b>' + r.name + '</b></td>' +
+      r.marks.map(function(m){ return '<td>' + bn(m) + '</td>'; }).join('') +
+      '<td><b>' + bn(r.total) + '</b></td></tr>';
+  }).join('');
+$('meritList').innerHTML = sorted.map(function(r, i){
+  var cls = i === 0 ? 'rank' : (i === 1 ? 'rank r2' : (i === 2 ? 'rank r3' : 'rank r2'));
+  var medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : ''));
+  return '<div class="row"><span class="' + cls + '">' + bn(i + 1) + '</span>' +
+    '<div class="main"><div class="name">' + medal + ' ' + r.name + '</div>' +
+    '<div class="meta">গড় ' + bn((r.total / 5).toFixed(1)) + ' • বিভাগ: ' + (r.total >= 450 ? 'মুমতায' : (r.total >= 400 ? 'জায়্যিদ জিদ্দান' : 'জায়্যিদ')) + '</div></div>' +
+    '<span class="amt">' + bn(r.total) + '/৫০০</span></div>';
+}).join('');
+
+/* ---------- Question paper ---------- */
+var papers = {
+  ebarat: { title:'আরবি এবারত', items:[
+    'নিচের এবারতটি পড়ে বাংলা অনুবাদ করুন:<span class="ar">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ</span><span class="marks">নম্বর: ১০</span>',
+    'উপরের এবারতে “النِّيَّات” শব্দের অর্থ ও একবচন লিখুন। <span class="marks">নম্বর: ৫</span>',
+    '“إِنَّمَا” দিয়ে নিজে একটি আরবি বাক্য তৈরি করুন। <span class="marks">নম্বর: ৫</span>',
+    'নিচের বাক্যে ইসম ও ফে’ল আলাদা করুন:<span class="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span><span class="marks">নম্বর: ১০</span>'
+  ]},
+  math: { title:'অঙ্ক', items:[
+    'একটি মাদরাসায় ২৪৮ জন ছাত্র আছে। প্রত্যেকে মাসে ১,৫০০ টাকা বেতন দিলে মোট কত টাকা উঠবে? <span class="marks">নম্বর: ১০</span>',
+    '৩৮ জন লিল্লাহ বোর্ডিং ছাত্রের জনপ্রতি মাসিক খাবার খরচ ২,৪০০ টাকা হলে মোট খরচ কত? <span class="marks">নম্বর: ১০</span>',
+    'যোগ করুন: ১৮,৬৫০ + ৯,৩৭৫ + ৪,৯২৫ = ? <span class="marks">নম্বর: ৫</span>',
+    'একটি কিতাবের দাম ৪৫০ টাকা। ২৭টি কিতাব কিনতে কত টাকা লাগবে? <span class="marks">নম্বর: ৫</span>'
+  ]},
+  fiqh: { title:'ফিকহ', items:[
+    'ওজু ভঙ্গের কারণসমূহ লিখুন। <span class="marks">নম্বর: ১০</span>',
+    'যাকাত কার উপর ফরজ হয় — সংক্ষেপে বর্ণনা করুন। <span class="marks">নম্বর: ১০</span>',
+    'নামাজের ফরজ কয়টি ও কী কী? <span class="marks">নম্বর: ৫</span>',
+    'রোজা ভঙ্গের কারণ ৫টি লিখুন। <span class="marks">নম্বর: ৫</span>'
+  ]}
+};
+$('makePaper').addEventListener('click', function(){
+  var p = papers[$('qSubject').value];
+  $('paperOut').innerHTML =
+    '<div class="paper"><h4>নমুনা দারুল উলুম মাদরাসা</h4>' +
+    '<div class="psub">' + $('qClass').value + ' • বিষয়: ' + p.title + ' • পূর্ণমান: ৩০ • সময়: ১ ঘণ্টা (নমুনা প্রশ্নপত্র)</div>' +
+    '<ol>' + p.items.map(function(q){ return '<li>' + q + '</li>'; }).join('') + '</ol></div>';
+  $('paperOut').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* ---------- Accounts / funds ---------- */
+var funds = {
+  general: { name:'সাধারণ তহবিল', bal:84200, rows:[
+    ['ছাত্র বেতন আদায় (ডিসেম্বর)', 132000], ['ভর্তি ফি', 18500], ['শিক্ষক বেতন', -96000], ['বিদ্যুৎ ও অন্যান্য খরচ', -12400] ]},
+  zakat: { name:'যাকাত তহবিল', bal:45600, rows:[
+    ['যাকাত গ্রহণ', 60000], ['গরিব ছাত্রদের কিতাব ক্রয়', -9200], ['লিল্লাহ বোর্ডিং খাবার সহায়তা', -5200] ]},
+  lillah: { name:'লিল্লাহ তহবিল', bal:28900, rows:[
+    ['লিল্লাহ দান গ্রহণ', 41000], ['বোর্ডিং বাজার খরচ', -8600], ['মসজিদ মেরামত', -3500] ]}
+};
+var curFund = 'general';
+function renderFund(){
+  var f = funds[curFund];
+  $('fundName').textContent = f.name + ' — বর্তমান ব্যালেন্স';
+  $('fundBal').textContent = taka(f.bal);
+  $('fundList').innerHTML = f.rows.map(function(r){
+    return '<div class="row"><div class="main"><div class="name">' + r[0] + '</div>' +
+      '<div class="meta">' + f.name + '</div></div>' +
+      '<span class="amt ' + (r[1] >= 0 ? 'plus' : 'minus') + '">' + (r[1] >= 0 ? '+' : '−') + taka(Math.abs(r[1])) + '</span></div>';
+  }).join('');
+}
+renderFund();
+$('fundChips').addEventListener('click', function(e){
+  if(!e.target.dataset.fund) return;
+  this.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  e.target.classList.add('active');
+  curFund = e.target.dataset.fund;
+  renderFund();
+});
+$('incomeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var title = $('incTitle').value.trim(), amt = parseInt($('incAmt').value, 10);
+  if(!title || !amt) return;
+  funds[curFund].rows.unshift([title, amt]);
+  funds[curFund].bal += amt;
+  renderFund();
+  var ok = $('incOk');
+  ok.innerHTML = '✅ <b>' + taka(amt) + '</b> ' + funds[curFund].name + 'ে যোগ হয়েছে (ডেমো)। নতুন ব্যালেন্স: <b>' + taka(funds[curFund].bal) + '</b>। পেজ বন্ধ করলেই এটি মুছে যাবে — কিছু সেভ হয়নি।';
+  ok.classList.add('show');
+  this.reset();
+});
+
+/* ---------- Boarding calculator ---------- */
+function calcBoard(){
+  var c = +$('boardCount').value, cost = +$('boardCost').value;
+  $('boardCountLbl').textContent = bn(c);
+  $('boardCostLbl').textContent = taka(cost);
+  $('boardTotal').textContent = taka(c * cost);
+}
+$('boardCount').addEventListener('input', calcBoard);
+$('boardCost').addEventListener('input', calcBoard);
+calcBoard();
+
+/* ---------- Copy WhatsApp text ---------- */
+$('copyWa').addEventListener('click', function(){
+  var text = $('waText').textContent.trim();
+  function done(){ $('copyOk').classList.add('show'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+</script>
+</body>
+</html>
