@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>আল আছদিক্বা / Al Asdiqqa / الأصدقاء — অ্যাপ ডাউনলোড</title><style>body{font-family:sans-serif;background:#06281c;color:#fff;margin:0;padding:20px}.card{background:#0b3d2a;border:1px solid #c9a227;border-radius:16px;padding:18px;margin:14px auto;max-width:560px}button{background:#c9a227;border:0;padding:14px 22px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;width:100%}a{color:#ffd95e}</style></head><body>
+<h1 style="text-align:center">আল আছদিক্বা / Al Asdiqqa / الأصدقاء</h1>
+<p style="text-align:center">সব অ্যাপ ডাউনলোড ফ্রি। ব্যবহার করতে কোড লাগবে। কোড পেতে মেসেঞ্জার: <a href="https://m.me/61571624134643">https://m.me/61571624134643</a></p>
+<div class="card"><h2>মাদরাসা ম্যানেজমেন্ট অ্যাপ v1.4</h2><p>প্রথমে ৩,০০০ টাকা, মাসে ১,০০০ টাকা। আজীবন ৩০,০০০ টাকা।</p><button onclick="dl('al-asdiqqa-madrasa-app-v1.4')">⬇️ APK ডাউনলোড</button></div>
+<div class="card"><h2>তিন ভাষার গেম v1.3</h2><p>পাঠ ১ ফ্রি। মাসে ৫০০ টাকা / আজীবন ৩,০০০ টাকা।</p><button onclick="dl('al-asdiqqa-bhasha-game-v1.3')">⬇️ APK ডাউনলোড</button></div>
+<div class="card"><h2>টাইপিং মাস্টার v1.1</h2><p>৫০০ টাকা একবারই।</p><button onclick="dl('al-asdiqqa-typing-master-v1.1')">⬇️ APK ডাউনলোড</button></div>
+<div class="card"><h2>জমির হিসাব ও খতিয়ান ম্যানেজার v1.0</h2><p>দাম জানতে মেসেঞ্জারে যোগাযোগ করুন।</p><button onclick="dl('al-asdiqqa-land-app-v1.0')">⬇️ APK ডাউনলোড</button></div>
+<script>
+async function dl(name){const r=await fetch('downloads/'+name+'.b64.txt');const t=(await r.text()).replace(/\s/g,'');const bin=atob(t);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);const blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.apk';a.click();}
+</script></body></html>
