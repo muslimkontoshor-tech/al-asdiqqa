@@ -179,13 +179,44 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .word-dialog-word.en{font-size:1.6rem}
 .word-meaning{margin:8px 0;line-height:1.85}
 @media (prefers-reduced-motion: reduce){.learn-player-wrap{box-shadow:none}}
+/* ---- mukalama practice ---- */
+.muka-lang-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.muka-lang{flex:1 1 120px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 8px;font-weight:800;cursor:pointer;min-height:58px;font-size:1.08rem}
+.muka-lang.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.muka-lang.active{color:#06231f}}
+.muka-level{font-size:1.02rem;font-weight:800;margin:18px 0 8px;color:var(--accent2)}
+.muka-lesson{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.muka-lesson.next{border:2px solid var(--accent);background:var(--accent-soft)}
+.muka-lesson .num{flex:none;width:44px;height:44px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+.muka-lesson.done .num{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.muka-lesson .info{flex:1 1 200px;min-width:0}
+.muka-lesson .info .ttl{font-weight:800;font-size:1.05rem}
+.muka-lesson .info .dsc{color:var(--muted);font-size:.9rem}
+.muka-chat{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.muka-line{max-width:92%;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--surface)}
+.muka-line.a{align-self:flex-start;border-bottom-left-radius:4px}
+.muka-line.b{align-self:flex-end;border-bottom-right-radius:4px;background:var(--accent-soft)}
+.muka-line.playing{outline:3px solid var(--accent);outline-offset:1px}
+.muka-speaker{display:inline-block;font-weight:800;font-size:.82rem;color:var(--accent2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.muka-main{font-size:1.5rem;line-height:2.15;margin:2px 0;overflow-wrap:anywhere}
+.muka-main.ltr{font-size:1.2rem;line-height:1.85}
+.muka-pron{margin:2px 0;color:var(--muted);font-size:.98rem}
+.muka-meaning{margin:2px 0;line-height:1.85}
+.muka-meaning .tag,.muka-pron .tag{display:inline-block;font-weight:800;color:var(--accent2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.8rem;margin-inline-end:8px;vertical-align:middle}
+.muka-line-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.muka-line-btns .btn{flex:1 1 130px}
+.muka-role-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.muka-role{flex:1 1 200px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;font-weight:800;cursor:pointer;min-height:58px;font-size:1rem}
+.muka-role.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.muka-role.active{color:#06231f}}
+@media(max-width:560px){.muka-line{max-width:100%}.muka-main{font-size:1.35rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
-<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
+<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। আর আছে <b>🗣️ মুকালামা প্র্যাকটিস</b> — আরবি, ইংরেজি, উর্দূ, বাংলাসহ যেকোনো ভাষায় ধারাবাহিক পাঠে শুনে ও বলে কথোপকথনের অনুশীলন। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
 
 <!-- ============ key-less translators (inside Gemini) ============ -->
 <section class="card" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
@@ -352,6 +383,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <button type="button" class="tab" id="tabTextBtn" role="tab">📖 HTML / লেখা অনুবাদক</button>
   <button type="button" class="tab" id="tabYtBtn" role="tab">▶️ YouTube বয়ান</button>
   <button type="button" class="tab" id="tabAudioBtn" role="tab">🎙️ অডিও থেকে লেখা</button>
+  <button type="button" class="tab" id="tabMukaBtn" role="tab">🗣️ মুকালামা প্র্যাকটিস</button>
 </div>
 
 <!-- ============ MODE 1: PDF ============ -->
@@ -670,6 +702,96 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 </section>
 </div>
 
+<!-- ============ MODE 5: Mukalama practice ============ -->
+<div id="panelMuka" class="hidden">
+<section class="card" aria-label="মুকালামা প্র্যাকটিস" style="border:2px solid var(--accent)">
+  <h2 style="font-size:1.35rem">🗣️ মুকালামা প্র্যাকটিস</h2>
+  <p class="hint">মুকালামা (কথোপকথন) কিতাবের আদলে ধারাবাহিক পাঠ — প্রতিটা পাঠে দুইজনের কথোপকথন লাইন ধরে ধরে: মূল ভাষা, বাংলা অর্থ ও উচ্চারণ। প্রথমে <b>শুনুন</b>, তারপর এক পক্ষ হয়ে নিজে <b>বলুন</b> — মাইক থাকলে আপনার বলা মিলিয়ে শতকরা ফলও দেখাবে। কোন পাঠ শেষ, কোনটা বাকি — এই ডিভাইসেই সেভ থাকবে।</p>
+
+  <label id="mukaLangLabel">১) কোন ভাষায় প্র্যাকটিস করবেন?</label>
+  <div class="muka-lang-row" role="group" aria-labelledby="mukaLangLabel">
+    <button type="button" class="muka-lang active" data-muka-lang="arabic" aria-pressed="true">🕌 আরবি</button>
+    <button type="button" class="muka-lang" data-muka-lang="english" aria-pressed="false">🇬🇧 ইংরেজি</button>
+    <button type="button" class="muka-lang" data-muka-lang="urdu" aria-pressed="false">📜 উর্দূ</button>
+    <button type="button" class="muka-lang" data-muka-lang="bangla" aria-pressed="false">🇧🇩 বাংলা</button>
+  </div>
+  <label for="mukaCustomLang">অথবা নিজের পছন্দের অন্য ভাষা লিখুন (যেমন: Turkish, French, Hindi)</label>
+  <div class="row">
+    <input type="text" id="mukaCustomLang" placeholder="ভাষার নাম লিখুন — যেমন: Turkish" autocomplete="off" style="flex:2 1 220px">
+    <button type="button" class="btn btn-ghost" id="mukaCustomBtn" style="min-height:54px;flex:1 1 180px">এই ভাষায় প্র্যাকটিস করুন</button>
+  </div>
+  <p id="mukaVoiceNote" class="small" role="status" style="font-weight:700;margin-top:10px"></p>
+
+  <h3 style="margin-top:18px">২) ধারাবাহিক পাঠ — <span id="mukaLangName">আরবি</span></h3>
+  <div class="progress-block">
+    <div class="progress-wrap" id="mukaProgressWrap" role="progressbar" aria-label="মুকালামা পাঠের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="mukaProgressBar"></div></div>
+    <div class="progress-meta"><span class="pct" id="mukaProgressPct">০%</span><span class="cnt" id="mukaProgressCount"></span></div>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="btn btn-primary" id="mukaNextBtn" style="min-height:58px;font-size:1.08rem">▶ পরের বাকি পাঠে যান</button>
+  </div>
+  <div id="mukaLessonList" style="margin-top:6px"></div>
+</section>
+
+<section class="card hidden" id="mukaLessonCard" aria-label="মুকালামা পাঠ">
+  <div class="learn-line-head">
+    <h2 id="mukaLessonTitle" style="font-size:1.25rem;margin:0;flex:1 1 220px"></h2>
+    <span class="chip" id="mukaLessonChip"></span>
+  </div>
+  <p class="hint" id="mukaLessonDesc"></p>
+
+  <h3>🎧 শুনুন</h3>
+  <div class="toolbar">
+    <button type="button" class="btn btn-primary" id="mukaPlayAllBtn" style="min-height:58px;font-size:1.05rem">▶ পুরো কথোপকথন শুনুন</button>
+    <button type="button" class="btn btn-ghost" id="mukaPlaySlowBtn" style="min-height:58px;font-size:1.05rem">🐢 ধীরে পুরোটা শুনুন</button>
+    <button type="button" class="btn btn-danger" id="mukaStopBtn" style="min-height:58px">■ থামান</button>
+  </div>
+  <p class="small">প্রতিটা লাইনের নিচেও আলাদা “শুনুন” ও “ধীরে শুনুন” বোতাম আছে। দুইজনের কণ্ঠ আলাদা সুরে শোনা যাবে।</p>
+
+  <div id="mukaChat" class="muka-chat"></div>
+
+  <h3>🗣️ এবার আপনি বলুন</h3>
+  <p class="hint">আপনি কোন পক্ষ হবেন বেছে নিন — অন্য পক্ষের লাইন অ্যাপ কণ্ঠে বলবে, আপনার পালা এলে আপনি মাইকে বলবেন।</p>
+  <div class="muka-role-row" role="group" aria-label="আপনার পক্ষ বেছে নিন">
+    <button type="button" class="muka-role" id="mukaRoleA">আমি প্রথম জন হবো</button>
+    <button type="button" class="muka-role active" id="mukaRoleB">আমি দ্বিতীয় জন হবো</button>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="btn btn-primary" id="mukaPracticeStartBtn" style="min-height:60px;font-size:1.1rem">▶ বলার প্র্যাকটিস শুরু করুন</button>
+  </div>
+  <p id="mukaMicNote" class="small" role="status" style="font-weight:700;margin-top:10px"></p>
+  <div id="mukaPracticeBox" style="margin-top:12px"></div>
+
+  <hr class="divider">
+  <div class="toolbar">
+    <button type="button" class="btn btn-ghost" id="mukaMarkDoneBtn" style="min-height:56px">✓ এই পাঠ শেষ হিসেবে চিহ্নিত করুন</button>
+    <button type="button" class="btn btn-primary" id="mukaNextLessonBtn" style="min-height:56px">পরের পাঠে যান ➡</button>
+  </div>
+</section>
+
+<section class="card" aria-label="নিজের পাঠ যোগ করুন">
+  <h2>✍️ নিজের পাঠ যোগ করুন</h2>
+  <p class="hint">নিজের কথোপকথনের লেখা বসিয়ে নতুন পাঠ বানান — পাঠটা <b><span class="mukaLangName2">আরবি</span></b> ভাষার তালিকায় সেভ থাকবে, শোনা ও বলার প্র্যাকটিসও চলবে। প্রতি লাইনে একজনের কথা লিখুন। চাইলে এভাবে সাজান: <b>ক: মূল লাইন | বাংলা অর্থ | উচ্চারণ</b> — অর্থ ও উচ্চারণ না দিলেও চলবে। “ক:” / “খ:” না লিখলে লাইনগুলো পালাক্রমে দুইজনের ধরা হবে।</p>
+  <label for="mukaOwnTitle">পাঠের নাম</label>
+  <input type="text" id="mukaOwnTitle" placeholder="যেমন: দোকানে কেনাকাটা">
+  <label for="mukaOwnText">কথোপকথনের লেখা</label>
+  <textarea id="mukaOwnText" rows="8" placeholder="ক: আসসালামু আলাইকুম, আপনি কেমন আছেন?&#10;খ: ওয়ালাইকুমুস সালাম, আমি ভালো আছি।"></textarea>
+  <div class="toolbar" style="margin-top:12px">
+    <button type="button" class="btn btn-primary" id="mukaOwnSaveBtn" style="min-height:58px;font-size:1.05rem">💾 লেখা থেকে পাঠ বানিয়ে সেভ করুন</button>
+    <button type="button" class="btn btn-ghost" id="mukaOwnGeminiBtn" style="min-height:58px;font-size:1.05rem">✨ Gemini দিয়ে সাজিয়ে পাঠ বানান</button>
+  </div>
+  <p class="small">“Gemini দিয়ে সাজান” চাপলে উপরের সেটিংসের আপনার Gemini API key দিয়ে লেখাটা থেকে দুইজনের কথোপকথন, বাংলা অর্থ ও উচ্চারণ সাজিয়ে দেওয়া হবে — যেকোনো ভাষার লেখা হলেও চলবে। Key না থাকলে প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানানো যাবে।</p>
+  <label for="mukaTopic">অথবা বিষয় লিখুন — Gemini নতুন কথোপকথন বানিয়ে দেবে (যেকোনো ভাষায়)</label>
+  <div class="row">
+    <input type="text" id="mukaTopic" placeholder="যেমন: হাসপাতালে, রেলস্টেশনে টিকিট কেনা" style="flex:2 1 220px">
+    <button type="button" class="btn btn-ghost" id="mukaTopicBtn" style="min-height:54px;flex:1 1 180px">✨ এই বিষয়ে পাঠ বানান</button>
+  </div>
+  <p id="mukaOwnStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <h3>আমার নিজের পাঠ</h3>
+  <div id="mukaOwnList"></div>
+</section>
+</div>
+
 <!-- ============ projects library ============ -->
 <section class="card" aria-label="আমার প্রজেক্ট" style="margin-top:14px">
   <h2>📁 আমার প্রজেক্ট</h2>
@@ -950,6 +1072,7 @@ function storeClearAll(){
     localStorage.removeItem("kitab_project_names");
     localStorage.removeItem("kitab_learn_lesson_v1");
     localStorage.removeItem("kitab_learn_videos_v1");
+    localStorage.removeItem("kitab_mukalama_v1");
   }catch(e){}
   refreshSavedBar();
   if(typeof renderProjects==="function") renderProjects();
@@ -1018,6 +1141,7 @@ function doClearSaved(){
   $("fileSummary").innerHTML=""; $("htmlLog").textContent=""; $("matchInfo").textContent=""; $("textFileLog").textContent="";
   renderPdfList(); renderPdfStats(); renderTextList(); renderTextStats();
   if(typeof learnResetAll==="function") learnResetAll();
+  if(typeof mukaResetAll==="function") mukaResetAll();
   showToast("সব সংরক্ষিত কাজ মুছে ফেলা হয়েছে — এবার নতুন করে শুরু করতে পারবেন।","success");
 }
 function closeClearDialog(){
@@ -1192,7 +1316,7 @@ toggleCustom(); applyFontVars(); refreshExportLabels();
 
 /* ================= tabs ================= */
 function showTab(which){
-  var map={ pdf:[$("tabPdfBtn"),$("panelPdf")], text:[$("tabTextBtn"),$("panelText")], yt:[$("tabYtBtn"),$("panelYt")], audio:[$("tabAudioBtn"),$("panelAudio")] };
+  var map={ pdf:[$("tabPdfBtn"),$("panelPdf")], text:[$("tabTextBtn"),$("panelText")], yt:[$("tabYtBtn"),$("panelYt")], audio:[$("tabAudioBtn"),$("panelAudio")], muka:[$("tabMukaBtn"),$("panelMuka")] };
   Object.keys(map).forEach(function(k){
     var on = k===which;
     map[k][0].classList.toggle("active", on);
@@ -1203,6 +1327,7 @@ $("tabPdfBtn").addEventListener("click",function(){ showTab("pdf"); });
 $("tabTextBtn").addEventListener("click",function(){ showTab("text"); });
 $("tabYtBtn").addEventListener("click",function(){ showTab("yt"); });
 $("tabAudioBtn").addEventListener("click",function(){ showTab("audio"); });
+$("tabMukaBtn").addEventListener("click",function(){ showTab("muka"); if(typeof mukaRenderAll==="function") mukaRenderAll(); });
 
 /* ================= Gemini call ================= */
 function googleErrorBn(status, gMsg, gStatus){
@@ -3139,8 +3264,945 @@ learnSetLang(load("kitab_learn_lang")==="english" ? "english" : "arabic");
   if(restored) learnSetStatus("✓ আগের তৈরি সাবটাইটেল ফিরে এসেছে — "+bnNum(learnSegments.length)+"টি লাইন ("+learnLangBn()+")। শব্দে চাপ দিয়ে অর্থ দেখুন, অথবা অনুশীলন করুন।","success");
 })();
 
+/* ============================================================= */
+/* ============ Mukalama (conversation) practice =============== */
+/* ============================================================= */
+/* Built-in lessons are original, everyday dialogues written for this
+   app in the style of mukalama books — not copied from any kitab. */
+var MUKA_LANGS={
+  arabic:{bn:"আরবি",en:"Arabic",code:"ar-SA",dir:"rtl",key:"ar"},
+  english:{bn:"ইংরেজি",en:"English",code:"en-US",dir:"ltr",key:"en"},
+  urdu:{bn:"উর্দূ",en:"Urdu",code:"ur-PK",dir:"rtl",key:"ur"},
+  bangla:{bn:"বাংলা",en:"Bengali (Bangla)",code:"bn-BD",dir:"ltr",key:"bn"}
+};
+var MUKA_CUSTOM_CODES={turkish:"tr-TR",french:"fr-FR",hindi:"hi-IN",spanish:"es-ES",german:"de-DE",persian:"fa-IR",farsi:"fa-IR",malay:"ms-MY",indonesian:"id-ID",russian:"ru-RU",chinese:"zh-CN",japanese:"ja-JP",korean:"ko-KR",pashto:"ps-AF",punjabi:"pa-IN",italian:"it-IT",portuguese:"pt-PT",dutch:"nl-NL",tamil:"ta-IN",telugu:"te-IN",marathi:"mr-IN",gujarati:"gu-IN",kannada:"kn-IN",malayalam:"ml-IN",nepali:"ne-NP",sinhala:"si-LK",thai:"th-TH",vietnamese:"vi-VN",swahili:"sw-KE",hausa:"ha-NG",somali:"so-SO",amharic:"am-ET",azerbaijani:"az-AZ",uzbek:"uz-UZ",kazakh:"kk-KZ",kyrgyz:"ky-KG",tajik:"tg-TJ",kurdish:"ku-TR",sindhi:"sd-PK"};
+var MUKA_RTL_CUSTOM={persian:1,farsi:1,pashto:1,sindhi:1,kurdish:1,hebrew:1};
+function mukaLine(s,bn,bnP,ar,arP,en,enP,ur,urP){
+  return {s:s,bn:bn,bnP:bnP,ar:ar,arP:arP,en:en,enP:enP,ur:ur,urP:urP};
+}
+var MUKA_LESSONS=[
+{id:"intro",level:1,title:"পরিচয় ও সালাম",desc:"সালাম, কুশল জিজ্ঞাসা, নাম ও পরিচয়",lines:[
+ mukaLine("A","আসসালামু আলাইকুম। আপনি কেমন আছেন?","Assalamu alaikum. Apni kemon achhen?",
+  "السَّلَامُ عَلَيْكُمْ. كَيْفَ حَالُكَ؟","আসসালামু আলাইকুম। কাইফা হালুকা?",
+  "Peace be upon you. How are you?","পিস বি আপন ইউ। হাউ আর ইউ?",
+  "السلام علیکم۔ آپ کیسے ہیں؟","আসসালামু আলাইকুম। আপ ক্যায়সে হ্যায়ঁ?"),
+ mukaLine("B","ওয়ালাইকুমুস সালাম। আলহামদুলিল্লাহ, আমি ভালো আছি। আপনি কেমন আছেন?","Wa alaikumus salam. Alhamdulillah, ami bhalo achhi. Apni kemon achhen?",
+  "وَعَلَيْكُمُ السَّلَامُ. الْحَمْدُ لِلَّهِ، أَنَا بِخَيْرٍ. وَكَيْفَ حَالُكَ؟","ওয়া আলাইকুমুস সালাম। আলহামদুলিল্লাহ, আনা বিখাইর। ওয়া কাইফা হালুকা?",
+  "And peace be upon you too. Alhamdulillah, I am fine. How are you?","অ্যান্ড পিস বি আপন ইউ টু। আলহামদুলিল্লাহ, আই অ্যাম ফাইন। হাউ আর ইউ?",
+  "وعلیکم السلام۔ الحمد للہ، میں ٹھیک ہوں۔ آپ کیسے ہیں؟","ওয়া আলাইকুমুস সালাম। আলহামদুলিল্লাহ, ম্যায়ঁ ঠিক হুঁ। আপ ক্যায়সে হ্যায়ঁ?"),
+ mukaLine("A","আলহামদুলিল্লাহ, আমিও ভালো আছি। আপনার নাম কী?","Alhamdulillah, amio bhalo achhi. Apnar nam ki?",
+  "الْحَمْدُ لِلَّهِ، أَنَا بِخَيْرٍ أَيْضًا. مَا اسْمُكَ؟","আলহামদুলিল্লাহ, আনা বিখাইরিন আইদান। মাসমুকা?",
+  "Alhamdulillah, I am fine too. What is your name?","আলহামদুলিল্লাহ, আই অ্যাম ফাইন টু। হোয়াট ইজ ইয়োর নেম?",
+  "الحمد للہ، میں بھی ٹھیک ہوں۔ آپ کا نام کیا ہے؟","আলহামদুলিল্লাহ, ম্যায়ঁ ভি ঠিক হুঁ। আপ কা নাম কেয়া হ্যায়?"),
+ mukaLine("B","আমার নাম আহমদ। আপনার নাম কী?","Amar nam Ahmad. Apnar nam ki?",
+  "اِسْمِي أَحْمَدُ. وَمَا اسْمُكَ؟","ইসমি আহমাদু। ওয়া মাসমুকা?",
+  "My name is Ahmad. What is your name?","মাই নেম ইজ আহমদ। হোয়াট ইজ ইয়োর নেম?",
+  "میرا نام احمد ہے۔ آپ کا نام کیا ہے؟","মেরা নাম আহমদ হ্যায়। আপ কা নাম কেয়া হ্যায়?"),
+ mukaLine("A","আমার নাম বিলাল। আপনি কোথা থেকে এসেছেন?","Amar nam Bilal. Apni kotha theke eshechhen?",
+  "اِسْمِي بِلَالٌ. مِنْ أَيْنَ أَنْتَ؟","ইসমি বিলালুন। মিন আইনা আনতা?",
+  "My name is Bilal. Where are you from?","মাই নেম ইজ বিলাল। হোয়ার আর ইউ ফ্রম?",
+  "میرا نام بلال ہے۔ آپ کہاں سے ہیں؟","মেরা নাম বিলাল হ্যায়। আপ কাহাঁ সে হ্যায়ঁ?"),
+ mukaLine("B","আমি বাংলাদেশ থেকে এসেছি। আপনার সাথে পরিচিত হয়ে খুশি হলাম।","Ami Bangladesh theke eshechhi. Apnar sathe porichito hoye khushi holam.",
+  "أَنَا مِنْ بَنْغْلَادِيشَ. سَعِدْتُ بِلِقَائِكَ.","আনা মিন বাংলাদেশ। সা'ইদতু বিলিকাইকা।",
+  "I am from Bangladesh. Nice to meet you.","আই অ্যাম ফ্রম বাংলাদেশ। নাইস টু মিট ইউ।",
+  "میں بنگلہ دیش سے ہوں۔ آپ سے مل کر خوشی ہوئی۔","ম্যায়ঁ বাংলাদেশ সে হুঁ। আপ সে মিল কার খুশি হুয়ি।"),
+ mukaLine("A","আমিও খুশি হলাম। আল্লাহ হাফেজ।","Amio khushi holam. Allah Hafez.",
+  "وَأَنَا سَعِيدٌ أَيْضًا. فِي أَمَانِ اللهِ.","ওয়া আনা সা'ঈদুন আইদান। ফি আমানিল্লাহ।",
+  "I am happy too. May Allah protect you.","আই অ্যাম হ্যাপি টু। মে আল্লাহ প্রটেক্ট ইউ।",
+  "مجھے بھی خوشی ہوئی۔ اللہ حافظ۔","মুঝে ভি খুশি হুয়ি। আল্লাহ হাফিজ।")
+]},
+{id:"family",level:1,title:"পরিবার",desc:"পরিবারের সদস্য, বাবা-মায়ের পেশা, ভাইদের পড়াশোনা",lines:[
+ mukaLine("A","আপনার পরিবারে কয়জন সদস্য আছেন?","Apnar poribare koyjon shodossho achhen?",
+  "كَمْ عَدَدُ أَفْرَادِ أُسْرَتِكَ؟","কাম আদাদু আফরাদি উসরাতিকা?",
+  "How many people are in your family?","হাউ মেনি পিপল আর ইন ইয়োর ফ্যামিলি?",
+  "آپ کے خاندان میں کتنے افراد ہیں؟","আপ কে খানদান মে কিতনে আফরাদ হ্যায়ঁ?"),
+ mukaLine("B","আমরা পাঁচজন — বাবা, মা, দুই ভাই আর আমি।","Amra panchjon — baba, ma, dui bhai ar ami.",
+  "نَحْنُ خَمْسَةٌ: أَبِي وَأُمِّي وَأَخَوَانِ وَأَنَا.","নাহনু খামসাতুন: আবি ওয়া উম্মি ওয়া আখাওয়ানি ওয়া আনা।",
+  "We are five: my father, my mother, two brothers and I.","উই আর ফাইভ: মাই ফাদার, মাই মাদার, টু ব্রাদার্স অ্যান্ড আই।",
+  "ہم پانچ ہیں: والد، والدہ، دو بھائی اور میں۔","হাম পাঁচ হ্যায়ঁ: ওয়ালিদ, ওয়ালিদা, দো ভাই অর ম্যায়ঁ।"),
+ mukaLine("A","আপনার বাবা কী করেন?","Apnar baba ki koren?",
+  "مَاذَا يَعْمَلُ أَبُوكَ؟","মাজা ইয়া'মালু আবুকা?",
+  "What does your father do?","হোয়াট ডাজ ইয়োর ফাদার ডু?",
+  "آپ کے والد کیا کرتے ہیں؟","আপ কে ওয়ালিদ কেয়া কারতে হ্যায়ঁ?"),
+ mukaLine("B","আমার বাবা একজন শিক্ষক। মা গৃহিণী।","Amar baba ekjon shikkhok. Ma grihini.",
+  "أَبِي مُعَلِّمٌ، وَأُمِّي رَبَّةُ بَيْتٍ.","আবি মু'আল্লিমুন, ওয়া উম্মি রাব্বাতু বাইতিন।",
+  "My father is a teacher. My mother is a homemaker.","মাই ফাদার ইজ আ টিচার। মাই মাদার ইজ আ হোমমেকার।",
+  "میرے والد استاد ہیں، والدہ گھریلو خاتون ہیں۔","মেরে ওয়ালিদ উস্তাদ হ্যায়ঁ, ওয়ালিদা ঘারেলু খাতুন হ্যায়ঁ।"),
+ mukaLine("A","আপনার ভাইয়েরা কোথায় পড়ে?","Apnar bhaiyera kothay pore?",
+  "أَيْنَ يَدْرُسُ أَخَوَاكَ؟","আইনা ইয়াদরুসু আখাওয়াকা?",
+  "Where do your brothers study?","হোয়ার ডু ইয়োর ব্রাদার্স স্টাডি?",
+  "آپ کے بھائی کہاں پڑھتے ہیں؟","আপ কে ভাই কাহাঁ পড়তে হ্যায়ঁ?"),
+ mukaLine("B","বড় ভাই বিশ্ববিদ্যালয়ে, ছোট ভাই মাদরাসায় পড়ে।","Boro bhai bishshobiddaloye, chhoto bhai madrasay pore.",
+  "أَخِي الْكَبِيرُ فِي الْجَامِعَةِ، وَأَخِي الصَّغِيرُ فِي الْمَدْرَسَةِ.","আখিল কাবিরু ফিল জামি'আতি, ওয়া আখিস সাগিরু ফিল মাদরাসাতি।",
+  "My elder brother is at university, and my younger brother studies at a madrasa.","মাই এল্ডার ব্রাদার ইজ অ্যাট ইউনিভার্সিটি, অ্যান্ড মাই ইয়াংগার ব্রাদার স্টাডিজ অ্যাট আ মাদরাসা।",
+  "بڑا بھائی یونیورسٹی میں اور چھوٹا بھائی مدرسے میں پڑھتا ہے۔","বড়া ভাই ইউনিভার্সিটি মে অর ছোটা ভাই মাদরাসে মে পড়তা হ্যায়।"),
+ mukaLine("A","মাশাআল্লাহ! আল্লাহ আপনার পরিবারকে বরকত দিন।","MashaAllah! Allah apnar poribarke borkot din.",
+  "مَا شَاءَ اللهُ! بَارَكَ اللهُ فِي أُسْرَتِكَ.","মাশাআল্লাহ! বারাকাল্লাহু ফি উসরাতিকা।",
+  "MashaAllah! May Allah bless your family.","মাশাআল্লাহ! মে আল্লাহ ব্লেস ইয়োর ফ্যামিলি।",
+  "ماشاء اللہ! اللہ آپ کے خاندان کو برکت دے۔","মাশাআল্লাহ! আল্লাহ আপ কে খানদান কো বরকত দে।")
+]},
+{id:"madrasa",level:2,title:"মাদরাসা / স্কুল",desc:"ক্লাস, প্রিয় বিষয়, ক্লাসের সময় ও বাড়ির কাজ",lines:[
+ mukaLine("A","আপনি কোন ক্লাসে পড়েন?","Apni kon classe poren?",
+  "فِي أَيِّ صَفٍّ تَدْرُسُ؟","ফি আইয়ি সাফফিন তাদরুসু?",
+  "Which class are you in?","হুইচ ক্লাস আর ইউ ইন?",
+  "آپ کس جماعت میں پڑھتے ہیں؟","আপ কিস জামা'আত মে পড়তে হ্যায়ঁ?"),
+ mukaLine("B","আমি সপ্তম শ্রেণিতে পড়ি। আপনি?","Ami shoptom shrenite pori. Apni?",
+  "أَدْرُسُ فِي الصَّفِّ السَّابِعِ. وَأَنْتَ؟","আদরুসু ফিস সাফফিস সাবি'ই। ওয়া আনতা?",
+  "I am in class seven. And you?","আই অ্যাম ইন ক্লাস সেভেন। অ্যান্ড ইউ?",
+  "میں ساتویں جماعت میں پڑھتا ہوں۔ اور آپ؟","ম্যায়ঁ সাতভিঁ জামা'আত মে পড়তা হুঁ। অর আপ?"),
+ mukaLine("A","আমি অষ্টম শ্রেণিতে পড়ি। আপনার প্রিয় বিষয় কোনটি?","Ami oshtom shrenite pori. Apnar priyo bishoy konti?",
+  "أَدْرُسُ فِي الصَّفِّ الثَّامِنِ. مَا مَادَّتُكَ الْمُفَضَّلَةُ؟","আদরুসু ফিস সাফফিস সামিনি। মা মাদ্দাতুকাল মুফাদ্দালাতু?",
+  "I am in class eight. What is your favourite subject?","আই অ্যাম ইন ক্লাস এইট। হোয়াট ইজ ইয়োর ফেভারিট সাবজেক্ট?",
+  "میں آٹھویں جماعت میں پڑھتا ہوں۔ آپ کا پسندیدہ مضمون کون سا ہے؟","ম্যায়ঁ আঠভিঁ জামা'আত মে পড়তা হুঁ। আপ কা পসন্দিদা মাজমুন কোন সা হ্যায়?"),
+ mukaLine("B","আমার প্রিয় বিষয় আরবি। প্রতিদিন আমি নতুন শব্দ শিখি।","Amar priyo bishoy Arbi. Protidin ami notun shobdo shikhi.",
+  "مَادَّتِي الْمُفَضَّلَةُ هِيَ اللُّغَةُ الْعَرَبِيَّةُ. أَتَعَلَّمُ كَلِمَاتٍ جَدِيدَةً كُلَّ يَوْمٍ.","মাদ্দাতিল মুফাদ্দালাতু হিয়াল লুগাতুল আরাবিয়্যাহ। আতা'আল্লামু কালিমাতিন জাদিদাতান কুল্লা ইয়াওমিন।",
+  "My favourite subject is Arabic. I learn new words every day.","মাই ফেভারিট সাবজেক্ট ইজ অ্যারাবিক। আই লার্ন নিউ ওয়ার্ডস এভরি ডে।",
+  "میرا پسندیدہ مضمون عربی ہے۔ میں ہر روز نئے الفاظ سیکھتا ہوں۔","মেরা পসন্দিদা মাজমুন আরবি হ্যায়। ম্যায়ঁ হার রোজ নায়ে আলফাজ সিখতা হুঁ।"),
+ mukaLine("A","খুব ভালো। ক্লাস কখন শুরু হয়?","Khub bhalo. Class kokhon shuru hoy?",
+  "جَيِّدٌ جِدًّا. مَتَى يَبْدَأُ الدَّرْسُ؟","জাইয়্যিদুন জিদ্দান। মাতা ইয়াবদাউদ দারসু?",
+  "Very good. When does class start?","ভেরি গুড। হোয়েন ডাজ ক্লাস স্টার্ট?",
+  "بہت خوب۔ درس کب شروع ہوتا ہے؟","বহুত খুব। দরস কাব শুরু হোতা হ্যায়?"),
+ mukaLine("B","সকাল আটটায় শুরু হয়, দুপুর একটায় শেষ হয়।","Shokal attay shuru hoy, dupur ektay shesh hoy.",
+  "يَبْدَأُ فِي السَّاعَةِ الثَّامِنَةِ صَبَاحًا، وَيَنْتَهِي فِي السَّاعَةِ الْوَاحِدَةِ ظُهْرًا.","ইয়াবদাউ ফিস সা'আতিস সামিনাতি সাবাহান, ওয়া ইয়ানতাহি ফিস সা'আতিল ওয়াহিদাতি জুহরান।",
+  "It starts at eight in the morning and ends at one in the afternoon.","ইট স্টার্টস অ্যাট এইট ইন দ্য মর্নিং অ্যান্ড এন্ডস অ্যাট ওয়ান ইন দি আফটারনুন।",
+  "صبح آٹھ بجے شروع ہوتا ہے اور دوپہر ایک بجے ختم ہوتا ہے۔","সুবাহ আঠ বাজে শুরু হোতা হ্যায় অর দোপাহার এক বাজে খতম হোতা হ্যায়।"),
+ mukaLine("A","আজকের বাড়ির কাজ কি শেষ করেছেন?","Ajker barir kaj ki shesh korechhen?",
+  "هَلْ أَنْهَيْتَ وَاجِبَ الْيَوْمِ؟","হাল আনহাইতা ওয়াজিবাল ইয়াওমি?",
+  "Have you finished today's homework?","হ্যাভ ইউ ফিনিশড টুডেজ হোমওয়ার্ক?",
+  "کیا آپ نے آج کا گھر کا کام مکمل کر لیا؟","কেয়া আপ নে আজ কা ঘার কা কাম মুকাম্মাল কার লিয়া?"),
+ mukaLine("B","হ্যাঁ, শেষ করেছি। এখন আমি কুরআন পড়ব।","Ha, shesh korechhi. Ekhon ami Quran porbo.",
+  "نَعَمْ، أَنْهَيْتُهُ. الْآنَ سَأَقْرَأُ الْقُرْآنَ.","না'আম, আনহাইতুহু। আলআনা সাআকরাউল কুরআন।",
+  "Yes, I have finished it. Now I will read the Quran.","ইয়েস, আই হ্যাভ ফিনিশড ইট। নাউ আই উইল রিড দ্য কুরআন।",
+  "جی ہاں، مکمل کر لیا ہے۔ اب میں قرآن پڑھوں گا۔","জি হাঁ, মুকাম্মাল কার লিয়া হ্যায়। আব ম্যায়ঁ কুরআন পড়ুঙ্গা।")
+]},
+{id:"time",level:2,title:"সময় ও দিন",desc:"কয়টা বাজে, কী বার, ঘুম থেকে ওঠা ও আগামীকালের কাজ",lines:[
+ mukaLine("A","এখন কয়টা বাজে?","Ekhon koyta baje?",
+  "كَمِ السَّاعَةُ الْآنَ؟","কামিস সা'আতুল আন?",
+  "What time is it now?","হোয়াট টাইম ইজ ইট নাউ?",
+  "اب کتنے بجے ہیں؟","আব কিতনে বাজে হ্যায়ঁ?"),
+ mukaLine("B","এখন সকাল সাতটা বাজে।","Ekhon shokal shatta baje.",
+  "السَّاعَةُ الْآنَ السَّابِعَةُ صَبَاحًا.","আসসা'আতুল আনাস সাবি'আতু সাবাহান।",
+  "It is seven in the morning now.","ইট ইজ সেভেন ইন দ্য মর্নিং নাউ।",
+  "اب صبح کے سات بجے ہیں۔","আব সুবাহ কে সাত বাজে হ্যায়ঁ।"),
+ mukaLine("A","আজ কী বার?","Aj ki bar?",
+  "مَا هُوَ الْيَوْمُ؟","মা হুয়াল ইয়াওমু?",
+  "What day is it today?","হোয়াট ডে ইজ ইট টুডে?",
+  "آج کون سا دن ہے؟","আজ কোন সা দিন হ্যায়?"),
+ mukaLine("B","আজ শুক্রবার। আজ জুমার নামাজ আছে।","Aj Shukrobar. Aj Jumar namaj achhe.",
+  "الْيَوْمُ الْجُمُعَةُ. الْيَوْمَ صَلَاةُ الْجُمُعَةِ.","আলইয়াওমুল জুমু'আহ। আলইয়াওমা সালাতুল জুমু'আহ।",
+  "Today is Friday. Today is the Jumuah prayer.","টুডে ইজ ফ্রাইডে। টুডে ইজ দ্য জুমুআ প্রেয়ার।",
+  "آج جمعہ ہے۔ آج جمعہ کی نماز ہے۔","আজ জুম'আ হ্যায়। আজ জুম'আ কি নামাজ হ্যায়।"),
+ mukaLine("A","আপনি প্রতিদিন কখন ঘুম থেকে ওঠেন?","Apni protidin kokhon ghum theke othen?",
+  "مَتَى تَسْتَيْقِظُ كُلَّ يَوْمٍ؟","মাতা তাসতাইকিজু কুল্লা ইয়াওমিন?",
+  "When do you wake up every day?","হোয়েন ডু ইউ ওয়েক আপ এভরি ডে?",
+  "آپ روزانہ کب اٹھتے ہیں؟","আপ রোজানা কাব উঠতে হ্যায়ঁ?"),
+ mukaLine("B","আমি ফজরের আগে উঠি, তারপর নামাজ পড়ি।","Ami Fajorer age uthi, tarpor namaj pori.",
+  "أَسْتَيْقِظُ قَبْلَ الْفَجْرِ، ثُمَّ أُصَلِّي.","আসতাইকিজু কাবলাল ফাজরি, সুম্মা উসাল্লি।",
+  "I wake up before Fajr, then I pray.","আই ওয়েক আপ বিফোর ফজর, দেন আই প্রে।",
+  "میں فجر سے پہلے اٹھتا ہوں، پھر نماز پڑھتا ہوں۔","ম্যায়ঁ ফজর সে পাহলে উঠতা হুঁ, ফির নামাজ পড়তা হুঁ।"),
+ mukaLine("A","আগামীকাল আপনার কী কাজ আছে?","Agamikal apnar ki kaj achhe?",
+  "مَاذَا عِنْدَكَ غَدًا؟","মাজা ইনদাকা গাদান?",
+  "What do you have tomorrow?","হোয়াট ডু ইউ হ্যাভ টুমরো?",
+  "کل آپ کا کیا کام ہے؟","কাল আপ কা কেয়া কাম হ্যায়?"),
+ mukaLine("B","আগামীকাল আমার পরীক্ষা আছে, তাই আজ পড়তে হবে।","Agamikal amar porikkha achhe, tai aj porte hobe.",
+  "غَدًا عِنْدِي امْتِحَانٌ، لِذَلِكَ يَجِبُ أَنْ أَدْرُسَ الْيَوْمَ.","গাদান ইন্দি ইমতিহানুন, লিজালিকা ইয়াজিবু আন আদরুসাল ইয়াওমা।",
+  "I have an exam tomorrow, so I must study today.","আই হ্যাভ অ্যান এক্সাম টুমরো, সো আই মাস্ট স্টাডি টুডে।",
+  "کل میرا امتحان ہے، اس لیے آج پڑھنا ہوگا۔","কাল মেরা ইমতিহান হ্যায়, ইস লিয়ে আজ পড়না হোগা।")
+]},
+{id:"market",level:3,title:"বাজার",desc:"দাম জিজ্ঞাসা, দরদাম ও কেনাকাটা",lines:[
+ mukaLine("A","আসসালামু আলাইকুম। এই বইটির দাম কত?","Assalamu alaikum. Ei boitir dam koto?",
+  "السَّلَامُ عَلَيْكُمْ. بِكَمْ هَذَا الْكِتَابُ؟","আসসালামু আলাইকুম। বিকাম হাজাল কিতাবু?",
+  "Assalamu alaikum. How much is this book?","আসসালামু আলাইকুম। হাউ মাচ ইজ দিস বুক?",
+  "السلام علیکم۔ اس کتاب کی قیمت کیا ہے؟","আসসালামু আলাইকুম। ইস কিতাব কি কিমাত কেয়া হ্যায়?"),
+ mukaLine("B","ওয়ালাইকুমুস সালাম। বইটির দাম দুইশো টাকা।","Wa alaikumus salam. Boitir dam duisho taka.",
+  "وَعَلَيْكُمُ السَّلَامُ. ثَمَنُ الْكِتَابِ مِائَتَا تَاكَا.","ওয়া আলাইকুমুস সালাম। সামানুল কিতাবি মিআতা তাকা।",
+  "Wa alaikumus salam. The book costs two hundred taka.","ওয়া আলাইকুমুস সালাম। দ্য বুক কস্টস টু হান্ড্রেড টাকা।",
+  "وعلیکم السلام۔ کتاب کی قیمت دو سو ٹکے ہے۔","ওয়া আলাইকুমুস সালাম। কিতাব কি কিমাত দো সো টাকে হ্যায়।"),
+ mukaLine("A","দামটা একটু বেশি। কম করা যাবে?","Damta ektu beshi. Kom kora jabe?",
+  "الثَّمَنُ مُرْتَفِعٌ قَلِيلًا. هَلْ يُمْكِنُ التَّخْفِيضُ؟","আসসামানু মুরতাফি'উন কালিলান। হাল ইয়ুমকিনুত তাখফিদু?",
+  "The price is a little high. Can you reduce it?","দ্য প্রাইস ইজ আ লিটল হাই। ক্যান ইউ রিডিউস ইট?",
+  "قیمت کچھ زیادہ ہے۔ کیا کم ہو سکتی ہے؟","কিমাত কুছ জিয়াদা হ্যায়। কেয়া কাম হো সাকতি হ্যায়?"),
+ mukaLine("B","আপনার জন্য একশো আশি টাকা রাখব।","Apnar jonno eksho ashi taka rakhbo.",
+  "لَكَ بِمِائَةٍ وَثَمَانِينَ تَاكَا.","লাকা বিমিআতিন ওয়া সামানিনা তাকা।",
+  "For you, one hundred and eighty taka.","ফর ইউ, ওয়ান হান্ড্রেড অ্যান্ড এইটি টাকা।",
+  "آپ کے لیے ایک سو اسی ٹکے لوں گا۔","আপ কে লিয়ে এক সো আসসি টাকে লুঙ্গা।"),
+ mukaLine("A","ঠিক আছে, আমি বইটি নেব। এই নিন টাকা।","Thik achhe, ami boiti nebo. Ei nin taka.",
+  "حَسَنًا، سَآخُذُ الْكِتَابَ. تَفَضَّلِ النُّقُودَ.","হাসানান, সাআখুজুল কিতাবা। তাফাদ্দালিন নুকুদা।",
+  "Okay, I will take the book. Here is the money.","ওকে, আই উইল টেক দ্য বুক। হিয়ার ইজ দ্য মানি।",
+  "ٹھیک ہے، میں کتاب لوں گا۔ یہ لیجیے پیسے۔","ঠিক হ্যায়, ম্যায়ঁ কিতাব লুঙ্গা। ইয়ে লিজিয়ে প্যায়সে।"),
+ mukaLine("B","ধন্যবাদ। আর কিছু লাগবে?","Dhonnobad. Ar kichhu lagbe?",
+  "شُكْرًا. هَلْ تُرِيدُ شَيْئًا آخَرَ؟","শুকরান। হাল তুরিদু শাইআন আখারা?",
+  "Thank you. Do you need anything else?","থ্যাংক ইউ। ডু ইউ নিড এনিথিং এলস?",
+  "شکریہ۔ اور کچھ چاہیے؟","শুকরিয়া। অর কুছ চাহিয়ে?"),
+ mukaLine("A","না, ধন্যবাদ। আল্লাহ হাফেজ।","Na, dhonnobad. Allah Hafez.",
+  "لَا، شُكْرًا. فِي أَمَانِ اللهِ.","লা, শুকরান। ফি আমানিল্লাহ।",
+  "No, thank you. May Allah protect you.","নো, থ্যাংক ইউ। মে আল্লাহ প্রটেক্ট ইউ।",
+  "نہیں، شکریہ۔ اللہ حافظ۔","নেহিঁ, শুকরিয়া। আল্লাহ হাফিজ।")
+]},
+{id:"food",level:3,title:"খাবার",desc:"ক্ষুধা, পছন্দের খাবার, চা ও আলহামদুলিল্লাহ",lines:[
+ mukaLine("A","আপনি কি ক্ষুধার্ত? চলুন খেতে যাই।","Apni ki khudharto? Cholun khete jai.",
+  "هَلْ أَنْتَ جَائِعٌ؟ هَيَّا نَذْهَبْ لِلْأَكْلِ.","হাল আনতা জাই'উন? হাইয়া নাজহাব লিলআকলি।",
+  "Are you hungry? Let us go to eat.","আর ইউ হাংরি? লেট আস গো টু ইট।",
+  "کیا آپ کو بھوک لگی ہے؟ چلیں کھانا کھاتے ہیں۔","কেয়া আপ কো ভুক লাগি হ্যায়? চালেঁ খানা খাতে হ্যায়ঁ।"),
+ mukaLine("B","হ্যাঁ, আমি ক্ষুধার্ত। আপনি কী খেতে চান?","Ha, ami khudharto. Apni ki khete chan?",
+  "نَعَمْ، أَنَا جَائِعٌ. مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟","না'আম, আনা জাই'উন। মাজা তুরিদু আন তা'কুলা?",
+  "Yes, I am hungry. What do you want to eat?","ইয়েস, আই অ্যাম হাংরি। হোয়াট ডু ইউ ওয়ান্ট টু ইট?",
+  "جی ہاں، مجھے بھوک لگی ہے۔ آپ کیا کھانا چاہتے ہیں؟","জি হাঁ, মুঝে ভুক লাগি হ্যায়। আপ কেয়া খানা চাহতে হ্যায়ঁ?"),
+ mukaLine("A","আমি ভাত আর ডাল খেতে চাই। আপনি?","Ami bhat ar dal khete chai. Apni?",
+  "أُرِيدُ الْأَرُزَّ وَالْعَدَسَ. وَأَنْتَ؟","উরিদুল আরুজ্জা ওয়াল আদাসা। ওয়া আনতা?",
+  "I want rice and lentils. And you?","আই ওয়ান্ট রাইস অ্যান্ড লেন্টিলস। অ্যান্ড ইউ?",
+  "میں چاول اور دال کھانا چاہتا ہوں۔ اور آپ؟","ম্যায়ঁ চাওয়াল অর দাল খানা চাহতা হুঁ। অর আপ?"),
+ mukaLine("B","আমি রুটি আর সবজি খাব। পানিও লাগবে।","Ami ruti ar shobji khabo. Panio lagbe.",
+  "سَآكُلُ الْخُبْزَ وَالْخُضَارَ. وَأُرِيدُ الْمَاءَ أَيْضًا.","সাআকুলুল খুবজা ওয়াল খুদারা। ওয়া উরিদুল মাআ আইদান।",
+  "I will eat bread and vegetables. I need water too.","আই উইল ইট ব্রেড অ্যান্ড ভেজিটেবলস। আই নিড ওয়াটার টু।",
+  "میں روٹی اور سبزی کھاؤں گا۔ پانی بھی چاہیے۔","ম্যায়ঁ রোটি অর সাবজি খাউঙ্গা। পানি ভি চাহিয়ে।"),
+ mukaLine("A","খাবারটা খুব মজার, আলহামদুলিল্লাহ।","Khabarta khub mojar, Alhamdulillah.",
+  "الطَّعَامُ لَذِيذٌ جِدًّا، الْحَمْدُ لِلَّهِ.","আত্তা'আমু লাজিজুন জিদ্দান, আলহামদুলিল্লাহ।",
+  "The food is very delicious, Alhamdulillah.","দ্য ফুড ইজ ভেরি ডিলিশাস, আলহামদুলিল্লাহ।",
+  "کھانا بہت مزے دار ہے، الحمد للہ۔","খানা বহুত মাজেদার হ্যায়, আলহামদুলিল্লাহ।"),
+ mukaLine("B","হ্যাঁ। খাওয়ার পর আমরা চা পান করব।","Ha. Khaoyar por amra cha pan korbo.",
+  "نَعَمْ. بَعْدَ الْأَكْلِ سَنَشْرَبُ الشَّايَ.","না'আম। বা'দাল আকলি সানাশরাবুশ শায়া।",
+  "Yes. After eating, we will drink tea.","ইয়েস। আফটার ইটিং, উই উইল ড্রিংক টি।",
+  "جی ہاں۔ کھانے کے بعد ہم چائے پئیں گے۔","জি হাঁ। খানে কে বা'দ হাম চায়ে পিয়েঙ্গে।"),
+ mukaLine("A","আমি চায়ে চিনি কম খাই।","Ami chaye chini kom khai.",
+  "أَشْرَبُ الشَّايَ بِسُكَّرٍ قَلِيلٍ.","আশরাবুশ শায়া বিসুক্কারিন কালিলিন।",
+  "I take little sugar in my tea.","আই টেক লিটল সুগার ইন মাই টি।",
+  "میں چائے میں چینی کم لیتا ہوں۔","ম্যায়ঁ চায়ে মে চিনি কাম লেতা হুঁ।")
+]},
+{id:"travel",level:4,title:"সফর",desc:"কোথায় যাচ্ছেন, বাসের সময়, টিকিট ও যাত্রার দোয়া",lines:[
+ mukaLine("A","আপনি কোথায় যাচ্ছেন?","Apni kothay jachchhen?",
+  "إِلَى أَيْنَ تَذْهَبُ؟","ইলা আইনা তাজহাবু?",
+  "Where are you going?","হোয়ার আর ইউ গোয়িং?",
+  "آپ کہاں جا رہے ہیں؟","আপ কাহাঁ জা রাহে হ্যায়ঁ?"),
+ mukaLine("B","আমি ঢাকা যাচ্ছি। আপনি?","Ami Dhaka jachchhi. Apni?",
+  "أَذْهَبُ إِلَى دَاكَا. وَأَنْتَ؟","আজহাবু ইলা দাকা। ওয়া আনতা?",
+  "I am going to Dhaka. And you?","আই অ্যাম গোয়িং টু ঢাকা। অ্যান্ড ইউ?",
+  "میں ڈھاکہ جا رہا ہوں۔ اور آپ؟","ম্যায়ঁ ঢাকা জা রাহা হুঁ। অর আপ?"),
+ mukaLine("A","আমিও ঢাকা যাব। বাস কখন ছাড়বে?","Amio Dhaka jabo. Bus kokhon chharbe?",
+  "أَنَا أَيْضًا سَأَذْهَبُ إِلَى دَاكَا. مَتَى تَنْطَلِقُ الْحَافِلَةُ؟","আনা আইদান সাআজহাবু ইলা দাকা। মাতা তানতালিকুল হাফিলাতু?",
+  "I will also go to Dhaka. When will the bus leave?","আই উইল অলসো গো টু ঢাকা। হোয়েন উইল দ্য বাস লিভ?",
+  "میں بھی ڈھاکہ جاؤں گا۔ بس کب روانہ ہوگی؟","ম্যায়ঁ ভি ঢাকা জাউঙ্গা। বাস কাব রাওয়ানা হোগি?"),
+ mukaLine("B","বাস সকাল নয়টায় ছাড়বে। টিকিট কিনেছেন?","Bus shokal noytay chharbe. Ticket kinechhen?",
+  "تَنْطَلِقُ الْحَافِلَةُ فِي السَّاعَةِ التَّاسِعَةِ صَبَاحًا. هَلِ اشْتَرَيْتَ التَّذْكِرَةَ؟","তানতালিকুল হাফিলাতু ফিস সা'আতিত তাসি'আতি সাবাহান। হালিশতারাইতাত তাজকিরাতা?",
+  "The bus will leave at nine in the morning. Have you bought a ticket?","দ্য বাস উইল লিভ অ্যাট নাইন ইন দ্য মর্নিং। হ্যাভ ইউ বট আ টিকিট?",
+  "بس صبح نو بجے روانہ ہوگی۔ کیا آپ نے ٹکٹ خرید لیا؟","বাস সুবাহ নও বাজে রাওয়ানা হোগি। কেয়া আপ নে টিকাট খারিদ লিয়া?"),
+ mukaLine("A","হ্যাঁ, কিনেছি। যাত্রা কতক্ষণের?","Ha, kinechhi. Jatra kotokkhoner?",
+  "نَعَمْ، اشْتَرَيْتُهَا. كَمْ تَسْتَغْرِقُ الرِّحْلَةُ؟","না'আম, ইশতারাইতুহা। কাম তাসতাগরিকুর রিহলাতু?",
+  "Yes, I have. How long is the journey?","ইয়েস, আই হ্যাভ। হাউ লং ইজ দ্য জার্নি?",
+  "جی ہاں، خرید لیا ہے۔ سفر کتنی دیر کا ہے؟","জি হাঁ, খারিদ লিয়া হ্যায়। সাফার কিতনি দের কা হ্যায়?"),
+ mukaLine("B","প্রায় পাঁচ ঘণ্টা। আল্লাহ আমাদের সফর সহজ করুন।","Pray panch ghonta. Allah amader shofor shohoj korun.",
+  "حَوَالَيْ خَمْسِ سَاعَاتٍ. يَسَّرَ اللهُ سَفَرَنَا.","হাওয়ালাই খামসি সা'আতিন। ইয়াসসারাল্লাহু সাফারানা।",
+  "About five hours. May Allah make our journey easy.","অ্যাবাউট ফাইভ আওয়ার্স। মে আল্লাহ মেক আওয়ার জার্নি ইজি।",
+  "تقریباً پانچ گھنٹے۔ اللہ ہمارا سفر آسان کرے۔","তাকরিবান পাঁচ ঘান্টে। আল্লাহ হামারা সাফার আসান কারে।"),
+ mukaLine("A","আমিন। সফরে আমি বই পড়ব।","Ameen. Shofore ami boi porbo.",
+  "آمِينَ. فِي السَّفَرِ سَأَقْرَأُ كِتَابًا.","আমিন। ফিস সাফারি সাআকরাউ কিতাবান।",
+  "Ameen. On the journey I will read a book.","আমিন। অন দ্য জার্নি আই উইল রিড আ বুক।",
+  "آمین۔ سفر میں میں کتاب پڑھوں گا۔","আমিন। সাফার মে ম্যায়ঁ কিতাব পড়ুঙ্গা।")
+]},
+{id:"weather",level:4,title:"আবহাওয়া",desc:"মেঘ, বৃষ্টি, ছাতা, গরম ও শীত",lines:[
+ mukaLine("A","আজকের আবহাওয়া কেমন?","Ajker abohawa kemon?",
+  "كَيْفَ الْجَوُّ الْيَوْمَ؟","কাইফাল জাওউল ইয়াওমা?",
+  "How is the weather today?","হাউ ইজ দ্য ওয়েদার টুডে?",
+  "آج موسم کیسا ہے؟","আজ মাওসাম ক্যায়সা হ্যায়?"),
+ mukaLine("B","আজ আকাশ মেঘলা, বৃষ্টি হতে পারে।","Aj akash meghla, brishti hote pare.",
+  "السَّمَاءُ غَائِمَةٌ الْيَوْمَ، وَقَدْ تُمْطِرُ.","আসসামাউ গাইমাতুনিল ইয়াওমা, ওয়া কাদ তুমতিরু।",
+  "The sky is cloudy today, and it may rain.","দ্য স্কাই ইজ ক্লাউডি টুডে, অ্যান্ড ইট মে রেইন।",
+  "آج آسمان ابر آلود ہے، بارش ہو سکتی ہے۔","আজ আসমান আবর আলুদ হ্যায়, বারিশ হো সাকতি হ্যায়।"),
+ mukaLine("A","ছাতা নিয়েছেন তো?","Chhata niyechhen to?",
+  "هَلْ أَخَذْتَ الْمِظَلَّةَ؟","হাল আখাজতাল মিজাল্লাতা?",
+  "Have you taken an umbrella?","হ্যাভ ইউ টেকেন অ্যান আমব্রেলা?",
+  "کیا آپ نے چھتری لی ہے؟","কেয়া আপ নে ছাতরি লি হ্যায়?"),
+ mukaLine("B","হ্যাঁ, নিয়েছি। গতকাল খুব গরম ছিল।","Ha, niyechhi. Gotokal khub gorom chhilo.",
+  "نَعَمْ، أَخَذْتُهَا. كَانَ الْجَوُّ حَارًّا جِدًّا أَمْسِ.","না'আম, আখাজতুহা। কানাল জাওউ হাররান জিদ্দান আমসি।",
+  "Yes, I have. Yesterday it was very hot.","ইয়েস, আই হ্যাভ। ইয়েস্টারডে ইট ওয়াজ ভেরি হট।",
+  "جی ہاں، لے لی ہے۔ کل بہت گرمی تھی۔","জি হাঁ, লে লি হ্যায়। কাল বহুত গারমি থি।"),
+ mukaLine("A","শীতকালে এখানে ঠান্ডা পড়ে?","Sheetkale ekhane thanda pore?",
+  "هَلِ الْجَوُّ بَارِدٌ هُنَا فِي الشِّتَاءِ؟","হালিল জাওউ বারিদুন হুনা ফিশ শিতাই?",
+  "Is it cold here in winter?","ইজ ইট কোল্ড হিয়ার ইন উইন্টার?",
+  "کیا یہاں سردیوں میں ٹھنڈ پڑتی ہے؟","কেয়া ইয়াহাঁ সারদিয়োঁ মে ঠান্ড পড়তি হ্যায়?"),
+ mukaLine("B","হ্যাঁ, সকালে কুয়াশা থাকে, তবে খুব বেশি ঠান্ডা নয়।","Ha, shokale kuyasha thake, tobe khub beshi thanda noy.",
+  "نَعَمْ، يَكُونُ الضَّبَابُ فِي الصَّبَاحِ، لَكِنَّهُ لَيْسَ بَارِدًا جِدًّا.","না'আম, ইয়াকুনুদ দাবাবু ফিস সাবাহি, লাকিন্নাহু লাইসা বারিদান জিদ্দান।",
+  "Yes, there is fog in the morning, but it is not very cold.","ইয়েস, দেয়ার ইজ ফগ ইন দ্য মর্নিং, বাট ইট ইজ নট ভেরি কোল্ড।",
+  "جی ہاں، صبح دھند ہوتی ہے، لیکن بہت زیادہ ٹھنڈ نہیں ہوتی۔","জি হাঁ, সুবাহ ধুন্দ হোতি হ্যায়, লেকিন বহুত জিয়াদা ঠান্ড নেহিঁ হোতি।"),
+ mukaLine("A","বৃষ্টির পর বাতাস ঠান্ডা ও সুন্দর লাগে।","Brishtir por batash thanda o shundor lage.",
+  "بَعْدَ الْمَطَرِ يَكُونُ الْهَوَاءُ بَارِدًا وَجَمِيلًا.","বা'দাল মাতারি ইয়াকুনুল হাওয়াউ বারিদান ওয়া জামিলান।",
+  "After the rain, the air feels cool and pleasant.","আফটার দ্য রেইন, দি এয়ার ফিলস কুল অ্যান্ড প্লেজান্ট।",
+  "بارش کے بعد ہوا ٹھنڈی اور خوشگوار لگتی ہے۔","বারিশ কে বা'দ হাওয়া ঠান্ডি অর খুশগাওয়ার লাগতি হ্যায়।")
+]},
+{id:"home",level:5,title:"বাড়ি ও দৈনন্দিন কাজ",desc:"সকাল-সন্ধ্যার কাজ, বাড়ি কোথায়, ঘুমের সময়",lines:[
+ mukaLine("A","আপনি সকালে কী করেন?","Apni shokale ki koren?",
+  "مَاذَا تَفْعَلُ فِي الصَّبَاحِ؟","মাজা তাফ'আলু ফিস সাবাহি?",
+  "What do you do in the morning?","হোয়াট ডু ইউ ডু ইন দ্য মর্নিং?",
+  "آپ صبح کیا کرتے ہیں؟","আপ সুবাহ কেয়া কারতে হ্যায়ঁ?"),
+ mukaLine("B","নামাজ পড়ে আমি হাঁটতে যাই, তারপর নাস্তা করি।","Namaj pore ami hantte jai, tarpor nasta kori.",
+  "بَعْدَ الصَّلَاةِ أَذْهَبُ لِلْمَشْيِ، ثُمَّ أَتَنَاوَلُ الْفَطُورَ.","বা'দাস সালাতি আজহাবু লিলমাশয়ি, সুম্মা আতানাওয়ালুল ফাতুরা।",
+  "After prayer I go for a walk, then I have breakfast.","আফটার প্রেয়ার আই গো ফর আ ওয়াক, দেন আই হ্যাভ ব্রেকফাস্ট।",
+  "نماز کے بعد میں چہل قدمی کے لیے جاتا ہوں، پھر ناشتہ کرتا ہوں۔","নামাজ কে বা'দ ম্যায়ঁ চেহেল কাদমি কে লিয়ে জাতা হুঁ, ফির নাশতা কারতা হুঁ।"),
+ mukaLine("A","আপনার বাড়ি কোথায়?","Apnar bari kothay?",
+  "أَيْنَ بَيْتُكَ؟","আইনা বাইতুকা?",
+  "Where is your house?","হোয়ার ইজ ইয়োর হাউস?",
+  "آپ کا گھر کہاں ہے؟","আপ কা ঘার কাহাঁ হ্যায়?"),
+ mukaLine("B","আমার বাড়ি মসজিদের পাশে, বাজার থেকে দশ মিনিটের পথ।","Amar bari mosjider pashe, bajar theke dosh minuter poth.",
+  "بَيْتِي بِجَانِبِ الْمَسْجِدِ، عَلَى بُعْدِ عَشْرِ دَقَائِقَ مِنَ السُّوقِ.","বাইতি বিজানিবিল মাসজিদি, আলা বু'দি আশরি দাকাইকা মিনাস সুকি।",
+  "My house is beside the mosque, ten minutes from the market.","মাই হাউস ইজ বিসাইড দ্য মস্ক, টেন মিনিটস ফ্রম দ্য মার্কেট।",
+  "میرا گھر مسجد کے پاس ہے، بازار سے دس منٹ کے فاصلے پر۔","মেরা ঘার মাসজিদ কে পাস হ্যায়, বাজার সে দাস মিনাট কে ফাসলে পার।"),
+ mukaLine("A","সন্ধ্যায় আপনি কী করেন?","Shondhay apni ki koren?",
+  "مَاذَا تَفْعَلُ فِي الْمَسَاءِ؟","মাজা তাফ'আলু ফিল মাসাই?",
+  "What do you do in the evening?","হোয়াট ডু ইউ ডু ইন দি ইভনিং?",
+  "آپ شام کو کیا کرتے ہیں؟","আপ শাম কো কেয়া কারতে হ্যায়ঁ?"),
+ mukaLine("B","পরিবারের সাথে বসি, তারপর পড়াশোনা করি।","Poribarer sathe boshi, tarpor porashona kori.",
+  "أَجْلِسُ مَعَ الْأُسْرَةِ، ثُمَّ أَدْرُسُ.","আজলিসু মা'আল উসরাতি, সুম্মা আদরুসু।",
+  "I sit with my family, then I study.","আই সিট উইথ মাই ফ্যামিলি, দেন আই স্টাডি।",
+  "خاندان کے ساتھ بیٹھتا ہوں، پھر پڑھتا ہوں۔","খানদান কে সাথ বাইঠতা হুঁ, ফির পড়তা হুঁ।"),
+ mukaLine("A","রাতে কখন ঘুমান?","Rate kokhon ghuman?",
+  "مَتَى تَنَامُ فِي اللَّيْلِ؟","মাতা তানামু ফিল লাইলি?",
+  "When do you sleep at night?","হোয়েন ডু ইউ স্লিপ অ্যাট নাইট?",
+  "آپ رات کو کب سوتے ہیں؟","আপ রাত কো কাব সোতে হ্যায়ঁ?"),
+ mukaLine("B","এশার নামাজের পর তাড়াতাড়ি ঘুমিয়ে পড়ি।","Eshar namajer por taratari ghumiye pori.",
+  "أَنَامُ مُبَكِّرًا بَعْدَ صَلَاةِ الْعِشَاءِ.","আনামু মুবাক্কিরান বা'দা সালাতিল ইশাই।",
+  "I sleep early after the Isha prayer.","আই স্লিপ আর্লি আফটার দি ইশা প্রেয়ার।",
+  "عشاء کی نماز کے بعد جلد سو جاتا ہوں۔","ইশা কি নামাজ কে বা'দ জালদ সো জাতা হুঁ।")
+]},
+{id:"help",level:5,title:"সাহায্য ও ডাক্তার",desc:"সাহায্য চাওয়া, অসুস্থতা, হাসপাতাল ও দোয়া",lines:[
+ mukaLine("A","মাফ করবেন, আমাকে একটু সাহায্য করবেন?","Maf korben, amake ektu shahajjo korben?",
+  "عَفْوًا، هَلْ يُمْكِنُكَ مُسَاعَدَتِي قَلِيلًا؟","আফওয়ান, হাল ইয়ুমকিনুকা মুসা'আদাতি কালিলান?",
+  "Excuse me, can you help me a little?","এক্সকিউজ মি, ক্যান ইউ হেল্প মি আ লিটল?",
+  "معاف کیجیے، کیا آپ میری کچھ مدد کر سکتے ہیں؟","মা'আফ কিজিয়ে, কেয়া আপ মেরি কুছ মাদাদ কার সাকতে হ্যায়ঁ?"),
+ mukaLine("B","অবশ্যই। আপনার কী সমস্যা?","Obosshoi. Apnar ki shomossha?",
+  "بِالتَّأْكِيدِ. مَا مُشْكِلَتُكَ؟","বিত্তা'কিদি। মা মুশকিলাতুকা?",
+  "Of course. What is your problem?","অফ কোর্স। হোয়াট ইজ ইয়োর প্রবলেম?",
+  "ضرور۔ آپ کی کیا مشکل ہے؟","জারুর। আপ কি কেয়া মুশকিল হ্যায়?"),
+ mukaLine("A","আমার মাথা ব্যথা করছে, ডাক্তারের কাছে যেতে হবে।","Amar matha betha korchhe, daktarer kachhe jete hobe.",
+  "رَأْسِي يُؤْلِمُنِي، يَجِبُ أَنْ أَذْهَبَ إِلَى الطَّبِيبِ.","রা'সি ইয়ু'লিমুনি, ইয়াজিবু আন আজহাবা ইলাত তাবিবি।",
+  "I have a headache; I need to go to a doctor.","আই হ্যাভ আ হেডেক; আই নিড টু গো টু আ ডক্টর।",
+  "میرے سر میں درد ہے، ڈاکٹر کے پاس جانا ہوگا۔","মেরে সার মে দারদ হ্যায়, ডাক্টার কে পাস জানা হোগা।"),
+ mukaLine("B","হাসপাতাল কাছেই আছে। আমি পথ দেখিয়ে দিচ্ছি।","Hashpatal kachhei achhe. Ami poth dekhiye dichchhi.",
+  "الْمُسْتَشْفَى قَرِيبٌ. سَأُرِيكَ الطَّرِيقَ.","আলমুসতাশফা কারিবুন। সাউরিকাত তারিকা।",
+  "The hospital is nearby. I will show you the way.","দ্য হসপিটাল ইজ নিয়ারবাই। আই উইল শো ইউ দ্য ওয়ে।",
+  "ہسپتال قریب ہے۔ میں آپ کو راستہ دکھاتا ہوں۔","হাসপাতাল কারিব হ্যায়। ম্যায়ঁ আপ কো রাস্তা দিখাতা হুঁ।"),
+ mukaLine("A","অনেক ধন্যবাদ। আল্লাহ আপনাকে উত্তম প্রতিদান দিন।","Onek dhonnobad. Allah apnake uttom protidan din.",
+  "شُكْرًا جَزِيلًا. جَزَاكَ اللهُ خَيْرًا.","শুকরান জাজিলান। জাজাকাল্লাহু খাইরান।",
+  "Thank you very much. May Allah reward you with good.","থ্যাংক ইউ ভেরি মাচ। মে আল্লাহ রিওয়ার্ড ইউ উইথ গুড।",
+  "بہت شکریہ۔ اللہ آپ کو بہتر بدلہ دے۔","বহুত শুকরিয়া। আল্লাহ আপ কো বেহতার বাদলা দে।"),
+ mukaLine("B","আমিন। ওষুধ খেয়ে বিশ্রাম নিন, ইনশাআল্লাহ ভালো হয়ে যাবেন।","Ameen. Oshudh kheye bishram nin, InshaAllah bhalo hoye jaben.",
+  "آمِينَ. خُذِ الدَّوَاءَ وَاسْتَرِحْ، إِنْ شَاءَ اللهُ سَتَتَحَسَّنُ.","আমিন। খুজিদ দাওয়াআ ওয়াসতারিহ, ইনশাআল্লাহু সাতাতাহাসসানু।",
+  "Ameen. Take the medicine and rest; in sha Allah you will get better.","আমিন। টেক দ্য মেডিসিন অ্যান্ড রেস্ট; ইন শা আল্লাহ ইউ উইল গেট বেটার।",
+  "آمین۔ دوا لے کر آرام کریں، ان شاء اللہ ٹھیک ہو جائیں گے۔","আমিন। দাওয়া লে কার আরাম কারেঁ, ইনশাআল্লাহ ঠিক হো জায়েঙ্গে।"),
+ mukaLine("A","ইনশাআল্লাহ। দোয়া করবেন।","InshaAllah. Doa korben.",
+  "إِنْ شَاءَ اللهُ. ادْعُ لِي.","ইনশাআল্লাহ। উদ'উ লি।",
+  "In sha Allah. Please make dua for me.","ইন শা আল্লাহ। প্লিজ মেক দুআ ফর মি।",
+  "ان شاء اللہ۔ میرے لیے دعا کیجیے گا۔","ইনশাআল্লাহ। মেরে লিয়ে দুআ কিজিয়েগা।")
+]}
+];
+/* ---- mukalama state (saved on this device, like the rest of the app) ---- */
+var mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:""};
+var mukaCurrent=null; /* {id,title,desc,lines:[{s,text,bn,pron}],custom:bool} */
+var mukaRole="B", mukaPractice=null, mukaPlaying=false, mukaRecognition=null, mukaRecognizing=false, mukaOwnBusy=false, mukaDeleteId=null;
+function mukaLoadState(){
+  try{
+    var raw=localStorage.getItem("kitab_mukalama_v1");
+    if(raw){ var d=JSON.parse(raw); if(d&&typeof d==="object"){
+      mukaState.lang=d.lang||"arabic"; mukaState.customName=d.customName||"";
+      mukaState.done=(d.done&&typeof d.done==="object")?d.done:{};
+      mukaState.custom=Array.isArray(d.custom)?d.custom:[];
+      mukaState.lastId=d.lastId||"";
+    } }
+  }catch(e){}
+}
+function mukaSaveState(){ try{ localStorage.setItem("kitab_mukalama_v1",JSON.stringify(mukaState)); }catch(e){} }
+function mukaResetAll(){
+  mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:""};
+  mukaCurrent=null; mukaPractice=null; mukaStopSpeak();
+  mukaRenderAll();
+}
+function mukaIsCustomLang(){ return mukaState.lang==="custom"; }
+function mukaLangMeta(){
+  if(mukaIsCustomLang()){
+    var name=(mukaState.customName||"").trim();
+    var low=name.toLowerCase();
+    return {bn:name||"নিজের ভাষা",en:name||"the chosen language",code:MUKA_CUSTOM_CODES[low]||"",dir:MUKA_RTL_CUSTOM[low]?"rtl":"ltr",key:"custom"};
+  }
+  return MUKA_LANGS[mukaState.lang]||MUKA_LANGS.arabic;
+}
+function mukaLangKey(){ return mukaIsCustomLang() ? ("custom:"+(mukaState.customName||"").trim().toLowerCase()) : mukaState.lang; }
+function mukaFontStack(){
+  var m=mukaLangMeta();
+  if(m.key==="ar"||m.key==="ur") return arFont().stack;
+  if(m.key==="bn") return bnFont().stack;
+  return 'system-ui,"Noto Sans Bengali",sans-serif';
+}
+function mukaBuiltinLines(lesson){
+  var k=mukaLangMeta().key;
+  return lesson.lines.map(function(l){
+    return {s:l.s,text:l[k]||l.bn,bn:l.bn,pron:l[k+"P"]||""};
+  });
+}
+function mukaAllLessons(){
+  /* built-in lessons exist for the four named languages; a custom language
+     uses the user's own / Gemini-made lessons for that language */
+  var list=[];
+  if(!mukaIsCustomLang()){
+    MUKA_LESSONS.forEach(function(l,i){
+      list.push({id:l.id,level:l.level,title:l.title,desc:l.desc,num:i+1,custom:false,lines:mukaBuiltinLines(l)});
+    });
+  }
+  var lk=mukaLangKey();
+  mukaState.custom.filter(function(c){ return c.langKey===lk; }).forEach(function(c){
+    list.push({id:c.id,level:0,title:c.title,desc:"আমার নিজের পাঠ",num:0,custom:true,lines:c.lines});
+  });
+  return list;
+}
+function mukaIsDone(id){ var d=mukaState.done[mukaLangKey()]; return !!(d&&d[id]); }
+function mukaSetDone(id,on){
+  var lk=mukaLangKey();
+  if(!mukaState.done[lk]) mukaState.done[lk]={};
+  if(on) mukaState.done[lk][id]=true; else delete mukaState.done[lk][id];
+  mukaSaveState();
+}
+function mukaNextLesson(){
+  var list=mukaAllLessons();
+  for(var i=0;i<list.length;i++) if(!mukaIsDone(list[i].id)) return list[i];
+  return null;
+}
+function mukaSpeakerName(s){ return s==="A" ? "প্রথম জন" : "দ্বিতীয় জন"; }
+
+/* ---- text to speech ---- */
+function mukaPickVoice(code){
+  if(!("speechSynthesis" in window) || !code) return null;
+  var voices=[];
+  try{ voices=window.speechSynthesis.getVoices()||[]; }catch(e){}
+  var pref=code.split("-")[0].toLowerCase(), exact=null, loose=null;
+  voices.forEach(function(v){
+    var vl=String(v.lang||"").toLowerCase().replace("_","-");
+    if(vl===code.toLowerCase()) exact=exact||v;
+    else if(vl.split("-")[0]===pref) loose=loose||v;
+  });
+  return exact||loose;
+}
+function mukaVoiceNote(){
+  var el=$("mukaVoiceNote"); if(!el) return;
+  var meta=mukaLangMeta();
+  if(!("speechSynthesis" in window)){
+    el.textContent="⚠ সৎ নোট: এই ব্রাউজারে কণ্ঠে পড়ে শোনানোর সুবিধা (Text-to-Speech) নেই, তাই লাইন শোনা যাবে না। Chrome ব্রাউজারে সাধারণত থাকে। পড়ে ও মাইকে বলে প্র্যাকটিস তবু করা যাবে।";
+    el.style.color="var(--warn)"; return;
+  }
+  if(meta.code && mukaPickVoice(meta.code)){
+    el.textContent="🔊 এই ডিভাইসে "+meta.bn+" কণ্ঠ পাওয়া গেছে — লাইন শুনতে পারবেন ইনশাআল্লাহ।";
+    el.style.color="var(--ok)";
+  }else if(meta.code){
+    el.textContent="⚠ সৎ নোট: এই ডিভাইসে "+meta.bn+" কণ্ঠ (voice) পাওয়া যায়নি — শোনার চেষ্টা করা হবে, তবে কণ্ঠ অন্য ভাষার হতে পারে বা নাও বাজতে পারে। ফোনের সেটিংসে ওই ভাষার voice যোগ করলে ঠিকমতো শোনা যাবে।";
+    el.style.color="var(--warn)";
+  }else{
+    el.textContent="⚠ সৎ নোট: “"+meta.bn+"” ভাষার কণ্ঠ এই ডিভাইসে আছে কি না জানা যায়নি — শোনার চেষ্টা করা হবে। ঠিকমতো না বাজলে ফোনের সেটিংসে ওই ভাষার voice যোগ করুন।";
+    el.style.color="var(--warn)";
+  }
+}
+function mukaUtterance(text,speaker,slow){
+  var meta=mukaLangMeta();
+  var u=new SpeechSynthesisUtterance(String(text||""));
+  if(meta.code) u.lang=meta.code;
+  var v=mukaPickVoice(meta.code); if(v) u.voice=v;
+  u.rate=slow?0.6:0.92;
+  u.pitch=speaker==="A"?1.05:0.82;
+  return u;
+}
+function mukaSpeakLine(text,speaker,slow,onEnd){
+  if(!("speechSynthesis" in window)){ showNotice("এই ব্রাউজারে কণ্ঠে পড়ে শোনানোর সুবিধা নেই।","error"); if(onEnd) onEnd(); return; }
+  try{
+    var u=mukaUtterance(text,speaker,slow);
+    if(onEnd){ u.onend=function(){ onEnd(); }; u.onerror=function(){ onEnd(); }; }
+    window.speechSynthesis.speak(u);
+  }catch(e){ if(onEnd) onEnd(); }
+}
+function mukaStopSpeak(){
+  mukaPlaying=false;
+  if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  var chat=$("mukaChat");
+  if(chat){ var els=chat.querySelectorAll(".muka-line.playing"); for(var i=0;i<els.length;i++) els[i].classList.remove("playing"); }
+}
+function mukaPlayAll(slow){
+  if(!mukaCurrent) return;
+  if(!("speechSynthesis" in window)){ showNotice("এই ব্রাউজারে কণ্ঠে পড়ে শোনানোর সুবিধা নেই।","error"); return; }
+  mukaStopSpeak();
+  mukaPlaying=true;
+  var lines=mukaCurrent.lines, idx=0;
+  showToast(slow?"🐢 ধীরে পুরো কথোপকথন বাজছে…":"▶ পুরো কথোপকথন বাজছে…","info",{key:"muka-play",duration:3000});
+  function step(){
+    if(!mukaPlaying) return;
+    var chat=$("mukaChat");
+    if(chat){ var els=chat.querySelectorAll(".muka-line.playing"); for(var i=0;i<els.length;i++) els[i].classList.remove("playing"); }
+    if(idx>=lines.length){ mukaPlaying=false; showToast("✓ কথোপকথন শোনা শেষ। এবার নিজে বলার প্র্যাকটিস করুন।","success"); return; }
+    var el=chat?chat.querySelector('[data-muka-line="'+idx+'"]'):null;
+    if(el){ el.classList.add("playing"); try{ el.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){} }
+    var line=lines[idx]; idx++;
+    mukaSpeakLine(line.text,line.s,slow,function(){ setTimeout(step,350); });
+  }
+  step();
+}
+
+/* ---- rendering: language, list, lesson ---- */
+function mukaRenderLang(){
+  var btns=document.querySelectorAll("[data-muka-lang]");
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-muka-lang")===mukaState.lang;
+    btns[i].classList.toggle("active",on);
+    btns[i].setAttribute("aria-pressed",on?"true":"false");
+  }
+  var meta=mukaLangMeta();
+  $("mukaLangName").textContent=meta.bn;
+  var names=document.querySelectorAll(".mukaLangName2");
+  for(var j=0;j<names.length;j++) names[j].textContent=meta.bn;
+  if(mukaIsCustomLang() && mukaState.customName) $("mukaCustomLang").value=mukaState.customName;
+  mukaVoiceNote();
+}
+function mukaRenderList(){
+  var list=mukaAllLessons(), box=$("mukaLessonList");
+  var doneCount=list.filter(function(l){ return mukaIsDone(l.id); }).length;
+  var pct=list.length?Math.round(doneCount/list.length*100):0;
+  $("mukaProgressBar").style.width=pct+"%";
+  $("mukaProgressWrap").setAttribute("aria-valuenow",String(pct));
+  $("mukaProgressPct").textContent=bnNum(pct)+"%";
+  $("mukaProgressCount").textContent=list.length
+    ? ("শেষ: "+bnNum(doneCount)+" / "+bnNum(list.length)+" পাঠ · বাকি: "+bnNum(list.length-doneCount)+" পাঠ")
+    : "এই ভাষায় এখনো পাঠ নেই";
+  var next=mukaNextLesson();
+  $("mukaNextBtn").disabled=!next;
+  $("mukaNextBtn").textContent=next
+    ? ("▶ পরের বাকি পাঠে যান — "+(next.num?("পাঠ "+bnNum(next.num)+": "):"")+next.title)
+    : (list.length?"🎉 সব পাঠ শেষ — মাশাআল্লাহ! যেকোনো পাঠ আবার প্র্যাকটিস করুন":"নিচে নিজের পাঠ যোগ করুন");
+  if(!list.length){
+    box.innerHTML='<div class="empty"><strong>“'+esc(mukaLangMeta().bn)+'” ভাষায় তৈরি পাঠ নেই</strong>নিচের “নিজের পাঠ যোগ করুন” অংশে নিজের কথোপকথনের লেখা বসিয়ে পাঠ বানান, অথবা বিষয় লিখে Gemini দিয়ে এই ভাষায় নতুন পাঠ বানিয়ে নিন। তারপর ধারাবাহিকভাবে শুনে ও বলে প্র্যাকটিস করা যাবে।</div>';
+    return;
+  }
+  var html="", lastLevel=null;
+  list.forEach(function(l){
+    if(!l.custom && l.level!==lastLevel){
+      lastLevel=l.level;
+      html+='<div class="muka-level">স্তর '+bnNum(l.level)+'</div>';
+    }
+    if(l.custom && lastLevel!==0){ lastLevel=0; html+='<div class="muka-level">আমার নিজের পাঠ</div>'; }
+    var done=mukaIsDone(l.id), isNext=next&&next.id===l.id;
+    html+='<div class="muka-lesson'+(done?" done":"")+(isNext?" next":"")+'">'
+      +'<div class="num">'+(done?"✓":(l.num?bnNum(l.num):"✍"))+'</div>'
+      +'<div class="info"><div class="ttl">'+(l.num?("পাঠ "+bnNum(l.num)+": "):"")+esc(l.title)+'</div>'
+      +'<div class="dsc">'+esc(l.desc)+' · '+bnNum(l.lines.length)+' লাইন</div>'
+      +'<span class="badge '+(done?"b-done":(isNext?"b-loading":"b-idle"))+'">'+(done?"✓ শেষ":(isNext?"▶ পরের পাঠ":"বাকি"))+'</span></div>'
+      +'<button type="button" class="btn '+(isNext?"btn-primary":"btn-ghost")+'" data-muka-open="'+esc(l.id)+'" style="min-height:54px;flex:0 1 190px">'+(done?"আবার প্র্যাকটিস":"পাঠ খুলুন")+'</button>'
+      +'</div>';
+  });
+  box.innerHTML=html;
+}
+function mukaRenderOwnList(){
+  var box=$("mukaOwnList"), lk=mukaLangKey();
+  var mine=mukaState.custom.filter(function(c){ return c.langKey===lk; });
+  if(!mine.length){
+    box.innerHTML='<div class="empty"><strong>'+esc(mukaLangMeta().bn)+' ভাষায় নিজের পাঠ এখনো নেই</strong>উপরে লেখা বসিয়ে বা বিষয় দিয়ে প্রথম পাঠটা বানান।</div>';
+    return;
+  }
+  box.innerHTML=mine.map(function(c){
+    var done=mukaIsDone(c.id);
+    return '<div class="learn-saved-item"><span class="ttl">✍️ '+esc(c.title)+' <span class="small">('+bnNum(c.lines.length)+' লাইন'+(done?" · ✓ শেষ":"")+')</span></span>'
+      +'<button type="button" class="btn btn-primary btn-sm" data-muka-open="'+esc(c.id)+'" style="min-height:48px">খুলুন</button>'
+      +(mukaDeleteId===c.id
+        ? '<button type="button" class="btn btn-danger btn-sm" data-muka-del-yes="'+esc(c.id)+'" style="min-height:48px">নিশ্চিত মুছুন?</button>'
+        : '<button type="button" class="btn btn-ghost btn-sm" data-muka-del="'+esc(c.id)+'" style="min-height:48px">মুছুন</button>')
+      +'</div>';
+  }).join("");
+}
+function mukaOpenLesson(id,scroll){
+  var list=mukaAllLessons(), found=null;
+  list.forEach(function(l){ if(l.id===id) found=l; });
+  if(!found) return;
+  mukaStopSpeak();
+  mukaCurrent=found; mukaPractice=null;
+  mukaState.lastId=id; mukaSaveState();
+  mukaRenderLesson();
+  mukaRenderList();
+  if(scroll!==false){ try{ $("mukaLessonCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }
+}
+function mukaRenderLesson(){
+  var card=$("mukaLessonCard");
+  if(!mukaCurrent){ card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  var meta=mukaLangMeta(), done=mukaIsDone(mukaCurrent.id);
+  $("mukaLessonTitle").textContent=(mukaCurrent.num?("পাঠ "+bnNum(mukaCurrent.num)+": "):"✍️ ")+mukaCurrent.title+" — "+meta.bn;
+  $("mukaLessonDesc").textContent=mukaCurrent.desc+"। প্রথমে পুরোটা শুনুন, তারপর লাইন ধরে শুনুন, শেষে এক পক্ষ হয়ে নিজে বলুন।";
+  $("mukaLessonChip").textContent=done?"✓ এই পাঠ শেষ":"বাকি আছে";
+  $("mukaMarkDoneBtn").textContent=done?"↩ শেষ চিহ্ন তুলে নিন":"✓ এই পাঠ শেষ হিসেবে চিহ্নিত করুন";
+  var next=mukaNextLesson();
+  $("mukaNextLessonBtn").disabled=!next||next.id===mukaCurrent.id;
+  $("mukaNextLessonBtn").textContent=next&&next.id!==mukaCurrent.id
+    ? ("পরের পাঠে যান ➡ "+(next.num?("পাঠ "+bnNum(next.num)+": "):"")+next.title)
+    : "পরের পাঠে যান ➡";
+  $("mukaRoleA").classList.toggle("active",mukaRole==="A");
+  $("mukaRoleB").classList.toggle("active",mukaRole==="B");
+  mukaMicNoteRender();
+  var isBn=meta.key==="bn";
+  $("mukaChat").innerHTML=mukaCurrent.lines.map(function(l,i){
+    return '<div class="muka-line '+l.s.toLowerCase()+'" data-muka-line="'+i+'">'
+      +'<span class="muka-speaker">'+mukaSpeakerName(l.s)+'</span>'
+      +'<p class="muka-main'+(meta.dir==="ltr"?" ltr":"")+'" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(l.text)+'</p>'
+      +(l.pron?'<p class="muka-pron"><span class="tag">উচ্চারণ</span>'+esc(l.pron)+'</p>':"")
+      +(!isBn&&l.bn?'<p class="muka-meaning"><span class="tag">বাংলা অর্থ</span>'+esc(l.bn)+'</p>':"")
+      +'<div class="muka-line-btns">'
+      +'<button type="button" class="btn btn-ghost" data-muka-say="'+i+'" style="min-height:50px">🔊 এই লাইন শুনুন</button>'
+      +'<button type="button" class="btn btn-ghost" data-muka-say-slow="'+i+'" style="min-height:50px">🐢 ধীরে শুনুন</button>'
+      +'</div></div>';
+  }).join("");
+  mukaRenderPractice();
+}
+function mukaRenderAll(){ mukaRenderLang(); mukaRenderList(); mukaRenderOwnList(); mukaRenderLesson(); }
+function mukaSetLang(lang,customName){
+  mukaStopSpeak();
+  mukaState.lang=lang;
+  if(lang==="custom") mukaState.customName=(customName||"").trim();
+  mukaCurrent=null; mukaPractice=null; mukaDeleteId=null;
+  mukaSaveState(); mukaRenderAll();
+  var list=mukaAllLessons(), next=mukaNextLesson();
+  if(next) mukaOpenLesson(next.id,false);
+}
+
+/* ---- speaking practice: app says one side, user says the other ---- */
+function mukaMicSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function mukaMicNoteRender(){
+  var note=$("mukaMicNote"); if(!note) return;
+  if(mukaMicSupported()){
+    note.textContent="🎙️ এই ব্রাউজারে মাইক দিয়ে শোনার সুবিধা আছে — “আমি বলবো” চাপলে মাইকের অনুমতি চাইতে পারে, অনুমতি দিন। আপনার বলা মিলিয়ে শতকরা ফল ও ভুল শব্দ দেখানো হবে।";
+    note.style.color="var(--ok)";
+  }else{
+    note.textContent="⚠ সৎ নোট: এই ব্রাউজারে মাইক দিয়ে কথা শোনার সুবিধা (SpeechRecognition) নেই, তাই আপনার বলা কথা নিজে নিজে মিলিয়ে দেখা যাবে না। Chrome ব্রাউজারে সাধারণত এই সুবিধা থাকে। এখানেও প্র্যাকটিস চলবে — অ্যাপের লাইন শুনুন, নিজের লাইন জোরে বলুন, তারপর “লাইন দেখে নিজে মিলিয়ে নিন” চেপে নিজে যাচাই করুন; চাইলে লিখেও মিলিয়ে দেখতে পারবেন।";
+    note.style.color="var(--warn)";
+  }
+}
+function mukaPracticeStart(){
+  if(!mukaCurrent) return;
+  mukaStopSpeak();
+  mukaPractice={idx:0,scores:[],result:null,error:"",revealed:false,typed:"",finished:false};
+  mukaRenderPractice();
+  mukaPracticeAdvance();
+}
+function mukaPracticeAdvance(){
+  if(!mukaPractice||!mukaCurrent) return;
+  var lines=mukaCurrent.lines;
+  if(mukaPractice.idx>=lines.length){ mukaPracticeFinish(); return; }
+  var line=lines[mukaPractice.idx];
+  mukaRenderPractice();
+  if(line.s!==mukaRole){
+    /* app's turn: speak it, then move on */
+    mukaSpeakLine(line.text,line.s,false,function(){
+      setTimeout(function(){
+        if(!mukaPractice) return;
+        mukaPractice.idx++; mukaPractice.result=null; mukaPractice.error=""; mukaPractice.revealed=false; mukaPractice.typed="";
+        mukaPracticeAdvance();
+      },450);
+    });
+  }
+}
+function mukaPracticeNext(){
+  if(!mukaPractice) return;
+  mukaPractice.idx++; mukaPractice.result=null; mukaPractice.error=""; mukaPractice.revealed=false; mukaPractice.typed="";
+  mukaPracticeAdvance();
+}
+function mukaPracticeFinish(){
+  if(!mukaPractice) return;
+  mukaPractice.finished=true;
+  mukaSetDone(mukaCurrent.id,true);
+  mukaRenderPractice(); mukaRenderList(); mukaRenderOwnList();
+  $("mukaLessonChip").textContent="✓ এই পাঠ শেষ";
+  $("mukaMarkDoneBtn").textContent="↩ শেষ চিহ্ন তুলে নিন";
+  var next=mukaNextLesson();
+  $("mukaNextLessonBtn").disabled=!next;
+  showToast("🎉 পাঠ শেষ — "+mukaCurrent.title+"। অগ্রগতি সেভ হয়েছে।","success");
+}
+function mukaRenderPractice(){
+  var box=$("mukaPracticeBox"); if(!box) return;
+  if(!mukaCurrent){ box.innerHTML=""; return; }
+  if(!mukaPractice){
+    box.innerHTML='<div class="empty"><strong>বলার প্র্যাকটিস এখনো শুরু হয়নি</strong>উপরে নিজের পক্ষ বেছে “▶ বলার প্র্যাকটিস শুরু করুন” চাপুন। অন্য পক্ষের লাইন অ্যাপ বলবে, আপনার লাইন আপনি বলবেন।</div>';
+    return;
+  }
+  var meta=mukaLangMeta(), lines=mukaCurrent.lines;
+  if(mukaPractice.finished){
+    var sc=mukaPractice.scores;
+    var avg=sc.length?Math.round(sc.reduce(function(a,b){return a+b;},0)/sc.length):null;
+    var next=mukaNextLesson();
+    box.innerHTML='<div class="practice-box"><p class="practice-score" style="text-align:center">🎉 মাশাআল্লাহ! এই পাঠের বলার প্র্যাকটিস শেষ।</p>'
+      +(avg!==null?'<p style="text-align:center;font-weight:700">আপনার লাইনগুলোর গড় মিল: '+bnNum(avg)+'% — '+learnFeedback(avg)+'</p>'
+                  :'<p style="text-align:center;font-weight:700">নিজে বলে মিলিয়ে দেখেছেন — এভাবেই প্রতিদিন একটা করে পাঠ এগিয়ে যান।</p>')
+      +'<div class="toolbar" style="margin-top:12px"><button type="button" class="btn btn-ghost" data-muka-prac="restart" style="min-height:56px">↻ আবার প্র্যাকটিস করুন</button>'
+      +(next?'<button type="button" class="btn btn-primary" data-muka-prac="next-lesson" style="min-height:56px">পরের পাঠে যান ➡ '+esc(next.title)+'</button>'
+            :'<button type="button" class="btn btn-primary" data-muka-prac="restart" style="min-height:56px">🎉 সব পাঠ শেষ!</button>')
+      +'</div></div>';
+    return;
+  }
+  var idx=Math.min(mukaPractice.idx,lines.length-1), line=lines[idx];
+  var mine=line.s===mukaRole;
+  var head='<div class="learn-line-head"><span class="chip">লাইন '+bnNum(idx+1)+' / '+bnNum(lines.length)+'</span>'
+    +'<span class="chip">'+(mine?"🗣️ আপনার পালা ("+mukaSpeakerName(line.s)+")":"🔊 অ্যাপ বলছে ("+mukaSpeakerName(line.s)+")")+'</span></div>';
+  var body="";
+  if(!mine){
+    body='<p class="practice-line'+(meta.dir==="ltr"?" en":"")+'" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(line.text)+'</p>'
+      +(line.bn&&meta.key!=="bn"?'<p class="learn-trans"><span class="tag">বাংলা</span>'+esc(line.bn)+'</p>':"")
+      +'<p class="small" style="text-align:center">শুনুন… তারপর আপনার পালা আসবে।</p>'
+      +'<div class="toolbar"><button type="button" class="btn btn-ghost" data-muka-prac="skip" style="min-height:52px">এই লাইন বাদ দিয়ে এগিয়ে যান ➡</button></div>';
+  }else{
+    var result="";
+    if(mukaPractice.error) result='<p class="practice-score" style="color:var(--err)">'+esc(mukaPractice.error)+'</p>';
+    else if(mukaPractice.result){
+      var r=mukaPractice.result;
+      result='<div style="margin-top:12px"><p class="small" style="margin-bottom:2px">'+(r.typed?"আপনি যা লিখেছেন:":"ব্রাউজার যা শুনেছে:")+'</p>'
+        +'<p class="practice-line'+(meta.dir==="ltr"?" en":"")+'" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(r.text)+'</p>'
+        +'<p class="practice-score">মূল লাইনের সাথে মিল: '+bnNum(r.score)+'% — '+learnFeedback(r.score)+'</p>'
+        +(r.missed.length?'<p class="small">যে শব্দগুলো মেলেনি: <b dir="'+meta.dir+'">'+esc(r.missed.join("، "))+'</b></p>':'<p class="small">সব শব্দ মিলেছে — মাশাআল্লাহ! 🎉</p>')
+        +'</div>';
+    }
+    body=(line.bn?'<p class="learn-trans" style="text-align:center"><span class="tag">বাংলা অর্থ</span>'+esc(line.bn)+'</p>':"")
+      +(mukaPractice.revealed||mukaPractice.result
+        ? '<p class="practice-line'+(meta.dir==="ltr"?" en":"")+'" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(line.text)+'</p>'
+          +(line.pron?'<p class="muka-pron" style="text-align:center"><span class="tag">উচ্চারণ</span>'+esc(line.pron)+'</p>':"")
+        : '<p style="text-align:center;font-weight:700;margin:14px 0">🙈 লাইন লুকানো আছে — অর্থ দেখে '+esc(meta.bn)+'তে বলুন</p>')
+      +'<div class="toolbar">'
+      +'<button type="button" class="btn btn-ghost" data-muka-prac="hear" style="min-height:54px">🔊 সঠিক লাইন শুনুন</button>'
+      +'<button type="button" class="btn btn-ghost" data-muka-prac="hear-slow" style="min-height:54px">🐢 ধীরে শুনুন</button>'
+      +'<button type="button" class="btn btn-ghost" data-muka-prac="reveal" style="min-height:54px">'+(mukaPractice.revealed?"🙈 লাইন লুকান":"👁 লাইন দেখে নিজে মিলিয়ে নিন")+'</button>'
+      +'</div>'
+      +(mukaMicSupported()
+        ? '<div class="toolbar" style="margin-top:10px"><button type="button" class="btn btn-primary" data-muka-prac="mic" style="min-height:62px;font-size:1.12rem">'+(mukaRecognizing?"⏹ থামান — শুনছি, বলুন…":"🎙️ আমি বলবো")+'</button></div>'
+        : '<p class="small" style="margin-top:12px">মাইক ছাড়া অনুশীলন: লাইনটা জোরে কয়েকবার বলুন, তারপর “লাইন দেখে নিজে মিলিয়ে নিন” চেপে যাচাই করুন।</p>')
+      +'<label for="mukaTyped">অথবা যা বললেন, এখানে লিখে মিলিয়ে দেখুন</label>'
+      +'<textarea id="mukaTyped" rows="2" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" placeholder="'+esc(meta.bn)+'তে লিখুন…" style="font-family:'+mukaFontStack()+';font-size:1.12rem">'+esc(mukaPractice.typed)+'</textarea>'
+      +'<div class="toolbar" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-muka-prac="check-typed" style="min-height:52px">✓ লেখা মিলিয়ে দেখুন</button></div>'
+      +result
+      +'<div class="toolbar" style="margin-top:14px">'
+      +'<button type="button" class="btn btn-ghost" data-muka-prac="retry" style="min-height:56px">↻ এই লাইন আবার বলবো</button>'
+      +'<button type="button" class="btn btn-primary" data-muka-prac="next" style="min-height:56px">'+(idx>=lines.length-1?"শেষ করুন ✓":"পরের লাইন ➡")+'</button>'
+      +'</div>';
+  }
+  box.innerHTML='<div class="practice-box">'+head+body+'</div>';
+}
+function mukaRecognize(){
+  var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Ctor||!mukaPractice||!mukaCurrent) return;
+  if(mukaRecognizing&&mukaRecognition){ try{ mukaRecognition.stop(); }catch(e){} return; }
+  mukaStopSpeak();
+  var line=mukaCurrent.lines[mukaPractice.idx]; if(!line) return;
+  mukaPractice.error=""; mukaPractice.result=null;
+  var rec=new Ctor(); mukaRecognition=rec;
+  rec.lang=mukaLangMeta().code||"bn-BD";
+  rec.interimResults=false; rec.maxAlternatives=1;
+  var heard="";
+  rec.onresult=function(e){
+    for(var i=0;i<e.results.length;i++){ if(e.results[i][0]) heard+=e.results[i][0].transcript; }
+  };
+  rec.onerror=function(e){
+    var code=(e&&e.error)||"";
+    if(code==="not-allowed"||code==="service-not-allowed") mukaPractice.error="মাইকের অনুমতি দেওয়া হয়নি — ব্রাউজারের অনুমতি (Allow) দিয়ে আবার চেষ্টা করুন।";
+    else if(code==="no-speech") mukaPractice.error="কোনো কথা শোনা যায়নি — আবার চেপে জোরে বলুন।";
+    else if(code==="audio-capture") mukaPractice.error="মাইক পাওয়া যাচ্ছে না — ডিভাইসের মাইক চেক করুন।";
+    else if(code==="network") mukaPractice.error="ইন্টারনেট সমস্যার কারণে কথা শোনা যায়নি — সংযোগ চেক করে আবার চেষ্টা করুন।";
+    else if(code!=="aborted") mukaPractice.error="কথা শুনতে সমস্যা হয়েছে — আবার চেষ্টা করুন।";
+  };
+  rec.onend=function(){
+    mukaRecognizing=false; mukaRecognition=null;
+    if(heard.trim()){
+      var cmp=learnCompare(heard,line.text);
+      mukaPractice.result={text:heard.trim(),score:cmp.score,missed:cmp.missed,typed:false};
+      mukaPractice.scores.push(cmp.score);
+      mukaPractice.revealed=true;
+    }else if(!mukaPractice.error){
+      mukaPractice.error="কিছু শোনা যায়নি — মাইকের কাছে গিয়ে আবার বলুন।";
+    }
+    mukaRenderPractice();
+  };
+  try{ rec.start(); mukaRecognizing=true; mukaRenderPractice(); }
+  catch(e){ mukaRecognizing=false; mukaPractice.error="মাইক চালু করা যায়নি — আবার চেষ্টা করুন।"; mukaRenderPractice(); }
+}
+
+/* ---- own lessons: manual parse + Gemini arrange/generate ---- */
+function mukaOwnStatus(msg,kind){
+  var el=$("mukaOwnStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":(kind==="info"?"var(--accent2)":"var(--muted)"));
+}
+function mukaParseOwnText(raw){
+  var lines=[], auto="A";
+  String(raw||"").split(/\n+/).forEach(function(row){
+    var t=row.trim(); if(!t) return;
+    var speaker=null;
+    var m=t.match(/^(ক|খ|প্রথম জন|দ্বিতীয় জন|A|B|a|b|1|2)\s*[:：.\-]\s*(.+)$/);
+    if(m){ speaker=(m[1]==="ক"||m[1]==="প্রথম জন"||m[1].toUpperCase()==="A"||m[1]==="1")?"A":"B"; t=m[2].trim(); }
+    var parts=t.split("|").map(function(x){ return x.trim(); });
+    if(!parts[0]) return;
+    if(!speaker){ speaker=auto; }
+    auto=speaker==="A"?"B":"A";
+    lines.push({s:speaker,text:parts[0],bn:parts[1]||"",pron:parts[2]||""});
+  });
+  return lines;
+}
+function mukaSaveOwnLesson(title,lines){
+  var lesson={id:"own-"+Date.now().toString(36)+Math.floor(Math.random()*999),title:title||"আমার পাঠ",langKey:mukaLangKey(),lines:lines,createdAt:Date.now()};
+  mukaState.custom.push(lesson); mukaSaveState();
+  mukaRenderList(); mukaRenderOwnList();
+  mukaOpenLesson(lesson.id);
+  return lesson;
+}
+function mukaParseGeminiLesson(text){
+  var arr=learnParseJsonArray(text);
+  if(!arr||!arr.length) return null;
+  var lines=[], auto="A";
+  arr.forEach(function(it){
+    if(!it) return;
+    var tx=String(it.text||it.line||"").trim(); if(!tx) return;
+    var sp=String(it.speaker||it.s||"").trim().toUpperCase();
+    var speaker=(sp==="A"||sp==="1")?"A":((sp==="B"||sp==="2")?"B":auto);
+    auto=speaker==="A"?"B":"A";
+    lines.push({s:speaker,text:tx,bn:String(it.bn||it.bangla||"").trim(),pron:String(it.pronunciation||it.pron||"").trim()});
+  });
+  return lines.length>=2?lines:null;
+}
+async function mukaGeminiLesson(prompt,title){
+  if(mukaOwnBusy) return;
+  if(!requireKey()){ mukaOwnStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান। Key ছাড়া প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানানো যাবে।","error"); return; }
+  mukaOwnBusy=true;
+  $("mukaOwnGeminiBtn").disabled=true; $("mukaTopicBtn").disabled=true; $("mukaOwnSaveBtn").disabled=true;
+  mukaOwnStatus("✨ Gemini পাঠ সাজাচ্ছে… একটু অপেক্ষা করুন, পেজ বন্ধ করবেন না।","info");
+  var result=await geminiRawCall([{text:prompt}],180000);
+  mukaOwnBusy=false;
+  $("mukaOwnGeminiBtn").disabled=false; $("mukaTopicBtn").disabled=false; $("mukaOwnSaveBtn").disabled=false;
+  if(result.error){ mukaOwnStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
+  var lines=mukaParseGeminiLesson(result.text);
+  if(!lines){ mukaOwnStatus("✕ Gemini-র উত্তর থেকে কথোপকথন পড়া যায়নি — আবার চেষ্টা করুন, অথবা প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানান।","error"); return; }
+  var lesson=mukaSaveOwnLesson(title,lines);
+  mukaOwnStatus("✓ পাঠ তৈরি ও সেভ হয়েছে — “"+lesson.title+"” ("+bnNum(lines.length)+" লাইন)। উপরে পাঠটা খুলে দেওয়া হয়েছে; শুনুন ও বলুন।","success");
+  showNotice("নিজের পাঠ সেভ হয়েছে — "+lesson.title,"success");
+}
+function mukaGeminiPromptBase(){
+  var meta=mukaLangMeta();
+  return [
+    "You are making a mukalama (conversation practice) lesson for a Bengali-speaking student learning "+meta.en+".",
+    "The dialogue is between two people, speaker A and speaker B, taking turns. Keep every line SHORT and easy to say aloud.",
+    "For EACH line give: \"speaker\" (\"A\" or \"B\"), \"text\" (the line in "+meta.en+", in its original script"+(meta.key==="ar"?", with Arabic vowel marks (harakat)":"")+", \"bn\" (simple Bengali meaning), \"pronunciation\" (how to pronounce the line, written in Bengali script).",
+    "OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary.",
+    "Each element: {\"speaker\":\"A\",\"text\":\"...\",\"bn\":\"...\",\"pronunciation\":\"...\"}"
+  ].join("\n");
+}
+
+/* ---- mukalama events + init ---- */
+document.querySelectorAll("[data-muka-lang]").forEach(function(btn){
+  btn.addEventListener("click",function(){ mukaSetLang(btn.getAttribute("data-muka-lang")); });
+});
+$("mukaCustomBtn").addEventListener("click",function(){
+  var name=$("mukaCustomLang").value.trim();
+  if(!name){ showNotice("আগে ভাষার নাম লিখুন — যেমন: Turkish, French, Hindi।","error"); $("mukaCustomLang").focus(); return; }
+  mukaSetLang("custom",name);
+  showNotice("ভাষা বেছে নেওয়া হয়েছে: "+name+"। নিচে নিজের পাঠ যোগ করে প্র্যাকটিস শুরু করুন।","success");
+});
+$("mukaCustomLang").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); $("mukaCustomBtn").click(); } });
+$("mukaNextBtn").addEventListener("click",function(){ var n=mukaNextLesson(); if(n) mukaOpenLesson(n.id); });
+$("mukaLessonList").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-muka-open]"); if(btn) mukaOpenLesson(btn.getAttribute("data-muka-open"));
+});
+$("mukaOwnList").addEventListener("click",function(e){
+  var open=e.target.closest("button[data-muka-open]");
+  if(open){ mukaOpenLesson(open.getAttribute("data-muka-open")); return; }
+  var del=e.target.closest("button[data-muka-del]");
+  if(del){ mukaDeleteId=del.getAttribute("data-muka-del"); mukaRenderOwnList(); showNotice("মুছতে চাইলে আবার “নিশ্চিত মুছুন?” চাপুন।","warn"); return; }
+  var yes=e.target.closest("button[data-muka-del-yes]");
+  if(yes){
+    var id=yes.getAttribute("data-muka-del-yes");
+    mukaState.custom=mukaState.custom.filter(function(c){ return c.id!==id; });
+    if(mukaCurrent&&mukaCurrent.id===id){ mukaCurrent=null; mukaPractice=null; }
+    mukaDeleteId=null; mukaSaveState(); mukaRenderAll();
+    showToast("নিজের পাঠ মুছে ফেলা হয়েছে।","success");
+  }
+});
+$("mukaPlayAllBtn").addEventListener("click",function(){ mukaPlayAll(false); });
+$("mukaPlaySlowBtn").addEventListener("click",function(){ mukaPlayAll(true); });
+$("mukaStopBtn").addEventListener("click",function(){ mukaStopSpeak(); showToast("শোনা থামানো হয়েছে।","info",{key:"muka-stop",duration:2500}); });
+$("mukaChat").addEventListener("click",function(e){
+  if(!mukaCurrent) return;
+  var say=e.target.closest("button[data-muka-say]"), slow=e.target.closest("button[data-muka-say-slow]");
+  var btn=say||slow; if(!btn) return;
+  var i=parseInt(btn.getAttribute(say?"data-muka-say":"data-muka-say-slow"),10);
+  var line=mukaCurrent.lines[i]; if(!line) return;
+  mukaStopSpeak();
+  var el=$("mukaChat").querySelector('[data-muka-line="'+i+'"]');
+  if(el) el.classList.add("playing");
+  mukaSpeakLine(line.text,line.s,!!slow,function(){ if(el) el.classList.remove("playing"); });
+});
+$("mukaRoleA").addEventListener("click",function(){ mukaRole="A"; mukaPractice=null; mukaRenderLesson(); });
+$("mukaRoleB").addEventListener("click",function(){ mukaRole="B"; mukaPractice=null; mukaRenderLesson(); });
+$("mukaPracticeStartBtn").addEventListener("click",mukaPracticeStart);
+$("mukaPracticeBox").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-muka-prac]"); if(!btn||!mukaCurrent) return;
+  var act=btn.getAttribute("data-muka-prac");
+  var line=mukaPractice?mukaCurrent.lines[mukaPractice.idx]:null;
+  if(act==="restart"){ mukaPracticeStart(); return; }
+  if(act==="next-lesson"){ var n=mukaNextLesson(); if(n) mukaOpenLesson(n.id); return; }
+  if(!mukaPractice) return;
+  var typedEl=$("mukaTyped"); if(typedEl) mukaPractice.typed=typedEl.value;
+  if(act==="skip"){ mukaStopSpeak(); mukaPracticeNext(); }
+  else if(act==="next"){ mukaStopSpeak(); mukaPracticeNext(); }
+  else if(act==="retry"){ mukaPractice.result=null; mukaPractice.error=""; mukaPractice.revealed=false; mukaRenderPractice(); }
+  else if(act==="reveal"){ mukaPractice.revealed=!mukaPractice.revealed; mukaRenderPractice(); }
+  else if(act==="hear"&&line){ mukaStopSpeak(); mukaSpeakLine(line.text,line.s,false); }
+  else if(act==="hear-slow"&&line){ mukaStopSpeak(); mukaSpeakLine(line.text,line.s,true); }
+  else if(act==="mic"){ mukaRecognize(); }
+  else if(act==="check-typed"&&line){
+    var t=(mukaPractice.typed||"").trim();
+    if(!t){ showNotice("আগে যা বললেন তা লিখুন, তারপর মিলিয়ে দেখুন।","error"); return; }
+    var cmp=learnCompare(t,line.text);
+    mukaPractice.result={text:t,score:cmp.score,missed:cmp.missed,typed:true};
+    mukaPractice.scores.push(cmp.score);
+    mukaPractice.revealed=true; mukaPractice.error="";
+    mukaRenderPractice();
+  }
+});
+$("mukaMarkDoneBtn").addEventListener("click",function(){
+  if(!mukaCurrent) return;
+  var on=!mukaIsDone(mukaCurrent.id);
+  mukaSetDone(mukaCurrent.id,on);
+  mukaRenderLesson(); mukaRenderList(); mukaRenderOwnList();
+  showToast(on?("✓ পাঠ শেষ হিসেবে চিহ্নিত হয়েছে — "+mukaCurrent.title):"শেষ চিহ্ন তুলে নেওয়া হয়েছে — পাঠটা আবার বাকি তালিকায় আছে।","success");
+});
+$("mukaNextLessonBtn").addEventListener("click",function(){ var n=mukaNextLesson(); if(n) mukaOpenLesson(n.id); });
+$("mukaOwnSaveBtn").addEventListener("click",function(){
+  var raw=$("mukaOwnText").value.trim();
+  if(!raw){ mukaOwnStatus("✕ আগে কথোপকথনের লেখা বসান — প্রতি লাইনে একজনের কথা।","error"); $("mukaOwnText").focus(); return; }
+  var lines=mukaParseOwnText(raw);
+  if(lines.length<2){ mukaOwnStatus("✕ অন্তত দুই লাইনের কথোপকথন লাগবে — দুইজনের কথা লিখুন।","error"); return; }
+  var title=$("mukaOwnTitle").value.trim()||"আমার পাঠ";
+  var lesson=mukaSaveOwnLesson(title,lines);
+  mukaOwnStatus("✓ পাঠ সেভ হয়েছে — “"+lesson.title+"” ("+bnNum(lines.length)+" লাইন, "+mukaLangMeta().bn+")। উপরে পাঠটা খুলে দেওয়া হয়েছে।","success");
+  showNotice("নিজের পাঠ সেভ হয়েছে — "+lesson.title,"success");
+});
+$("mukaOwnGeminiBtn").addEventListener("click",function(){
+  var raw=$("mukaOwnText").value.trim();
+  if(!raw){ mukaOwnStatus("✕ আগে কথোপকথনের লেখা বসান — Gemini সেটা সাজিয়ে পাঠ বানিয়ে দেবে।","error"); $("mukaOwnText").focus(); return; }
+  var title=$("mukaOwnTitle").value.trim()||"আমার পাঠ";
+  var prompt=mukaGeminiPromptBase()+"\n\nTurn the following text into a two-person dialogue lesson. Keep the meaning of the text; if it is not already a dialogue, arrange it as a natural conversation between A and B. Give 6 to 12 lines.\n\nTEXT:\n"+raw;
+  mukaGeminiLesson(prompt,title);
+});
+$("mukaTopicBtn").addEventListener("click",function(){
+  var topic=$("mukaTopic").value.trim();
+  if(!topic){ mukaOwnStatus("✕ আগে বিষয় লিখুন — যেমন: হাসপাতালে, রেলস্টেশনে টিকিট কেনা।","error"); $("mukaTopic").focus(); return; }
+  var prompt=mukaGeminiPromptBase()+"\n\nWrite a NEW, original everyday conversation lesson on this topic: "+topic+". Give 8 to 10 lines, simple and useful for a beginner, in the style of a mukalama book. Do not copy any existing book.";
+  mukaGeminiLesson(prompt,topic);
+});
+if("speechSynthesis" in window && window.speechSynthesis.addEventListener){
+  try{ window.speechSynthesis.addEventListener("voiceschanged",function(){ mukaVoiceNote(); }); }catch(e){}
+}
+mukaLoadState();
+mukaRenderAll();
+(function(){
+  var list=mukaAllLessons(), target=null;
+  list.forEach(function(l){ if(l.id===mukaState.lastId) target=l; });
+  if(!target) target=mukaNextLesson()||list[0]||null;
+  if(target) mukaOpenLesson(target.id,false);
+})();
+
 /* warn only while a batch is actively running; saved work itself survives reload */
-window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||learnBusy||learnVocabBusy){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||learnBusy||learnVocabBusy||mukaOwnBusy){ e.preventDefault(); e.returnValue=""; } });
 
 renderPdfStats(); renderTextStats();
 })();
