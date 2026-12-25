@@ -29,11 +29,10 @@
   <div class="card" id="setupCard" style="display:none;border:3px solid #c9a227">
     <h2>🔑 নতুন মাস্টার চাবি বসান</h2>
     <p>এই লিংক <b>একবারই</b> চলবে, মেয়াদ ৪৮ ঘণ্টা। নিজের পছন্দের লম্বা চাবি দিন (কমপক্ষে ৮ অক্ষর, লম্বা বাক্য ভালো)। <b>চাবিটা কাগজে লিখে নিরাপদ জায়গায় রাখুন।</b> কাউকে পাঠাবেন না, চ্যাটেও নয়। বসানো হলে পুরনো চাবি আর চলবে না।</p>
-    <label>নতুন মাস্টার চাবি</label>
-    <input id="newKey" type="password" autocomplete="new-password" placeholder="নতুন মাস্টার চাবি লিখুন">
-    <label>আবার একই চাবি লিখুন</label>
-    <input id="newKey2" type="password" autocomplete="new-password" placeholder="আবার লিখুন">
-    <button onclick="setupKey()">মাস্টার চাবি বসান</button>
+    <label>নতুন মাস্টার চাবি (একবারই লিখুন)</label>
+    <input id="newKey" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="যেমন: amar-madrasa-2026-chabi">
+    <p>👆 উপরে যা লিখবেন তা দেখা যাবে, যাতে ভুল না হয়। কমপক্ষে ৮ অক্ষর। ইংরেজি অক্ষর ও সংখ্যা দিয়ে লিখলে সহজ হবে।</p>
+    <button onclick="setupKey()" style="width:100%;font-size:20px;padding:16px">✅ মাস্টার চাবি বসান</button>
     <div class="msg" id="setupMsg"></div>
   </div>
 
@@ -41,7 +40,7 @@
     <h2>১) মাস্টার চাবি দিয়ে ঢুকুন</h2>
     <input id="serverUrl" type="hidden" value="https://al-asdiqqa-activation.al-asdiqqa.workers.dev">
     <label>আপনার মাস্টার চাবি</label>
-    <input id="token" type="password" autocomplete="off" placeholder="মাস্টার চাবি এখানে বসান">
+    <input id="token" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="মাস্টার চাবি এখানে বসান">
     <button onclick="saveConn()">ঢুকুন</button>
     <p>চাবি শুধু এই ট্যাব খোলা থাকা পর্যন্ত থাকে, ট্যাব বন্ধ করলেই মুছে যায়। চাবি কাউকে দেবেন না।</p>
     <div class="msg" id="connMsg"></div>
@@ -90,7 +89,7 @@
 <script>
 const $ = id => document.getElementById(id);
 function base(){ return ($('serverUrl').value || sessionStorage.getItem('aa_server') || '').replace(/\/+$/,''); }
-function token(){ return $('token').value || sessionStorage.getItem('aa_token') || ''; }
+function token(){ return ($('token').value || sessionStorage.getItem('aa_token') || '').trim(); }
 function saveConn(){
   sessionStorage.setItem('aa_server', $('serverUrl').value.trim());
   sessionStorage.setItem('aa_token', $('token').value.trim());
@@ -162,9 +161,9 @@ function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','
 const setupToken = new URLSearchParams(location.hash.slice(1)).get('setup') || '';
 if (setupToken) $('setupCard').style.display = 'block';
 async function setupKey(){
-  const k1 = $('newKey').value, k2 = $('newKey2').value;
+  const k1 = $('newKey').value.trim();
   if (k1.length < 8){ $('setupMsg').textContent = '⚠️ চাবি কমপক্ষে ৮ অক্ষরের দিন।'; return; }
-  if (k1 !== k2){ $('setupMsg').textContent = '⚠️ দুইবার লেখা চাবি মিলছে না। আবার লিখুন।'; return; }
+  $('setupMsg').textContent = '⏳ বসানো হচ্ছে, একটু অপেক্ষা করুন…';
   try{
     const res = await fetch(base() + '/setup-master-key', { method:'POST',
       headers:{'Content-Type':'application/json'},
