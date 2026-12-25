@@ -26,6 +26,17 @@
 <main>
   <h1>আল আছদিক্বা / Al Asdiqqa / الأصدقاء<br>মালিক প্যানেল — কোড ব্যবস্থাপনা</h1>
 
+  <div class="card" id="setupCard" style="display:none;border:3px solid #c9a227">
+    <h2>🔑 নতুন মাস্টার চাবি বসান</h2>
+    <p>এই লিংক <b>একবারই</b> চলবে, মেয়াদ ৪৮ ঘণ্টা। নিজের পছন্দের লম্বা চাবি দিন (কমপক্ষে ৮ অক্ষর, লম্বা বাক্য ভালো)। <b>চাবিটা কাগজে লিখে নিরাপদ জায়গায় রাখুন।</b> কাউকে পাঠাবেন না, চ্যাটেও নয়। বসানো হলে পুরনো চাবি আর চলবে না।</p>
+    <label>নতুন মাস্টার চাবি</label>
+    <input id="newKey" type="password" autocomplete="new-password" placeholder="নতুন মাস্টার চাবি লিখুন">
+    <label>আবার একই চাবি লিখুন</label>
+    <input id="newKey2" type="password" autocomplete="new-password" placeholder="আবার লিখুন">
+    <button onclick="setupKey()">মাস্টার চাবি বসান</button>
+    <div class="msg" id="setupMsg"></div>
+  </div>
+
   <div class="card">
     <h2>১) মাস্টার চাবি দিয়ে ঢুকুন</h2>
     <input id="serverUrl" type="hidden" value="https://al-asdiqqa-activation.al-asdiqqa.workers.dev">
@@ -148,8 +159,25 @@ async function alerts(){
   }catch(e){ $('alertsOut').textContent = '⚠️ ' + e.message; }
 }
 function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const setupToken = new URLSearchParams(location.hash.slice(1)).get('setup') || '';
+if (setupToken) $('setupCard').style.display = 'block';
+async function setupKey(){
+  const k1 = $('newKey').value, k2 = $('newKey2').value;
+  if (k1.length < 8){ $('setupMsg').textContent = '⚠️ চাবি কমপক্ষে ৮ অক্ষরের দিন।'; return; }
+  if (k1 !== k2){ $('setupMsg').textContent = '⚠️ দুইবার লেখা চাবি মিলছে না। আবার লিখুন।'; return; }
+  try{
+    const res = await fetch(base() + '/setup-master-key', { method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ setupToken, newKey: k1 }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) throw new Error(data.message || 'সমস্যা হয়েছে');
+    history.replaceState(null, '', location.pathname);
+    $('setupCard').innerHTML = '<h2>✅ মাস্টার চাবি বসানো হয়েছে</h2><p>এখন নিচে একই চাবি দিয়ে ঢুকুন। চাবিটা কাগজে লিখে নিরাপদে রাখুন, কাউকে দেবেন না।</p>';
+    $('token').value = k1; saveConn();
+  }catch(e){ $('setupMsg').textContent = '⚠️ ' + e.message; }
+}
 // Restore from sessionStorage (this tab only).
-$('serverUrl').value = sessionStorage.getItem('aa_server') || '';
+$('serverUrl').value = sessionStorage.getItem('aa_server') || $('serverUrl').value;
 $('token').value = sessionStorage.getItem('aa_token') || '';
 </script>
 </body>
