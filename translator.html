@@ -210,13 +210,25 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .muka-role.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 @media (prefers-color-scheme: dark){.muka-role.active{color:#06231f}}
 @media(max-width:560px){.muka-line{max-width:100%}.muka-main{font-size:1.35rem}}
+.muka-vol-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.muka-vol{flex:1 1 150px;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 10px;font-weight:800;cursor:pointer;min-height:72px;font-size:1.08rem;line-height:1.45}
+.muka-vol small{display:block;font-weight:600;font-size:.85rem;color:var(--muted)}
+.muka-vol.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.muka-vol.active small{color:inherit;opacity:.85}
+@media (prefers-color-scheme: dark){.muka-vol.active{color:#06231f}}
+.muka-gen-box{border:1.5px dashed var(--accent);background:var(--accent-soft);border-radius:14px;padding:16px;margin:14px 0}
+.muka-ai-box{border:2px solid var(--accent);border-radius:14px;padding:16px;margin-top:18px;background:var(--surface)}
+.muka-ai-correction{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;margin:0 0 10px;line-height:1.8;font-weight:600}
+.muka-ai-input{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.muka-ai-input textarea{flex:2 1 220px}
+.muka-ai-input .btn{flex:1 1 130px;min-height:56px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
-<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। আর আছে <b>🗣️ মুকালামা প্র্যাকটিস</b> — আরবি, ইংরেজি, উর্দূ, বাংলাসহ যেকোনো ভাষায় ধারাবাহিক পাঠে শুনে ও বলে কথোপকথনের অনুশীলন। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
+<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। আর আছে <b>🗣️ মুকালামা প্র্যাকটিস</b> — তিন খণ্ডে ৯০টি ধারাবাহিক পাঠে আরবি, ইংরেজি, উর্দূ, বাংলাসহ যেকোনো ভাষায় শুনে ও বলে কথোপকথনের অনুশীলন, প্রতিটা পাঠে <b>🤖 AI-এর সাথে মুকালামা</b>সহ। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
 
 <!-- ============ key-less translators (inside Gemini) ============ -->
 <section class="card" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
@@ -706,7 +718,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 <div id="panelMuka" class="hidden">
 <section class="card" aria-label="মুকালামা প্র্যাকটিস" style="border:2px solid var(--accent)">
   <h2 style="font-size:1.35rem">🗣️ মুকালামা প্র্যাকটিস</h2>
-  <p class="hint">মুকালামা (কথোপকথন) কিতাবের আদলে ধারাবাহিক পাঠ — প্রতিটা পাঠে দুইজনের কথোপকথন লাইন ধরে ধরে: মূল ভাষা, বাংলা অর্থ ও উচ্চারণ। প্রথমে <b>শুনুন</b>, তারপর এক পক্ষ হয়ে নিজে <b>বলুন</b> — মাইক থাকলে আপনার বলা মিলিয়ে শতকরা ফলও দেখাবে। কোন পাঠ শেষ, কোনটা বাকি — এই ডিভাইসেই সেভ থাকবে।</p>
+  <p class="hint">মুকালামা (কথোপকথন) কিতাবের আদলে <b>তিন খণ্ডে মোট ৯০টি ধারাবাহিক পাঠ</b> — খণ্ড ১ প্রাথমিক, খণ্ড ২ মাঝারি, খণ্ড ৩ উচ্চ; প্রতিটা খণ্ডে ৩০টি পাঠ, সহজ থেকে কঠিন ক্রমে। প্রতিটা পাঠে দুইজনের কথোপকথন লাইন ধরে ধরে: মূল ভাষা, বাংলা অর্থ ও উচ্চারণ। প্রথমে <b>শুনুন</b> (স্বাভাবিক ও ধীরে), তারপর এক পক্ষ হয়ে নিজে <b>বলুন</b>। যেসব পাঠের লেখা বসানো নেই, আপনার নিজের Gemini key দিয়ে AI ওই পাঠের বিষয় অনুযায়ী কথোপকথন তৈরি করে দেবে এবং তৈরি পাঠ এই ডিভাইসে সেভ থাকবে। আর প্রতিটা পাঠেই <b>🤖 AI-এর সাথে মুকালামা</b> করা যাবে — AI সঙ্গী হয়ে এক লাইন বলবে, আপনি মাইকে বা লিখে উত্তর দেবেন। কোন পাঠ শেষ, কোনটা বাকি — সব এই ডিভাইসেই সেভ থাকবে।</p>
 
   <label id="mukaLangLabel">১) কোন ভাষায় প্র্যাকটিস করবেন?</label>
   <div class="muka-lang-row" role="group" aria-labelledby="mukaLangLabel">
@@ -722,7 +734,14 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   </div>
   <p id="mukaVoiceNote" class="small" role="status" style="font-weight:700;margin-top:10px"></p>
 
-  <h3 style="margin-top:18px">২) ধারাবাহিক পাঠ — <span id="mukaLangName">আরবি</span></h3>
+  <h3 style="margin-top:18px">২) খণ্ড বেছে নিন</h3>
+  <div class="muka-vol-row" role="group" aria-label="খণ্ড বেছে নিন">
+    <button type="button" class="muka-vol active" data-muka-vol="1" aria-pressed="true">📗 খণ্ড ১ — প্রাথমিক<small>৩০ পাঠ · সালাম-পরিচয় থেকে দৈনন্দিন জীবন</small></button>
+    <button type="button" class="muka-vol" data-muka-vol="2" aria-pressed="false">📘 খণ্ড ২ — মাঝারি<small>৩০ পাঠ · মাদরাসা, সফর, কাজ ও সেবা</small></button>
+    <button type="button" class="muka-vol" data-muka-vol="3" aria-pressed="false">📕 খণ্ড ৩ — উচ্চ<small>৩০ পাঠ · সমাজ, চিন্তা ও আলোচনা</small></button>
+  </div>
+
+  <h3 style="margin-top:18px">৩) ধারাবাহিক পাঠ — <span id="mukaLangName">আরবি</span></h3>
   <div class="progress-block">
     <div class="progress-wrap" id="mukaProgressWrap" role="progressbar" aria-label="মুকালামা পাঠের অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="mukaProgressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="mukaProgressPct">০%</span><span class="cnt" id="mukaProgressCount"></span></div>
@@ -740,6 +759,9 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   </div>
   <p class="hint" id="mukaLessonDesc"></p>
 
+  <div id="mukaGenBox"></div>
+
+  <div id="mukaListenBlock">
   <h3>🎧 শুনুন</h3>
   <div class="toolbar">
     <button type="button" class="btn btn-primary" id="mukaPlayAllBtn" style="min-height:58px;font-size:1.05rem">▶ পুরো কথোপকথন শুনুন</button>
@@ -749,7 +771,9 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <p class="small">প্রতিটা লাইনের নিচেও আলাদা “শুনুন” ও “ধীরে শুনুন” বোতাম আছে। দুইজনের কণ্ঠ আলাদা সুরে শোনা যাবে।</p>
 
   <div id="mukaChat" class="muka-chat"></div>
+  </div>
 
+  <div id="mukaSpeakBlock">
   <h3>🗣️ এবার আপনি বলুন</h3>
   <p class="hint">আপনি কোন পক্ষ হবেন বেছে নিন — অন্য পক্ষের লাইন অ্যাপ কণ্ঠে বলবে, আপনার পালা এলে আপনি মাইকে বলবেন।</p>
   <div class="muka-role-row" role="group" aria-label="আপনার পক্ষ বেছে নিন">
@@ -761,6 +785,28 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   </div>
   <p id="mukaMicNote" class="small" role="status" style="font-weight:700;margin-top:10px"></p>
   <div id="mukaPracticeBox" style="margin-top:12px"></div>
+  </div>
+
+  <div class="muka-ai-box" id="mukaAiBox">
+    <h3 style="margin-top:0;font-size:1.15rem">🤖 AI-এর সাথে মুকালামা</h3>
+    <p class="hint" id="mukaAiHint">এই পাঠের বিষয় ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে। AI এক লাইন বলবে (কণ্ঠে শোনা যাবে), আপনি মাইকে বা লিখে উত্তর দেবেন, AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে দেবে। কথোপকথন এই ডিভাইসে সেভ থাকবে — পরে এসে আবার চালিয়ে যেতে পারবেন। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="mukaAiStartBtn" style="min-height:60px;font-size:1.1rem">🤖 AI-এর সাথে মুকালামা শুরু করুন</button>
+      <button type="button" class="btn btn-ghost hidden" id="mukaAiRestartBtn" style="min-height:56px">↻ নতুন করে শুরু করুন</button>
+      <button type="button" class="btn btn-ghost" id="mukaAiBnToggle" style="min-height:56px" aria-pressed="true">👁 বাংলা অর্থ: দেখানো হচ্ছে</button>
+    </div>
+    <p id="mukaAiStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+    <div id="mukaAiMsgs" class="muka-chat"></div>
+    <div id="mukaAiInputRow" class="hidden">
+      <label for="mukaAiInput">আপনার উত্তর লিখুন — অথবা মাইকে বলুন</label>
+      <div class="muka-ai-input">
+        <textarea id="mukaAiInput" rows="2" placeholder="এখানে উত্তর লিখুন…"></textarea>
+        <button type="button" class="btn btn-ghost" id="mukaAiMicBtn">🎙️ মাইকে বলুন</button>
+        <button type="button" class="btn btn-primary" id="mukaAiSendBtn" style="font-size:1.08rem">পাঠান ➡</button>
+      </div>
+      <p class="small">মাইকে বললে কথা লেখা হয়ে উপরের ঘরে আসবে — দেখে নিয়ে “পাঠান” চাপুন। মাইক না থাকলে লিখেই উত্তর দিন।</p>
+    </div>
+  </div>
 
   <hr class="divider">
   <div class="toolbar">
@@ -3594,10 +3640,122 @@ var MUKA_LESSONS=[
   "ان شاء اللہ۔ میرے لیے دعا کیجیے گا۔","ইনশাআল্লাহ। মেরে লিয়ে দুআ কিজিয়েগা।")
 ]}
 ];
+/* ---- three volumes, 30 sequential lessons each (easy -> hard) ----
+   The first ten lessons of volume 1 carry built-in dialogues above
+   (MUKA_LESSONS). The rest are topic lessons: the user's own Gemini
+   key generates the dialogue on first open, saved on this device.
+   Original topics in the style of mukalama books — not copied. */
+var MUKA_VOLUMES={
+  1:{name:"প্রাথমিক",en:"beginner (very simple, short sentences, basic everyday words)"},
+  2:{name:"মাঝারি",en:"intermediate (medium sentences, wider everyday vocabulary, past and future forms)"},
+  3:{name:"উচ্চ",en:"advanced (longer sentences, discussion and opinion, richer vocabulary and connectors)"}
+};
+function mukaCat(vol,rows){
+  return rows.map(function(r,i){ return {id:r[0],vol:vol,num:i+1,title:r[1],desc:r[2]}; });
+}
+var MUKA_CATALOG=[].concat(
+mukaCat(1,[
+["intro","পরিচয় ও সালাম","সালাম, কুশল জিজ্ঞাসা, নাম ও পরিচয়"],
+["family","পরিবার","পরিবারের সদস্য, বাবা-মায়ের পেশা, ভাইদের পড়াশোনা"],
+["madrasa","মাদরাসা / স্কুল","ক্লাস, প্রিয় বিষয়, ক্লাসের সময় ও বাড়ির কাজ"],
+["time","সময় ও দিন","কয়টা বাজে, কী বার, ঘুম থেকে ওঠা ও আগামীকালের কাজ"],
+["market","বাজার","দাম জিজ্ঞাসা, দরদাম ও কেনাকাটা"],
+["food","খাবার","ক্ষুধা, পছন্দের খাবার, চা ও আলহামদুলিল্লাহ"],
+["travel","সফর","কোথায় যাচ্ছেন, বাসের সময়, টিকিট ও যাত্রার দোয়া"],
+["weather","আবহাওয়া","মেঘ, বৃষ্টি, ছাতা, গরম ও শীত"],
+["home","বাড়ি ও দৈনন্দিন কাজ","সকাল-সন্ধ্যার কাজ, বাড়ি কোথায়, ঘুমের সময়"],
+["help","সাহায্য ও ডাক্তার","সাহায্য চাওয়া, অসুস্থতা, হাসপাতাল ও দোয়া"],
+["numbers","সংখ্যা ও গণনা","এক থেকে একশো, বয়স ও পরিমাণ বলা"],
+["colors","রং ও আকার","রঙের নাম, বড়-ছোট, লম্বা-খাটো"],
+["body","শরীরের অঙ্গ","মাথা, হাত, চোখ — শরীরের অংশের নাম ও ব্যথা বলা"],
+["clothes","পোশাক","জামা, পায়জামা, টুপি — পোশাকের নাম ও পছন্দ"],
+["fruits","ফল ও সবজি","ফল-সবজির নাম, কোনটা মিষ্টি, কোনটা টক"],
+["animals","পশুপাখি","গরু, ছাগল, পাখি — পশুপাখির নাম ও ডাক"],
+["mosque","মসজিদে","মসজিদে যাওয়া, অজু ও জামাতের কথা"],
+["prayer-times","নামাজের সময়","পাঁচ ওয়াক্ত নামাজের সময় জিজ্ঞাসা ও বলা"],
+["quran-reading","কুরআন পড়া","কুরআন তিলাওয়াত, হিফজ ও প্রতিদিনের পড়া"],
+["friend","বন্ধুর সাথে","বন্ধুর খোঁজখবর, একসাথে পড়া ও খেলা"],
+["neighbor","প্রতিবেশী","প্রতিবেশীর সাথে সালাম, খোঁজখবর ও সাহায্য"],
+["directions","রাস্তা ও দিক জিজ্ঞাসা","কোন দিকে, কত দূরে, ডানে-বামে পথ চেনা"],
+["transport","যানবাহন","বাস, রিকশা, নৌকা — যানবাহনে ওঠা ও ভাড়া"],
+["phone","ফোনে কথা","ফোন ধরা, কে বলছেন, পরে আবার ফোন করা"],
+["cloth-shop","কাপড়ের দোকানে","কাপড়ের রং, মাপ ও দাম জিজ্ঞাসা"],
+["restaurant","রেস্তোরাঁয়","খাবারের অর্ডার, বিল ও ধন্যবাদ"],
+["hobby","শখ ও খেলাধুলা","খেলা, বই পড়া ও অবসর সময়ের কাজ"],
+["seasons","ঋতু ও মাস","ছয় ঋতু, মাসের নাম ও কোন ঋতু পছন্দ"],
+["village-city","গ্রাম ও শহর","গ্রামের জীবন, শহরের জীবন ও পার্থক্য"],
+["holiday","ছুটির দিন","ছুটিতে কী করলেন, কোথায় গেলেন"]
+]),
+mukaCat(2,[
+["admission","মাদরাসায় ভর্তি","ভর্তির নিয়ম, কাগজপত্র ও ফি জিজ্ঞাসা"],
+["with-teacher","শিক্ষকের সাথে","পড়া না বোঝা, ছুটি চাওয়া ও পরামর্শ"],
+["exam-prep","পরীক্ষার প্রস্তুতি","পড়ার রুটিন, ভয় দূর করা ও দোয়া"],
+["library","লাইব্রেরিতে বই খোঁজা","বইয়ের নাম, লেখক ও ধার নেওয়ার নিয়ম"],
+["hotel","হোটেলে থাকা","রুম ভাড়া, সুবিধা ও চেক-আউটের সময়"],
+["airport","বিমানবন্দরে","চেক-ইন, পাসপোর্ট ও ফ্লাইটের সময়"],
+["railway","রেলস্টেশনে","টিকিট, প্ল্যাটফর্ম ও ট্রেন ছাড়ার সময়"],
+["bank","ব্যাংকে হিসাব খোলা","হিসাব খোলা, টাকা জমা ও তোলা"],
+["doctor-detail","ডাক্তারের কাছে বিস্তারিত","উপসর্গ বর্ণনা, পরীক্ষা ও ওষুধের নিয়ম"],
+["pharmacy","ফার্মেসিতে ওষুধ","প্রেসক্রিপশন, ওষুধের দাম ও খাওয়ার নিয়ম"],
+["rent-house","বাসা ভাড়া নেওয়া","বাসা দেখা, ভাড়া ও শর্ত নিয়ে কথা"],
+["job-search","চাকরির খোঁজ","কাজের ধরন, অভিজ্ঞতা ও বেতন জিজ্ঞাসা"],
+["office-first-day","অফিসে প্রথম দিন","সহকর্মীদের সাথে পরিচয় ও কাজ বোঝা"],
+["mobile-internet","মোবাইল ও ইন্টারনেট","মোবাইল কেনা, ইন্টারনেট প্যাক ও সমস্যা"],
+["computer","কম্পিউটার শেখা","কম্পিউটারের কাজ, টাইপিং ও কোর্স"],
+["online-shopping","অনলাইনে কেনাকাটা","অর্ডার করা, ডেলিভারি ও টাকা পরিশোধ"],
+["post-office","ডাকঘর ও পার্সেল","চিঠি পাঠানো, পার্সেল ও খরচ"],
+["police-help","পুলিশের কাছে সাহায্য","সমস্যা জানানো ও সাহায্য চাওয়া"],
+["lost-item","হারানো জিনিস খোঁজা","কী হারিয়েছে, কোথায় ও কখন"],
+["weather-forecast","আবহাওয়ার পূর্বাভাস","আগামী দিনের আবহাওয়া ও পরিকল্পনা"],
+["playground","খেলার মাঠে","খেলার নিয়ম, দল ও জয়-পরাজয়"],
+["trip-plan","ভ্রমণ পরিকল্পনা","কোথায় যাবেন, খরচ ও প্রস্তুতি"],
+["hajj-umrah","হজ ও উমরার প্রস্তুতি","সফরের প্রস্তুতি, দোয়া ও প্রয়োজনীয় জিনিস"],
+["ramadan","রমজানের রুটিন","সেহরি, ইফতার, তারাবি ও কুরআন পড়া"],
+["eid","ঈদের শুভেচ্ছা ও আয়োজন","ঈদের শুভেচ্ছা, নতুন পোশাক ও আত্মীয়দের বাড়ি"],
+["wedding-invite","বিয়ের দাওয়াত","দাওয়াত দেওয়া, তারিখ ও উপস্থিতি জানানো"],
+["guest","অতিথি আপ্যায়ন","অতিথিকে স্বাগত, খাবার ও বিদায়"],
+["sick-friend","অসুস্থ বন্ধুকে দেখতে যাওয়া","খোঁজখবর, সান্ত্বনা ও দোয়া"],
+["teaching-kids","শিশুদের পড়ানো","শিশুদের পড়া, খেলা ও উৎসাহ দেওয়া"],
+["language-learning","ভাষা শেখার অভিজ্ঞতা","কীভাবে ভাষা শিখছেন, কঠিন ও সহজ দিক"]
+]),
+mukaCat(3,[
+["education-value","শিক্ষার গুরুত্ব নিয়ে আলোচনা","শিক্ষা কেন জরুরি, সমাজে এর প্রভাব"],
+["reading-benefits","বই পড়ার উপকারিতা","পড়ার অভ্যাস, জ্ঞান ও চিন্তার বিকাশ"],
+["value-of-time","সময়ের মূল্য","সময় নষ্ট করা ও কাজে লাগানো নিয়ে কথা"],
+["honesty","সততা ও আমানতদারি","সত্য কথা, আমানত রক্ষা ও বিশ্বাস"],
+["social-service","সমাজসেবা ও স্বেচ্ছাসেবা","মানুষের উপকার ও স্বেচ্ছাসেবী কাজ"],
+["environment","পরিবেশ রক্ষা","গাছ লাগানো, ময়লা ও পানি সাশ্রয়"],
+["technology","প্রযুক্তির ভালো-মন্দ","মোবাইল-ইন্টারনেটের উপকার ও ক্ষতি"],
+["social-media","সামাজিক যোগাযোগমাধ্যম","ফেসবুক-ইউটিউবের ব্যবহার ও সতর্কতা"],
+["youth-future","যুবসমাজ ও ভবিষ্যৎ","তরুণদের দায়িত্ব, স্বপ্ন ও পরিশ্রম"],
+["career-plan","কর্মজীবন পরিকল্পনা","ভবিষ্যৎ পেশা, দক্ষতা ও প্রস্তুতি"],
+["start-business","ব্যবসা শুরু করা","ব্যবসার ধারণা, পুঁজি ও সততার ভূমিকা"],
+["saving-budget","অর্থ সঞ্চয় ও বাজেট","আয়-ব্যয়ের হিসাব ও সঞ্চয়ের অভ্যাস"],
+["healthy-life","স্বাস্থ্যকর জীবনযাপন","খাবার, ব্যায়াম ও ঘুমের যত্ন"],
+["inner-peace","মানসিক প্রশান্তি","দুশ্চিন্তা, ধৈর্য ও আল্লাহর স্মরণ"],
+["family-relations","পারিবারিক সম্পর্ক","বাবা-মায়ের সেবা ও আত্মীয়তার বন্ধন"],
+["neighbor-rights","প্রতিবেশীর হক","প্রতিবেশীর অধিকার ও সদাচরণ"],
+["charity","দান-সদকার গুরুত্ব","দানের উপকার, গোপনে দান ও নিয়ত"],
+["seeking-knowledge","জ্ঞান অর্জনের পথ","উস্তাদের কাছে শেখা, ধারাবাহিকতা ও আদব"],
+["lessons-history","ইতিহাস থেকে শিক্ষা","অতীতের ঘটনা ও আজকের শিক্ষা"],
+["learn-from-travel","ভ্রমণ থেকে শেখা","নতুন জায়গা, মানুষ ও অভিজ্ঞতা"],
+["culture-heritage","সংস্কৃতি ও ঐতিহ্য","নিজের সংস্কৃতি, পোশাক ও রীতিনীতি"],
+["beauty-of-language","ভাষার সৌন্দর্য","ভাষার মাধুর্য, প্রবাদ ও বাগধারা"],
+["poetry-literature","কবিতা ও সাহিত্য নিয়ে কথা","কবিতা পড়া, প্রিয় লেখক ও অনুভূতি"],
+["media-news","গণমাধ্যম ও সংবাদ","খবর যাচাই, সত্য-মিথ্যা চেনা"],
+["justice-truth","ন্যায়বিচার ও সত্য","সত্যের পক্ষে থাকা ও ইনসাফ"],
+["patience-gratitude","ধৈর্য ও কৃতজ্ঞতা","বিপদে ধৈর্য, নিয়ামতের শুকরিয়া"],
+["dua-purification","দোয়া ও আত্মশুদ্ধি","দোয়ার আদব, তাওবা ও মন পরিষ্কার রাখা"],
+["ummah-unity","উম্মাহর ঐক্য","ভ্রাতৃত্ব, মতভেদে আদব ও একতা"],
+["life-goal","জীবনের লক্ষ্য","লক্ষ্য ঠিক করা ও সেই পথে চলা"],
+["farewell","বিদায় ও ভবিষ্যৎ পরিকল্পনা","বিদায়ের কথা, দোয়া ও আবার দেখা হওয়ার আশা"]
+])
+);
 /* ---- mukalama state (saved on this device, like the rest of the app) ---- */
-var mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:""};
-var mukaCurrent=null; /* {id,title,desc,lines:[{s,text,bn,pron}],custom:bool} */
+var mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:"",vol:1,gen:{},aiChats:{},aiShowBn:true};
+var mukaCurrent=null; /* {id,vol,num,title,desc,lines:[{s,text,bn,pron}],custom:bool,src:"builtin"|"ai"|"own"|""} */
 var mukaRole="B", mukaPractice=null, mukaPlaying=false, mukaRecognition=null, mukaRecognizing=false, mukaOwnBusy=false, mukaDeleteId=null;
+var mukaGenBusy=false, mukaAiBusy=false, mukaAiRec=null, mukaAiRecognizing=false, mukaAiError="", mukaAiRestartArm=false;
 function mukaLoadState(){
   try{
     var raw=localStorage.getItem("kitab_mukalama_v1");
@@ -3606,13 +3764,18 @@ function mukaLoadState(){
       mukaState.done=(d.done&&typeof d.done==="object")?d.done:{};
       mukaState.custom=Array.isArray(d.custom)?d.custom:[];
       mukaState.lastId=d.lastId||"";
+      mukaState.vol=(d.vol===2||d.vol===3)?d.vol:1;
+      mukaState.gen=(d.gen&&typeof d.gen==="object")?d.gen:{};
+      mukaState.aiChats=(d.aiChats&&typeof d.aiChats==="object")?d.aiChats:{};
+      mukaState.aiShowBn=d.aiShowBn!==false;
     } }
   }catch(e){}
 }
 function mukaSaveState(){ try{ localStorage.setItem("kitab_mukalama_v1",JSON.stringify(mukaState)); }catch(e){} }
 function mukaResetAll(){
-  mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:""};
-  mukaCurrent=null; mukaPractice=null; mukaStopSpeak();
+  mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:"",vol:1,gen:{},aiChats:{},aiShowBn:true};
+  mukaCurrent=null; mukaPractice=null; mukaAiError=""; mukaStopSpeak();
+  if(mukaAiRec){ try{ mukaAiRec.stop(); }catch(e){} mukaAiRec=null; mukaAiRecognizing=false; }
   mukaRenderAll();
 }
 function mukaIsCustomLang(){ return mukaState.lang==="custom"; }
@@ -3637,20 +3800,45 @@ function mukaBuiltinLines(lesson){
     return {s:l.s,text:l[k]||l.bn,bn:l.bn,pron:l[k+"P"]||""};
   });
 }
+var MUKA_BUILTIN_BY_ID={};
+MUKA_LESSONS.forEach(function(l){ MUKA_BUILTIN_BY_ID[l.id]=l; });
+function mukaGenKey(id){ return mukaLangKey()+"|"+id; }
 function mukaAllLessons(){
-  /* built-in lessons exist for the four named languages; a custom language
-     uses the user's own / Gemini-made lessons for that language */
+  /* all three volumes (90 lessons) exist for every language, custom ones
+     included. Volume 1 lessons 1-10 carry built-in dialogues for the four
+     named languages; every other lesson's dialogue is generated with the
+     user's own Gemini key on first open and saved in mukaState.gen. */
   var list=[];
-  if(!mukaIsCustomLang()){
-    MUKA_LESSONS.forEach(function(l,i){
-      list.push({id:l.id,level:l.level,title:l.title,desc:l.desc,num:i+1,custom:false,lines:mukaBuiltinLines(l)});
-    });
-  }
+  MUKA_CATALOG.forEach(function(c){
+    var lines=[], src="";
+    var b=MUKA_BUILTIN_BY_ID[c.id];
+    if(b && !mukaIsCustomLang()){ lines=mukaBuiltinLines(b); src="builtin"; }
+    else{
+      var g=mukaState.gen[mukaGenKey(c.id)];
+      if(g && Array.isArray(g.lines) && g.lines.length){ lines=g.lines; src="ai"; }
+    }
+    list.push({id:c.id,vol:c.vol,num:c.num,title:c.title,desc:c.desc,custom:false,lines:lines,src:src});
+  });
   var lk=mukaLangKey();
   mukaState.custom.filter(function(c){ return c.langKey===lk; }).forEach(function(c){
-    list.push({id:c.id,level:0,title:c.title,desc:"আমার নিজের পাঠ",num:0,custom:true,lines:c.lines});
+    list.push({id:c.id,vol:0,num:0,title:c.title,desc:"আমার নিজের পাঠ",custom:true,lines:c.lines,src:"own"});
   });
   return list;
+}
+function mukaLessonLabel(l){
+  if(!l) return "";
+  return l.custom ? ("✍️ "+l.title) : ("খণ্ড "+bnNum(l.vol)+" · পাঠ "+bnNum(l.num)+": "+l.title);
+}
+function mukaCatalogLessons(){ return mukaAllLessons().filter(function(l){ return !l.custom; }); }
+function mukaHasKey(){ return typeof keyEntries!=="undefined" && keyEntries.length>0; }
+function mukaKeyNoteHtml(){
+  return '<p class="small" style="color:var(--warn);font-weight:700">⚠ সৎ নোট: এই অংশের জন্য আপনার নিজের Gemini API key লাগবে — এখনো key বসানো নেই, তাই AI কাজ করতে পারবে না।</p>'
+    +'<p class="small">Key বসানোর নিয়ম: ১) Google AI Studio (aistudio.google.com) খুলুন · ২) “Get API key” থেকে key বানান · ৩) এই পেজের উপরের <b>সেটিংস</b> অংশে key বসান। তারপর এখানে ফিরে আবার চাপুন।</p>'
+    +'<div class="toolbar"><button type="button" class="btn btn-primary" data-muka-goto-key style="min-height:54px">⬆ সেটিংসে গিয়ে key বসান</button></div>';
+}
+function mukaGotoKey(){
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(function(){ var el=$("apiKeys"); if(el) el.focus(); },450);
 }
 function mukaIsDone(id){ var d=mukaState.done[mukaLangKey()]; return !!(d&&d[id]); }
 function mukaSetDone(id,on){
@@ -3756,37 +3944,45 @@ function mukaRenderLang(){
   mukaVoiceNote();
 }
 function mukaRenderList(){
-  var list=mukaAllLessons(), box=$("mukaLessonList");
-  var doneCount=list.filter(function(l){ return mukaIsDone(l.id); }).length;
-  var pct=list.length?Math.round(doneCount/list.length*100):0;
+  var all=mukaAllLessons(), box=$("mukaLessonList");
+  var catalog=all.filter(function(l){ return !l.custom; });
+  var vol=mukaState.vol;
+  var volList=catalog.filter(function(l){ return l.vol===vol; });
+  /* volume selector buttons with per-volume progress */
+  var volBtns=document.querySelectorAll("[data-muka-vol]");
+  for(var i=0;i<volBtns.length;i++){
+    var v=parseInt(volBtns[i].getAttribute("data-muka-vol"),10);
+    var on=v===vol;
+    volBtns[i].classList.toggle("active",on);
+    volBtns[i].setAttribute("aria-pressed",on?"true":"false");
+    var vd=catalog.filter(function(l){ return l.vol===v && mukaIsDone(l.id); }).length;
+    var small=volBtns[i].querySelector("small");
+    if(small) small.textContent="৩০ পাঠ · শেষ "+bnNum(vd)+" / ৩০";
+  }
+  var volDone=volList.filter(function(l){ return mukaIsDone(l.id); }).length;
+  var totalDone=catalog.filter(function(l){ return mukaIsDone(l.id); }).length;
+  var pct=volList.length?Math.round(volDone/volList.length*100):0;
   $("mukaProgressBar").style.width=pct+"%";
   $("mukaProgressWrap").setAttribute("aria-valuenow",String(pct));
   $("mukaProgressPct").textContent=bnNum(pct)+"%";
-  $("mukaProgressCount").textContent=list.length
-    ? ("শেষ: "+bnNum(doneCount)+" / "+bnNum(list.length)+" পাঠ · বাকি: "+bnNum(list.length-doneCount)+" পাঠ")
-    : "এই ভাষায় এখনো পাঠ নেই";
+  $("mukaProgressCount").textContent="খণ্ড "+bnNum(vol)+" ("+MUKA_VOLUMES[vol].name+"): শেষ "+bnNum(volDone)+" / "+bnNum(volList.length)+" পাঠ · তিন খণ্ড মিলিয়ে শেষ "+bnNum(totalDone)+" / "+bnNum(catalog.length)+" পাঠ";
   var next=mukaNextLesson();
   $("mukaNextBtn").disabled=!next;
   $("mukaNextBtn").textContent=next
-    ? ("▶ পরের বাকি পাঠে যান — "+(next.num?("পাঠ "+bnNum(next.num)+": "):"")+next.title)
-    : (list.length?"🎉 সব পাঠ শেষ — মাশাআল্লাহ! যেকোনো পাঠ আবার প্র্যাকটিস করুন":"নিচে নিজের পাঠ যোগ করুন");
-  if(!list.length){
-    box.innerHTML='<div class="empty"><strong>“'+esc(mukaLangMeta().bn)+'” ভাষায় তৈরি পাঠ নেই</strong>নিচের “নিজের পাঠ যোগ করুন” অংশে নিজের কথোপকথনের লেখা বসিয়ে পাঠ বানান, অথবা বিষয় লিখে Gemini দিয়ে এই ভাষায় নতুন পাঠ বানিয়ে নিন। তারপর ধারাবাহিকভাবে শুনে ও বলে প্র্যাকটিস করা যাবে।</div>';
-    return;
-  }
-  var html="", lastLevel=null;
-  list.forEach(function(l){
-    if(!l.custom && l.level!==lastLevel){
-      lastLevel=l.level;
-      html+='<div class="muka-level">স্তর '+bnNum(l.level)+'</div>';
-    }
-    if(l.custom && lastLevel!==0){ lastLevel=0; html+='<div class="muka-level">আমার নিজের পাঠ</div>'; }
+    ? ("▶ পরের বাকি পাঠে যান — "+mukaLessonLabel(next))
+    : "🎉 সব পাঠ শেষ — মাশাআল্লাহ! যেকোনো পাঠ আবার প্র্যাকটিস করুন";
+  var html='<div class="muka-level">📚 খণ্ড '+bnNum(vol)+' — '+MUKA_VOLUMES[vol].name+' · '+esc(mukaLangMeta().bn)+'</div>';
+  volList.forEach(function(l){
     var done=mukaIsDone(l.id), isNext=next&&next.id===l.id;
+    var badge=done?'<span class="badge b-done">✓ শেষ</span>'
+      :(isNext?'<span class="badge b-loading">▶ পরের পাঠ</span>':'<span class="badge b-idle">বাকি</span>');
+    if(!l.lines.length) badge+=' <span class="badge b-idle">✨ AI দিয়ে তৈরি হবে</span>';
+    else if(l.src==="ai") badge+=' <span class="badge b-done">✨ AI-তৈরি পাঠ সেভ আছে</span>';
     html+='<div class="muka-lesson'+(done?" done":"")+(isNext?" next":"")+'">'
-      +'<div class="num">'+(done?"✓":(l.num?bnNum(l.num):"✍"))+'</div>'
-      +'<div class="info"><div class="ttl">'+(l.num?("পাঠ "+bnNum(l.num)+": "):"")+esc(l.title)+'</div>'
-      +'<div class="dsc">'+esc(l.desc)+' · '+bnNum(l.lines.length)+' লাইন</div>'
-      +'<span class="badge '+(done?"b-done":(isNext?"b-loading":"b-idle"))+'">'+(done?"✓ শেষ":(isNext?"▶ পরের পাঠ":"বাকি"))+'</span></div>'
+      +'<div class="num">'+(done?"✓":bnNum(l.num))+'</div>'
+      +'<div class="info"><div class="ttl">পাঠ '+bnNum(l.num)+': '+esc(l.title)+'</div>'
+      +'<div class="dsc">'+esc(l.desc)+(l.lines.length?' · '+bnNum(l.lines.length)+' লাইন':'')+'</div>'
+      +badge+'</div>'
       +'<button type="button" class="btn '+(isNext?"btn-primary":"btn-ghost")+'" data-muka-open="'+esc(l.id)+'" style="min-height:54px;flex:0 1 190px">'+(done?"আবার প্র্যাকটিস":"পাঠ খুলুন")+'</button>'
       +'</div>';
   });
@@ -3814,7 +4010,8 @@ function mukaOpenLesson(id,scroll){
   list.forEach(function(l){ if(l.id===id) found=l; });
   if(!found) return;
   mukaStopSpeak();
-  mukaCurrent=found; mukaPractice=null;
+  mukaCurrent=found; mukaPractice=null; mukaAiError=""; mukaAiRestartArm=false;
+  if(found.vol) mukaState.vol=found.vol;
   mukaState.lastId=id; mukaSaveState();
   mukaRenderLesson();
   mukaRenderList();
@@ -3825,15 +4022,22 @@ function mukaRenderLesson(){
   if(!mukaCurrent){ card.classList.add("hidden"); return; }
   card.classList.remove("hidden");
   var meta=mukaLangMeta(), done=mukaIsDone(mukaCurrent.id);
-  $("mukaLessonTitle").textContent=(mukaCurrent.num?("পাঠ "+bnNum(mukaCurrent.num)+": "):"✍️ ")+mukaCurrent.title+" — "+meta.bn;
-  $("mukaLessonDesc").textContent=mukaCurrent.desc+"। প্রথমে পুরোটা শুনুন, তারপর লাইন ধরে শুনুন, শেষে এক পক্ষ হয়ে নিজে বলুন।";
+  $("mukaLessonTitle").textContent=mukaLessonLabel(mukaCurrent)+" — "+meta.bn;
+  $("mukaLessonDesc").textContent=mukaCurrent.desc+"।"
+    +(mukaCurrent.lines.length
+      ? " প্রথমে পুরোটা শুনুন, তারপর লাইন ধরে শুনুন, শেষে এক পক্ষ হয়ে নিজে বলুন।"
+      : " এই পাঠের কথোপকথন এখনো তৈরি হয়নি — নিচের বোতামে আপনার নিজের Gemini key দিয়ে AI তৈরি করে দেবে, তারপর শোনা ও বলার প্র্যাকটিস চলবে। AI-এর সাথে সরাসরি মুকালামা এখনই শুরু করা যাবে।");
   $("mukaLessonChip").textContent=done?"✓ এই পাঠ শেষ":"বাকি আছে";
   $("mukaMarkDoneBtn").textContent=done?"↩ শেষ চিহ্ন তুলে নিন":"✓ এই পাঠ শেষ হিসেবে চিহ্নিত করুন";
   var next=mukaNextLesson();
   $("mukaNextLessonBtn").disabled=!next||next.id===mukaCurrent.id;
   $("mukaNextLessonBtn").textContent=next&&next.id!==mukaCurrent.id
-    ? ("পরের পাঠে যান ➡ "+(next.num?("পাঠ "+bnNum(next.num)+": "):"")+next.title)
+    ? ("পরের পাঠে যান ➡ "+mukaLessonLabel(next))
     : "পরের পাঠে যান ➡";
+  mukaRenderGenBox();
+  var hasLines=mukaCurrent.lines.length>0;
+  $("mukaListenBlock").classList.toggle("hidden",!hasLines);
+  $("mukaSpeakBlock").classList.toggle("hidden",!hasLines);
   $("mukaRoleA").classList.toggle("active",mukaRole==="A");
   $("mukaRoleB").classList.toggle("active",mukaRole==="B");
   mukaMicNoteRender();
@@ -3850,13 +4054,14 @@ function mukaRenderLesson(){
       +'</div></div>';
   }).join("");
   mukaRenderPractice();
+  mukaAiRender();
 }
 function mukaRenderAll(){ mukaRenderLang(); mukaRenderList(); mukaRenderOwnList(); mukaRenderLesson(); }
 function mukaSetLang(lang,customName){
   mukaStopSpeak();
   mukaState.lang=lang;
   if(lang==="custom") mukaState.customName=(customName||"").trim();
-  mukaCurrent=null; mukaPractice=null; mukaDeleteId=null;
+  mukaCurrent=null; mukaPractice=null; mukaDeleteId=null; mukaAiError=""; mukaAiRestartArm=false;
   mukaSaveState(); mukaRenderAll();
   var list=mukaAllLessons(), next=mukaNextLesson();
   if(next) mukaOpenLesson(next.id,false);
@@ -3930,7 +4135,7 @@ function mukaRenderPractice(){
       +(avg!==null?'<p style="text-align:center;font-weight:700">আপনার লাইনগুলোর গড় মিল: '+bnNum(avg)+'% — '+learnFeedback(avg)+'</p>'
                   :'<p style="text-align:center;font-weight:700">নিজে বলে মিলিয়ে দেখেছেন — এভাবেই প্রতিদিন একটা করে পাঠ এগিয়ে যান।</p>')
       +'<div class="toolbar" style="margin-top:12px"><button type="button" class="btn btn-ghost" data-muka-prac="restart" style="min-height:56px">↻ আবার প্র্যাকটিস করুন</button>'
-      +(next?'<button type="button" class="btn btn-primary" data-muka-prac="next-lesson" style="min-height:56px">পরের পাঠে যান ➡ '+esc(next.title)+'</button>'
+      +(next?'<button type="button" class="btn btn-primary" data-muka-prac="next-lesson" style="min-height:56px">পরের পাঠে যান ➡ '+esc(mukaLessonLabel(next))+'</button>'
             :'<button type="button" class="btn btn-primary" data-muka-prac="restart" style="min-height:56px">🎉 সব পাঠ শেষ!</button>')
       +'</div></div>';
     return;
@@ -4087,6 +4292,264 @@ function mukaGeminiPromptBase(){
   ].join("\n");
 }
 
+/* ---- AI-generated lesson dialogues (user's own Gemini key) ---- */
+function mukaLevelEn(vol){
+  return (MUKA_VOLUMES[vol]||MUKA_VOLUMES[2]).en;
+}
+function mukaRenderGenBox(){
+  var box=$("mukaGenBox"); if(!box||!mukaCurrent) return;
+  if(mukaCurrent.custom){ box.innerHTML=""; return; }
+  if(mukaCurrent.lines.length){
+    if(mukaCurrent.src==="ai"){
+      box.innerHTML='<div class="muka-gen-box"><p class="small" style="margin-top:0">✨ এই পাঠের কথোপকথন আপনার Gemini key দিয়ে AI তৈরি করেছে এবং এই ডিভাইসে সেভ আছে — আবার খুললে এটাই আসবে, নতুন করে key খরচ হবে না।</p>'
+        +'<div class="toolbar"><button type="button" class="btn btn-ghost" data-muka-gen="regen" style="min-height:52px" '+(mukaGenBusy?"disabled":"")+'>↻ পছন্দ না হলে AI দিয়ে আবার তৈরি করুন</button></div>'
+        +'<p class="small" data-muka-gen-status role="status" style="font-weight:700"></p></div>';
+    }else box.innerHTML="";
+    return;
+  }
+  box.innerHTML='<div class="muka-gen-box">'
+    +'<h3 style="margin-top:0">✨ এই পাঠের কথোপকথন AI তৈরি করে দেবে</h3>'
+    +'<p class="hint">“'+esc(mukaCurrent.title)+'” বিষয়ে '+esc(mukaLangMeta().bn)+' ভাষায় দুইজনের কথোপকথন — বাংলা অর্থ ও উচ্চারণসহ — আপনার নিজের Gemini key দিয়ে তৈরি হবে এবং এই ডিভাইসে সেভ থাকবে। একবার তৈরি হলে পরে আর key লাগবে না এই পাঠের জন্য।</p>'
+    +(mukaHasKey()?"":mukaKeyNoteHtml())
+    +'<div class="toolbar" style="margin-top:10px"><button type="button" class="btn btn-primary" data-muka-gen="make" style="min-height:60px;font-size:1.08rem" '+(mukaGenBusy?"disabled":"")+'>'+(mukaGenBusy?"⏳ AI পাঠ তৈরি করছে…":"✨ AI দিয়ে এই পাঠ তৈরি করুন")+'</button></div>'
+    +'<p class="small" data-muka-gen-status role="status" style="font-weight:700"></p>'
+    +'</div>';
+}
+function mukaGenStatus(msg,kind){
+  var el=document.querySelector("[data-muka-gen-status]"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":"var(--accent2)");
+}
+async function mukaGenerateCurrent(){
+  if(!mukaCurrent||mukaCurrent.custom||mukaGenBusy) return;
+  if(!mukaHasKey()){
+    mukaRenderGenBox();
+    mukaGenStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI পাঠ তৈরি করতে পারবে না।","error");
+    showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
+    return;
+  }
+  var lesson=mukaCurrent, meta=mukaLangMeta();
+  var lineCount=lesson.vol===1?"8 to 10":(lesson.vol===3?"12 to 14":"10 to 12");
+  var prompt=mukaGeminiPromptBase()
+    +"\n\nThis is lesson "+lesson.num+" of volume "+lesson.vol+" of a three-volume mukalama course. Student level: "+mukaLevelEn(lesson.vol)+"."
+    +"\nWrite a NEW, original everyday conversation lesson on this topic: "+lesson.title+" ("+lesson.desc+")."
+    +"\nGive "+lineCount+" lines that build step by step on the topic, useful phrases first, ending politely. Do not copy any existing book.";
+  mukaGenBusy=true; mukaRenderGenBox();
+  mukaGenStatus("✨ AI “"+lesson.title+"” পাঠ তৈরি করছে… একটু অপেক্ষা করুন, পেজ বন্ধ করবেন না।","info");
+  var result=await geminiRawCall([{text:prompt}],180000);
+  mukaGenBusy=false;
+  if(result.error){
+    mukaRenderGenBox();
+    mukaGenStatus("✕ "+result.error,"error");
+    showNotice(result.error,"error");
+    return;
+  }
+  var lines=mukaParseGeminiLesson(result.text);
+  if(!lines){
+    mukaRenderGenBox();
+    mukaGenStatus("✕ AI-এর উত্তর থেকে কথোপকথন পড়া যায়নি — আবার চেষ্টা করুন।","error");
+    return;
+  }
+  mukaState.gen[mukaGenKey(lesson.id)]={lines:lines,createdAt:Date.now()};
+  mukaSaveState();
+  mukaOpenLesson(lesson.id,false);
+  showNotice("✓ পাঠ তৈরি ও সেভ হয়েছে — "+mukaLessonLabel(lesson)+" ("+bnNum(lines.length)+" লাইন, "+meta.bn+")। এবার শুনুন ও বলুন।","success");
+}
+
+/* ---- AI mukalama partner: turn-by-turn conversation per lesson ---- */
+function mukaAiKey(){ return mukaCurrent?mukaGenKey(mukaCurrent.id):""; }
+function mukaAiMsgs(){
+  var k=mukaAiKey(); if(!k) return [];
+  if(!Array.isArray(mukaState.aiChats[k])) mukaState.aiChats[k]=[];
+  return mukaState.aiChats[k];
+}
+function mukaAiSave(){
+  var k=mukaAiKey(); if(!k) return;
+  var msgs=mukaState.aiChats[k];
+  if(Array.isArray(msgs)&&msgs.length>80) mukaState.aiChats[k]=msgs.slice(msgs.length-80);
+  mukaSaveState();
+}
+function mukaParseJsonObject(text){
+  var t=String(text||"").trim().replace(/```json/gi,"").replace(/```/g,"").trim();
+  var obj=null;
+  try{ obj=JSON.parse(t); }catch(e){ var m=t.match(/\{[\s\S]*\}/); if(m){ try{ obj=JSON.parse(m[0]); }catch(e2){} } }
+  return (obj&&typeof obj==="object"&&!Array.isArray(obj))?obj:null;
+}
+function mukaAiStatus(msg,kind){
+  var el=$("mukaAiStatus"); if(!el) return;
+  el.textContent=msg||"";
+  el.style.color=kind==="success"?"var(--ok)":(kind==="error"?"var(--err)":(kind==="warn"?"var(--warn)":"var(--accent2)"));
+}
+function mukaAiRender(){
+  var box=$("mukaAiMsgs"); if(!box) return;
+  if(!mukaCurrent){ box.innerHTML=""; return; }
+  var meta=mukaLangMeta(), msgs=mukaAiMsgs();
+  var isBn=meta.key==="bn";
+  $("mukaAiHint").textContent="এই পাঠের বিষয় (“"+mukaCurrent.title+"”) ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে — "+meta.bn+" ভাষায়। AI এক লাইন বলবে (কণ্ঠে শোনা যাবে), আপনি মাইকে বা লিখে উত্তর দেবেন, AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে দেবে। কথোপকথন এই ডিভাইসে সেভ থাকবে — পরে এসে আবার চালিয়ে যেতে পারবেন। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।";
+  var bnBtn=$("mukaAiBnToggle");
+  bnBtn.textContent=mukaState.aiShowBn?"👁 বাংলা অর্থ: দেখানো হচ্ছে":"🙈 বাংলা অর্থ: লুকানো আছে";
+  bnBtn.setAttribute("aria-pressed",mukaState.aiShowBn?"true":"false");
+  bnBtn.classList.toggle("hidden",isBn);
+  $("mukaAiStartBtn").classList.toggle("hidden",msgs.length>0);
+  $("mukaAiStartBtn").disabled=mukaAiBusy;
+  $("mukaAiStartBtn").textContent=mukaAiBusy?"⏳ AI আসছে…":"🤖 AI-এর সাথে মুকালামা শুরু করুন";
+  var restart=$("mukaAiRestartBtn");
+  restart.classList.toggle("hidden",!msgs.length);
+  restart.disabled=mukaAiBusy;
+  restart.textContent=mukaAiRestartArm?"নিশ্চিত? আগের কথোপকথন মুছে নতুন শুরু হবে — আবার চাপুন":"↻ নতুন করে শুরু করুন";
+  restart.classList.toggle("btn-danger",mukaAiRestartArm);
+  restart.classList.toggle("btn-ghost",!mukaAiRestartArm);
+  $("mukaAiInputRow").classList.toggle("hidden",!msgs.length);
+  $("mukaAiSendBtn").disabled=mukaAiBusy;
+  $("mukaAiSendBtn").textContent=mukaAiBusy?"⏳ AI ভাবছে…":"পাঠান ➡";
+  $("mukaAiMicBtn").disabled=mukaAiBusy;
+  $("mukaAiMicBtn").textContent=mukaAiRecognizing?"⏹ থামান — শুনছি, বলুন…":"🎙️ মাইকে বলুন";
+  var input=$("mukaAiInput");
+  input.dir=meta.dir; input.lang=meta.code||"";
+  input.style.fontFamily=mukaFontStack(); input.style.fontSize="1.12rem";
+  input.placeholder=meta.bn+"তে উত্তর লিখুন…";
+  if(!msgs.length){
+    box.innerHTML=mukaHasKey()
+      ? '<div class="empty"><strong>এখনো AI-এর সাথে কথা শুরু হয়নি</strong>উপরের বোতাম চাপুন — AI সালাম দিয়ে এই পাঠের বিষয়ে প্রথম লাইন বলবে, আপনি উত্তর দেবেন।</div>'
+      : '<div class="empty" style="text-align:left"><strong>AI মুকালামার জন্য key লাগবে</strong>'+mukaKeyNoteHtml()+'</div>';
+    return;
+  }
+  box.innerHTML=msgs.map(function(m,i){
+    if(m.role==="me"){
+      return '<div class="muka-line b"><span class="muka-speaker">আপনি</span>'
+        +'<p class="muka-main'+(meta.dir==="ltr"?" ltr":"")+'" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(m.text)+'</p></div>';
+    }
+    return '<div class="muka-line a"><span class="muka-speaker">🤖 AI সঙ্গী</span>'
+      +(m.fix?'<p class="muka-ai-correction">✏️ নরম সংশোধন: '+esc(m.fix)+'</p>':"")
+      +'<p class="muka-main'+(meta.dir==="ltr"?" ltr":"")+'" dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(m.text)+'</p>'
+      +(m.pron?'<p class="muka-pron"><span class="tag">উচ্চারণ</span>'+esc(m.pron)+'</p>':"")
+      +(!isBn&&mukaState.aiShowBn&&m.bn?'<p class="muka-meaning"><span class="tag">বাংলা অর্থ</span>'+esc(m.bn)+'</p>':"")
+      +'<div class="muka-line-btns">'
+      +'<button type="button" class="btn btn-ghost" data-ai-say="'+i+'" style="min-height:50px">🔊 আবার শুনুন</button>'
+      +'<button type="button" class="btn btn-ghost" data-ai-say-slow="'+i+'" style="min-height:50px">🐢 ধীরে শুনুন</button>'
+      +'</div></div>';
+  }).join("")
+  +(mukaAiBusy?'<div class="muka-line a"><span class="muka-speaker">🤖 AI সঙ্গী</span><p class="muka-meaning">⏳ AI উত্তর লিখছে…</p></div>':"")
+  +(mukaAiError?'<div class="muka-line a"><p class="muka-meaning" style="color:var(--err);font-weight:700">✕ '+esc(mukaAiError)+'</p>'
+    +'<div class="muka-line-btns"><button type="button" class="btn btn-primary" data-ai-retry="1" style="min-height:52px">↻ আবার চেষ্টা করুন</button></div></div>':"");
+}
+function mukaAiPrompt(){
+  var meta=mukaLangMeta(), lesson=mukaCurrent;
+  var msgs=mukaAiMsgs().slice(-14);
+  var history=msgs.map(function(m){ return (m.role==="me"?"Student: ":"Partner: ")+m.text; }).join("\n");
+  return [
+    "You are a friendly mukalama (conversation practice) partner for a Bengali-speaking student learning "+meta.en+".",
+    "Lesson: "+(lesson.custom?lesson.title:("volume "+lesson.vol+", lesson "+lesson.num+" — "+lesson.title+" ("+lesson.desc+")"))+". Student level: "+mukaLevelEn(lesson.vol||2)+".",
+    "Rules:",
+    "- Speak ONLY in "+meta.en+(meta.key==="ar"?" (Arabic script with vowel marks / harakat)":"")+" in your reply. Stay on the lesson topic and build the conversation step by step.",
+    "- Reply with ONE short turn (1-2 short sentences) and usually end with a simple question so the student answers next.",
+    "- Match the student level: simple words and short sentences for a beginner; richer discussion for an advanced student.",
+    "- If the student's last message has a mistake, gently correct it in the \"correction\" field IN BENGALI: show the correct form and a very short reason. If there is no mistake, or there is no student message yet, \"correction\" must be an empty string. Never scold; encourage warmly.",
+    "- If there is no conversation yet, you speak first: greet with salam (when natural) and open the lesson topic with an easy question.",
+    "- Keep the tone warm, Islamic manners, everyday and practical. Do not copy any existing book.",
+    "OUTPUT FORMAT: Return ONLY a valid JSON object, nothing else — no markdown fences, no commentary:",
+    "{\"reply\":\"your next line in "+meta.en+"\",\"bn\":\"simple Bengali meaning of your reply\",\"pronunciation\":\"pronunciation of your reply written in Bengali script\",\"correction\":\"gentle Bengali correction of the student's last message, or empty string\"}",
+    "",
+    history?("Conversation so far:\n"+history+"\n\nNow give your next turn as the Partner."):"There is no conversation yet. Speak first."
+  ].join("\n");
+}
+async function mukaAiCall(){
+  if(!mukaCurrent||mukaAiBusy) return;
+  if(!mukaHasKey()){
+    mukaAiError="";
+    mukaAiRender();
+    mukaAiStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
+    showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
+    return;
+  }
+  mukaAiBusy=true; mukaAiError="";
+  mukaAiRender();
+  mukaAiStatus("🤖 AI উত্তর দিচ্ছে…","info");
+  var lessonId=mukaCurrent.id, langKey=mukaLangKey();
+  var result=await geminiRawCall([{text:mukaAiPrompt()}],120000);
+  mukaAiBusy=false;
+  /* if the user switched lesson/language meanwhile, still save to the right chat */
+  if(result.error){
+    if(mukaCurrent&&mukaCurrent.id===lessonId&&mukaLangKey()===langKey){
+      mukaAiError=result.error; mukaAiRender();
+      mukaAiStatus("✕ AI উত্তর দিতে পারেনি — নিচে “আবার চেষ্টা করুন” চাপুন। আপনার কথা সেভ আছে।","error");
+    }
+    return;
+  }
+  var obj=mukaParseJsonObject(result.text);
+  var reply=obj?String(obj.reply||obj.text||"").trim():"";
+  if(!reply){
+    if(mukaCurrent&&mukaCurrent.id===lessonId&&mukaLangKey()===langKey){
+      mukaAiError="AI-এর উত্তর পড়া যায়নি — আবার চেষ্টা করুন।";
+      mukaAiRender();
+      mukaAiStatus("✕ AI-এর উত্তর পড়া যায়নি — “আবার চেষ্টা করুন” চাপুন।","error");
+    }
+    return;
+  }
+  var msg={role:"ai",text:reply,
+    bn:String(obj.bn||obj.bangla||"").trim(),
+    pron:String(obj.pronunciation||obj.pron||"").trim(),
+    fix:String(obj.correction||"").trim(),at:Date.now()};
+  var k=langKey+"|"+lessonId;
+  if(!Array.isArray(mukaState.aiChats[k])) mukaState.aiChats[k]=[];
+  mukaState.aiChats[k].push(msg);
+  if(mukaState.aiChats[k].length>80) mukaState.aiChats[k]=mukaState.aiChats[k].slice(-80);
+  mukaSaveState();
+  if(mukaCurrent&&mukaCurrent.id===lessonId&&mukaLangKey()===langKey){
+    mukaAiRender();
+    var turns=mukaAiMsgs().filter(function(m){ return m.role==="me"; }).length;
+    mukaAiStatus("✓ AI বলেছে — শুনুন, তারপর মাইকে বা লিখে উত্তর দিন। এ পর্যন্ত আপনার উত্তর: "+bnNum(turns)+"টি · কথোপকথন সেভ আছে।","success");
+    mukaStopSpeak();
+    mukaSpeakLine(reply,"A",false);
+    var msgsBox=$("mukaAiMsgs");
+    if(msgsBox&&msgsBox.lastElementChild){ try{ msgsBox.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){} }
+  }
+}
+function mukaAiSend(){
+  if(!mukaCurrent||mukaAiBusy) return;
+  var input=$("mukaAiInput"), text=input.value.trim();
+  if(!text){ mukaAiStatus("আগে উত্তর লিখুন — অথবা মাইকে বলে লেখা এনে “পাঠান” চাপুন।","warn"); input.focus(); return; }
+  mukaStopSpeak();
+  mukaAiMsgs().push({role:"me",text:text,at:Date.now()});
+  mukaAiSave();
+  input.value="";
+  mukaAiCall();
+}
+function mukaAiRecognize(){
+  var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Ctor){
+    mukaAiStatus("⚠ সৎ নোট: এই ব্রাউজারে মাইক দিয়ে কথা শোনার সুবিধা (SpeechRecognition) নেই — Chrome ব্রাউজারে সাধারণত থাকে। এখানে লিখে উত্তর দিন, AI ঠিকই উত্তর দেবে।","warn");
+    return;
+  }
+  if(mukaAiRecognizing&&mukaAiRec){ try{ mukaAiRec.stop(); }catch(e){} return; }
+  mukaStopSpeak();
+  var rec=new Ctor(); mukaAiRec=rec;
+  rec.lang=mukaLangMeta().code||"bn-BD";
+  rec.interimResults=false; rec.maxAlternatives=1;
+  var heard="";
+  rec.onresult=function(e){
+    for(var i=0;i<e.results.length;i++){ if(e.results[i][0]) heard+=e.results[i][0].transcript; }
+  };
+  rec.onerror=function(e){
+    var code=(e&&e.error)||"";
+    if(code==="not-allowed"||code==="service-not-allowed") mukaAiStatus("মাইকের অনুমতি দেওয়া হয়নি — ব্রাউজারের অনুমতি (Allow) দিয়ে আবার চেষ্টা করুন, অথবা লিখে উত্তর দিন।","error");
+    else if(code==="no-speech") mukaAiStatus("কোনো কথা শোনা যায়নি — আবার চেপে জোরে বলুন, অথবা লিখে উত্তর দিন।","error");
+    else if(code==="audio-capture") mukaAiStatus("মাইক পাওয়া যাচ্ছে না — ডিভাইসের মাইক চেক করুন, অথবা লিখে উত্তর দিন।","error");
+    else if(code==="network") mukaAiStatus("ইন্টারনেট সমস্যার কারণে কথা শোনা যায়নি — লিখে উত্তর দিন বা সংযোগ চেক করুন।","error");
+    else if(code!=="aborted") mukaAiStatus("কথা শুনতে সমস্যা হয়েছে — আবার চেষ্টা করুন, অথবা লিখে উত্তর দিন।","error");
+  };
+  rec.onend=function(){
+    mukaAiRecognizing=false; mukaAiRec=null;
+    if(heard.trim()){
+      $("mukaAiInput").value=heard.trim();
+      mukaAiStatus("🎙️ শোনা গেছে — লেখাটা দেখে নিন, ঠিক থাকলে “পাঠান” চাপুন। ভুল থাকলে ঠিক করে পাঠান।","success");
+    }
+    mukaAiRender();
+  };
+  try{ rec.start(); mukaAiRecognizing=true; mukaAiRender(); mukaAiStatus("🎙️ শুনছি — "+mukaLangMeta().bn+"তে বলুন…","info"); }
+  catch(e){ mukaAiRecognizing=false; mukaAiStatus("মাইক চালু করা যায়নি — লিখে উত্তর দিন।","error"); mukaAiRender(); }
+}
+
 /* ---- mukalama events + init ---- */
 document.querySelectorAll("[data-muka-lang]").forEach(function(btn){
   btn.addEventListener("click",function(){ mukaSetLang(btn.getAttribute("data-muka-lang")); });
@@ -4099,6 +4562,47 @@ $("mukaCustomBtn").addEventListener("click",function(){
 });
 $("mukaCustomLang").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); $("mukaCustomBtn").click(); } });
 $("mukaNextBtn").addEventListener("click",function(){ var n=mukaNextLesson(); if(n) mukaOpenLesson(n.id); });
+document.querySelectorAll("[data-muka-vol]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    mukaState.vol=parseInt(btn.getAttribute("data-muka-vol"),10)||1;
+    mukaSaveState(); mukaRenderList();
+    showToast("📚 খণ্ড "+bnNum(mukaState.vol)+" — "+MUKA_VOLUMES[mukaState.vol].name+" · ৩০টি পাঠ নিচে দেখুন।","info",{key:"muka-vol",duration:3000});
+  });
+});
+$("mukaGenBox").addEventListener("click",function(e){
+  if(e.target.closest("button[data-muka-goto-key]")){ mukaGotoKey(); return; }
+  if(e.target.closest("button[data-muka-gen]")) mukaGenerateCurrent();
+});
+$("mukaAiStartBtn").addEventListener("click",function(){ mukaAiCall(); });
+$("mukaAiRestartBtn").addEventListener("click",function(){
+  if(!mukaCurrent||mukaAiBusy) return;
+  if(!mukaAiRestartArm){ mukaAiRestartArm=true; mukaAiRender(); return; }
+  mukaAiRestartArm=false;
+  mukaState.aiChats[mukaAiKey()]=[];
+  mukaAiError=""; mukaAiSave(); mukaStopSpeak();
+  mukaAiRender();
+  mukaAiStatus("↻ নতুন কথোপকথন শুরু হচ্ছে…","info");
+  mukaAiCall();
+});
+$("mukaAiBnToggle").addEventListener("click",function(){
+  mukaState.aiShowBn=!mukaState.aiShowBn;
+  mukaSaveState(); mukaAiRender();
+});
+$("mukaAiSendBtn").addEventListener("click",mukaAiSend);
+$("mukaAiMicBtn").addEventListener("click",mukaAiRecognize);
+$("mukaAiInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); mukaAiSend(); }
+});
+$("mukaAiMsgs").addEventListener("click",function(e){
+  if(e.target.closest("button[data-muka-goto-key]")){ mukaGotoKey(); return; }
+  if(e.target.closest("button[data-ai-retry]")){ mukaAiCall(); return; }
+  var say=e.target.closest("button[data-ai-say]"), slow=e.target.closest("button[data-ai-say-slow]");
+  var btn=say||slow; if(!btn) return;
+  var i=parseInt(btn.getAttribute(say?"data-ai-say":"data-ai-say-slow"),10);
+  var m=mukaAiMsgs()[i]; if(!m) return;
+  mukaStopSpeak();
+  mukaSpeakLine(m.text,"A",!!slow);
+});
 $("mukaLessonList").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-muka-open]"); if(btn) mukaOpenLesson(btn.getAttribute("data-muka-open"));
 });
@@ -4202,7 +4706,7 @@ mukaRenderAll();
 })();
 
 /* warn only while a batch is actively running; saved work itself survives reload */
-window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||learnBusy||learnVocabBusy||mukaOwnBusy){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||learnBusy||learnVocabBusy||mukaOwnBusy||mukaGenBusy||mukaAiBusy){ e.preventDefault(); e.returnValue=""; } });
 
 renderPdfStats(); renderTextStats();
 })();
