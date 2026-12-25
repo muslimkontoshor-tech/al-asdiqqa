@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আল আছদিক্বা / Al Asdiqqa / الأصدقاء — মালিক প্যানেল</title>
+<style>
+  body{font-family:system-ui,"Noto Sans Bengali",sans-serif;margin:0;background:#0f3d2e;color:#fff}
+  main{max-width:720px;margin:0 auto;padding:16px}
+  h1{font-size:22px;text-align:center}
+  .card{background:#fff;color:#123;border-radius:14px;padding:16px;margin:14px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600}
+  input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px}
+  button{background:#0f7a55;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:16px;margin:10px 6px 0 0;cursor:pointer}
+  button.danger{background:#b3261e} button.grey{background:#555}
+  .code{font-size:24px;font-weight:800;letter-spacing:1px;background:#fff8d6;border:2px dashed #c9a227;
+        border-radius:12px;padding:14px;text-align:center;word-break:break-all}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left;vertical-align:top}
+  .msg{white-space:pre-wrap;margin-top:10px}
+  a{color:#0f7a55}
+</style>
+</head>
+<body>
+<main>
+  <h1>আল আছদিক্বা / Al Asdiqqa / الأصدقاء<br>মালিক প্যানেল — কোড ব্যবস্থাপনা</h1>
+
+  <div class="card">
+    <h2>১) মাস্টার চাবি দিয়ে ঢুকুন</h2>
+    <input id="serverUrl" type="hidden" value="https://al-asdiqqa-activation.al-asdiqqa.workers.dev">
+    <label>আপনার মাস্টার চাবি</label>
+    <input id="token" type="password" autocomplete="off" placeholder="মাস্টার চাবি এখানে বসান">
+    <button onclick="saveConn()">ঢুকুন</button>
+    <p>চাবি শুধু এই ট্যাব খোলা থাকা পর্যন্ত থাকে, ট্যাব বন্ধ করলেই মুছে যায়। চাবি কাউকে দেবেন না।</p>
+    <div class="msg" id="connMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>২) নতুন কোড তৈরি করুন</h2>
+    <label>ক্রেতার নাম</label>
+    <input id="buyerName" placeholder="যেমন: আব্দুল্লাহ">
+    <label>অ্যাপ</label>
+    <select id="app" onchange="document.getElementById('deviceLimit').value=this.value==='madrasa'?'3':'1'">
+      <option value="madrasa">মাদরাসা অ্যাপ</option>
+      <option value="game">তিন ভাষার গেম</option>
+      <option value="typing">টাইপিং মাস্টার</option>
+      <option value="land">জমির হিসাব ও খতিয়ান</option>
+    </select>
+    <label>প্ল্যান</label>
+    <select id="plan" onchange="document.getElementById('monthsRow').style.display=this.value==='monthly'?'block':'none'">
+      <option value="monthly">মাসিক (৩০ দিন)</option>
+      <option value="lifetime">লাইফটাইম (মেয়াদ নেই)</option>
+    </select>
+    <div id="monthsRow">
+      <label>কয় মাস?</label>
+      <input id="months" type="number" min="1" max="24" value="1">
+    </div>
+    <label>কয়টি ডিভাইসে চলবে?</label>
+    <select id="deviceLimit"><option>1</option><option selected>3</option><option>5</option><option>10</option></select>
+    <button onclick="issue()">কোড তৈরি করুন</button>
+    <div id="issued"></div>
+  </div>
+
+  <div class="card">
+    <h2>৩) সব কোডের তালিকা</h2>
+    <button onclick="list()">তালিকা দেখুন</button>
+    <div id="listOut" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>৪) সতর্কবার্তা (কোড শেয়ার করার চেষ্টা)</h2>
+    <button onclick="alerts()">সতর্কবার্তা দেখুন</button>
+    <div id="alertsOut" class="msg"></div>
+  </div>
+
+  <p style="text-align:center">ক্রেতার যোগাযোগ: <a style="color:#ffd966" href="https://m.me/61571624134643">Messenger</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function base(){ return ($('serverUrl').value || sessionStorage.getItem('aa_server') || '').replace(/\/+$/,''); }
+function token(){ return $('token').value || sessionStorage.getItem('aa_token') || ''; }
+function saveConn(){
+  sessionStorage.setItem('aa_server', $('serverUrl').value.trim());
+  sessionStorage.setItem('aa_token', $('token').value.trim());
+  $('connMsg').textContent = 'সেভ হয়েছে। এখন নিচের কাজগুলো করতে পারবেন।';
+}
+async function api(path, opts = {}){
+  const res = await fetch(base() + path, {
+    ...opts,
+    headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + token(), ...(opts.headers||{}) }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.ok === false) throw new Error(data.message || ('সমস্যা হয়েছে (' + res.status + ')'));
+  return data;
+}
+async function issue(){
+  try{
+    const data = await api('/owner/issue', { method:'POST', body: JSON.stringify({
+      buyerName: $('buyerName').value.trim(), app: $('app').value,
+      plan: $('plan').value, months: parseInt($('months').value,10) || 1, deviceLimit: parseInt($('deviceLimit').value,10) || 1 })});
+    $('issued').innerHTML =
+      '<p><b>এই কোডটি এখনই লিখে রাখুন ও ক্রেতাকে পাঠান — এটি আর দেখানো হবে না:</b></p>' +
+      '<div class="code">' + data.code + '</div>' +
+      '<button onclick="navigator.clipboard.writeText(\'' + data.code + '\')">কোড কপি করুন</button>' +
+      '<p>ক্রেতা: ' + esc(data.buyerName) + ' | অ্যাপ: ' + data.app + ' | প্ল্যান: ' + data.plan +
+      (data.expiresAt ? ' | মেয়াদ শেষ: ' + new Date(data.expiresAt).toLocaleDateString('bn-BD') : ' | মেয়াদ নেই') + '</p>';
+  }catch(e){ $('issued').innerHTML = '<p class="msg">⚠️ ' + esc(e.message) + '</p>'; }
+}
+async function list(){
+  try{
+    const data = await api('/owner/list');
+    if (!data.codes.length){ $('listOut').textContent = 'এখনো কোনো কোড তৈরি হয়নি।'; return; }
+    let h = '<table><tr><th>ক্রেতা</th><th>অ্যাপ/প্ল্যান</th><th>ফোন</th><th>মেয়াদ</th><th>কাজ</th></tr>';
+    for (const c of data.codes){
+      h += '<tr><td>' + esc(c.buyerName) + (c.revoked ? ' <b>(বন্ধ)</b>' : '') + '</td>' +
+        '<td>' + c.app + '<br>' + c.plan + '</td>' +
+        '<td>' + c.devicesUsed + ' / ' + c.deviceLimit + '</td>' +
+        '<td>' + (c.expiresAt ? new Date(c.expiresAt).toLocaleDateString('bn-BD') : 'লাইফটাইম') + '</td>' +
+        '<td><button class="grey" onclick="unbind(\'' + c.codeId + '\')">ফোন ছাড়ুন</button>' +
+        '<button class="danger" onclick="revoke(\'' + c.codeId + '\')">বন্ধ করুন</button></td></tr>';
+    }
+    $('listOut').innerHTML = h + '</table>';
+  }catch(e){ $('listOut').textContent = '⚠️ ' + e.message; }
+}
+async function unbind(codeId){
+  if (!confirm('এই কোডের সব ফোন ছেড়ে দেবেন? তারপর ক্রেতা নতুন ফোনে কোড বসাতে পারবে।')) return;
+  try{ const d = await api('/owner/unbind', { method:'POST', body: JSON.stringify({ codeId, all:true }) });
+    alert('হয়ে গেছে। ছাড়া হয়েছে: ' + d.unbound + 'টি ফোন।'); list();
+  }catch(e){ alert('⚠️ ' + e.message); }
+}
+async function revoke(codeId){
+  if (!confirm('এই কোডটি পুরোপুরি বন্ধ করে দেবেন? ক্রেতা আর অ্যাপ খুলতে পারবে না।')) return;
+  try{ await api('/owner/revoke', { method:'POST', body: JSON.stringify({ codeId }) });
+    alert('কোড বন্ধ করা হয়েছে।'); list();
+  }catch(e){ alert('⚠️ ' + e.message); }
+}
+async function alerts(){
+  try{
+    const data = await api('/owner/alerts');
+    if (!data.alerts.length){ $('alertsOut').textContent = 'কোনো সতর্কবার্তা নেই। কেউ কোড শেয়ার করার চেষ্টা করেনি।'; return; }
+    let h = '<table><tr><th>সময়</th><th>ক্রেতা</th><th>অ্যাপ</th><th>অন্য ফোন</th></tr>';
+    for (const a of data.alerts){
+      h += '<tr><td>' + new Date(a.createdAt).toLocaleString('bn-BD') + '</td><td>' + esc(a.buyerName) +
+           '</td><td>' + a.app + '</td><td>' + esc(a.deviceHashPrefix) + '…</td></tr>';
+    }
+    $('alertsOut').innerHTML = h + '</table>';
+  }catch(e){ $('alertsOut').textContent = '⚠️ ' + e.message; }
+}
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// Restore from sessionStorage (this tab only).
+$('serverUrl').value = sessionStorage.getItem('aa_server') || '';
+$('token').value = sessionStorage.getItem('aa_token') || '';
+</script>
+</body>
+</html>
