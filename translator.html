@@ -846,7 +846,7 @@ dialog.seg-edit-dialog::backdrop{background:rgba(10,18,15,.55)}
 
 <section class="card" aria-label="YouTube লিংক">
   <h2>YouTube বয়ান — লিংক দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">যেকোনো YouTube বয়ান/ওয়াজ/লেকচারের লিংক দিলে Gemini ভিডিওটা <b>শুনে</b> পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। তারপর চাইলে যেকোনো ভাষায় <b>অনুবাদ</b>, আর দুটো থেকেই <b>SRT সাবটাইটেল</b> ফাইল ডাউনলোড করা যাবে। ⚙️ সেটিংস টাইলের নিজের Gemini API key-তেই চলবে।</p>
+  <p class="hint">যেকোনো YouTube বয়ান/ওয়াজ/লেকচারের লিংক দিলে Gemini ভিডিওটা <b>শুনে</b> পুরো কথা হুবহু লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবিতে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; সিলেটি উচ্চারণও বুঝে সঠিক বাংলা শব্দ বসবে, অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> আসবে। তারপর চাইলে যেকোনো ভাষায় <b>অনুবাদ</b>, আর দুটো থেকেই <b>SRT সাবটাইটেল</b> ফাইল ডাউনলোড করা যাবে। ⚙️ সেটিংস টাইলের নিজের Gemini API key-তেই চলবে।</p>
   <label for="ytUrl">YouTube ভিডিওর লিংক</label>
   <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=… অথবা https://youtu.be/…" autocomplete="off" spellcheck="false">
   <div class="row">
@@ -912,7 +912,7 @@ dialog.seg-edit-dialog::backdrop{background:rgba(10,18,15,.55)}
 <div id="panelAudio" class="hidden">
 <section class="card" aria-label="অডিও ফাইল">
   <h2>অডিও থেকে লেখা — ফাইল দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একে একে যাবে, শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। বাংলা, আরবি, উর্দূ, ইংরেজি মিশ্র বক্তব্য হলেও প্রতিটি অংশ মূল ভাষাতেই থাকবে; আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে, আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর <b>পুরো লেখা এক বোতামে একসাথে</b> ডাউনলোড হবে।</p>
+  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একে একে যাবে, শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবি হরফে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; মিশ্র বক্তব্যে প্রতিটা অংশ নিজের লিপিতে থাকবে, আরবি কথা বাংলায় লেখা হবে না। সিলেটি বা আঞ্চলিক উচ্চারণ হলেও বুঝে সঠিক বাংলা শব্দ বসবে। আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে, আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর <b>পুরো লেখা এক বোতামে একসাথে</b> ডাউনলোড হবে।</p>
   <div class="drop" id="audioDrop">
     <strong>🎙️ অডিও/ভিডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
     <div style="margin-top:12px;text-align:left"><input type="file" id="audioFileInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.amr,.mp4,.mov,.webm,.mkv,.3gp"></div>
@@ -2147,7 +2147,7 @@ async function geminiCall(parts){
 /* raw-text variant of geminiCall: same key rotation, quota waits and Bengali
    error messages, but returns the model's raw text (used by YouTube mode,
    which asks for a JSON array rather than the {source,translation} object) */
-async function geminiRawCallWithKey(parts, key, timeoutMs){
+async function geminiRawCallWithKey(parts, key, timeoutMs, genConfig){
   var quotaWaits=[5000,15000,30000], otherWaits=[2000,4000,8000];
   var lastStatus=0, lastError=null;
   for(var attempt=0; attempt<4; attempt++){
@@ -2155,7 +2155,7 @@ async function geminiRawCallWithKey(parts, key, timeoutMs){
       var res = await fetchWithTimeout("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(getModel())+":generateContent",{
         method:"POST",
         headers:{ "Content-Type":"application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:{ responseMimeType:"application/json" } })
+        body: JSON.stringify({ contents:[{ role:"user", parts:parts }], generationConfig:Object.assign({ responseMimeType:"application/json" }, genConfig||{}) })
       }, timeoutMs||240000);
       lastStatus = res.status;
       if(res.ok){
@@ -2195,7 +2195,7 @@ async function geminiRawCallWithKey(parts, key, timeoutMs){
   if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
   return { error:"সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
-async function geminiRawCall(parts, timeoutMs){
+async function geminiRawCall(parts, timeoutMs, genConfig){
   if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
   var tried={}, lastQuotaResult=null;
   while(true){
@@ -2206,7 +2206,7 @@ async function geminiRawCall(parts, timeoutMs){
       return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
     }
     tried[idx]=true;
-    var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs);
+    var r=await geminiRawCallWithKey(parts, keyEntries[idx].k, timeoutMs, genConfig);
     if(r&&r.dailyQuota){
       markKeyExhausted(idx);
       var nextIdx=activeKeyIndex(); if(nextIdx>=0) showToast("Key "+bnNum(idx+1)+"-এর আজকের কোটা শেষ — এখন Key "+bnNum(nextIdx+1)+" দিয়ে চলছে। ওই key-র কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে।","warn",{key:"key-switch"});
@@ -2695,12 +2695,44 @@ $("exportTextTargetBtn").addEventListener("click",function(){ exportText(false);
 /* ================= MODE 3: YouTube =========================== */
 /* ============================================================= */
 var ytSegments=[], ytTranslated=[], ytBusy=false, ytProjectId=null;
-var YT_DEFAULT_TRANSCRIPT_PROMPT = [
+/* শুনে লেখার (ট্রান্সক্রিপশন) অভিন্ন কঠোর নিয়ম — অডিও ও YouTube দুই জায়গাতেই
+   একই নিয়ম যায়: হুবহু লেখা, প্রতিটা ভাষা নিজের লিপিতে, সিলেটি/আঞ্চলিক
+   উচ্চারণ বুঝে সঠিক বাংলা, অস্পষ্ট হলে [অস্পষ্ট]। অনুবাদ আলাদা থাকে। */
+var VERBATIM_TRANSCRIPT_RULES = [
+"=== TRANSCRIPTION RULES — FOLLOW EXACTLY ===",
+"1. VERBATIM AND ACCURATE: Write exactly what is spoken, word for word, in the order spoken. Do NOT translate, summarize, paraphrase, polish, correct the speaker's grammar, reorder, add words, or drop words. Keep repetitions. Use punctuation only to mark pauses and sentence ends.",
+"2. LISTEN CAREFULLY TO EVERY WORD: Accuracy matters more than speed. Pay special attention to names of people and places, book titles, religious and technical terms, and numbers. Use the surrounding context only to choose between words that sound alike — never invent a word that was not said. If a word or part is truly unclear or inaudible, write [অস্পষ্ট] in its place instead of guessing.",
+"3. SCRIPT RULE (STRICT — THE MOST IMPORTANT RULE): Write every word in the native script of the language it is actually spoken in at that moment, even when the language changes in the middle of a sentence. NEVER transliterate speech into another language's script, and never use Roman/Latin letters for non-English speech:",
+"   - Arabic speech → Arabic letters. Example: أشهد أن لا إله إلا الله — never আশহাদু আল্লা ইলাহা ইল্লাল্লাহ, never \"Ashhadu alla ilaha illallah\".",
+"   - Bengali speech → Bengali letters. Example: আমি এখন বইটা পড়ছি — never in Arabic or Roman letters.",
+"   - Urdu speech → Urdu script with correct Urdu spelling and Urdu letters (ٹ ڈ ڑ ے ھ). Example: آپ کیسے ہیں؟ میں ٹھیک ہوں۔ — never in Bengali, Devanagari or Roman letters.",
+"   - Hindi speech → Devanagari. Example: आप कैसे हैं? मैं ठीक हूँ। — never in Urdu, Bengali or Roman letters.",
+"   - Persian (Farsi) speech → Persian script with Persian letters (پ چ گ ژ) and Persian spelling. Example: شما چطور هستید؟ من خوبم. — never in Bengali or Roman letters.",
+"   - English speech → English (Latin) letters. Any other language (Pashto, Sindhi, Punjabi, Turkish, Malay, etc.) → that language's own native script and spelling.",
+"4. MIXED SPEECH: A lecture may move between languages — for example Bengali explanation, then an Arabic verse, then Bengali again, or Urdu/Hindi/Persian quotations inside Bengali speech. Keep each part in its own language and script, in the order spoken, inside the same segment if needed. Do not convert the whole segment into one language or one script.",
+"5. QUOTATIONS STAY IN THEIR OWN LANGUAGE: Qur'an verses, hadith, duas, dhikr, the shahada, salawat and Arabic phrases (such as الحمد لله، إن شاء الله، صلى الله عليه وسلم) must always be written in Arabic script with their exact wording, even when the speaker around them is speaking Bengali or Urdu and even if the speaker pronounces them with a Bengali/Urdu accent. Likewise an Urdu couplet stays in Urdu script, a Persian verse in Persian script, a Hindi quotation in Devanagari.",
+"6. LOANWORDS: A word of Arabic/Urdu/Persian origin that the speaker uses as an ordinary Bengali word inside Bengali speech (such as কিতাব, মাদ্রাসা, দুনিয়া, খবর) stays in Bengali script as Bengali. Only speech that is actually Arabic/Urdu/Persian/Hindi — a phrase, quotation or passage in that language — goes in that language's script.",
+"7. URDU vs HINDI vs ARABIC vs PERSIAN: These can sound similar — decide by the words and grammar actually used. If the speaker is speaking Urdu, write Urdu script; if Hindi, Devanagari; if Arabic, Arabic spelling; if Persian, Persian spelling. A single word shared by two languages follows the language of the sentence around it.",
+"8. BENGALI DIALECTS: The speaker may speak Sylheti (সিলেটি) or another regional Bengali dialect (Chattogram, Noakhali, Barisal, Rangpur, etc.) or pronounce words with a regional accent. Understand what is meant and write the correct standard Bengali word in Bengali script — for example Sylheti আমি যাইরাম is written আমি যাচ্ছি. Do not write garbled sound-alike Bengali, and do not switch to another script because of the accent.",
+"9. BEFORE ANSWERING, CHECK EVERY SEGMENT: Is any Arabic speech written in Bengali or Roman letters? Fix it to Arabic. Any Bengali in Arabic letters? Fix it to Bengali. Urdu in Devanagari/Bengali, Hindi in Urdu/Bengali, Persian in Bengali/Roman? Fix each to its own script. Does every word make sense as heard in context? If a word looks wrong, listen to that part again in your mind and correct it, or mark it [অস্পষ্ট] if it cannot be heard clearly."
+].join("\n");
+var YT_OLD_TRANSCRIPT_PROMPT = [
 "You are an expert transcriber. Listen to the speech in this YouTube video carefully and transcribe EVERYTHING that is spoken, word for word, in the ORIGINAL spoken language of the video. Do NOT translate.",
 "",
 "OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary.",
 "Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken (use HH:MM:SS format if the video is longer than one hour).",
 "Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment.",
+"Cover the WHOLE video from beginning to end. Do not summarize, do not skip anything, do not add speaker names or descriptions."
+].join("\n");
+var YT_DEFAULT_TRANSCRIPT_PROMPT = [
+"You are an expert transcriber. Listen to the speech in this YouTube video carefully and transcribe EVERYTHING that is spoken, word for word, exactly as spoken. Do NOT translate — translation is done separately afterwards.",
+"Detect the spoken language(s) automatically, part by part — the language may change from sentence to sentence or even inside a sentence.",
+"",
+VERBATIM_TRANSCRIPT_RULES,
+"",
+"OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary.",
+"Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken (use HH:MM:SS format if the video is longer than one hour).",
+"Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment. When the language/script changes at a natural pause, a new segment may start there; otherwise keep the mixed parts together in spoken order.",
 "Cover the WHOLE video from beginning to end. Do not summarize, do not skip anything, do not add speaker names or descriptions."
 ].join("\n");
 var YT_DEFAULT_TRANSLATE_PROMPT = [
@@ -2711,7 +2743,11 @@ var YT_DEFAULT_TRANSLATE_PROMPT = [
 "OUTPUT FORMAT: Return ONLY a valid JSON array of {\"start\":\"...\",\"end\":\"...\",\"text\":\"...\"} objects, nothing else — no markdown fences."
 ].join("\n");
 fillLangSelect($("ytTargetLang"), false, load("kitab_yt_tgt")||"bangla");
-$("ytTranscriptPrompt").value = load("kitab_yt_prompt_t") || YT_DEFAULT_TRANSCRIPT_PROMPT;
+/* আগের আসল প্রম্পট সেভ থাকলে নতুন কঠোর নিয়মের প্রম্পটে বদলে যাবে;
+   নিজে বদলানো প্রম্পট হুবহু থাকবে */
+var ytSavedTranscriptPrompt = load("kitab_yt_prompt_t");
+if(ytSavedTranscriptPrompt===YT_OLD_TRANSCRIPT_PROMPT){ ytSavedTranscriptPrompt=YT_DEFAULT_TRANSCRIPT_PROMPT; save("kitab_yt_prompt_t",ytSavedTranscriptPrompt); }
+$("ytTranscriptPrompt").value = ytSavedTranscriptPrompt || YT_DEFAULT_TRANSCRIPT_PROMPT;
 $("ytTranslatePrompt").value = load("kitab_yt_prompt_tr") || YT_DEFAULT_TRANSLATE_PROMPT;
 function ytToggleCustom(){ $("ytTargetCustom").classList.toggle("hidden", $("ytTargetLang").value!=="custom"); }
 $("ytTargetLang").addEventListener("change",function(){ ytToggleCustom(); save("kitab_yt_tgt",$("ytTargetLang").value); });
@@ -2850,7 +2886,7 @@ async function ytDoTranscript(){
   ytBusy=true; ytSetBusy(true);
   ytProgressStart("🎧 বয়ান শোনা হচ্ছে");
   ytSetStatus("🎧 ভিডিও শোনা হচ্ছে — Gemini পুরো বয়ান শুনে লিখছে। লম্বা ভিডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
-  var result=await geminiRawCall([ { text: $("ytTranscriptPrompt").value }, { fileData:{ fileUri:url } } ], 300000);
+  var result=await geminiRawCall([ { text: $("ytTranscriptPrompt").value }, { fileData:{ fileUri:url } } ], 300000, { temperature:0 });
   ytBusy=false; ytSetBusy(false);
   if(result.error){ ytProgressFinish(false,""); ytSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
   var segs=parseSegmentsJson(result.text);
@@ -3518,22 +3554,22 @@ function audioParseSegsAllowEmpty(text){
 async function audioTranscribePart(plan,start,end,src,depth){
   var partDur=end-start;
   var langLine=src.auto
-    ? "Detect the spoken language(s) automatically."
-    : "The main spoken language is "+src.en+", but the speech may mix in other languages.";
+    ? "Detect the spoken language(s) automatically, part by part — the language may change from sentence to sentence or even inside a sentence."
+    : "The main spoken language is "+src.en+", but this does NOT mean everything must be written in "+src.en+" or in its script: whenever the speaker switches to another language, that part must be written in that language's own script (see the SCRIPT RULE below).";
   var partLine=plan.method==="direct"
     ? "Cover the WHOLE audio from beginning to end."
     : "This audio is ONE PART of a longer recording (the part from "+audioFmtClock(start)+" to "+audioFmtClock(end)+" of the full recording, about "+Math.round(partDur)+" seconds long). Transcribe only what is spoken in THIS part, and give timestamps RELATIVE TO THE START OF THIS PART, beginning at 00:00.";
   var prompt=[
-    "You are an expert transcriber. Listen to this audio carefully and transcribe EVERYTHING that is spoken, word for word. Do NOT translate.",
+    "You are an expert transcriber. Listen to this audio carefully and transcribe EVERYTHING that is spoken, word for word, exactly as spoken. Do NOT translate — translation is done separately afterwards.",
     langLine,
-    "MIXED LANGUAGE RULE: The speech may mix Bengali, Arabic, Urdu and English. Keep each part in its ORIGINAL language and script exactly as spoken — never convert one language into another.",
-    "ARABIC QUOTATIONS: Qur'an verses, hadith texts, duas and other Arabic quotations must stay untranslated, written in Arabic script.",
-    "UNCLEAR PARTS: Where speech is unclear or inaudible, write [অস্পষ্ট] in place of that part instead of guessing.",
+    "",
+    VERBATIM_TRANSCRIPT_RULES,
+    "",
     partLine,
     "",
     "OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary. If there is no speech at all in this part, return [].",
     "Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken, relative to the start of this audio part.",
-    "Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment.",
+    "Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment. When the language/script changes at a natural pause, a new segment may start there; otherwise keep the mixed parts together in spoken order.",
     "Do not summarize, do not skip anything, do not add speaker names or descriptions."
   ].join("\n");
   var canSplit=partDur>150&&depth<3;
@@ -3547,7 +3583,7 @@ async function audioTranscribePart(plan,start,end,src,depth){
       if(attempt+1<maxAttempts){ await sleep(2000); continue; }
       break;
     }
-    var result=await geminiRawCall([ { text: prompt }, { inlineData:{ mimeType:part.mime, data:part.data } } ], 300000);
+    var result=await geminiRawCall([ { text: prompt }, { inlineData:{ mimeType:part.mime, data:part.data } } ], 300000, { temperature:0 });
     if(audioCancel) return { cancelled:true };
     if(result.error){
       if(result.quota||result.allExhausted) return { error:result.error, quota:true };
