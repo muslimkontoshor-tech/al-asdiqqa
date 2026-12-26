@@ -274,8 +274,8 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .book-page p{margin:0 0 .75em;text-indent:1.2em}
 .book-page p:first-of-type{text-indent:0}
 .book-page canvas{width:100%;height:auto;display:block}
-.book-page.flip-next{animation:pageFlipNext .45s ease}
-.book-page.flip-prev{animation:pageFlipPrev .45s ease}
+.book-page.flip-next{animation:pageFlipNext .25s ease-out}
+.book-page.flip-prev{animation:pageFlipPrev .25s ease-out}
 @keyframes pageFlipNext{0%{transform:rotateY(0)}45%{transform:rotateY(-14deg)}100%{transform:rotateY(0)}}
 @keyframes pageFlipPrev{0%{transform:rotateY(0)}45%{transform:rotateY(14deg)}100%{transform:rotateY(0)}}
 @media (prefers-reduced-motion: reduce){.book-page.flip-next,.book-page.flip-prev{animation:none}}
@@ -330,8 +330,8 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .book-page.single::before{inset-inline-start:0;background:linear-gradient(270deg,transparent,rgba(60,40,15,.22))}
 .book-page::after{content:"";position:absolute;top:3px;bottom:3px;width:5px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(120,95,60,.35) 0 1px,transparent 1px 2px)}
 .book-page.left::after{left:1px}.book-page.right::after,.book-page.single::after{right:1px}
-.book-page.flip-next{animation:pageFlipNext .5s ease;transform-origin:left center}
-.book-page.flip-prev{animation:pageFlipPrev .5s ease;transform-origin:right center}
+.book-page.flip-next{animation:pageFlipNext .25s ease-out;transform-origin:left center}
+.book-page.flip-prev{animation:pageFlipPrev .25s ease-out;transform-origin:right center}
 @keyframes pageFlipNext{0%{transform:rotateY(0)}40%{transform:rotateY(-26deg);filter:brightness(.92)}100%{transform:rotateY(0)}}
 @keyframes pageFlipPrev{0%{transform:rotateY(0)}40%{transform:rotateY(26deg);filter:brightness(.92)}100%{transform:rotateY(0)}}
 .book-stage.scroll-mode{touch-action:pan-y;overflow-y:auto;max-height:80vh;align-items:flex-start}
@@ -345,9 +345,10 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .reader.open .book-stage{position:absolute;inset:0;height:100%;border-radius:0;padding:10px 6px;background:radial-gradient(ellipse at center,#3a2a1a 0%,#1d1409 82%)}
 .reader.open .book-stage.scroll-mode{max-height:none}
 .book-zoom{height:100%;align-items:center}
-.book-zoom.snap{transition:transform .3s ease}
+.book-zoom.snap{transition:transform .22s ease-out}
 .book-page.pdf-page{padding:0;min-height:0;max-height:none;flex:none;line-height:0;background:#fff}
-.book-page.pdf-page canvas{width:100%;height:auto;display:block}
+.book-page.pdf-page canvas{width:100%;height:auto;display:block;background:#fff}
+.page-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8a7a5f;font-weight:700;line-height:1.5;pointer-events:none}
 .book-page.text-page{height:100%;min-height:0;max-height:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .book-page.text-page.single{flex:none;width:min(680px,100%)}
 .book-scroll .book-page{max-width:680px}
@@ -5974,6 +5975,10 @@ $("shelfGrid").addEventListener("click",async function(e){
     var id=delYes.getAttribute("data-shelf-del-yes");
     var bk=shelfBooks.filter(function(b){return b.id===id;})[0];
     await shelfDelete(id); shelfDeleteArm="";
+    if(readerCachedPdf&&readerCachedPdf.id===id){
+      try{ readerCachedPdf.doc.destroy(); }catch(e){}
+      readerCachedPdf=null; readerClearPageCache("");
+    }
     if(reader.book&&reader.book.id===id) readerClose();
     shelfStatus("বই মুছে ফেলা হয়েছে"+(bk?" — "+bk.title:"")+"।","info");
     shelfRender(); return;
@@ -6307,7 +6312,7 @@ function readerScheduleSharpRender(){
       if(readerZoom.s>have*1.12)
         readerRenderPdfCanvas(cv,parseInt(cv.getAttribute("data-pdf-page"),10),cssW,readerZoom.s);
     });
-  },260);
+  },180);
 }
 /* ---- reading chrome: slim top/bottom bars that hide while reading ---- */
 var readerChromeTimer=null;
@@ -6385,6 +6390,8 @@ async function readerOpen(id,opts){
     navPush("shelf","reader",id);
   }
   readerStopSpeak();
+  if(reader.pdfDoc&&reader.book&&reader.book.format==="pdf")
+    readerCachedPdf={id:reader.book.id,doc:reader.pdfDoc,toc:reader.toc||[]};
   reader.book=book; reader.pdfDoc=null; reader.pdfTexts=null; reader.panel="";
   $("readerPanel").classList.add("hidden");
   readerCloseDrawer();
@@ -6397,25 +6404,43 @@ async function readerOpen(id,opts){
   readerStatus("⏳ বই খোলা হচ্ছে…","info");
   try{
     if(book.format==="pdf"){
-      var data=await shelfGetFile(book.id);
-      if(!data) throw new Error("বইয়ের ফাইল ডিভাইসে পাওয়া যায়নি — বইটা আবার যোগ করুন");
-      if(!window.pdfjsLib) throw new Error("PDF পড়ার লাইব্রেরি লোড হয়নি — ইন্টারনেটে একবার পেজ খুললে তারপর অফলাইনেও চলবে");
-      reader.pdfDoc=await window.pdfjsLib.getDocument({data:data}).promise;
-      book.pageCount=reader.pdfDoc.numPages;
-      reader.toc=[];
-      try{
-        var outline=await reader.pdfDoc.getOutline();
-        if(outline&&outline.length){
-          for(var i=0;i<outline.length;i++){
-            var dest=outline[i].dest;
-            if(typeof dest==="string") dest=await reader.pdfDoc.getDestination(dest);
-            if(dest&&dest[0]){
-              var idx=await reader.pdfDoc.getPageIndex(dest[0]);
-              reader.toc.push({title:outline[i].title,page:idx});
+      if(readerCachedPdf&&readerCachedPdf.id===book.id&&readerCachedPdf.doc){
+        /* same book reopened: the document and rendered pages are
+           still in memory — no reload, first page shows at once */
+        reader.pdfDoc=readerCachedPdf.doc;
+        reader.toc=readerCachedPdf.toc||[];
+        book.pageCount=reader.pdfDoc.numPages;
+      }else{
+        if(readerCachedPdf&&readerCachedPdf.doc){ try{ readerCachedPdf.doc.destroy(); }catch(e){} }
+        readerCachedPdf=null;
+        readerClearPageCache(book.id);
+        var data=await shelfGetFile(book.id);
+        if(!data) throw new Error("বইয়ের ফাইল ডিভাইসে পাওয়া যায়নি — বইটা আবার যোগ করুন");
+        if(!window.pdfjsLib) throw new Error("PDF পড়ার লাইব্রেরি লোড হয়নি — ইন্টারনেটে একবার পেজ খুললে তারপর অফলাইনেও চলবে");
+        /* the document is opened once and kept open for the whole
+           reading session — turning a page never reloads it */
+        reader.pdfDoc=await window.pdfjsLib.getDocument({data:data}).promise;
+        book.pageCount=reader.pdfDoc.numPages;
+        reader.toc=[];
+        /* outline loads in the background; it must not delay page one */
+        (async function(doc,bookId){
+          try{
+            var outline=await doc.getOutline();
+            if(!outline||!outline.length) return;
+            var toc=[];
+            for(var i=0;i<outline.length;i++){
+              var dest=outline[i].dest;
+              if(typeof dest==="string") dest=await doc.getDestination(dest);
+              if(dest&&dest[0]){
+                var idx=await doc.getPageIndex(dest[0]);
+                toc.push({title:outline[i].title,page:idx});
+              }
             }
-          }
-        }
-      }catch(e){}
+            if(reader.book&&reader.book.id===bookId) reader.toc=toc;
+            if(readerCachedPdf&&readerCachedPdf.id===bookId) readerCachedPdf.toc=toc;
+          }catch(e){}
+        })(reader.pdfDoc,book.id);
+      }
       reader.page=Math.min(book.pageCount-1,Math.max(0,Math.round((book.progress.frac||0)*(book.pageCount-1))));
       if(book.progress&&typeof book.progress.pdfPage==="number") reader.page=Math.min(book.pageCount-1,book.progress.pdfPage);
     }else{
@@ -6439,7 +6464,15 @@ async function readerOpen(id,opts){
 function readerCloseRender(){
   reader.openToken=(reader.openToken||0)+1;
   readerStopSpeak();
-  if(reader.pdfDoc){ try{ reader.pdfDoc.destroy(); }catch(e){} reader.pdfDoc=null; }
+  clearTimeout(readerSaveTimer);
+  readerSaveProgressNow();
+  readerPrefetchQueue=[];
+  if(reader.pdfDoc&&reader.book){
+    /* keep the opened document and its rendered pages in memory:
+       reopening this book is instant, page cache intact */
+    readerCachedPdf={id:reader.book.id,doc:reader.pdfDoc,toc:reader.toc||[]};
+    reader.pdfDoc=null;
+  }
   reader.book=null;
   clearTimeout(readerChromeTimer);
   readerCloseDrawer();
@@ -6469,31 +6502,205 @@ function readerPageHtml(page){
     +page.paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join("");
   return {html:html,style:style};
 }
-async function readerRenderPdfCanvas(cv,n,cssWidth,boost){
-  if(!cv||!reader.pdfDoc) return;
-  var token=cv._rt=(cv._rt||0)+1;
-  try{
-    var pg=await reader.pdfDoc.getPage(n+1);
-    var base=pg.getViewport({scale:1});
-    /* render at 2-3x the display size (device pixel ratio) so the page
-       is sharp; zooming re-renders with a higher boost */
-    var b=Math.max(1,Math.min(3.5,boost||1));
-    var scale=(cssWidth/base.width)*readerDpr()*b;
-    var maxW=3000;
-    if(base.width*scale>maxW) scale=maxW/base.width;
-    var vp=pg.getViewport({scale:scale});
-    var tmp=document.createElement("canvas");
-    tmp.width=Math.max(1,Math.round(vp.width));
-    tmp.height=Math.max(1,Math.round(vp.height));
-    await pg.render({canvasContext:tmp.getContext("2d"),viewport:vp}).promise;
-    if(cv._rt!==token||!cv.isConnected) return;
-    cv.width=tmp.width; cv.height=tmp.height;
-    cv.getContext("2d").drawImage(tmp,0,0);
-    cv.dataset.cssWidth=cssWidth;
-    cv.dataset.boost=b;
-  }catch(e){
-    if(cv._rt===token) readerStatus("✕ পৃষ্ঠা দেখানো যায়নি: "+(e&&e.message?e.message:e),"error");
+/* ===== fast page turning: rendered-page cache + prefetch =====
+   Every rendered PDF page is kept as a bitmap in memory. The pages
+   before and after the current one (2-3 each way) are rendered ahead
+   of time in the background, so a flip just draws the ready bitmap —
+   no waiting, no re-render when coming back to a page. A page that
+   is not ready yet paints first at display size (fast) and sharpens
+   a moment later, so the reader never stares at a blank page. */
+var readerCachedPdf=null;      /* last opened PDF doc, kept open */
+var readerPageCache={};        /* "page|widthBucket" -> bitmap */
+var readerCacheBookId="";
+var readerPageAspect={};       /* page -> height/width */
+var readerInflight={};         /* "page|widthBucket" -> render entry */
+var readerPrefetchQueue=[];
+var readerPrefetchRunning=false;
+var readerPrefetchKickTimer=null;
+function readerClearPageCache(bookId){
+  Object.keys(readerInflight).forEach(function(k){ readerCancelInflight(readerInflight[k]); });
+  readerInflight={};
+  readerPageCache={};
+  readerPageAspect={};
+  readerPrefetchQueue=[];
+  readerCacheBookId=bookId||"";
+}
+function readerCancelInflight(entry){
+  if(!entry||entry.cancelled) return;
+  entry.cancelled=true;
+  if(entry.task){ try{ entry.task.cancel(); }catch(e){} }
+}
+function readerCacheBest(n){
+  var best=null;
+  Object.keys(readerPageCache).forEach(function(k){
+    var e=readerPageCache[k];
+    if(e.n===n&&(!best||e.w>best.w)) best=e;
+  });
+  return best;
+}
+function readerCacheGet(n,minW){
+  var best=null;
+  Object.keys(readerPageCache).forEach(function(k){
+    var e=readerPageCache[k];
+    if(e.n===n&&e.w>=minW*0.92&&(!best||e.w<best.w)) best=e;
+  });
+  return best;
+}
+function readerCachePut(bmp){
+  readerPageCache[bmp.n+"|"+Math.round(bmp.w/64)]=bmp;
+  /* bound memory: evict pages farthest from the current one first */
+  var keys=Object.keys(readerPageCache), pixels=0;
+  keys.forEach(function(k){ pixels+=readerPageCache[k].w*readerPageCache[k].h; });
+  if(keys.length<=22&&pixels<=30000000) return;
+  var center=reader.page||0;
+  keys.sort(function(a,b){
+    var ea=readerPageCache[a],eb=readerPageCache[b];
+    var da=Math.abs(ea.n-center),db=Math.abs(eb.n-center);
+    return db-da||ea.at-eb.at;
+  });
+  while(keys.length&&(Object.keys(readerPageCache).length>22||pixels>30000000)){
+    var k=keys.shift(), e=readerPageCache[k];
+    if(!e||Math.abs(e.n-center)<=1) continue;
+    pixels-=e.w*e.h;
+    delete readerPageCache[k];
   }
+}
+function readerRenderBitmap(n,targetW,priority){
+  var hit=readerCacheGet(n,targetW);
+  if(hit) return Promise.resolve(hit);
+  var key=n+"|"+Math.round(targetW/64);
+  var inf=readerInflight[key];
+  if(inf&&!inf.cancelled) return inf.promise;
+  var bigger=null;
+  Object.keys(readerInflight).forEach(function(k){
+    var e=readerInflight[k];
+    if(e.n===n&&!e.cancelled&&e.w>=targetW*0.92) bigger=e;
+  });
+  if(bigger) return bigger.promise;
+  var doc=reader.pdfDoc, bookId=reader.book?reader.book.id:"";
+  if(!doc) return Promise.resolve(null);
+  var entry={n:n,w:targetW,task:null,cancelled:false,priority:priority||"visible",promise:null};
+  entry.promise=(async function(){
+    try{
+      var pg=await doc.getPage(n+1);
+      if(entry.cancelled) return null;
+      var base=pg.getViewport({scale:1});
+      if(base.width>0) readerPageAspect[n]=base.height/base.width;
+      var vp=pg.getViewport({scale:targetW/base.width});
+      var tmp=document.createElement("canvas");
+      tmp.width=Math.max(1,Math.round(vp.width));
+      tmp.height=Math.max(1,Math.round(vp.height));
+      var tctx=tmp.getContext("2d",{alpha:false});
+      tctx.fillStyle="#ffffff";
+      tctx.fillRect(0,0,tmp.width,tmp.height);
+      entry.task=pg.render({canvasContext:tctx,viewport:vp});
+      await entry.task.promise;
+      var bmp={n:n,w:tmp.width,h:tmp.height,canvas:tmp,at:Date.now()};
+      if(readerCacheBookId===bookId) readerCachePut(bmp);
+      return bmp;
+    }catch(e){
+      return null; /* cancelled or doc closed — caller keeps what it has */
+    }finally{
+      if(readerInflight[key]===entry) delete readerInflight[key];
+    }
+  })();
+  readerInflight[key]=entry;
+  return entry.promise;
+}
+function readerDrawBitmap(cv,bmp,cssWidth,boost){
+  if(!cv||!bmp) return;
+  cv.width=bmp.w; cv.height=bmp.h;
+  cv.getContext("2d",{alpha:false}).drawImage(bmp.canvas,0,0);
+  cv.dataset.cssWidth=cssWidth;
+  cv.dataset.boost=Math.max(1,Math.min(3.5,boost||1));
+  cv.dataset.done="1";
+  if(bmp.h>0) cv.style.aspectRatio=(bmp.w/bmp.h);
+  var wrap=cv.parentElement;
+  if(wrap){
+    if(bmp.h>0&&wrap.classList.contains("pdf-page")) wrap.style.aspectRatio=(bmp.w/bmp.h);
+    var ph=wrap.querySelector(".page-loading");
+    if(ph) ph.remove();
+  }
+}
+/* Show page n on canvas cv: ready bitmap draws in the same frame;
+   otherwise a fast display-size render paints first, then the sharp
+   2-3x render replaces it. Returns a promise for the sharp bitmap. */
+function readerRenderPdfCanvas(cv,n,cssWidth,boost){
+  if(!cv||!reader.pdfDoc) return Promise.resolve(null);
+  var token=cv._rt=(cv._rt||0)+1;
+  var b=Math.max(1,Math.min(3.5,boost||1));
+  var hiW=Math.min(3000,Math.round(cssWidth*readerDpr()*b));
+  var loW=Math.max(300,Math.min(900,Math.round(cssWidth)));
+  var best=readerCacheBest(n);
+  if(best) readerDrawBitmap(cv,best,cssWidth,b); /* instant, same frame */
+  if(best&&best.w>=hiW*0.92) return Promise.resolve(best);
+  function stillCurrent(){
+    return cv._rt===token&&cv.isConnected&&
+      parseInt(cv.getAttribute("data-pdf-page"),10)===n;
+  }
+  return (async function(){
+    var shown=best;
+    if(b<=1.05&&(!shown||shown.w<loW*0.92)){
+      var lo=await readerRenderBitmap(n,loW,"visible");
+      if(lo&&stillCurrent()){ readerDrawBitmap(cv,lo,cssWidth,b); shown=lo; }
+    }
+    var hi=await readerRenderBitmap(n,hiW,"visible");
+    if(hi&&stillCurrent()){ readerDrawBitmap(cv,hi,cssWidth,b); shown=hi; }
+    if(!shown&&stillCurrent())
+      readerStatus("✕ পৃষ্ঠা দেখানো যায়নি — আবার চেষ্টা করুন।","error");
+    return shown;
+  })();
+}
+/* Render the neighbouring pages ahead of time, nearest first:
+   next/previous at display size, then sharp, then 2 and 3 pages out.
+   One at a time in the background so it never fights the visible page. */
+function readerPrefetchAround(center){
+  var book=reader.book;
+  if(!book||book.format!=="pdf"||!reader.pdfDoc) return;
+  if(readerPrefs.mode==="scroll") return; /* scroll observer covers it */
+  var cssW=reader.viewCssW;
+  if(!cssW) return;
+  var step=reader.viewStep||1, total=readerTotal();
+  var loW=Math.max(300,Math.min(900,Math.round(cssW)));
+  var hiW=Math.min(2600,Math.round(cssW*readerDpr()));
+  var spreads=[1,-1,2,-2,3,-3], queue=[];
+  [loW,hiW].forEach(function(w,pass){
+    spreads.forEach(function(off){
+      if(pass===0&&Math.abs(off)>2) return; /* far pages: sharp pass only after near ones */
+      var first=center+off*step;
+      for(var i=0;i<step;i++){
+        var n=first+i;
+        if(n<0||n>=total) continue;
+        if(readerCacheGet(n,w)) continue;
+        queue.push({n:n,w:w});
+      }
+    });
+  });
+  /* order: +1lo -1lo +2lo -2lo, then +1hi -1hi +2hi -2hi +3hi -3hi */
+  readerPrefetchQueue=queue;
+  /* free the worker from prefetch renders that are now far away */
+  Object.keys(readerInflight).forEach(function(k){
+    var e=readerInflight[k];
+    if(e.priority==="prefetch"&&Math.abs(e.n-center)>3*step+1) readerCancelInflight(e);
+  });
+  clearTimeout(readerPrefetchKickTimer);
+  readerPrefetchKickTimer=setTimeout(readerKickPrefetch,120);
+}
+function readerKickPrefetch(){
+  if(readerPrefetchRunning) return;
+  readerPrefetchRunning=true;
+  (async function(){
+    try{
+      while(readerPrefetchQueue.length){
+        if(!reader.book||reader.book.format!=="pdf"||!reader.pdfDoc) break;
+        var it=readerPrefetchQueue.shift();
+        if(readerCacheGet(it.n,it.w)) continue;
+        await readerRenderBitmap(it.n,it.w,"prefetch");
+      }
+    }finally{
+      readerPrefetchRunning=false;
+    }
+  })();
 }
 var readerPdfScrollScale=1;
 async function readerRender(flip){
@@ -6514,8 +6721,11 @@ async function readerRender(flip){
     for(var i=0;i<total;i++) all.push(i);
     if(book.format==="pdf"){
       var sw=Math.round(Math.min(availW,680*readerPdfScrollScale));
+      reader.viewCssW=sw; reader.viewStep=1;
+      var sAspect=readerPageAspect[reader.page]||reader.pdfAspect||1.414;
       stage.innerHTML='<div class="book-scroll" id="bookZoom">'+all.map(function(n){
-        return '<div class="book-page single pdf-page" data-scroll-page="'+n+'" style="background:'+paper.bg+';width:'+sw+'px;max-width:none"><canvas data-pdf-page="'+n+'"></canvas><div style="text-align:center;font-weight:700;padding:8px 0;color:'+paper.fg+';line-height:1.5">পৃষ্ঠা '+bnNum(n+1)+'</div></div>';
+        var a=readerPageAspect[n]||sAspect;
+        return '<div class="book-page single pdf-page" data-scroll-page="'+n+'" style="background:'+paper.bg+';width:'+sw+'px;max-width:none"><canvas data-pdf-page="'+n+'" style="aspect-ratio:'+(1/a)+'"></canvas><div style="text-align:center;font-weight:700;padding:8px 0;color:'+paper.fg+';line-height:1.5">পৃষ্ঠা '+bnNum(n+1)+'</div></div>';
       }).join("")+'</div>';
       var io=("IntersectionObserver" in window)?new IntersectionObserver(function(entries){
         entries.forEach(function(en){
@@ -6524,7 +6734,7 @@ async function readerRender(flip){
           var cv=en.target.querySelector("canvas[data-pdf-page]");
           if(cv&&!cv.dataset.done){ cv.dataset.done="1"; readerRenderPdfCanvas(cv,parseInt(cv.getAttribute("data-pdf-page"),10),sw); }
         });
-      },{root:stage,rootMargin:"700px"}):null;
+      },{root:stage,rootMargin:"1600px"}):null;
       stage.querySelectorAll("[data-scroll-page]").forEach(function(el){
         if(io) io.observe(el);
         else { var cv=el.querySelector("canvas"); readerRenderPdfCanvas(cv,parseInt(cv.getAttribute("data-pdf-page"),10),sw); }
@@ -6539,24 +6749,23 @@ async function readerRender(flip){
     if(cur) stage.scrollTop=Math.max(0,cur.offsetTop-stage.offsetTop-8);
   }else if(book.format==="pdf"){
     var nums=spread&&reader.page+1<total?[reader.page,reader.page+1]:[reader.page];
-    var aspect=1.414;
-    try{
-      var pg0=await reader.pdfDoc.getPage(nums[0]+1);
-      var base0=pg0.getViewport({scale:1});
-      if(base0.width>0) aspect=base0.height/base0.width;
-    }catch(e){}
-    if(reader.book!==book) return;
+    /* aspect from memory — the flip never waits on the PDF worker;
+       a ready bitmap draws in this same frame, sharpening follows */
+    var aspect=readerPageAspect[nums[0]]||reader.pdfAspect||1.414;
+    reader.pdfAspect=aspect;
     /* one page fills the screen as large as it fits, nothing cropped */
     var perW=nums.length===2?(availW-4)/2:availW;
     var cssW=Math.max(140,Math.floor(Math.min(perW,availH/aspect)));
+    reader.viewCssW=cssW; reader.viewStep=nums.length; reader.viewNums=nums;
     stage.innerHTML='<div class="book-zoom" id="bookZoom">'+nums.map(function(n,i){
       var cls=nums.length===1?"single":(i===0?"left":"right");
-      return '<div class="book-page pdf-page '+cls+(flip?" flip-"+flip:"")+'" style="background:'+paper.bg+';width:'+cssW+'px;aspect-ratio:'+(1/aspect)+'"><canvas data-pdf-page="'+n+'"></canvas></div>';
+      var a=readerPageAspect[n]||aspect;
+      return '<div class="book-page pdf-page '+cls+(flip?" flip-"+flip:"")+'" style="background:'+paper.bg+';width:'+cssW+'px;aspect-ratio:'+(1/a)+'"><canvas data-pdf-page="'+n+'"></canvas><span class="page-loading">পৃষ্ঠা আসছে…</span></div>';
     }).join("")+'</div>';
-    await Promise.all(nums.map(function(n){
+    nums.forEach(function(n){
       var cv=stage.querySelector('[data-pdf-page="'+n+'"]');
-      return readerRenderPdfCanvas(cv,n,cssW,1);
-    }));
+      readerRenderPdfCanvas(cv,n,cssW,1);
+    });
   }else{
     var idxs=spread&&reader.page+1<total?[reader.page,reader.page+1]:[reader.page];
     stage.innerHTML='<div class="book-zoom" id="bookZoom">'+idxs.map(function(n,i){
@@ -6568,6 +6777,8 @@ async function readerRender(flip){
   readerApplyPrefs();
   readerUpdatePageNo();
   readerSaveProgress();
+  if(book.format==="pdf"&&readerPrefs.mode!=="scroll")
+    readerPrefetchAround(reader.page);
 }
 function readerUpdatePageNo(){
   var total=readerTotal(), spread=readerSpread();
@@ -6576,7 +6787,13 @@ function readerUpdatePageNo(){
   $("readerPrevBtn").disabled=reader.page<=0;
   $("readerNextBtn").disabled=reader.page>=total-1;
 }
+var readerSaveTimer=null;
 function readerSaveProgress(){
+  /* debounced: flipping fast must not write to IndexedDB every page */
+  clearTimeout(readerSaveTimer);
+  readerSaveTimer=setTimeout(readerSaveProgressNow,700);
+}
+function readerSaveProgressNow(){
   var book=reader.book; if(!book) return;
   var total=readerTotal();
   if(book.format==="pdf"){
@@ -6693,6 +6910,7 @@ $("bookStage").addEventListener("pointerdown",function(e){
     readerGesture.moved=false;
     readerGesture.velX=0; readerGesture.velY=0; readerGesture.lastMoveT=Date.now();
     readerGesture.mode=readerZoom.s>1.05?"pan":"drag";
+    readerGesture.prefetchedDir=0;
     if(readerGesture.tapTimer){ clearTimeout(readerGesture.tapTimer); readerGesture.tapTimer=null; }
   }else if(pts.length===2&&readerPrefs.mode!=="scroll"){
     readerGesture.mode="pinch";
@@ -6746,8 +6964,19 @@ $("bookStage").addEventListener("pointermove",function(e){
     if(z){
       var totalDx=e.clientX-readerGesture.startX;
       z.classList.remove("snap");
-      z.style.transform="translateX("+(totalDx*0.85)+"px) rotateY("+
-        Math.max(-18,Math.min(18,-totalDx*0.055))+"deg)";
+      /* the page follows the finger 1:1 — no lag, no rubber band */
+      z.style.transform="translateX("+totalDx+"px) rotateY("+
+        Math.max(-14,Math.min(14,-totalDx*0.04))+"deg)";
+      /* start rendering the page being dragged toward, right now,
+         so it is ready the moment the finger lifts */
+      if(Math.abs(totalDx)>18&&reader.book&&reader.book.format==="pdf"){
+        var rtlD=(reader.book.dir==="rtl");
+        var dirD=(totalDx<0)!==rtlD?1:-1;
+        if(readerGesture.prefetchedDir!==dirD){
+          readerGesture.prefetchedDir=dirD;
+          readerPrefetchAround(reader.page+dirD*(reader.viewStep||1));
+        }
+      }
     }
   }
 });
@@ -6779,6 +7008,17 @@ function readerPointerEnd(e){
   var dur=Date.now()-readerGesture.startTime;
   var isTap=!readerGesture.moved&&Math.abs(dx)<12&&Math.abs(dy)<12&&dur<400;
   if(isTap){
+    /* edge tap = turn the page at once; only the centre waits to
+       see whether it is a double-tap zoom */
+    if(readerPrefs.mode!=="scroll"&&readerZoom.s<=1.05&&!readerDrawerOpen()){
+      var rr=$("bookStage").getBoundingClientRect();
+      var relT=(e.clientX-rr.left)/rr.width;
+      if(relT>0.74||relT<0.26){
+        readerGesture.pendingTap=null;
+        readerSingleTap(e.clientX,e.clientY);
+        return;
+      }
+    }
     var now=Date.now(), pending=readerGesture.pendingTap;
     if(pending&&now-pending.time<380&&
        Math.hypot(e.clientX-pending.x,e.clientY-pending.y)<80){
@@ -6802,7 +7042,7 @@ function readerPointerEnd(e){
     readerPanMomentum(readerGesture.velX,readerGesture.velY);
   }else if(wasMode==="drag"){
     var rtl=(reader.book.dir==="rtl");
-    if(Math.abs(dx)>62||(Math.abs(dx)>30&&Math.abs(readerGesture.velX)>0.45)){
+    if(Math.abs(dx)>48||(Math.abs(dx)>24&&Math.abs(readerGesture.velX)>0.35)){
       readerStep((dx<0)!==rtl?1:-1);
     }else{
       readerApplyZoom(true); /* snap back */
@@ -6846,7 +7086,7 @@ window.addEventListener("resize",function(){
   if(Math.abs(window.innerWidth-readerLastW)<3&&
      Math.abs(window.innerHeight-readerLastH)<150) return;
   clearTimeout(readerResizeTimer);
-  readerResizeTimer=setTimeout(function(){ if(reader.book) readerRender(""); },320);
+  readerResizeTimer=setTimeout(function(){ if(reader.book) readerRender(""); },180);
 });
 /* reader mode / spread / zoom */
 $("readerModeBtn").addEventListener("click",function(){
