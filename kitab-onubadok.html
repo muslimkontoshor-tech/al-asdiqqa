@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কিতাব অনুবাদক — APK ডাউনলোড</title><style>body{font-family:sans-serif;background:#06281c;color:#fff;margin:0;padding:24px;text-align:center}button{background:#c9a227;border:0;padding:16px 26px;border-radius:12px;font-size:20px;font-weight:bold;cursor:pointer}</style></head><body>
+<h1>আল আছদিক্বা / Al Asdiqqa / الأصدقاء</h1>
+<h2>📚 কিতাব অনুবাদক অ্যাপ</h2>
+<p>ডাউনলোড নিজে শুরু হবে। না হলে নিচের বোতামে চাপ দিন।</p>
+<button onclick="dl()">⬇️ APK ডাউনলোড করুন</button>
+<script>
+async function dl(){const r=await fetch('downloads/kitab-onubadok.b64.txt');const t=(await r.text()).replace(/\s/g,'');const bin=atob(t);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);const blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kitab-onubadok.apk';document.body.appendChild(a);a.click();a.remove();}
+window.addEventListener('load',()=>setTimeout(dl,600));
+</script></body></html>
