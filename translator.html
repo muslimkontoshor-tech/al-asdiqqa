@@ -377,6 +377,40 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 @keyframes pageFlipNext{0%{transform:translateX(7%) rotateY(-20deg);filter:brightness(.9)}100%{transform:translateX(0) rotateY(0);filter:brightness(1)}}
 @keyframes pageFlipPrev{0%{transform:translateX(-7%) rotateY(20deg);filter:brightness(.9)}100%{transform:translateX(0) rotateY(0);filter:brightness(1)}}
 @media (prefers-reduced-motion: reduce){.reader-chrome,#readerStatus,.book-zoom.snap{transition:none}}
+/* ===== audio verify player: minute-by-minute subtitles, live highlight ===== */
+.audio-player-card{position:sticky;top:92px;z-index:40;border:2px solid var(--accent);box-shadow:0 10px 28px rgba(20,32,28,.18)}
+.audio-player-card h2{font-size:1.15rem}
+.audio-caption{background:#14201c;color:#f7ead2;border-radius:12px;padding:14px 16px;margin:10px 0;min-height:86px}
+.audio-caption .cap-time{display:inline-block;font-weight:800;font-size:.85rem;background:var(--accent);color:#fff;border-radius:999px;padding:1px 12px;margin-bottom:8px}
+@media (prefers-color-scheme: dark){.audio-caption .cap-time{color:#06231f}}
+.audio-caption .cap-orig{font-size:1.3rem;line-height:1.85;font-weight:700;overflow-wrap:anywhere}
+.audio-caption .cap-trans{font-size:1.08rem;line-height:1.8;color:#a7f3d0;margin-top:6px;overflow-wrap:anywhere}
+.audio-caption .cap-empty{color:#cbd5d1;font-size:1.02rem;line-height:1.8}
+#audioPlayerEl,#audioVideoEl{width:100%;margin:4px 0}
+#audioVideoEl{max-height:46vh;background:#000;border-radius:12px}
+.audio-player-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.audio-player-tools .btn{flex:1 1 120px;min-height:52px}
+.audio-player-tools select{flex:1 1 130px;width:auto;min-height:52px}
+.seg-minute-head{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-weight:800;color:var(--accent2);font-size:1.02rem}
+.seg-minute-head::after{content:"";flex:1;border-top:2px solid var(--line)}
+.seg-item{cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.seg-item:hover{border-color:var(--accent)}
+.seg-item .seg-time{font-variant-numeric:tabular-nums}
+.seg-item .seg-play{color:var(--accent2);font-weight:800;font-size:.88rem}
+.seg-item.seg-active{border:2.5px solid var(--accent);background:var(--accent-soft);box-shadow:0 6px 20px rgba(15,118,110,.22)}
+.seg-item.seg-active .seg-time{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme: dark){.seg-item.seg-active .seg-time{color:#06231f}}
+.seg-item.seg-active .tgt-text{font-weight:700}
+.seg-trans{margin-top:10px;background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.85;overflow-wrap:anywhere}
+.seg-item.seg-active .seg-trans{background:var(--surface)}
+.seg-trans .tag{display:inline-block;font-weight:800;color:var(--accent2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.8rem;margin-inline-end:8px;vertical-align:middle}
+.seg-edit-btn{margin-inline-start:auto}
+.seg-editor{margin-top:12px;border-top:1.5px dashed var(--accent);padding-top:10px;cursor:default}
+.seg-editor label{margin-top:8px}
+.seg-editor textarea{font-size:1.05rem;line-height:1.8}
+.seg-editor .row{margin-top:10px}
+@media (prefers-reduced-motion: reduce){.seg-item{transition:none}}
+@media(max-width:560px){.audio-caption .cap-orig{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -858,7 +892,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 <div id="panelAudio" class="hidden">
 <section class="card" aria-label="অডিও ফাইল">
   <h2>অডিও থেকে লেখা — ফাইল দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একে একে যাবে, শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। বাংলা, আরবি, উর্দূ, ইংরেজি মিশ্র বক্তব্য হলেও প্রতিটি অংশ মূল ভাষাতেই থাকবে; আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে, আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে।</p>
+  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একে একে যাবে, শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। বাংলা, আরবি, উর্দূ, ইংরেজি মিশ্র বক্তব্য হলেও প্রতিটি অংশ মূল ভাষাতেই থাকবে; আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে, আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>মিনিটে মিনিটে সময়সহ লাইন</b> ধরে সাজানো থাকবে (মূল লেখা ও অনুবাদ দুটোই); নিচের <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি লাইন রঙে জ্বলবে, লাইনে চাপ দিলে সেই মিনিট থেকে বাজবে, ভুল থাকলে ✏️ দিয়ে নিজে ঠিক করা যাবে; আর <b>পুরো লেখা এক বোতামে একসাথে</b> ডাউনলোড হবে।</p>
   <div class="drop" id="audioDrop">
     <strong>🎙️ অডিও/ভিডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
     <div style="margin-top:12px;text-align:left"><input type="file" id="audioFileInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.amr,.mp4,.mov,.webm,.mkv,.3gp"></div>
@@ -893,7 +927,9 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 
 <section class="card" aria-label="অডিও ডাউনলোড">
   <h2>ডাউনলোড</h2>
-  <div class="toolbar">
+  <button type="button" class="btn btn-primary" id="audioDlAll" disabled style="width:100%;min-height:64px;font-size:1.12rem">⬇ পুরো লেখা একসাথে ডাউনলোড করুন (মূল লেখা + অনুবাদ + সাবটাইটেল .srt)</button>
+  <p class="small" style="margin-top:6px">এক চাপেই সব এক ফাইলে (ZIP) নামবে — ভেতরে থাকবে: মিনিটে মিনিটে মূল লেখা ও অনুবাদ একসাথে (.txt), মূল লেখা (.txt), অনুবাদ (.txt), মূল ভাষার সাবটাইটেল (.srt) ও অনুবাদের সাবটাইটেল (.srt)। লাইনে নিজে ঠিক করা লেখা থাকলে ডাউনলোডেও ঠিক করাটাই যাবে।</p>
+  <div class="toolbar" style="margin-top:10px">
     <button type="button" class="btn btn-ghost" id="audioDlTranscriptTxt" disabled>⬇ ট্রান্সক্রিপ্ট (.txt)</button>
     <button type="button" class="btn btn-ghost" id="audioDlTranslationTxt" disabled>⬇ অনুবাদ (.txt)</button>
   </div>
@@ -904,16 +940,46 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <p class="small">ট্রান্সক্রিপ্ট/অনুবাদ .txt-তে সময়সহ লেখা থাকে; .srt ফাইল যেকোনো ভিডিও প্লেয়ার (VLC, MX Player) বা এডিটরে সরাসরি লাগানো যায়।</p>
 </section>
 
+<section class="card audio-player-card hidden" id="audioPlayerCard" aria-label="শুনে যাচাই করার প্লেয়ার">
+  <h2>▶️ শুনে যাচাই করুন</h2>
+  <p class="hint" style="margin-bottom:2px">অডিও বাজতে থাকলে যে লাইনের কথা চলছে, সেই লাইন <b>রঙে জ্বলে</b> সাথে সাথে চলবে আর পর্দা নিজে স্ক্রল করে সেই লাইনে থাকবে। <b>যেকোনো লাইনে চাপ দিলে</b> অডিও সেই মিনিট থেকে বাজবে। লেখায় ভুল থাকলে লাইনের <b>✏️ ঠিক করুন</b> বোতামে চেপে নিজে ঠিক করে নিন — ঠিক করা লেখা সেভ থাকবে, ডাউনলোডেও ঠিক করাটাই যাবে।</p>
+  <div class="audio-caption" id="audioCaption" aria-live="polite">
+    <div class="cap-empty" id="audioCaptionEmpty">▶ বাজানো শুরু করুন — যে কথাটা বলা হচ্ছে, তা এখানে উপরে ভেসে উঠবে, আর নিচের লেখায় সেই লাইন রঙে জ্বলবে।</div>
+    <div id="audioCaptionBody" class="hidden">
+      <span class="cap-time" id="audioCaptionTime"></span>
+      <div class="cap-orig" id="audioCaptionOrig"></div>
+      <div class="cap-trans hidden" id="audioCaptionTrans"></div>
+    </div>
+  </div>
+  <audio id="audioPlayerEl" controls preload="metadata" class="hidden"></audio>
+  <video id="audioVideoEl" controls preload="metadata" playsinline class="hidden"></video>
+  <p class="small hidden" id="audioPlayerNoFile" style="font-weight:700">🎧 শুনতে হলে উপরে একই অডিও/ভিডিও ফাইলটা আবার দিন — লেখা যেমন আছে তেমনই থাকবে, ফাইল দিলেই এখানে বাজবে আর লাইন ধরে ধরে জ্বলবে।</p>
+  <div class="audio-player-tools">
+    <button type="button" class="btn btn-ghost" id="audioBack10Btn">⏪ ১০ সেকেন্ড পেছনে</button>
+    <button type="button" class="btn btn-ghost" id="audioFwd10Btn">⏩ ১০ সেকেন্ড সামনে</button>
+    <select id="audioSpeedSel" aria-label="বাজানোর গতি">
+      <option value="0.5">গতি: অর্ধেক (০.৫×)</option>
+      <option value="0.75">গতি: ধীরে (০.৭৫×)</option>
+      <option value="1" selected>গতি: স্বাভাবিক (১×)</option>
+      <option value="1.25">গতি: একটু দ্রুত (১.২৫×)</option>
+      <option value="1.5">গতি: দ্রুত (১.৫×)</option>
+      <option value="2">গতি: দ্বিগুণ (২×)</option>
+    </select>
+    <button type="button" class="btn btn-ghost" id="audioAutoScrollBtn" aria-pressed="true">⬇ নিজে স্ক্রল: চালু</button>
+  </div>
+</section>
+
 <section aria-label="অডিও ট্রান্সক্রিপ্ট ফলাফল">
   <div id="audioTranscriptBox" class="hidden">
-    <h3 style="margin:4px 0 8px">🎧 ট্রান্সক্রিপ্ট (মূল ভাষায়) <span class="small" id="audioTranscriptCount" style="color:var(--muted)"></span></h3>
+    <h3 style="margin:4px 0 8px">🎧 ট্রান্সক্রিপ্ট (মূল ভাষায়) — মিনিটে মিনিটে সাবটাইটেল <span class="small" id="audioTranscriptCount" style="color:var(--muted)"></span></h3>
+    <p class="hint">প্রতিটা লাইনে সময় দেওয়া আছে; অনুবাদ হয়ে গেলে মূল লেখার নিচেই অনুবাদও থাকবে। লাইনে চাপ দিলে অডিও সেই জায়গা থেকে বাজবে, ✏️ বোতামে লেখা ঠিক করা যাবে।</p>
     <div id="audioTranscriptList"></div>
   </div>
   <div id="audioTranslationBox" class="hidden">
     <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="audioTranslationCount" style="color:var(--muted)"></span></h3>
     <div id="audioTranslationList"></div>
   </div>
-  <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) অডিও/ভিডিও ফাইল দিন (যেকোনো আকারের) · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
+  <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) অডিও/ভিডিও ফাইল দিন (যেকোনো আকারের) · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) প্লেয়ারে শুনে যাচাই করুন, ভুল থাকলে ✏️ দিয়ে ঠিক করুন · ৬) “পুরো লেখা একসাথে ডাউনলোড” চেপে সব একসাথে নামান।</div>
 </section>
 </div>
 
@@ -1178,6 +1244,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 <section class="card dl-group" aria-label="অডিও ডাউনলোড">
   <h3>🎙️ অডিও থেকে লেখার ডাউনলোড</h3>
   <p class="hint"><button type="button" class="btn btn-ghost btn-sm" data-goto-view="audio">🎙️ অডিও থেকে লেখা খুলুন</button></p>
+  <button type="button" class="btn btn-primary dl-btn" data-proxy="audioDlAll">⬇ পুরো লেখা একসাথে (মূল + অনুবাদ + সাবটাইটেল .srt)<span class="st"></span></button>
   <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlTranscriptTxt">⬇ ট্রান্সক্রিপ্ট (.txt)<span class="st"></span></button>
   <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlTranslationTxt">⬇ অনুবাদ (.txt)<span class="st"></span></button>
   <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlSrtOrig">⬇ মূল ভাষার সাবটাইটেল (.srt)<span class="st"></span></button>
@@ -2791,6 +2858,7 @@ renderYtResults();
 /* ============================================================= */
 var audioFile=null, audioSegments=[], audioTranslated=[], audioBusy=false, audioProjectId=null;
 var audioDuration=0, audioCancel=false, audioTranslatedKey="";
+var audioPlayerUrl="", audioActiveIdx=-1, audioAutoScroll=true, audioEditingIdx=-1, audioSegStarts=[];
 var AUDIO_CHUNK_SEC=300, AUDIO_JOB_KEY="kitab_audio_job_v1";
 fillLangSelect($("audioLang"), true, load("kitab_audio_lang")||"auto");
 fillLangSelect($("audioTargetLang"), false, load("kitab_audio_tgt")||"bangla");
@@ -2905,6 +2973,7 @@ function setAudioFile(file){
     showNotice("অডিও বা ভিডিও ফাইল দিন (MP3, WAV, M4A, MP4 ইত্যাদি)।","error"); return;
   }
   audioFile=file; audioDuration=0;
+  if(typeof audioSetupPlayer==="function") audioSetupPlayer(file);
   var job=loadAudioJob();
   if(job&&job.fp===audioFingerprint(file)&&audioJobDoneCount(job)>0){
     audioSegments=audioFlattenChunks(job);
@@ -3002,6 +3071,28 @@ function audioFileBase(){
   var n=audioFile?audioFile.name.replace(/\.[^.]+$/,""):"audio_bayan";
   return n.replace(/[\\/:*?"<>|]/g,"_")||"audio_bayan";
 }
+function audioMinuteHead(sec){
+  var m=Math.floor(sec/60);
+  return '<div class="seg-minute-head">⏱ মিনিট '+bnNum(m+1)+' <span class="small" style="color:var(--muted)">('+bnNum(audioFmtClock(m*60))+' – '+bnNum(audioFmtClock(m*60+59))+')</span></div>';
+}
+function audioSegItemHtml(sg,i,withTrans){
+  var tr=withTrans&&audioTranslated[i]?audioTranslated[i].text:"";
+  return '<div class="page-item seg-item'+(i===audioActiveIdx?" seg-active":"")+'" data-audio-seg="'+i+'" title="চাপ দিলে অডিও এই জায়গা থেকে বাজবে">'
+    +'<div class="page-item-head"><span class="chip seg-time">'+esc(sg.start)+" – "+esc(sg.end)+'</span><span class="seg-play">▶ এই জায়গা থেকে শুনুন</span>'
+    +'<button type="button" class="btn btn-ghost btn-sm seg-edit-btn" data-audio-edit="'+i+'">✏️ ঠিক করুন</button></div>'
+    +'<div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div>'
+    +(tr?'<div class="seg-trans"><span class="tag">অনুবাদ</span>'+esc(tr)+'</div>':"")
+    +'</div>';
+}
+function audioSegListHtml(segs,withTrans){
+  var html="", lastMin=-1;
+  segs.forEach(function(sg,i){
+    var min=Math.floor(timeToSeconds(sg.start)/60);
+    if(min!==lastMin){ html+=audioMinuteHead(timeToSeconds(sg.start)); lastMin=min; }
+    html+=audioSegItemHtml(sg,i,withTrans);
+  });
+  return html;
+}
 function renderAudioResults(){
   var hasT=audioSegments.length>0, hasTr=audioTranslated.length>0;
   $("audioTranscriptBox").classList.toggle("hidden", !hasT);
@@ -3012,18 +3103,21 @@ function renderAudioResults(){
   $("audioDlSrtOrig").disabled=!hasT;
   $("audioDlTranslationTxt").disabled=!hasTr;
   $("audioDlSrtTrans").disabled=!hasTr;
-  if(hasT){
-    $("audioTranscriptCount").textContent="— মোট "+bnNum(audioSegments.length)+"টি অংশ";
-    $("audioTranscriptList").innerHTML=audioSegments.map(function(sg){
-      return '<div class="page-item"><div class="page-item-head"><span class="chip">'+esc(sg.start)+" – "+esc(sg.end)+'</span></div><div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div></div>';
-    }).join("");
+  var dlAll=$("audioDlAll"); if(dlAll) dlAll.disabled=!hasT;
+  audioSegStarts=audioSegments.map(function(sg){ return timeToSeconds(sg.start); });
+  if(audioActiveIdx>=audioSegments.length) audioActiveIdx=-1;
+  /* এডিট চলার সময় তালিকা আবার বানালে লেখা হারিয়ে যাবে — তখন ছোঁয়া হয় না */
+  if(audioEditingIdx<0){
+    if(hasT){
+      $("audioTranscriptCount").textContent="— মোট "+bnNum(audioSegments.length)+"টি লাইন";
+      $("audioTranscriptList").innerHTML=audioSegListHtml(audioSegments,true);
+    } else $("audioTranscriptList").innerHTML="";
+    if(hasTr){
+      $("audioTranslationCount").textContent="— "+esc(audioTgtLang().bn)+", মোট "+bnNum(audioTranslated.length)+"টি লাইন";
+      $("audioTranslationList").innerHTML=audioSegListHtml(audioTranslated,false);
+    } else $("audioTranslationList").innerHTML="";
   }
-  if(hasTr){
-    $("audioTranslationCount").textContent="— "+esc(audioTgtLang().bn)+", মোট "+bnNum(audioTranslated.length)+"টি অংশ";
-    $("audioTranslationList").innerHTML=audioTranslated.map(function(sg){
-      return '<div class="page-item"><div class="page-item-head"><span class="chip">'+esc(sg.start)+" – "+esc(sg.end)+'</span></div><div class="tgt-text" style="margin-top:8px">'+esc(sg.text)+'</div></div>';
-    }).join("");
-  }
+  if(typeof audioRefreshPlayerCard==="function") audioRefreshPlayerCard();
 }
 function readFileBase64(file){
   return new Promise(function(resolve,reject){
@@ -3567,9 +3661,13 @@ async function audioDoTranslate(){
   var t=audioTgtLang();
   var key=(audioFile?audioFingerprint(audioFile):"project")+"|"+t.en+"|"+audioSegments.length
     +"|"+(audioSegments[0]?audioSegments[0].start+audioSegments[0].text.slice(0,40):"");
-  if(audioTranslatedKey!==key||audioTranslated.length>audioSegments.length){
+  /* লাইন নিজে ঠিক করলে প্রথম লাইনের লেখা বদলাতে পারে — তাতে হয়ে-যাওয়া
+     অনুবাদ যেন মুছে না যায়, তাই ফাইল+ভাষা+লাইনসংখ্যা মিললেই অনুবাদ রাখা হয় */
+  var keyHead=key.split("|").slice(0,3).join("|");
+  var savedHead=String(audioTranslatedKey||"").split("|").slice(0,3).join("|");
+  if(savedHead!==keyHead||audioTranslated.length>audioSegments.length){
     audioTranslated=[]; audioTranslatedKey=key;
-  }
+  } else audioTranslatedKey=key;
   var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en)
     +"\nIMPORTANT: The input is a JSON array of segments. Return a JSON array with EXACTLY the same number of elements, in the same order, each {\"start\":\"...\",\"end\":\"...\",\"text\":\"...\"} with the same start/end as the input element.";
   audioBusy=true; audioCancel=false; audioSetBusy(true);
@@ -3649,6 +3747,7 @@ $("audioResetBtn").addEventListener("click",function(){
     try{ localStorage.removeItem(AUDIO_JOB_KEY); }catch(e){}
   }
   audioSegments=[]; audioTranslated=[]; audioTranslatedKey=""; audioProjectId=null;
+  audioActiveIdx=-1; audioEditingIdx=-1; if(typeof audioUpdateCaption==="function") audioUpdateCaption(-1);
   renderAudioResults(); audioUpdateFileInfo();
   audioSetStatus("↺ সেভ করা অগ্রগতি মোছা হয়েছে — এবার “শুনে লেখা বের করুন” চাপলে শুরু থেকে হবে।","info");
   showNotice("সেভ করা অগ্রগতি মোছা হয়েছে।","info");
@@ -3657,6 +3756,242 @@ $("audioDlTranscriptTxt").addEventListener("click",function(){ if(audioSegments.
 $("audioDlTranslationTxt").addEventListener("click",function(){ if(audioTranslated.length){ downloadBlob(audioFileBase()+"_translation.txt", buildSegTxt(audioTranslated)); showNotice("ডাউনলোড তৈরি — অনুবাদ .txt ডাউনলোড হচ্ছে।","success"); } });
 $("audioDlSrtOrig").addEventListener("click",function(){ if(audioSegments.length){ downloadBlob(audioFileBase()+"_original.srt", buildSrt(audioSegments), "application/x-subrip"); showNotice("ডাউনলোড তৈরি — মূল ভাষার .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
 $("audioDlSrtTrans").addEventListener("click",function(){ if(audioTranslated.length){ downloadBlob(audioFileBase()+"_translated.srt", buildSrt(audioTranslated), "application/x-subrip"); showNotice("ডাউনলোড তৈরি — অনুবাদের .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
+
+/* ===== শুনে যাচাই: প্লেয়ার, চলতি লাইনে রঙ, নিজে স্ক্রল, লাইনে চাপ ===== */
+function audioMediaEl(){
+  var v=$("audioVideoEl");
+  return (v&&!v.classList.contains("hidden"))?v:$("audioPlayerEl");
+}
+function audioSetupPlayer(file){
+  var isVideo=/^video\//.test(file.type||"")||/\.(mp4|mov|webm|mkv|m4v|3gp)$/i.test(file.name||"");
+  var a=$("audioPlayerEl"), v=$("audioVideoEl");
+  [a,v].forEach(function(el){ try{ el.pause(); el.removeAttribute("src"); el.load(); }catch(e){} });
+  if(audioPlayerUrl){ try{ URL.revokeObjectURL(audioPlayerUrl); }catch(e){} audioPlayerUrl=""; }
+  audioPlayerUrl=URL.createObjectURL(file);
+  var el=isVideo?v:a, other=isVideo?a:v;
+  other.classList.add("hidden");
+  el.src=audioPlayerUrl;
+  el.classList.remove("hidden");
+  el.playbackRate=parseFloat($("audioSpeedSel").value)||1;
+  audioActiveIdx=-1;
+  audioRefreshPlayerCard();
+  audioUpdateCaption(-1);
+}
+function audioRefreshPlayerCard(){
+  var card=$("audioPlayerCard"); if(!card) return;
+  var show=!!audioFile||audioSegments.length>0;
+  card.classList.toggle("hidden",!show);
+  var noFile=$("audioPlayerNoFile");
+  if(noFile) noFile.classList.toggle("hidden",!!audioFile);
+  /* উপরের হোম/ফিরে যান বারের ঠিক নিচে প্লেয়ার আটকে থাকবে */
+  var bar=$("viewBar");
+  if(bar&&!bar.classList.contains("hidden")) card.style.top=(bar.offsetHeight+16)+"px";
+}
+function audioUpdateCaption(idx){
+  var empty=$("audioCaptionEmpty"), body=$("audioCaptionBody");
+  if(idx<0||!audioSegments[idx]){
+    empty.classList.remove("hidden"); body.classList.add("hidden"); return;
+  }
+  var sg=audioSegments[idx];
+  empty.classList.add("hidden"); body.classList.remove("hidden");
+  $("audioCaptionTime").textContent="⏱ মিনিট "+bnNum(Math.floor(timeToSeconds(sg.start)/60)+1)+" · "+bnNum(sg.start)+" – "+bnNum(sg.end);
+  $("audioCaptionOrig").textContent=sg.text;
+  var tr=audioTranslated[idx]?audioTranslated[idx].text:"";
+  var trEl=$("audioCaptionTrans");
+  trEl.textContent=tr?("অনুবাদ: "+tr):"";
+  trEl.classList.toggle("hidden",!tr);
+}
+function audioSetActiveIdx(idx,scroll){
+  if(idx===audioActiveIdx){ if(scroll) audioScrollToActive(); return; }
+  audioActiveIdx=idx;
+  document.querySelectorAll("[data-audio-seg]").forEach(function(el){
+    el.classList.toggle("seg-active",parseInt(el.getAttribute("data-audio-seg"),10)===idx);
+  });
+  audioUpdateCaption(idx);
+  if(scroll&&idx>=0) audioScrollToActive();
+}
+function audioScrollToActive(){
+  if(!audioAutoScroll||audioEditingIdx>=0) return;
+  var el=document.querySelector('#audioTranscriptList [data-audio-seg="'+audioActiveIdx+'"]');
+  if(!el) return;
+  var bar=$("viewBar"), card=$("audioPlayerCard");
+  var offset=((bar&&!bar.classList.contains("hidden"))?bar.offsetHeight+8:8)+((card&&!card.classList.contains("hidden"))?card.offsetHeight+14:0);
+  var y=el.getBoundingClientRect().top+window.scrollY-offset;
+  window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+}
+function audioSyncToTime(){
+  var el=audioMediaEl(); if(!el||!audioSegments.length) return;
+  var t=el.currentTime||0, lo=0, hi=audioSegStarts.length-1, idx=-1;
+  while(lo<=hi){ var mid=(lo+hi)>>1; if(audioSegStarts[mid]<=t+0.05){ idx=mid; lo=mid+1; } else hi=mid-1; }
+  audioSetActiveIdx(idx,!el.paused);
+}
+["audioPlayerEl","audioVideoEl"].forEach(function(id){
+  var el=$(id); if(!el) return;
+  el.addEventListener("timeupdate",audioSyncToTime);
+  el.addEventListener("seeked",audioSyncToTime);
+  el.addEventListener("play",function(){ audioRefreshPlayerCard(); audioSyncToTime(); });
+  el.addEventListener("loadedmetadata",function(){
+    if(isFinite(el.duration)&&el.duration>0&&audioFile){ audioDuration=el.duration; audioUpdateFileInfo(); }
+    audioRefreshPlayerCard();
+  });
+});
+function audioSeekTo(idx){
+  var sg=audioSegments[idx]||audioTranslated[idx]; if(!sg) return;
+  if(!audioFile){
+    showNotice("শুনতে হলে উপরে একই অডিও/ভিডিও ফাইলটা আবার দিন — লেখা যেমন আছে তেমনই থাকবে।","info");
+    var card=$("audioPlayerCard"); if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  var el=audioMediaEl();
+  el.currentTime=Math.max(0,timeToSeconds(sg.start));
+  var p=el.play(); if(p&&p.catch) p.catch(function(){});
+  audioSetActiveIdx(idx,false);
+  showToast("▶ "+bnNum(sg.start)+" থেকে বাজছে — মিনিট "+bnNum(Math.floor(timeToSeconds(sg.start)/60)+1),"info",{key:"audio-seek",duration:2500});
+}
+$("audioBack10Btn").addEventListener("click",function(){ var el=audioMediaEl(); if(el&&audioFile) el.currentTime=Math.max(0,(el.currentTime||0)-10); });
+$("audioFwd10Btn").addEventListener("click",function(){ var el=audioMediaEl(); if(el&&audioFile) el.currentTime=(el.currentTime||0)+10; });
+$("audioSpeedSel").addEventListener("change",function(){
+  var r=parseFloat($("audioSpeedSel").value)||1;
+  ["audioPlayerEl","audioVideoEl"].forEach(function(id){ var el=$(id); if(el) el.playbackRate=r; });
+});
+$("audioAutoScrollBtn").addEventListener("click",function(){
+  audioAutoScroll=!audioAutoScroll;
+  $("audioAutoScrollBtn").textContent=audioAutoScroll?"⬇ নিজে স্ক্রল: চালু":"⬇ নিজে স্ক্রল: বন্ধ";
+  $("audioAutoScrollBtn").setAttribute("aria-pressed",audioAutoScroll?"true":"false");
+  if(audioAutoScroll) audioScrollToActive();
+});
+window.addEventListener("resize",audioRefreshPlayerCard);
+
+/* ===== লাইন নিজে ঠিক করা: মূল লেখা ও অনুবাদ, সেভসহ ===== */
+function audioPersistEdits(){
+  var job=loadAudioJob();
+  if(job&&audioFile&&job.fp===audioFingerprint(audioFile)&&job.chunks){
+    var flat=[];
+    Object.keys(job.chunks).map(Number).sort(function(a,b){ return a-b; }).forEach(function(ci){
+      (job.chunks[ci]||[]).forEach(function(sg,pos){ flat.push({ci:ci,pos:pos}); });
+    });
+    flat.forEach(function(ref,i){
+      if(audioSegments[i]) job.chunks[ref.ci][ref.pos].text=audioSegments[i].text;
+    });
+    job.translated=audioTranslated;
+    if(audioTranslatedKey) job.translatedTarget=audioTranslatedKey;
+    saveAudioJob(job);
+  }
+  if(audioSegments.length&&typeof saveVoiceProject==="function"){
+    audioProjectId=saveVoiceProject("audio",audioFile?audioFile.name:"",audioSegments,audioTranslated,audioProjectId,"");
+    var job2=loadAudioJob();
+    if(job2&&audioFile&&job2.fp===audioFingerprint(audioFile)){ job2.projectId=audioProjectId; saveAudioJob(job2); }
+  }
+}
+function audioOpenEditor(idx){
+  if(audioEditingIdx>=0&&audioEditingIdx!==idx){ showNotice("আগে চলতি লাইনের ঠিক করা সেভ বা বাতিল করুন।","info"); return; }
+  var item=document.querySelector('#audioTranscriptList [data-audio-seg="'+idx+'"]')
+    ||document.querySelector('#audioTranslationList [data-audio-seg="'+idx+'"]');
+  if(!item||!audioSegments[idx]) return;
+  audioEditingIdx=idx;
+  var hasTr=!!audioTranslated[idx];
+  var ed=document.createElement("div");
+  ed.className="seg-editor";
+  ed.innerHTML='<label>মূল লেখা ঠিক করুন ('+esc(audioSegments[idx].start)+" – "+esc(audioSegments[idx].end)+')</label>'
+    +'<textarea id="audioEditOrig" rows="3"></textarea>'
+    +(hasTr?'<label>অনুবাদ ঠিক করুন</label><textarea id="audioEditTrans" rows="3"></textarea>'
+           :'<p class="small" style="margin:8px 0 0">অনুবাদ এখনো হয়নি — অনুবাদ হলে এখানেই ঠিক করা যাবে।</p>')
+    +'<div class="row"><button type="button" class="btn btn-primary" data-audio-edit-save="'+idx+'">💾 ঠিক করা লেখা সেভ করুন</button>'
+    +'<button type="button" class="btn btn-ghost" data-audio-edit-cancel="1">বাতিল</button></div>';
+  item.appendChild(ed);
+  $("audioEditOrig").value=audioSegments[idx].text;
+  if(hasTr) $("audioEditTrans").value=audioTranslated[idx].text;
+  ed.scrollIntoView({behavior:"smooth",block:"center"});
+  $("audioEditOrig").focus();
+}
+function audioCloseEditor(save,idx){
+  if(save&&audioSegments[idx]){
+    var orig=$("audioEditOrig").value.trim();
+    if(!orig){ showNotice("মূল লেখা খালি রাখা যাবে না।","error"); return; }
+    audioSegments[idx].text=orig;
+    var trEl=$("audioEditTrans");
+    if(trEl&&audioTranslated[idx]) audioTranslated[idx].text=trEl.value.trim();
+    audioPersistEdits();
+  }
+  audioEditingIdx=-1;
+  renderAudioResults();
+  audioUpdateCaption(audioActiveIdx);
+  if(save) showNotice("✓ ঠিক করা লেখা সেভ হয়েছে — ডাউনলোডেও ঠিক করাটাই যাবে।","success");
+}
+function audioListClick(e){
+  var saveBtn=e.target.closest("[data-audio-edit-save]");
+  if(saveBtn){ audioCloseEditor(true,parseInt(saveBtn.getAttribute("data-audio-edit-save"),10)); return; }
+  if(e.target.closest("[data-audio-edit-cancel]")){ audioCloseEditor(false,audioEditingIdx); return; }
+  var editBtn=e.target.closest("[data-audio-edit]");
+  if(editBtn){ audioOpenEditor(parseInt(editBtn.getAttribute("data-audio-edit"),10)); return; }
+  if(e.target.closest(".seg-editor")) return;
+  var item=e.target.closest("[data-audio-seg]");
+  if(item) audioSeekTo(parseInt(item.getAttribute("data-audio-seg"),10));
+}
+$("audioTranscriptList").addEventListener("click",audioListClick);
+$("audioTranslationList").addEventListener("click",audioListClick);
+
+/* ===== পুরো লেখা একসাথে ডাউনলোড: এক বোতামে এক ZIP ফাইল ===== */
+function audioCombinedTxt(){
+  var lines=[(audioFile?audioFile.name:"অডিও বয়ান"),"মিনিটে মিনিটে মূল লেখা ও অনুবাদ",""];
+  var lastMin=-1;
+  audioSegments.forEach(function(sg,i){
+    var min=Math.floor(timeToSeconds(sg.start)/60);
+    if(min!==lastMin){ lines.push("","----- মিনিট "+(min+1)+" ("+audioFmtClock(min*60)+" – "+audioFmtClock(min*60+59)+") -----",""); lastMin=min; }
+    lines.push("["+sg.start+" – "+sg.end+"] "+sg.text);
+    if(audioTranslated[i]) lines.push("অনুবাদ: "+audioTranslated[i].text);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+var audioCrcTable=null;
+function audioCrc32(bytes){
+  if(!audioCrcTable){
+    audioCrcTable=[];
+    for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); audioCrcTable[n]=c>>>0; }
+  }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) crc=audioCrcTable[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function audioMakeZip(files){
+  var enc=new TextEncoder(), chunks=[], central=[], offset=0;
+  function u16(v){ return [v&0xFF,(v>>8)&0xFF]; }
+  function u32(v){ return [v&0xFF,(v>>8)&0xFF,(v>>16)&0xFF,(v>>>24)&0xFF]; }
+  files.forEach(function(f){
+    var name=enc.encode(f.name), data=enc.encode("\ufeff"+f.content), crc=audioCrc32(data);
+    var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(local),name,data);
+    var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    central.push(new Uint8Array(cen),name);
+    offset+=local.length+name.length+data.length;
+  });
+  var centralSize=central.reduce(function(s,c){ return s+c.length; },0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralSize),u32(offset),u16(0)));
+  return new Blob(chunks.concat(central,[end]),{type:"application/zip"});
+}
+$("audioDlAll").addEventListener("click",function(){
+  if(!audioSegments.length){ showNotice("আগে “শুনে লেখা বের করুন” চেপে লেখা বের করুন।","error"); return; }
+  var base=audioFileBase(), files=[
+    { name:base+"_minute_by_minute.txt", content:audioCombinedTxt() },
+    { name:base+"_transcript.txt", content:buildSegTxt(audioSegments) },
+    { name:base+"_original.srt", content:buildSrt(audioSegments) }
+  ];
+  if(audioTranslated.length){
+    files.push({ name:base+"_translation.txt", content:buildSegTxt(audioTranslated) });
+    files.push({ name:base+"_translated.srt", content:buildSrt(audioTranslated) });
+  }
+  try{
+    var blob=audioMakeZip(files), url=URL.createObjectURL(blob);
+    var a=document.createElement("a"); a.href=url; a.download=base+"_shob_eksathe.zip";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    showNotice("ডাউনলোড তৈরি — পুরো লেখা একসাথে ZIP ফাইলে নামছে ("+bnNum(files.length)+"টি ফাইল ভেতরে)।","success");
+  }catch(e){
+    files.forEach(function(f,i){ setTimeout(function(){ downloadBlob(f.name,f.content); },i*700); });
+    showNotice("ডাউনলোড তৈরি — ফাইলগুলো একে একে নামছে।","success");
+  }
+});
 renderAudioResults();
 
 /* ============================================================= */
@@ -3769,8 +4104,9 @@ function openProject(pr){
       ytSetStatus("✓ প্রজেক্ট খোলা হয়েছে — "+pr.name,"success");
     } else {
       audioSegments=pr.segments||[]; audioTranslated=pr.translated||[]; audioProjectId=pr.id;
+      audioActiveIdx=-1; audioEditingIdx=-1; if(typeof audioUpdateCaption==="function") audioUpdateCaption(-1);
       renderAudioResults(); showTab("audio");
-      audioSetStatus("✓ প্রজেক্ট খোলা হয়েছে — "+pr.name,"success");
+      audioSetStatus("✓ প্রজেক্ট খোলা হয়েছে — "+pr.name+(audioFile?"":" · শুনে যাচাই করতে একই অডিও/ভিডিও ফাইলটা উপরে আবার দিন, লেখা ঠিকই থাকবে।"),"success");
     }
     window.scrollTo({top:0,behavior:"smooth"});
     showNotice("প্রজেক্ট খোলা হয়েছে — "+pr.name,"success");
