@@ -287,32 +287,105 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .reader-list button:last-child{border-bottom:0}
 .reader-list .snip{color:var(--muted);font-size:.88rem}
 @media(max-width:560px){.book-page{padding:20px 16px;min-height:58vh}}
+
+/* ===== icon-tile home (madrasa-app style) ===== */
+.tabs{display:none !important}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin:6px 0 18px}
+@media(max-width:560px){.home-grid{grid-template-columns:1fr 1fr;gap:12px}}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:22px 12px 18px;cursor:pointer;color:var(--text);box-shadow:0 3px 10px rgba(20,32,28,.07);transition:transform .1s ease,border-color .15s ease;min-height:168px}
+.tile:hover{border-color:var(--tile,#0f766e)}
+.tile:active{transform:scale(.97)}
+.tile .ic{width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:2.15rem;background:var(--tile-soft,#e6f4f1);border:2px solid var(--tile,#0f766e);line-height:1}
+.tile .tt{font-weight:800;font-size:1.08rem;line-height:1.4}
+.tile .ds{color:var(--muted);font-size:.85rem;line-height:1.5}
+.view-bar{position:sticky;top:8px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:14px;box-shadow:0 6px 20px rgba(20,32,28,.12)}
+.view-bar .home-btn{min-height:56px;font-size:1.08rem;border-radius:12px;padding:10px 20px;flex:none}
+.view-bar .vt{font-weight:800;font-size:1.15rem;line-height:1.4;overflow-wrap:anywhere}
+/* ===== download hub ===== */
+.dl-group h3{font-size:1.12rem;margin:4px 0 2px}
+.dl-btn{width:100%;min-height:60px;font-size:1.05rem;justify-content:flex-start;text-align:start;margin-top:8px}
+.dl-btn .st{margin-inline-start:auto;font-size:.82rem;font-weight:800;border-radius:999px;padding:2px 12px;background:var(--surface2);color:var(--muted);flex:none}
+.dl-btn.ready{border:2px solid var(--ok)}
+.dl-btn.ready .st{background:var(--ok-bg);color:var(--ok)}
+/* ===== wooden bookshelf + cloth binding ===== */
+.shelf-grid{min-height:210px;background:linear-gradient(180deg,#6b4527,#54351d 60%,#472c17);border:12px solid #3a2412;border-radius:10px;padding:22px 16px 14px;box-shadow:inset 0 14px 28px rgba(0,0,0,.55),inset 0 -8px 18px rgba(0,0,0,.45),0 10px 26px rgba(0,0,0,.25);gap:26px 16px}
+.shelf-cover{border-radius:5px 12px 12px 5px;box-shadow:0 10px 20px rgba(0,0,0,.5),inset 5px 0 10px rgba(0,0,0,.4),inset -2px 0 4px rgba(255,255,255,.14)}
+.shelf-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(0,0,0,.42) 0 10px,rgba(255,255,255,.16) 12px,transparent 20px)}
+.shelf-cover::after{content:"";position:absolute;inset:9px 9px 9px 17px;z-index:2;pointer-events:none;border:1.5px solid rgba(240,210,140,.75);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.12)}
+.shelf-cover .ct,.shelf-cover .ca{position:relative;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.shelf-cover img{z-index:0}
+.shelf-plank{height:16px;border-radius:3px;background:linear-gradient(180deg,#9c6a3c,#7a4f27 55%,#5d3b1c);box-shadow:0 7px 12px rgba(0,0,0,.55),inset 0 2px 2px rgba(255,230,190,.35);margin-top:10px}
+.shelf-title{color:#f7ead2}
+.shelf-meta{color:#dcc39c}
+.shelf-grid .shelf-del{background:rgba(255,248,235,.92)}
+.shelf-grid .empty{grid-column:1/-1;background:rgba(255,248,235,.94)}
+/* ===== real-book reader: zoom, drag flip, scroll ===== */
+.book-stage{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at center,#3a2a1a 0%,#241a10 78%);padding:16px 8px;border-radius:14px;box-shadow:inset 0 10px 30px rgba(0,0,0,.6)}
+.book-zoom{display:flex;justify-content:center;gap:0;width:100%;transform-origin:center center;will-change:transform}
+.book-page{position:relative}
+.book-page::before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:2}
+.book-page.left::before{inset-inline-end:0;background:linear-gradient(90deg,transparent,rgba(60,40,15,.28))}
+.book-page.right::before{inset-inline-start:0;background:linear-gradient(270deg,transparent,rgba(60,40,15,.28))}
+.book-page.single::before{inset-inline-start:0;background:linear-gradient(270deg,transparent,rgba(60,40,15,.22))}
+.book-page::after{content:"";position:absolute;top:3px;bottom:3px;width:5px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(120,95,60,.35) 0 1px,transparent 1px 2px)}
+.book-page.left::after{left:1px}.book-page.right::after,.book-page.single::after{right:1px}
+.book-page.flip-next{animation:pageFlipNext .5s ease;transform-origin:left center}
+.book-page.flip-prev{animation:pageFlipPrev .5s ease;transform-origin:right center}
+@keyframes pageFlipNext{0%{transform:rotateY(0)}40%{transform:rotateY(-26deg);filter:brightness(.92)}100%{transform:rotateY(0)}}
+@keyframes pageFlipPrev{0%{transform:rotateY(0)}40%{transform:rotateY(26deg);filter:brightness(.92)}100%{transform:rotateY(0)}}
+.book-stage.scroll-mode{touch-action:pan-y;overflow-y:auto;max-height:80vh;align-items:flex-start}
+.book-scroll{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:4px 2px 10px}
+.book-scroll .book-page{flex:none;width:100%;max-width:620px;min-height:0;max-height:none;overflow:visible;border-radius:6px 14px 14px 6px}
+.reader-zoom-hint{text-align:center}
+@media (prefers-reduced-motion: reduce){.tile{transition:none}.tile:active{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
-<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। আর আছে <b>🗣️ মুকালামা প্র্যাকটিস</b> — তিন খণ্ডে ৯০টি ধারাবাহিক পাঠে আরবি, ইংরেজি, উর্দূ, বাংলাসহ যেকোনো ভাষায় শুনে ও বলে কথোপকথনের অনুশীলন, প্রতিটা পাঠে <b>🤖 AI-এর সাথে মুকালামা</b>সহ — <b>🎙️ কণ্ঠে মুকালামা</b>য় AI পুরুষ কণ্ঠে বলবে, আপনি মুখে উত্তর দেবেন, এভাবে পাঠ অনুযায়ী কথোপকথন আগাবে — আর <b>🎙️ সরাসরি কণ্ঠে মুকালামা (Gemini Live)</b>য় Gemini অ্যাপের মতো সাথে সাথে কথা বলা যাবে, আরবিতেও পুরুষ কণ্ঠে। আর আছে <b>📚 আমার বইয়ের তাক</b> — EPUB/PDF/TXT বই মলাটসহ তাকে সাজিয়ে ডিভাইসে সেভ রেখে অফলাইনে আসল বইয়ের মতো পৃষ্ঠা উল্টে পড়া যাবে। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
+<p class="lead">নিচের বড় চিহ্নগুলোতে চাপ দিন — প্রতিটা কাজ নিজের জায়গায় আলাদা করে সাজানো আছে।</p>
+
+<!-- ============ icon-tile home ============ -->
+<div id="homeView">
+<div class="home-grid" role="navigation" aria-label="সব বিভাগ">
+  <button type="button" class="tile" data-view="pdf" style="--tile:#b91c1c;--tile-soft:#fee2e2"><span class="ic">📄</span><span class="tt">PDF অনুবাদ</span><span class="ds">PDF-র সব কাজ ও লিংক এক জায়গায়</span></button>
+  <button type="button" class="tile" data-view="download" style="--tile:#166534;--tile-soft:#dcfce7"><span class="ic">📥</span><span class="tt">ডাউনলোড</span><span class="ds">সব ধরনের ডাউনলোড এক জায়গায়</span></button>
+  <button type="button" class="tile" data-view="muka" style="--tile:#0f766e;--tile-soft:#e6f4f1"><span class="ic">🗣️</span><span class="tt">মুকালামা প্র্যাকটিস</span><span class="ds">তিন খণ্ডের পাঠ + Gemini Live</span></button>
+  <button type="button" class="tile" data-view="shelf" style="--tile:#854d0e;--tile-soft:#fef3c7"><span class="ic">📚</span><span class="tt">বইয়ের তাক</span><span class="ds">আসল বইয়ের মতো পৃষ্ঠা উল্টে পড়ুন</span></button>
+  <button type="button" class="tile" data-view="learn" style="--tile:#1d4ed8;--tile-soft:#dbeafe"><span class="ic">🎧</span><span class="tt">ভিডিও থেকে ভাষা শিখুন</span><span class="ds">সাবটাইটেল, শব্দের অর্থ, শোনা ও বলা</span></button>
+  <button type="button" class="tile" data-view="yt" style="--tile:#be123c;--tile-soft:#ffe4e6"><span class="ic">▶️</span><span class="tt">YouTube বয়ান</span><span class="ds">লিংক থেকে লেখা, অনুবাদ, সাবটাইটেল</span></button>
+  <button type="button" class="tile" data-view="audio" style="--tile:#7c3aed;--tile-soft:#ede9fe"><span class="ic">🎙️</span><span class="tt">অডিও থেকে লেখা</span><span class="ds">অডিও ফাইল থেকে লেখা ও অনুবাদ</span></button>
+  <button type="button" class="tile" data-view="text" style="--tile:#0369a1;--tile-soft:#e0f2fe"><span class="ic">📝</span><span class="tt">লেখা / HTML অনুবাদ</span><span class="ds">শামেলা HTML ও পেস্ট করা লেখা</span></button>
+  <button type="button" class="tile" data-view="projects" style="--tile:#a16207;--tile-soft:#fef9c3"><span class="ic">📁</span><span class="tt">আমার প্রজেক্ট</span><span class="ds">সংরক্ষিত সব কাজ</span></button>
+  <button type="button" class="tile" data-view="settings" style="--tile:#475569;--tile-soft:#e2e8f0"><span class="ic">⚙️</span><span class="tt">সেটিংস / Key</span><span class="ds">Gemini key, ভাষা ও ফন্ট</span></button>
+</div>
+</div>
+
+<div class="view-bar hidden" id="viewBar">
+  <button type="button" class="btn btn-primary home-btn" id="homeBtn">🏠 হোম</button>
+  <div class="vt" id="viewTitle"></div>
+</div>
+
 
 <!-- ============ key-less translators (inside Gemini) ============ -->
-<section class="card" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
+<section class="card" id="keylessBox" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
   <h2 style="font-size:1.25rem">🔓 Key ছাড়া অনুবাদ (Gemini-র ভেতরে)</h2>
   <p class="hint" style="color:var(--text)">এগুলো Gemini অ্যাপের ভেতরে চলে, API key লাগে না — Google অ্যাকাউন্টে সাইন ইন থাকলেই হবে।</p>
 
-  <h3 style="margin-top:12px">📄 PDF অনুবাদক (key ছাড়া)</h3>
+  <div id="keylessPdf"><h3 style="margin-top:12px">📄 PDF অনুবাদক (key ছাড়া)</h3>
   <div class="row">
     <a class="btn btn-primary" href="https://gemini.google.com/u/0/share/412534649a6c" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:54px;font-size:1.05rem">📄 PDF অনুবাদক খুলুন</a>
     <a class="btn btn-ghost" href="https://hadithbn.com/pdf-translator/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:54px;font-size:1.05rem">সব PDF অনুবাদকের লিংক (hadithbn)</a>
   </div>
 
-  <h3 style="margin-top:16px">📖 শামেলা HTML অনুবাদক (key ছাড়া)</h3>
+  </div><div id="keylessText"><h3 style="margin-top:16px">📖 শামেলা HTML অনুবাদক (key ছাড়া)</h3>
   <div class="row">
     <a class="btn btn-primary" href="https://gemini.google.com/u/0/share/f0628f24b1f0" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:54px;font-size:1.05rem">📖 শামেলা HTML অনুবাদক খুলুন</a>
     <a class="btn btn-ghost" href="https://hadithbn.com/shamela-translator/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:54px;font-size:1.05rem">সব শামেলা অনুবাদকের লিংক (hadithbn)</a>
   </div>
 
-  <p class="hint" style="color:var(--text);margin-top:14px">নিচের আমাদের অনুবাদকে key লাগে, কিন্তু এখানে আপনার নিয়মগুলো আছে: যেকোনো ভাষা, ৩০ পৃষ্ঠা, ফন্ট বাছাই, মূলসহ/শুধু অনুবাদ ডাউনলোড, কাজ সেভ থাকে।</p>
+  </div><p class="hint" style="color:var(--text);margin-top:14px">নিচের আমাদের অনুবাদকে key লাগে, কিন্তু এখানে আপনার নিয়মগুলো আছে: যেকোনো ভাষা, ৩০ পৃষ্ঠা, ফন্ট বাছাই, মূলসহ/শুধু অনুবাদ ডাউনলোড, কাজ সেভ থাকে।</p>
 </section>
 
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -325,7 +398,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 </div>
 
 <!-- ============ shared settings ============ -->
-<section class="card" aria-label="সেটিংস">
+<section class="card hidden" id="settingsBox" aria-label="সেটিংস">
   <h2>সেটিংস · আপনার Gemini API Key, ভাষা ও ফন্ট</h2>
   <p class="hint">এই key শুধু এই ডিভাইসের ব্রাউজারেই থাকে। অনুবাদের লেখা/পেজের ছবি সরাসরি আপনার ব্রাউজার থেকে Google-এর কাছে যায় — অন্য কোনো সার্ভারে কিছু আপলোড হয় না। Key না বসালে অনুবাদ শুরু হবে না।</p>
 
@@ -485,7 +558,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 </div>
 
 <!-- ============ MODE 1: PDF ============ -->
-<div id="panelPdf">
+<div id="panelPdf" class="hidden">
 <section class="card" aria-label="PDF আপলোড">
   <h2>PDF বেছে নিন — যেকোনো কিতাব</h2>
   <p class="hint">একসাথে সর্বোচ্চ ৫টি PDF (যেকোনো ভাষার)। আগেরবার ডাউনলোড করা HTML ফাইল সাথে দিলে হয়ে-যাওয়া পেজ আবার অনুবাদ হবে না। স্ক্যান করা কিতাবেও কাজ করে — প্রতিটি পেজ ছবি (JPEG) হিসেবে পড়া হয়। <b>হয়ে-যাওয়া প্রতিটি পেজ নিজে নিজে এই ডিভাইসে সংরক্ষিত থাকে</b> — পেজ বন্ধ বা রিলোড হলেও কাজ হারাবে না; একই PDF আবার বেছে নিলে বাকি পেজ থেকে আবার শুরু হবে। পেজের ছবি শুধু অনুবাদের সময়ই তৈরি হয়, তাই বড় PDF-তেও পেজ আটকায় না।</p>
@@ -530,7 +603,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 </section>
 
 <section aria-label="PDF পেজের তালিকা">
-  <div id="emptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে নিজের Gemini API key বসান · ২) ভাষা বেছে নিন · ৩) PDF বেছে নিন · ৪) “সব পেজ অনুবাদ করুন” চাপুন।</div>
+  <div id="emptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) ভাষা বেছে নিন · ৩) PDF বেছে নিন · ৪) “সব পেজ অনুবাদ করুন” চাপুন।</div>
   <div id="pageList"></div>
 </section>
 </div>
@@ -590,7 +663,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 <!-- ===== video language learning (on top of the YouTube tab) ===== -->
 <section class="card" id="learnSection" aria-label="ভিডিও থেকে ভাষা শিখুন" style="border:2px solid var(--accent)">
   <h2 style="font-size:1.3rem">🎧 ভিডিও থেকে ভাষা শিখুন</h2>
-  <p class="hint">পছন্দের YouTube ভিডিওর লিংক পেস্ট করুন — সময়সহ মূল সাবটাইটেল, বাংলা অর্থ ও ইংরেজি অর্থ লাইন ধরে ধরে আসবে। যেকোনো শব্দে চাপ দিলে সেই শব্দের বাংলা ও ইংরেজি অর্থ, উচ্চারণ ও উদাহরণ বাক্য দেখা যাবে। ভিডিও দেখতে দেখতেই শব্দ শেখা যাবে ইনশাআল্লাহ। উপরের সেটিংসের নিজের Gemini API key-তেই চলবে।</p>
+  <p class="hint">পছন্দের YouTube ভিডিওর লিংক পেস্ট করুন — সময়সহ মূল সাবটাইটেল, বাংলা অর্থ ও ইংরেজি অর্থ লাইন ধরে ধরে আসবে। যেকোনো শব্দে চাপ দিলে সেই শব্দের বাংলা ও ইংরেজি অর্থ, উচ্চারণ ও উদাহরণ বাক্য দেখা যাবে। ভিডিও দেখতে দেখতেই শব্দ শেখা যাবে ইনশাআল্লাহ। ⚙️ সেটিংস টাইলের নিজের Gemini API key-তেই চলবে।</p>
 
   <label id="learnLangLabel">কোন ভাষা শিখতে চান?</label>
   <div class="learn-lang-row" role="group" aria-labelledby="learnLangLabel">
@@ -679,7 +752,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 
 <section class="card" aria-label="YouTube লিংক">
   <h2>YouTube বয়ান — লিংক দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">যেকোনো YouTube বয়ান/ওয়াজ/লেকচারের লিংক দিলে Gemini ভিডিওটা <b>শুনে</b> পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। তারপর চাইলে যেকোনো ভাষায় <b>অনুবাদ</b>, আর দুটো থেকেই <b>SRT সাবটাইটেল</b> ফাইল ডাউনলোড করা যাবে। উপরের সেটিংসের নিজের Gemini API key-তেই চলবে।</p>
+  <p class="hint">যেকোনো YouTube বয়ান/ওয়াজ/লেকচারের লিংক দিলে Gemini ভিডিওটা <b>শুনে</b> পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। তারপর চাইলে যেকোনো ভাষায় <b>অনুবাদ</b>, আর দুটো থেকেই <b>SRT সাবটাইটেল</b> ফাইল ডাউনলোড করা যাবে। ⚙️ সেটিংস টাইলের নিজের Gemini API key-তেই চলবে।</p>
   <label for="ytUrl">YouTube ভিডিওর লিংক</label>
   <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=… অথবা https://youtu.be/…" autocomplete="off" spellcheck="false">
   <div class="row">
@@ -736,7 +809,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
     <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="ytTranslationCount" style="color:var(--muted)"></span></h3>
     <div id="ytTranslationList"></div>
   </div>
-  <div id="ytEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে সেটিংসে নিজের Gemini API key বসান · ২) YouTube লিংক দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
+  <div id="ytEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) YouTube লিংক দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
 </section>
 </div>
 
@@ -798,7 +871,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
     <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="audioTranslationCount" style="color:var(--muted)"></span></h3>
     <div id="audioTranslationList"></div>
   </div>
-  <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) উপরে সেটিংসে নিজের Gemini API key বসান · ২) অডিও ফাইল দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
+  <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) অডিও ফাইল দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
 </section>
 </div>
 
@@ -823,7 +896,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <p id="mukaVoiceNote" class="small" role="status" style="font-weight:700;margin-top:10px"></p>
   <div class="muka-live-box" id="mukaLiveBox">
     <h3>🎙️ সরাসরি কণ্ঠে মুকালামা (Gemini Live)</h3>
-    <p class="hint" style="color:var(--text)">Gemini / ChatGPT-র সাথে কথা বলার মতোই — বোতাম চাপলেই সংযোগ হবে, তারপর স্বাভাবিক কথোপকথন: আপনি বলবেন “তুমি কেমন আছো?”, AI <b>সঙ্গে সঙ্গে পুরুষ কণ্ঠে</b> উত্তর দেবে “আমি ভালো আছি” — যা ইচ্ছা বলা যাবে, AI বলার মাঝখানে থামিয়ে কথা বললেও চলবে। কণ্ঠ সরাসরি Gemini থেকে আসে, তাই <b>ফোনে আরবি কণ্ঠ না থাকলেও আরবিতে পুরুষ কণ্ঠে কথা হবে</b> ইনশাআল্লাহ। উপরে বেছে নেওয়া ভাষাতেই কথা হবে; নিচে কোনো পাঠ খোলা থাকলে ওই পাঠের বিষয় ও স্তর অনুযায়ী মুকালামা আগাবে, ভুল হলে AI নরমভাবে ঠিক করে দেবে। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।</p>
+    <p class="hint" style="color:var(--text)">Gemini / ChatGPT-র সাথে কথা বলার মতোই — বোতাম চাপলেই সংযোগ হবে, তারপর স্বাভাবিক কথোপকথন: আপনি বলবেন “তুমি কেমন আছো?”, AI <b>সঙ্গে সঙ্গে পুরুষ কণ্ঠে</b> উত্তর দেবে “আমি ভালো আছি” — যা ইচ্ছা বলা যাবে, AI বলার মাঝখানে থামিয়ে কথা বললেও চলবে। কণ্ঠ সরাসরি Gemini থেকে আসে, তাই <b>ফোনে আরবি কণ্ঠ না থাকলেও আরবিতে পুরুষ কণ্ঠে কথা হবে</b> ইনশাআল্লাহ। উপরে বেছে নেওয়া ভাষাতেই কথা হবে; নিচে কোনো পাঠ খোলা থাকলে ওই পাঠের বিষয় ও স্তর অনুযায়ী মুকালামা আগাবে, ভুল হলে AI নরমভাবে ঠিক করে দেবে। আপনার নিজের Gemini key লাগবে (⚙️ সেটিংস টাইলে বসানো থাকে)।</p>
     <button type="button" class="btn btn-primary muka-live-start" id="mukaLiveStartBtn">🎙️ সরাসরি কণ্ঠে মুকালামা (Gemini Live)</button>
     <button type="button" class="btn btn-danger muka-live-stop hidden" id="mukaLiveStopBtn">■ কথা থামান</button>
     <div class="muka-voice-banner hidden" id="mukaLiveBanner" role="status" aria-live="polite"></div>
@@ -887,7 +960,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 
   <div class="muka-ai-box" id="mukaAiBox">
     <h3 style="margin-top:0;font-size:1.15rem">🤖 AI-এর সাথে মুকালামা</h3>
-    <p class="hint" id="mukaAiHint">এই পাঠের বিষয় ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে। AI এক লাইন বলবে (কণ্ঠে শোনা যাবে), আপনি মাইকে বা লিখে উত্তর দেবেন, AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে দেবে। কথোপকথন এই ডিভাইসে সেভ থাকবে — পরে এসে আবার চালিয়ে যেতে পারবেন। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।</p>
+    <p class="hint" id="mukaAiHint">এই পাঠের বিষয় ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে। AI এক লাইন বলবে (কণ্ঠে শোনা যাবে), আপনি মাইকে বা লিখে উত্তর দেবেন, AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে দেবে। কথোপকথন এই ডিভাইসে সেভ থাকবে — পরে এসে আবার চালিয়ে যেতে পারবেন। আপনার নিজের Gemini key লাগবে (⚙️ সেটিংস টাইলে বসানো থাকে)।</p>
     <button type="button" class="btn btn-primary muka-voice-start" id="mukaLiveLessonBtn">🎙️ সরাসরি কণ্ঠে মুকালামা (Gemini Live) — এই পাঠে</button>
     <button type="button" class="btn btn-ghost muka-voice-start" id="mukaVoiceStartBtn">🎙️ কণ্ঠে মুকালামা শুরু করুন (ফোনের কণ্ঠে)</button>
     <button type="button" class="btn btn-danger muka-voice-stop hidden" id="mukaVoiceStopBtn">■ কণ্ঠে মুকালামা থামান</button>
@@ -932,7 +1005,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
     <button type="button" class="btn btn-primary" id="mukaOwnSaveBtn" style="min-height:58px;font-size:1.05rem">💾 লেখা থেকে পাঠ বানিয়ে সেভ করুন</button>
     <button type="button" class="btn btn-ghost" id="mukaOwnGeminiBtn" style="min-height:58px;font-size:1.05rem">✨ Gemini দিয়ে সাজিয়ে পাঠ বানান</button>
   </div>
-  <p class="small">“Gemini দিয়ে সাজান” চাপলে উপরের সেটিংসের আপনার Gemini API key দিয়ে লেখাটা থেকে দুইজনের কথোপকথন, বাংলা অর্থ ও উচ্চারণ সাজিয়ে দেওয়া হবে — যেকোনো ভাষার লেখা হলেও চলবে। Key না থাকলে প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানানো যাবে।</p>
+  <p class="small">“Gemini দিয়ে সাজান” চাপলে ⚙️ সেটিংস টাইলের আপনার Gemini API key দিয়ে লেখাটা থেকে দুইজনের কথোপকথন, বাংলা অর্থ ও উচ্চারণ সাজিয়ে দেওয়া হবে — যেকোনো ভাষার লেখা হলেও চলবে। Key না থাকলে প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানানো যাবে।</p>
   <label for="mukaTopic">অথবা বিষয় লিখুন — Gemini নতুন কথোপকথন বানিয়ে দেবে (যেকোনো ভাষায়)</label>
   <div class="row">
     <input type="text" id="mukaTopic" placeholder="যেমন: হাসপাতালে, রেলস্টেশনে টিকিট কেনা" style="flex:2 1 220px">
@@ -981,6 +1054,11 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
     <button type="button" class="btn btn-ghost" id="readerDayNightBtn">🌙 রাত</button>
   </div>
   <div class="reader-tools">
+    <button type="button" class="btn btn-ghost" id="readerModeBtn">📜 স্ক্রল করে পড়ুন</button>
+    <button type="button" class="btn btn-ghost" id="readerSpreadBtn">📖 দুই পৃষ্ঠা পাশাপাশি</button>
+    <button type="button" class="btn btn-ghost" id="readerZoomBtn">🔍 বড় করুন</button>
+  </div>
+  <div class="reader-tools">
     <select id="readerFont" aria-label="ফন্ট বেছে নিন">
       <option value="noto-sans">Noto Sans Bengali</option>
       <option value="hind">Hind Siliguri</option>
@@ -1010,12 +1088,58 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
     <div class="reader-pageno" id="readerPageNo"></div>
     <button type="button" class="btn btn-primary" id="readerNextBtn">পরের পৃষ্ঠা ➡</button>
   </div>
-  <p class="small" style="text-align:center">পৃষ্ঠার ডান/বাম পাশে চাপ দিলেও পৃষ্ঠা উল্টাবে। পড়া যেখানে থামাবেন, বই আবার খুললে সেখান থেকেই শুরু হবে।</p>
+  <p class="small reader-zoom-hint">পৃষ্ঠার <b>কিনারায় চাপ দিন</b> বা <b>আঙুল টেনে</b> পৃষ্ঠা উল্টান। <b>দুই আঙুল চিমটি দিয়ে</b> বড়-ছোট করুন, দুইবার চাপ দিলেও বড় হবে। পড়া যেখানে থামাবেন, বই আবার খুললে সেখান থেকেই শুরু হবে।</p>
+</section>
+</div>
+
+
+<!-- ============ download hub: every kind of download in one place ============ -->
+<div id="panelDownload" class="hidden">
+<section class="card dl-group" aria-label="PDF ডাউনলোড">
+  <h3>📄 PDF অনুবাদের ডাউনলোড</h3>
+  <p class="hint">PDF অনুবাদ শেষ হলে এখান থেকে নামান। <button type="button" class="btn btn-ghost btn-sm" data-goto-view="pdf">📄 PDF অনুবাদ খুলুন</button></p>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="exportBothBtn">⬇ মূলসহ ডাউনলোড (HTML)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="exportTargetBtn">⬇ শুধু অনুবাদ ডাউনলোড (HTML)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="saveShelfPdfBtn">📚 বই হিসেবে তাকে সেভ করুন<span class="st"></span></button>
+</section>
+<section class="card dl-group" aria-label="লেখা ডাউনলোড">
+  <h3>📝 লেখা / HTML অনুবাদের ডাউনলোড</h3>
+  <p class="hint"><button type="button" class="btn btn-ghost btn-sm" data-goto-view="text">📝 লেখা / HTML অনুবাদ খুলুন</button></p>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="exportTextBothBtn">⬇ মূলসহ ডাউনলোড (HTML)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="exportTextTargetBtn">⬇ শুধু অনুবাদ ডাউনলোড (HTML)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="saveShelfTextBtn">📚 বই হিসেবে তাকে সেভ করুন<span class="st"></span></button>
+</section>
+<section class="card dl-group" aria-label="ভিডিও ডাউনলোড">
+  <h3>🎧 ভিডিও থেকে ভাষা শেখার ডাউনলোড</h3>
+  <p class="hint"><button type="button" class="btn btn-ghost btn-sm" data-goto-view="learn">🎧 ভিডিও থেকে ভাষা শিখুন খুলুন</button></p>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="learnVocabDlBtn">⬇ কঠিন শব্দের তালিকা ডাউনলোড (.txt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="learnVocabCopyBtn">📋 কঠিন শব্দের তালিকা কপি করুন<span class="st"></span></button>
+</section>
+<section class="card dl-group" aria-label="YouTube ডাউনলোড">
+  <h3>▶️ YouTube বয়ানের ডাউনলোড</h3>
+  <p class="hint"><button type="button" class="btn btn-ghost btn-sm" data-goto-view="yt">▶️ YouTube বয়ান খুলুন</button></p>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="ytDlTranscriptTxt">⬇ ট্রান্সক্রিপ্ট (.txt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="ytDlTranslationTxt">⬇ অনুবাদ (.txt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="ytDlSrtOrig">⬇ মূল ভাষার সাবটাইটেল (.srt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="ytDlSrtTrans">⬇ অনুবাদের সাবটাইটেল (.srt)<span class="st"></span></button>
+</section>
+<section class="card dl-group" aria-label="অডিও ডাউনলোড">
+  <h3>🎙️ অডিও থেকে লেখার ডাউনলোড</h3>
+  <p class="hint"><button type="button" class="btn btn-ghost btn-sm" data-goto-view="audio">🎙️ অডিও থেকে লেখা খুলুন</button></p>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlTranscriptTxt">⬇ ট্রান্সক্রিপ্ট (.txt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlTranslationTxt">⬇ অনুবাদ (.txt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlSrtOrig">⬇ মূল ভাষার সাবটাইটেল (.srt)<span class="st"></span></button>
+  <button type="button" class="btn btn-ghost dl-btn" data-proxy="audioDlSrtTrans">⬇ অনুবাদের সাবটাইটেল (.srt)<span class="st"></span></button>
+</section>
+<section class="card dl-group" aria-label="প্রজেক্ট ডাউনলোড">
+  <h3>📁 আগের কাজের ডাউনলোড</h3>
+  <p class="hint">সংরক্ষিত প্রতিটা কাজের পাশে ডাউনলোড বোতাম আছে।</p>
+  <button type="button" class="btn btn-primary dl-btn" data-goto-view="projects">📁 আমার প্রজেক্ট খুলুন</button>
 </section>
 </div>
 
 <!-- ============ projects library ============ -->
-<section class="card" aria-label="আমার প্রজেক্ট" style="margin-top:14px">
+<section class="card hidden" id="projectsBox" aria-label="আমার প্রজেক্ট" style="margin-top:14px">
   <h2>📁 আমার প্রজেক্ট</h2>
   <p class="hint">এই ডিভাইসে সংরক্ষিত সব কাজ — কিতাব অনুবাদ ও ভয়েস (YouTube / অডিও) ট্রান্সক্রিপ্ট। খুলে দেখা, নাম বদলানো, ডাউনলোড ও মুছে ফেলা যাবে।</p>
   <div class="proj-filters" role="tablist" aria-label="প্রজেক্টের ধরন">
@@ -1499,8 +1623,8 @@ $("keyList").addEventListener("click", async function(ev){
 });
 function getModel(){ return $("modelName").value.trim() || "gemini-3.5-flash-lite"; }
 function requireKey(){
-  if(!keyEntries.length){ showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
-  if(allKeysExhausted()){ showNotice("সব key-এর আজকের কোটা শেষ — কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে। এখনই চালাতে সেটিংসে অন্য Google অ্যাকাউন্টের নতুন key যোগ করুন।","error"); window.scrollTo({top:0,behavior:"smooth"}); return false; }
+  if(!keyEntries.length){ showNotice("আগে নিজের Gemini API Key বসান (⚙️ সেটিংস টাইলে)। Key ছাড়া অনুবাদ শুরু হবে না।","error"); showTab("settings"); return false; }
+  if(allKeysExhausted()){ showNotice("সব key-এর আজকের কোটা শেষ — কোটা আগামীকাল ("+quotaResetText()+") আবার শুরু হবে। এখনই চালাতে সেটিংসে অন্য Google অ্যাকাউন্টের নতুন key যোগ করুন।","error"); showTab("settings"); return false; }
   return true;
 }
 function setKeyTestResult(msg, kind){
@@ -1536,21 +1660,96 @@ function refreshExportLabels(){
 });
 toggleCustom(); applyFontVars(); refreshExportLabels();
 
-/* ================= tabs ================= */
+/* ================= icon-tile home / views ================= */
+var VIEW_TITLES={ pdf:"📄 PDF অনুবাদ", download:"📥 ডাউনলোড", muka:"🗣️ মুকালামা প্র্যাকটিস",
+  shelf:"📚 বইয়ের তাক", learn:"🎧 ভিডিও থেকে ভাষা শিখুন", yt:"▶️ YouTube বয়ান",
+  audio:"🎙️ অডিও থেকে লেখা", text:"📝 লেখা / HTML অনুবাদ", projects:"📁 আমার প্রজেক্ট",
+  settings:"⚙️ সেটিংস / Key" };
+function viewEl(which){
+  return { pdf:$("panelPdf"), text:$("panelText"), yt:$("panelYt"), learn:$("panelLearn"),
+    audio:$("panelAudio"), muka:$("panelMuka"), shelf:$("panelShelf"),
+    download:$("panelDownload"), projects:$("projectsBox"), settings:$("settingsBox") }[which]||null;
+}
+var currentView="home";
 function showTab(which){
-  var map={ pdf:[$("tabPdfBtn"),$("panelPdf")], text:[$("tabTextBtn"),$("panelText")], yt:[$("tabYtBtn"),$("panelYt")], audio:[$("tabAudioBtn"),$("panelAudio")], muka:[$("tabMukaBtn"),$("panelMuka")], shelf:[$("tabShelfBtn"),$("panelShelf")] };
-  Object.keys(map).forEach(function(k){
-    var on = k===which;
-    map[k][0].classList.toggle("active", on);
-    map[k][1].classList.toggle("hidden", !on);
+  if(which==="home"){
+    currentView="home";
+    Object.keys(VIEW_TITLES).forEach(function(k){ var el=viewEl(k); if(el) el.classList.add("hidden"); });
+    $("homeView").classList.remove("hidden");
+    $("viewBar").classList.add("hidden");
+    window.scrollTo({top:0});
+    return;
+  }
+  var target=viewEl(which); if(!target) return;
+  currentView=which;
+  Object.keys(VIEW_TITLES).forEach(function(k){ var el=viewEl(k); if(el) el.classList.toggle("hidden",k!==which); });
+  $("homeView").classList.add("hidden");
+  $("viewBar").classList.remove("hidden");
+  $("viewTitle").textContent=VIEW_TITLES[which]||"";
+  if(which==="muka"&&typeof mukaRenderAll==="function") mukaRenderAll();
+  if(which==="shelf"&&typeof shelfRender==="function") shelfRender();
+  if(which==="download") refreshDownloadHub();
+  window.scrollTo({top:0});
+}
+function refreshDownloadHub(){
+  document.querySelectorAll("#panelDownload [data-proxy]").forEach(function(btn){
+    var src=$(btn.getAttribute("data-proxy"));
+    var ready=!!(src&&!src.disabled);
+    var pid=btn.getAttribute("data-proxy");
+    function anyDone(list){ return typeof list!=="undefined"&&list.some(function(x){return x.translation&&x.translation.status==="done";}); }
+    if(pid==="exportBothBtn"||pid==="exportTargetBtn"||pid==="saveShelfPdfBtn") ready=ready&&anyDone(typeof pdfSections!=="undefined"?pdfSections:[]);
+    if(pid==="exportTextBothBtn"||pid==="exportTextTargetBtn"||pid==="saveShelfTextBtn") ready=ready&&anyDone(typeof textSections!=="undefined"?textSections:[]);
+    btn.classList.toggle("ready",ready);
+    var st=btn.querySelector(".st");
+    if(st) st.textContent=ready?"✓ তৈরি আছে":"এখনো হয়নি";
   });
 }
-$("tabPdfBtn").addEventListener("click",function(){ showTab("pdf"); });
-$("tabTextBtn").addEventListener("click",function(){ showTab("text"); });
-$("tabYtBtn").addEventListener("click",function(){ showTab("yt"); });
-$("tabAudioBtn").addEventListener("click",function(){ showTab("audio"); });
-$("tabMukaBtn").addEventListener("click",function(){ showTab("muka"); if(typeof mukaRenderAll==="function") mukaRenderAll(); });
-$("tabShelfBtn").addEventListener("click",function(){ showTab("shelf"); if(typeof shelfRender==="function") shelfRender(); });
+(function initViews(){
+  /* PDF links live inside the PDF tile; Shamela links inside the text tile */
+  var kt=$("keylessText"), kb=$("keylessBox");
+  if(kb&&$("panelPdf")) $("panelPdf").insertBefore(kb,$("panelPdf").firstChild);
+  if(kt&&$("panelText")){
+    var clone=document.createElement("section");
+    clone.className="card"; clone.setAttribute("aria-label","Key ছাড়া শামেলা অনুবাদ");
+    clone.setAttribute("style","border:2px solid var(--accent);background:var(--accent-soft)");
+    clone.innerHTML='<h2 style="font-size:1.25rem">🔓 Key ছাড়া অনুবাদ (Gemini-র ভেতরে)</h2>'
+      +'<p class="hint" style="color:var(--text)">এগুলো Gemini অ্যাপের ভেতরে চলে, API key লাগে না — Google অ্যাকাউন্টে সাইন ইন থাকলেই হবে।</p>';
+    clone.appendChild(kt);
+    var note=document.createElement("p");
+    note.className="hint"; note.setAttribute("style","color:var(--text);margin-top:14px");
+    note.textContent="নিচের আমাদের অনুবাদকে key লাগে, কিন্তু এখানে আপনার নিয়মগুলো আছে: যেকোনো ভাষা, ফন্ট বাছাই, মূলসহ/শুধু অনুবাদ ডাউনলোড, কাজ সেভ থাকে।";
+    clone.appendChild(note);
+    $("panelText").insertBefore(clone,$("panelText").firstChild);
+  }
+  /* video-learning gets its own tile, separate from YouTube bayan */
+  var learn=document.createElement("div");
+  learn.id="panelLearn"; learn.className="hidden";
+  var yt=$("panelYt");
+  if(yt&&yt.parentNode){
+    yt.parentNode.insertBefore(learn,yt);
+    var ls=$("learnSection"); if(ls) learn.appendChild(ls);
+    var wd=$("learnWordDialog"); if(wd) learn.appendChild(wd);
+  }
+  /* saved-work bar lives with projects */
+  var sb=$("savedBar"), pj=$("projectsBox");
+  if(sb&&pj) pj.insertBefore(sb,pj.firstChild);
+  document.querySelectorAll(".tile[data-view]").forEach(function(t){
+    t.addEventListener("click",function(){ showTab(t.getAttribute("data-view")); });
+  });
+  $("homeBtn").addEventListener("click",function(){ showTab("home"); });
+  document.querySelectorAll("[data-goto-view]").forEach(function(b){
+    b.addEventListener("click",function(){ showTab(b.getAttribute("data-goto-view")); });
+  });
+  document.querySelectorAll("#panelDownload [data-proxy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var src=$(btn.getAttribute("data-proxy"));
+      refreshDownloadHub();
+      if(src&&!src.disabled&&btn.classList.contains("ready")){ src.click(); setTimeout(refreshDownloadHub,400); }
+      else showNotice("এটা এখনো তৈরি হয়নি — উপরের বোতামে ওই বিভাগ খুলে আগে কাজটা শেষ করুন, তারপর এখান থেকে ডাউনলোড হবে।","info");
+    });
+  });
+  showTab("home");
+})();
 
 /* ================= Gemini call ================= */
 function googleErrorBn(status, gMsg, gStatus){
@@ -4011,12 +4210,12 @@ function mukaCatalogLessons(){ return mukaAllLessons().filter(function(l){ retur
 function mukaHasKey(){ return typeof keyEntries!=="undefined" && keyEntries.length>0; }
 function mukaKeyNoteHtml(){
   return '<p class="small" style="color:var(--warn);font-weight:700">⚠ সৎ নোট: এই অংশের জন্য আপনার নিজের Gemini API key লাগবে — এখনো key বসানো নেই, তাই AI কাজ করতে পারবে না।</p>'
-    +'<p class="small">Key বসানোর নিয়ম: ১) Google AI Studio (aistudio.google.com) খুলুন · ২) “Get API key” থেকে key বানান · ৩) এই পেজের উপরের <b>সেটিংস</b> অংশে key বসান। তারপর এখানে ফিরে আবার চাপুন।</p>'
-    +'<div class="toolbar"><button type="button" class="btn btn-primary" data-muka-goto-key style="min-height:54px">⬆ সেটিংসে গিয়ে key বসান</button></div>';
+    +'<p class="small">Key বসানোর নিয়ম: ১) Google AI Studio (aistudio.google.com) খুলুন · ২) “Get API key” থেকে key বানান · ৩) হোমের ⚙️ <b>সেটিংস</b> টাইলে key বসান। তারপর এখানে ফিরে আবার চাপুন।</p>'
+    +'<div class="toolbar"><button type="button" class="btn btn-primary" data-muka-goto-key style="min-height:54px">⚙️ সেটিংসে গিয়ে key বসান</button></div>';
 }
 function mukaGotoKey(){
-  window.scrollTo({top:0,behavior:"smooth"});
-  setTimeout(function(){ var el=$("apiKeys"); if(el) el.focus(); },450);
+  showTab("settings");
+  setTimeout(function(){ var el=$("apiKeys"); if(el) el.focus(); },350);
 }
 function mukaIsDone(id){ var d=mukaState.done[mukaLangKey()]; return !!(d&&d[id]); }
 function mukaSetDone(id,on){
@@ -4496,7 +4695,7 @@ function mukaParseGeminiLesson(text){
 }
 async function mukaGeminiLesson(prompt,title){
   if(mukaOwnBusy) return;
-  if(!requireKey()){ mukaOwnStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান। Key ছাড়া প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানানো যাবে।","error"); return; }
+  if(!requireKey()){ mukaOwnStatus("✕ আগে ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান। Key ছাড়া প্রথম বোতাম দিয়ে নিজের লেখা দিয়েই পাঠ বানানো যাবে।","error"); return; }
   mukaOwnBusy=true;
   $("mukaOwnGeminiBtn").disabled=true; $("mukaTopicBtn").disabled=true; $("mukaOwnSaveBtn").disabled=true;
   mukaOwnStatus("✨ Gemini পাঠ সাজাচ্ছে… একটু অপেক্ষা করুন, পেজ বন্ধ করবেন না।","info");
@@ -4553,7 +4752,7 @@ async function mukaGenerateCurrent(){
   if(!mukaCurrent||mukaCurrent.custom||mukaGenBusy) return;
   if(!mukaHasKey()){
     mukaRenderGenBox();
-    mukaGenStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI পাঠ তৈরি করতে পারবে না।","error");
+    mukaGenStatus("✕ আগে ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান — key ছাড়া AI পাঠ তৈরি করতে পারবে না।","error");
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     return;
   }
@@ -4614,7 +4813,7 @@ function mukaAiRender(){
   if(!mukaCurrent){ box.innerHTML=""; return; }
   var meta=mukaLangMeta(), msgs=mukaAiMsgs();
   var isBn=meta.key==="bn";
-  $("mukaAiHint").textContent="এই পাঠের বিষয় (“"+mukaCurrent.title+"”) ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে — "+meta.bn+" ভাষায়। “🎙️ কণ্ঠে মুকালামা শুরু করুন” চাপলে AI পুরুষ কণ্ঠে এক লাইন বলবে, বলা শেষ হলেই মাইক নিজে চালু হবে, আপনি মুখে উত্তর দেবেন, তারপর AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে আবার বলবে। চাইলে লিখেও উত্তর দেওয়া যাবে। কথোপকথন এই ডিভাইসে সেভ থাকবে। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।";
+  $("mukaAiHint").textContent="এই পাঠের বিষয় (“"+mukaCurrent.title+"”) ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে — "+meta.bn+" ভাষায়। “🎙️ কণ্ঠে মুকালামা শুরু করুন” চাপলে AI পুরুষ কণ্ঠে এক লাইন বলবে, বলা শেষ হলেই মাইক নিজে চালু হবে, আপনি মুখে উত্তর দেবেন, তারপর AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে আবার বলবে। চাইলে লিখেও উত্তর দেওয়া যাবে। কথোপকথন এই ডিভাইসে সেভ থাকবে। আপনার নিজের Gemini key লাগবে (⚙️ সেটিংস টাইলে বসানো থাকে)।";
   var bnBtn=$("mukaAiBnToggle");
   bnBtn.textContent=mukaState.aiShowBn?"👁 বাংলা অর্থ: দেখানো হচ্ছে":"🙈 বাংলা অর্থ: লুকানো আছে";
   bnBtn.setAttribute("aria-pressed",mukaState.aiShowBn?"true":"false");
@@ -4691,7 +4890,7 @@ async function mukaAiCall(){
     mukaAiError="";
     if(mukaVoiceMode) mukaVoicePhase="error";
     mukaAiRender();
-    mukaAiStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
+    mukaAiStatus("✕ আগে ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     return;
   }
@@ -4848,7 +5047,7 @@ function mukaVoiceStart(){
   if(typeof mukaLiveStop==="function") mukaLiveStop(true);
   if(!mukaHasKey()){
     mukaAiError=""; mukaAiRender();
-    mukaAiStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
+    mukaAiStatus("✕ আগে ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     return;
   }
@@ -5247,7 +5446,7 @@ function mukaLiveErrorBn(code,reason){
   var model=mukaLiveModel();
   var head="✕ Gemini Live সংযোগ হয়নি (এরর কোড "+code+(reason?": "+reason:"")+"). ";
   var tail=" নিচে পাঠ খুলে আগের “🎙️ কণ্ঠে মুকালামা” বিকল্প হিসেবে চলবে।";
-  if(code===1007) return head+"সম্ভবত Live মডেলের নাম (“"+model+"”) বা কণ্ঠের নাম ঠিক নেই — উপরের সেটিংসে “Gemini Live মডেলের নাম” যাচাই করুন (ডিফল্ট gemini-live-1) এবং আবার চেষ্টা করুন।"+tail;
+  if(code===1007) return head+"সম্ভবত Live মডেলের নাম (“"+model+"”) বা কণ্ঠের নাম ঠিক নেই — ⚙️ সেটিংস টাইলে “Gemini Live মডেলের নাম” যাচাই করুন (ডিফল্ট gemini-live-1) এবং আবার চেষ্টা করুন।"+tail;
   if(code===1008) return head+"সম্ভবত এই key দিয়ে Live মডেল (“"+model+"”) ব্যবহারের অনুমতি/কোটা নেই, অথবা অনেকক্ষণ কথা হয়নি বলে সংযোগ বন্ধ হয়েছে। Key ঠিক আছে কি না সেটিংসে “Key টেস্ট করুন” দিয়ে দেখুন, তারপর আবার চেষ্টা করুন।"+tail;
   if(code===1006) return head+"সংযোগ হঠাৎ ছিন্ন হয়েছে — ইন্টারনেট, key অথবা মডেলের নাম (“"+model+"”) যাচাই করে আবার চেষ্টা করুন। Key বসানোর নিয়ম: Google AI Studio (aistudio.google.com) → Get API key → এই পেজের সেটিংসে বসান।"+tail;
   if(code===1011||code===1012||code===1013) return head+"Google-এর সার্ভারে সাময়িক সমস্যা — একটু পরে আবার চেষ্টা করুন।"+tail;
@@ -5256,7 +5455,7 @@ function mukaLiveErrorBn(code,reason){
 async function mukaLiveStart(){
   if(mukaLive.on) return;
   if(!mukaHasKey()){
-    mukaLiveStatus("✕ আগে নিজের Gemini API key বসান — key ছাড়া সরাসরি মুকালামা হবে না। নিয়ম: ১) Google AI Studio (aistudio.google.com) খুলুন · ২) “Get API key” থেকে key বানান · ৩) এই পেজের উপরের সেটিংসে key বসান · ৪) এখানে ফিরে আবার বোতাম চাপুন।","error");
+    mukaLiveStatus("✕ আগে নিজের Gemini API key বসান — key ছাড়া সরাসরি মুকালামা হবে না। নিয়ম: ১) Google AI Studio (aistudio.google.com) খুলুন · ২) “Get API key” থেকে key বানান · ৩) এই পেজের ⚙️ সেটিংস টাইলে key বসান · ৪) এখানে ফিরে আবার বোতাম চাপুন।","error");
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     mukaGotoKey();
     return;
@@ -5468,8 +5667,8 @@ document.addEventListener("click",function(e){
 /* ============================================================= */
 var shelfBooks=[], shelfLoaded=false, shelfDeleteArm="";
 var reader={book:null,pages:[],page:0,pdfDoc:null,pdfTexts:null,toc:[],speaking:false,speakToken:0,panel:""};
-var readerPrefs={font:"noto-sans",size:20,paper:"white"};
-try{ var rp=JSON.parse(load("kitab_reader_prefs")||"null"); if(rp&&typeof rp==="object") readerPrefs={font:rp.font||"noto-sans",size:Math.min(30,Math.max(15,rp.size||20)),paper:rp.paper||"white"}; }catch(e){}
+var readerPrefs={font:"noto-sans",size:20,paper:"white",mode:"flip",spread:"auto"};
+try{ var rp=JSON.parse(load("kitab_reader_prefs")||"null"); if(rp&&typeof rp==="object") readerPrefs={font:rp.font||"noto-sans",size:Math.min(30,Math.max(15,rp.size||20)),paper:rp.paper||"white",mode:rp.mode==="scroll"?"scroll":"flip",spread:(rp.spread==="two"||rp.spread==="one")?rp.spread:"auto"}; }catch(e){}
 function readerSavePrefs(){ save("kitab_reader_prefs",JSON.stringify(readerPrefs)); }
 var READER_FONTS={"noto-sans":'"Noto Sans Bengali",sans-serif',"hind":'"Hind Siliguri","Noto Sans Bengali",sans-serif',"tiro":'"Tiro Bangla","Noto Serif Bengali",serif',"noto-serif":'"Noto Serif Bengali",serif',"amiri":'"Amiri","Noto Naskh Arabic",serif',"naskh":'"Noto Naskh Arabic","Amiri",serif',"nastaliq":'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif'};
 var READER_PAPERS={white:{bg:"#ffffff",fg:"#1c2420"},sepia:{bg:"#f7ecd2",fg:"#3d2f1a"},green:{bg:"#e7f2e4",fg:"#1d2b1d"},dark:{bg:"#14181a",fg:"#e8e2d4"}};
@@ -5861,7 +6060,10 @@ $("saveShelfTextBtn").addEventListener("click",function(){
 });
 
 /* ---- reader ---- */
-function readerSpread(){ return window.innerWidth>=900; }
+function readerSpread(){ if(readerPrefs.mode==="scroll") return false; if(readerPrefs.spread==="two") return true; if(readerPrefs.spread==="one") return false; return window.innerWidth>=820; }
+var readerZoom={s:1,x:0,y:0};
+function readerApplyZoom(){ var z=$("bookZoom"); if(z) z.style.transform="translate("+readerZoom.x+"px,"+readerZoom.y+"px) scale("+readerZoom.s+")"; var b=$("readerZoomBtn"); if(b) b.textContent=readerZoom.s>1.05?"🔍 আগের আকার":"🔍 বড় করুন"; }
+function readerResetZoom(){ readerZoom={s:1,x:0,y:0}; readerApplyZoom(); }
 function readerBudget(){
   return Math.max(420,Math.min(2400,Math.round(1150*Math.pow(20/readerPrefs.size,1.55))));
 }
@@ -5961,6 +6163,8 @@ function readerApplyPrefs(){
   $("readerFont").value=readerPrefs.font;
   $("readerPaper").value=readerPrefs.paper;
   $("readerDayNightBtn").textContent=readerPrefs.paper==="dark"?"☀️ দিন":"🌙 রাত";
+  var mb=$("readerModeBtn"); if(mb) mb.textContent=readerPrefs.mode==="scroll"?"📖 পৃষ্ঠা উল্টে পড়ুন":"📜 স্ক্রল করে পড়ুন";
+  var sb2=$("readerSpreadBtn"); if(sb2) sb2.textContent=readerSpread()?"📄 এক পৃষ্ঠা করে পড়ুন":"📖 দুই পৃষ্ঠা পাশাপাশি";
 }
 function readerPageHtml(page){
   var paper=READER_PAPERS[readerPrefs.paper]||READER_PAPERS.white;
@@ -5970,43 +6174,81 @@ function readerPageHtml(page){
     +page.paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join("");
   return {html:html,style:style};
 }
+async function readerRenderPdfCanvas(cv,n,cssWidth){
+  try{
+    var pg=await reader.pdfDoc.getPage(n+1);
+    var base=pg.getViewport({scale:1});
+    var scale=Math.max(0.4,(cssWidth/base.width)*(readerPrefs.size/20));
+    var vp=pg.getViewport({scale:scale});
+    cv.width=vp.width; cv.height=vp.height;
+    await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+  }catch(e){ readerStatus("✕ পৃষ্ঠা দেখানো যায়নি: "+(e&&e.message?e.message:e),"error"); }
+}
 async function readerRender(flip){
   var book=reader.book; if(!book) return;
   var stage=$("bookStage"), spread=readerSpread(), total=readerTotal();
   reader.page=Math.max(0,Math.min(total-1,reader.page));
   stage.dir=book.dir||"ltr";
+  stage.classList.toggle("scroll-mode",readerPrefs.mode==="scroll");
+  readerResetZoom();
   var paper=READER_PAPERS[readerPrefs.paper]||READER_PAPERS.white;
-  if(book.format==="pdf"){
+  if(readerPrefs.mode==="scroll"){
+    /* every page stacked — scroll through the whole book */
+    var all=[];
+    for(var i=0;i<total;i++) all.push(i);
+    if(book.format==="pdf"){
+      stage.innerHTML='<div class="book-scroll" id="bookZoom">'+all.map(function(n){
+        return '<div class="book-page single" data-scroll-page="'+n+'" style="background:'+paper.bg+'"><canvas data-pdf-page="'+n+'"></canvas><div style="text-align:center;font-weight:700;padding-top:8px;color:'+paper.fg+'">পৃষ্ঠা '+bnNum(n+1)+'</div></div>';
+      }).join("")+'</div>';
+      var w=Math.min(stage.clientWidth-40,620);
+      var io=("IntersectionObserver" in window)?new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var cv=en.target.querySelector("canvas[data-pdf-page]");
+          if(cv&&!cv.dataset.done){ cv.dataset.done="1"; readerRenderPdfCanvas(cv,parseInt(cv.getAttribute("data-pdf-page"),10),w-48); }
+        });
+      },{root:stage,rootMargin:"600px"}):null;
+      stage.querySelectorAll("[data-scroll-page]").forEach(function(el){
+        if(io) io.observe(el);
+        else { var cv=el.querySelector("canvas"); readerRenderPdfCanvas(cv,parseInt(cv.getAttribute("data-pdf-page"),10),w-48); }
+      });
+    }else{
+      stage.innerHTML='<div class="book-scroll" id="bookZoom">'+all.map(function(n){
+        var pg=readerPageHtml(reader.pages[n]);
+        return '<div class="book-page single" data-scroll-page="'+n+'" style="'+pg.style+'">'+pg.html+'<div style="text-align:center;font-weight:700;padding-top:10px">পৃষ্ঠা '+bnNum(n+1)+'</div></div>';
+      }).join("")+'</div>';
+    }
+    var cur=stage.querySelector('[data-scroll-page="'+reader.page+'"]');
+    if(cur) stage.scrollTop=Math.max(0,cur.offsetTop-stage.offsetTop-8);
+  }else if(book.format==="pdf"){
     var nums=spread&&reader.page+1<total?[reader.page,reader.page+1]:[reader.page];
-    stage.innerHTML=nums.map(function(n,i){
+    stage.innerHTML='<div class="book-zoom" id="bookZoom">'+nums.map(function(n,i){
       var cls=nums.length===1?"single":(i===0?"left":"right");
       return '<div class="book-page '+cls+(flip?" flip-"+flip:"")+'" style="background:'+paper.bg+'"><canvas data-pdf-page="'+n+'"></canvas></div>';
-    }).join("");
+    }).join("")+'</div>';
     for(var k=0;k<nums.length;k++){
       var cv=stage.querySelector('[data-pdf-page="'+nums[k]+'"]');
-      try{
-        var pg=await reader.pdfDoc.getPage(nums[k]+1);
-        var base=pg.getViewport({scale:1});
-        var w=(stage.clientWidth/(nums.length===2?2:1))-48;
-        var scale=Math.max(0.4,(w/base.width)*(readerPrefs.size/20));
-        var vp=pg.getViewport({scale:scale});
-        cv.width=vp.width; cv.height=vp.height;
-        await pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
-      }catch(e){ readerStatus("✕ পৃষ্ঠা দেখানো যায়নি: "+(e&&e.message?e.message:e),"error"); }
+      var w2=(stage.clientWidth/(nums.length===2?2:1))-56;
+      await readerRenderPdfCanvas(cv,nums[k],w2);
     }
   }else{
     var idxs=spread&&reader.page+1<total?[reader.page,reader.page+1]:[reader.page];
-    stage.innerHTML=idxs.map(function(n,i){
+    stage.innerHTML='<div class="book-zoom" id="bookZoom">'+idxs.map(function(n,i){
       var pg=readerPageHtml(reader.pages[n]);
       var cls=idxs.length===1?"single":(i===0?"left":"right");
       return '<div class="book-page '+cls+(flip?" flip-"+flip:"")+'" style="'+pg.style+'">'+pg.html+'</div>';
-    }).join("");
+    }).join("")+'</div>';
   }
+  readerUpdatePageNo();
+  readerSaveProgress();
+}
+function readerUpdatePageNo(){
+  var total=readerTotal(), spread=readerSpread();
   var shown=spread&&reader.page+1<total?(bnNum(reader.page+1)+"–"+bnNum(reader.page+2)):bnNum(reader.page+1);
   $("readerPageNo").textContent="পৃষ্ঠা "+shown+" / "+bnNum(total);
   $("readerPrevBtn").disabled=reader.page<=0;
   $("readerNextBtn").disabled=reader.page>=total-1;
-  readerSaveProgress();
 }
 function readerSaveProgress(){
   var book=reader.book; if(!book) return;
@@ -6023,7 +6265,15 @@ function readerSaveProgress(){
   shelfPut(book,null).catch(function(){});
 }
 function readerStep(dir){
-  var total=readerTotal(), step=readerSpread()?2:1;
+  var total=readerTotal();
+  if(readerPrefs.mode==="scroll"){
+    var stage=$("bookStage");
+    var nextS=Math.max(0,Math.min(total-1,reader.page+dir));
+    var el=stage.querySelector('[data-scroll-page="'+nextS+'"]');
+    if(el){ reader.page=nextS; stage.scrollTo({top:Math.max(0,el.offsetTop-stage.offsetTop-8),behavior:"smooth"}); readerUpdatePageNo(); readerSaveProgress(); }
+    return;
+  }
+  var step=readerSpread()?2:1;
   var next=reader.page+dir*step;
   if(next<0) next=0;
   if(next>total-1) next=total-1;
@@ -6033,12 +6283,95 @@ function readerStep(dir){
 }
 $("readerNextBtn").addEventListener("click",function(){ readerStep(1); });
 $("readerPrevBtn").addEventListener("click",function(){ readerStep(-1); });
+/* scroll mode: remember where reading stopped */
+var readerScrollTimer=null;
+$("bookStage").addEventListener("scroll",function(){
+  if(readerPrefs.mode!=="scroll"||!reader.book) return;
+  clearTimeout(readerScrollTimer);
+  readerScrollTimer=setTimeout(function(){
+    var stage=$("bookStage"), best=reader.page, bestDist=1e9;
+    stage.querySelectorAll("[data-scroll-page]").forEach(function(el){
+      var d=Math.abs((el.offsetTop-stage.offsetTop)-stage.scrollTop);
+      if(d<bestDist){ bestDist=d; best=parseInt(el.getAttribute("data-scroll-page"),10)||0; }
+    });
+    if(best!==reader.page){ reader.page=best; readerUpdatePageNo(); readerSaveProgress(); }
+  },180);
+});
+/* ---- gestures: edge tap, drag to flip, pinch zoom, double-tap zoom ---- */
+var readerGesture={pointers:{},startX:0,startY:0,lastX:0,lastY:0,pinchDist:0,moved:false,suppressClick:false,lastTap:0};
+function readerPointerList(){ return Object.keys(readerGesture.pointers).map(function(k){return readerGesture.pointers[k];}); }
+$("bookStage").addEventListener("pointerdown",function(e){
+  if(!reader.book||readerPrefs.mode==="scroll") return;
+  readerGesture.pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var pts=readerPointerList();
+  if(pts.length===1){ readerGesture.startX=readerGesture.lastX=e.clientX; readerGesture.startY=readerGesture.lastY=e.clientY; readerGesture.moved=false; }
+  if(pts.length===2){
+    readerGesture.pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    readerGesture.moved=true; readerGesture.suppressClick=true;
+  }
+});
+$("bookStage").addEventListener("pointermove",function(e){
+  if(!reader.book||readerPrefs.mode==="scroll") return;
+  if(!readerGesture.pointers[e.pointerId]) return;
+  readerGesture.pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var pts=readerPointerList();
+  if(pts.length===2){
+    var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+    if(readerGesture.pinchDist>0){
+      readerZoom.s=Math.max(1,Math.min(3.5,readerZoom.s*(d/readerGesture.pinchDist)));
+      if(readerZoom.s<=1.01){ readerZoom.x=0; readerZoom.y=0; }
+      readerApplyZoom();
+    }
+    readerGesture.pinchDist=d;
+    return;
+  }
+  if(pts.length!==1) return;
+  var dx=e.clientX-readerGesture.lastX, dy=e.clientY-readerGesture.lastY;
+  readerGesture.lastX=e.clientX; readerGesture.lastY=e.clientY;
+  if(Math.abs(e.clientX-readerGesture.startX)>8||Math.abs(e.clientY-readerGesture.startY)>8) readerGesture.moved=true;
+  if(readerZoom.s>1.05){
+    readerZoom.x+=dx; readerZoom.y+=dy; readerApplyZoom();
+  }else if(readerGesture.moved){
+    var z=$("bookZoom");
+    if(z){ var totalDx=e.clientX-readerGesture.startX;
+      z.style.transform="translateX("+(totalDx*0.35)+"px) rotateY("+Math.max(-16,Math.min(16,-totalDx*0.06))+"deg)"; }
+  }
+});
+function readerPointerEnd(e){
+  if(!readerGesture.pointers[e.pointerId]) return;
+  var wasPinch=readerPointerList().length>=2;
+  delete readerGesture.pointers[e.pointerId];
+  if(readerPrefs.mode==="scroll"||!reader.book) return;
+  if(wasPinch){ readerGesture.suppressClick=true; return; }
+  var dx=e.clientX-readerGesture.startX, dy=e.clientY-readerGesture.startY;
+  if(readerZoom.s<=1.05&&readerGesture.moved&&Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.4){
+    readerGesture.suppressClick=true;
+    var rtl=(reader.book.dir==="rtl");
+    readerStep((dx<0)!==(rtl)?1:-1);
+  }else if(readerGesture.moved){
+    readerGesture.suppressClick=true;
+    readerApplyZoom();
+  }
+}
+$("bookStage").addEventListener("pointerup",readerPointerEnd);
+$("bookStage").addEventListener("pointercancel",readerPointerEnd);
 $("bookStage").addEventListener("click",function(e){
-  if(!reader.book) return;
+  if(!reader.book||readerPrefs.mode==="scroll") return;
+  if(readerGesture.suppressClick){ readerGesture.suppressClick=false; return; }
+  var now=Date.now();
+  if(now-readerGesture.lastTap<340){
+    readerGesture.lastTap=0;
+    if(readerZoom.s>1.05) readerResetZoom();
+    else { readerZoom.s=2; readerApplyZoom(); }
+    return;
+  }
+  readerGesture.lastTap=now;
+  if(readerZoom.s>1.05) return;
   var r=$("bookStage").getBoundingClientRect();
-  var rightSide=(e.clientX-r.left)>r.width/2;
+  var rel=(e.clientX-r.left)/r.width;
   var rtl=(reader.book.dir==="rtl");
-  readerStep(rightSide!==(rtl)?1:-1);
+  if(rel>0.76) readerStep(rtl?-1:1);
+  else if(rel<0.24) readerStep(rtl?1:-1);
 });
 document.addEventListener("keydown",function(e){
   if(!reader.book||$("panelShelf").classList.contains("hidden")) return;
@@ -6052,6 +6385,21 @@ window.addEventListener("resize",function(){
   if(!reader.book) return;
   clearTimeout(readerResizeTimer);
   readerResizeTimer=setTimeout(function(){ readerRender(""); },350);
+});
+/* reader mode / spread / zoom */
+$("readerModeBtn").addEventListener("click",function(){
+  readerPrefs.mode=readerPrefs.mode==="scroll"?"flip":"scroll";
+  readerSavePrefs(); readerApplyPrefs(); readerRender("");
+  readerStatus(readerPrefs.mode==="scroll"?"📜 স্ক্রল করে পড়া চালু — উপর-নিচে টেনে পুরো বই পড়ুন।":"📖 পৃষ্ঠা উল্টে পড়া চালু — কিনারায় চাপ দিন বা আঙুল টানুন।","info");
+});
+$("readerSpreadBtn").addEventListener("click",function(){
+  if(readerPrefs.mode==="scroll"){ readerPrefs.mode="flip"; }
+  readerPrefs.spread=readerSpread()?"one":"two";
+  readerSavePrefs(); readerApplyPrefs(); readerRender("");
+});
+$("readerZoomBtn").addEventListener("click",function(){
+  if(readerZoom.s>1.05) readerResetZoom();
+  else { readerZoom.s=1.8; readerApplyZoom(); readerStatus("🔍 বড় করা হয়েছে — আঙুল টেনে ঘোরান, দুই আঙুল চিমটি দিয়ে আরো বড়-ছোট করুন।","info"); }
 });
 /* reader settings */
 $("readerFont").addEventListener("change",function(){ readerPrefs.font=this.value; readerSavePrefs(); readerRepaginate(); });
