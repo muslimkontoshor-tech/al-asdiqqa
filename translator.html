@@ -394,7 +394,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <button type="button" class="tile" data-view="shelf" style="--tile:#854d0e;--tile-soft:#fef3c7"><span class="ic">📚</span><span class="tt">বইয়ের তাক</span><span class="ds">আসল বইয়ের মতো পৃষ্ঠা উল্টে পড়ুন</span></button>
   <button type="button" class="tile" data-view="learn" style="--tile:#1d4ed8;--tile-soft:#dbeafe"><span class="ic">🎧</span><span class="tt">ভিডিও থেকে ভাষা শিখুন</span><span class="ds">সাবটাইটেল, শব্দের অর্থ, শোনা ও বলা</span></button>
   <button type="button" class="tile" data-view="yt" style="--tile:#be123c;--tile-soft:#ffe4e6"><span class="ic">▶️</span><span class="tt">YouTube বয়ান</span><span class="ds">লিংক থেকে লেখা, অনুবাদ, সাবটাইটেল</span></button>
-  <button type="button" class="tile" data-view="audio" style="--tile:#7c3aed;--tile-soft:#ede9fe"><span class="ic">🎙️</span><span class="tt">অডিও থেকে লেখা</span><span class="ds">অডিও ফাইল থেকে লেখা ও অনুবাদ</span></button>
+  <button type="button" class="tile" data-view="audio" style="--tile:#7c3aed;--tile-soft:#ede9fe"><span class="ic">🎙️</span><span class="tt">অডিও থেকে লেখা</span><span class="ds">যেকোনো আকারের অডিও/ভিডিও থেকে লেখা ও অনুবাদ</span></button>
   <button type="button" class="tile" data-view="text" style="--tile:#0369a1;--tile-soft:#e0f2fe"><span class="ic">📝</span><span class="tt">লেখা / HTML অনুবাদ</span><span class="ds">শামেলা HTML ও পেস্ট করা লেখা</span></button>
   <button type="button" class="tile" data-view="projects" style="--tile:#a16207;--tile-soft:#fef9c3"><span class="ic">📁</span><span class="tt">আমার প্রজেক্ট</span><span class="ds">সংরক্ষিত সব কাজ</span></button>
   <button type="button" class="tile" data-view="settings" style="--tile:#475569;--tile-soft:#e2e8f0"><span class="ic">⚙️</span><span class="tt">সেটিংস / Key</span><span class="ds">Gemini key, ভাষা ও ফন্ট</span></button>
@@ -858,10 +858,10 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 <div id="panelAudio" class="hidden">
 <section class="card" aria-label="অডিও ফাইল">
   <h2>অডিও থেকে লেখা — ফাইল দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও ফাইল (MP3, WAV বা M4A) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। বাংলা, আরবি, উর্দূ, ইংরেজি মিশ্র বক্তব্য হলেও প্রতিটি অংশ মূল ভাষাতেই থাকবে; আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে, আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে।</p>
+  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একে একে যাবে, শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। বাংলা, আরবি, উর্দূ, ইংরেজি মিশ্র বক্তব্য হলেও প্রতিটি অংশ মূল ভাষাতেই থাকবে; আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে, আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে।</p>
   <div class="drop" id="audioDrop">
-    <strong>🎙️ অডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
-    <div style="margin-top:12px;text-align:left"><input type="file" id="audioFileInput" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a"></div>
+    <strong>🎙️ অডিও/ভিডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="audioFileInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.amr,.mp4,.mov,.webm,.mkv,.3gp"></div>
     <p class="small" style="margin-top:10px">রেকর্ড করতে চাইলে ফোনের রেকর্ডার অ্যাপ দিয়ে বয়ান রেকর্ড করে সেই ফাইলটাই এখানে দিন।</p>
   </div>
   <p id="audioFileInfo" class="small" style="margin-top:8px;font-weight:700"></p>
@@ -880,13 +880,15 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <div class="toolbar" style="margin-top:14px">
     <button type="button" class="btn btn-primary" id="audioTranscriptBtn">🎧 শুনে লেখা বের করুন</button>
     <button type="button" class="btn btn-primary" id="audioTranslateBtn" disabled>🌐 অনুবাদ করুন</button>
+    <button type="button" class="btn btn-ghost hidden" id="audioStopBtn">⏸ থামান (পরে আবার শুরু হবে)</button>
+    <button type="button" class="btn btn-ghost hidden" id="audioResetBtn">↺ সেভ করা অগ্রগতি মুছে আবার শুরু</button>
   </div>
   <p id="audioStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
   <div class="progress-block hidden" id="audioProgressBlock">
     <div class="progress-wrap" id="audioProgressWrap" role="progressbar" aria-label="অডিও থেকে লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="audioProgressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="audioProgressLabel"></span><span class="cnt" id="audioProgressCount"></span></div>
   </div>
-  <p class="small" style="margin-top:8px">⚠ <b>লম্বা অডিওর সতর্কতা:</b> খুব লম্বা বা বড় ফাইল (প্রায় ২০ MB-এর বেশি) একবারে নাও যেতে পারে — সেক্ষেত্রে অডিওটা ভাগ করে ছোট ছোট অংশে আলাদা আলাদা করে দিন। প্রতিটি কাজে একটি করেই অনুরোধ যায়।</p>
+  <p class="small" style="margin-top:8px">✅ <b>বড়/লম্বা ফাইলেও সমস্যা নেই:</b> যত বড়ই হোক, ফাইল নিজে নিজে ৫ মিনিট করে অংশে ভাগ হয়ে একে একে যাবে — কোনো অংশ ব্যর্থ হলে শুধু সেটাই আবার চেষ্টা হবে। হয়ে-যাওয়া প্রতিটি অংশ এই ডিভাইসে সেভ থাকে, তাই মাঝপথে থামলে বা পেজ বন্ধ হলেও একই ফাইল আবার দিয়ে বোতাম চাপলেই বাকি অংশ থেকে আবার শুরু হবে। লম্বা বয়ানে সময় লাগতে পারে; কাজ চলার সময় পেজ বন্ধ করবেন না।</p>
 </section>
 
 <section class="card" aria-label="অডিও ডাউনলোড">
@@ -911,7 +913,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
     <h3 style="margin:14px 0 8px">🌐 অনুবাদ <span class="small" id="audioTranslationCount" style="color:var(--muted)"></span></h3>
     <div id="audioTranslationList"></div>
   </div>
-  <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) অডিও ফাইল দিন · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
+  <div id="audioEmptyState" class="empty"><strong>কীভাবে শুরু করবেন?</strong>১) ⚙️ সেটিংস টাইলে নিজের Gemini API key বসান · ২) অডিও/ভিডিও ফাইল দিন (যেকোনো আকারের) · ৩) “শুনে লেখা বের করুন” চাপুন · ৪) চাইলে “অনুবাদ করুন” চাপুন · ৫) .txt / .srt ডাউনলোড করুন।</div>
 </section>
 </div>
 
@@ -2788,6 +2790,8 @@ renderYtResults();
 /* ================= MODE 4: Audio ============================= */
 /* ============================================================= */
 var audioFile=null, audioSegments=[], audioTranslated=[], audioBusy=false, audioProjectId=null;
+var audioDuration=0, audioCancel=false, audioTranslatedKey="";
+var AUDIO_CHUNK_SEC=300, AUDIO_JOB_KEY="kitab_audio_job_v1";
 fillLangSelect($("audioLang"), true, load("kitab_audio_lang")||"auto");
 fillLangSelect($("audioTargetLang"), false, load("kitab_audio_tgt")||"bangla");
 function audioToggleCustom(){
@@ -2808,23 +2812,112 @@ function audioTgtLang(){
   if(sel.value==="custom"){ var c=$("audioTargetCustom").value.trim(); return { en:c||"Bengali (Bangla)", bn:c||"বাংলা" }; }
   var l=langByVal(sel.value); return l?{ en:l.en, bn:l.bn }:{ en:"Bengali (Bangla)", bn:"বাংলা" };
 }
+function audioExt(file){
+  var m=/\.([a-z0-9]+)$/i.exec(file&&file.name||"");
+  return m?m[1].toLowerCase():"";
+}
 function audioMime(file){
   var n=(file.name||"").toLowerCase();
   if(n.endsWith(".mp3")) return "audio/mpeg";
   if(n.endsWith(".wav")) return "audio/wav";
   if(n.endsWith(".m4a")) return "audio/mp4";
+  if(n.endsWith(".aac")) return "audio/aac";
+  if(n.endsWith(".ogg")||n.endsWith(".opus")) return "audio/ogg";
+  if(n.endsWith(".flac")) return "audio/flac";
+  if(n.endsWith(".mp4")||n.endsWith(".m4v")) return "video/mp4";
+  if(n.endsWith(".mov")) return "video/quicktime";
+  if(n.endsWith(".webm")) return "video/webm";
+  if(n.endsWith(".3gp")) return "video/3gpp";
   return file.type||"audio/mpeg";
+}
+function audioFmtClock(sec){
+  sec=Math.max(0,Math.round(sec||0));
+  var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  function p(n){ return (n<10?"0":"")+n; }
+  return h>0 ? p(h)+":"+p(m)+":"+p(s) : p(m)+":"+p(s);
+}
+function audioFmtClockBn(sec){ return bnNum(audioFmtClock(sec)); }
+function audioFingerprint(file){
+  return (file.name||"")+"|"+file.size+"|"+(file.lastModified||0);
+}
+function loadAudioJob(){
+  try{ var o=JSON.parse(localStorage.getItem(AUDIO_JOB_KEY)||"null"); return (o&&typeof o==="object")?o:null; }catch(e){ return null; }
+}
+function saveAudioJob(state){
+  try{ localStorage.setItem(AUDIO_JOB_KEY, JSON.stringify(state)); return true; }catch(e){ return false; }
+}
+function audioJobDoneCount(state){
+  if(!state||!state.chunks) return 0;
+  return Object.keys(state.chunks).length;
+}
+function audioFlattenChunks(state){
+  var out=[];
+  if(!state||!state.chunks) return out;
+  Object.keys(state.chunks).map(Number).sort(function(a,b){ return a-b; }).forEach(function(i){
+    (state.chunks[i]||[]).forEach(function(sg){ out.push(sg); });
+  });
+  return out;
+}
+function audioProbeDuration(file){
+  return new Promise(function(resolve){
+    var done=false;
+    function finish(d){ if(done) return; done=true; try{ URL.revokeObjectURL(url); }catch(e){} resolve(d||0); }
+    var url;
+    try{ url=URL.createObjectURL(file); }catch(e){ resolve(0); return; }
+    var el=document.createElement(/^video\//.test(file.type||"")||/\.(mp4|mov|webm|mkv|m4v|3gp)$/i.test(file.name||"")?"video":"audio");
+    el.preload="metadata";
+    el.onloadedmetadata=function(){
+      var d=el.duration;
+      if(isFinite(d)&&d>0) finish(d);
+      else{
+        /* some WebM files report Infinity until seeked */
+        el.ontimeupdate=function(){ if(isFinite(el.duration)&&el.duration>0) finish(el.duration); };
+        try{ el.currentTime=1e7; }catch(e){ finish(0); }
+        setTimeout(function(){ finish(isFinite(el.duration)?el.duration:0); },4000);
+      }
+    };
+    el.onerror=function(){ finish(0); };
+    setTimeout(function(){ finish(0); },15000);
+    el.src=url;
+  });
+}
+function audioUpdateFileInfo(){
+  if(!audioFile) return;
+  var mb=audioFile.size/1048576;
+  var text="✓ ফাইল গৃহীত হয়েছে: "+audioFile.name+" ("+bnNum(mb.toFixed(1))+" MB";
+  if(audioDuration>0) text+=", দৈর্ঘ্য "+audioFmtClockBn(audioDuration);
+  text+=") — এবার “শুনে লেখা বের করুন” চাপুন।";
+  var job=loadAudioJob();
+  if(job&&job.fp===audioFingerprint(audioFile)&&job.totalChunks>0&&audioJobDoneCount(job)>0){
+    if(audioJobDoneCount(job)>=job.totalChunks) text+=" ✓ এই ফাইলের পুরো ট্রান্সক্রিপ্ট আগেই তৈরি ও সেভ করা আছে — নিচে দেখানো হচ্ছে।";
+    else text+=" ⏸ আগের অগ্রগতি সেভ আছে: "+bnNum(job.totalChunks)+" অংশের মধ্যে "+bnNum(audioJobDoneCount(job))+" অংশ হয়ে গেছে — বোতাম চাপলেই বাকি অংশ থেকে আবার শুরু হবে।";
+  } else if(audioDuration>AUDIO_CHUNK_SEC||audioFile.size>13*1048576){
+    var est=audioDuration>0?Math.ceil(audioDuration/AUDIO_CHUNK_SEC):Math.ceil(audioFile.size/(10*1048576));
+    text+=" লম্বা/বড় ফাইল — ভাগ করতে হবে না, নিজে নিজে প্রায় "+bnNum(est)+" অংশে ভাগ করে একে একে লেখা বের হবে।";
+  }
+  $("audioFileInfo").textContent=text;
+  var reset=$("audioResetBtn");
+  if(reset) reset.classList.toggle("hidden", !(job&&job.fp===audioFingerprint(audioFile)&&audioJobDoneCount(job)>0));
 }
 function setAudioFile(file){
   if(!file) return;
-  if(!/\.(mp3|wav|m4a)$/i.test(file.name||"") && !/^audio\//.test(file.type||"")){
-    showNotice("শুধু MP3, WAV বা M4A অডিও ফাইল দিন।","error"); return;
+  if(!/\.(mp3|wav|m4a|aac|ogg|opus|flac|amr|mp4|mov|webm|mkv|m4v|3gp)$/i.test(file.name||"") && !/^(audio|video)\//.test(file.type||"")){
+    showNotice("অডিও বা ভিডিও ফাইল দিন (MP3, WAV, M4A, MP4 ইত্যাদি)।","error"); return;
   }
-  audioFile=file;
-  var mb=file.size/1048576;
-  $("audioFileInfo").textContent="✓ ফাইল গৃহীত হয়েছে: "+file.name+" ("+bnNum(mb.toFixed(1))+" MB) — এবার “শুনে লেখা বের করুন” চাপুন।"
-    +(mb>18?" ⚠ ফাইলটি বড় — না গেলে ভাগ করে ছোট অংশে দিন।":"");
-  showNotice("অডিও ফাইল গৃহীত হয়েছে: "+file.name,"success");
+  audioFile=file; audioDuration=0;
+  var job=loadAudioJob();
+  if(job&&job.fp===audioFingerprint(file)&&audioJobDoneCount(job)>0){
+    audioSegments=audioFlattenChunks(job);
+    audioTranslated=Array.isArray(job.translated)?job.translated:[];
+    audioTranslatedKey=job.translatedTarget||"";
+    audioProjectId=job.projectId||null;
+    renderAudioResults();
+  }
+  audioUpdateFileInfo();
+  showNotice("ফাইল গৃহীত হয়েছে: "+file.name,"success");
+  audioProbeDuration(file).then(function(d){
+    if(audioFile===file&&d>0){ audioDuration=d; audioUpdateFileInfo(); }
+  });
 }
 $("audioFileInput").addEventListener("change",function(){
   if($("audioFileInput").files.length) setAudioFile($("audioFileInput").files[0]);
@@ -2846,27 +2939,64 @@ function audioSetStatus(msg, kind){
 function audioSetBusy(busy){
   $("audioTranscriptBtn").disabled=busy;
   $("audioFileInput").disabled=busy;
+  var stop=$("audioStopBtn");
+  if(stop){ stop.classList.toggle("hidden",!busy); stop.disabled=false; }
+  var reset=$("audioResetBtn");
+  if(reset) reset.disabled=busy;
   renderAudioResults();
 }
 var audioProgressTimer=null, audioProgressStarted=0;
+var audioProgressState={ label:"", done:0, total:0, detail:"" };
+function audioProgressTick(){
+  var sec=Math.round((Date.now()-audioProgressStarted)/1000);
+  var lab=$("audioProgressLabel"); if(!lab) return;
+  if(audioProgressState.total>0){
+    var pct=Math.round(audioProgressState.done*100/audioProgressState.total);
+    lab.textContent=bnNum(pct)+"% — "+bnNum(audioProgressState.total)+" অংশের মধ্যে "+bnNum(audioProgressState.done)+" অংশ হয়ে গেছে"
+      +(audioProgressState.detail?" · "+audioProgressState.detail:"")
+      +" · "+audioFmtClockBn(sec)+" ধরে চলছে…";
+  } else {
+    lab.textContent=audioProgressState.label+" — "+bnNum(sec)+" সেকেন্ড ধরে চলছে…";
+  }
+}
 function audioProgressStart(label){
   var block=$("audioProgressBlock"); if(block) block.classList.remove("hidden");
   var bar=$("audioProgressBar"); if(bar){ bar.classList.add("indeterminate"); bar.style.width="40%"; }
   var wrap=$("audioProgressWrap"); if(wrap) wrap.removeAttribute("aria-valuenow");
   var cnt=$("audioProgressCount"); if(cnt) cnt.textContent="";
+  audioProgressState={ label:label||"", done:0, total:0, detail:"" };
   audioProgressStarted=Date.now();
-  var tick=function(){
-    var sec=Math.round((Date.now()-audioProgressStarted)/1000);
-    var lab=$("audioProgressLabel"); if(lab) lab.textContent=label+" — "+bnNum(sec)+" সেকেন্ড ধরে চলছে…";
-  };
-  tick(); clearInterval(audioProgressTimer); audioProgressTimer=setInterval(tick,1000);
+  audioProgressTick(); clearInterval(audioProgressTimer); audioProgressTimer=setInterval(audioProgressTick,1000);
+}
+function audioProgressSet(done,total,detail){
+  audioProgressState.done=done; audioProgressState.total=total; audioProgressState.detail=detail||"";
+  var pct=total>0?Math.round(done*100/total):0;
+  var bar=$("audioProgressBar"); if(bar){ bar.classList.remove("indeterminate"); bar.style.width=pct+"%"; }
+  var wrap=$("audioProgressWrap"); if(wrap) wrap.setAttribute("aria-valuenow",String(pct));
+  var cnt=$("audioProgressCount"); if(cnt) cnt.textContent=bnNum(done)+"/"+bnNum(total)+" অংশ";
+  audioProgressTick();
 }
 function audioProgressFinish(ok,countText){
   clearInterval(audioProgressTimer);
-  var bar=$("audioProgressBar"); if(bar){ bar.classList.remove("indeterminate"); bar.style.width=ok?"100%":"0%"; }
-  var wrap=$("audioProgressWrap"); if(wrap) wrap.setAttribute("aria-valuenow",ok?"100":"0");
-  var lab=$("audioProgressLabel"); if(lab) lab.textContent=ok?"১০০% — সম্পন্ন ✓":"ব্যর্থ ✕";
-  var cnt=$("audioProgressCount"); if(cnt) cnt.textContent=countText||"";
+  var bar=$("audioProgressBar");
+  var wrap=$("audioProgressWrap");
+  var lab=$("audioProgressLabel");
+  var cnt=$("audioProgressCount");
+  if(ok){
+    if(bar){ bar.classList.remove("indeterminate"); bar.style.width="100%"; }
+    if(wrap) wrap.setAttribute("aria-valuenow","100");
+    if(lab) lab.textContent="১০০% — সম্পন্ন ✓";
+  } else if(audioProgressState.total>0&&audioProgressState.done>0){
+    var pct=Math.round(audioProgressState.done*100/audioProgressState.total);
+    if(bar){ bar.classList.remove("indeterminate"); bar.style.width=pct+"%"; }
+    if(wrap) wrap.setAttribute("aria-valuenow",String(pct));
+    if(lab) lab.textContent=bnNum(pct)+"% — "+bnNum(audioProgressState.total)+" অংশের মধ্যে "+bnNum(audioProgressState.done)+" অংশ হয়ে সেভ আছে ⏸";
+  } else {
+    if(bar){ bar.classList.remove("indeterminate"); bar.style.width="0%"; }
+    if(wrap) wrap.setAttribute("aria-valuenow","0");
+    if(lab) lab.textContent="ব্যর্থ ✕";
+  }
+  if(cnt) cnt.textContent=countText||(audioProgressState.total>0?bnNum(audioProgressState.done)+"/"+bnNum(audioProgressState.total)+" অংশ":"");
 }
 function audioFileBase(){
   var n=audioFile?audioFile.name.replace(/\.[^.]+$/,""):"audio_bayan";
@@ -2903,72 +3033,626 @@ function readFileBase64(file){
     r.readAsDataURL(file);
   });
 }
-async function audioDoTranscript(){
-  if(audioBusy) return;
-  if(!audioFile){ audioSetStatus("✕ আগে অডিও ফাইল (MP3/WAV/M4A) দিন।","error"); showNotice("আগে অডিও ফাইল দিন।","error"); return; }
-  if(audioFile.size>20*1048576){ audioSetStatus("✕ ফাইলটি ২০ MB-এর বেশি বড় — অডিওটা ভাগ করে ছোট ছোট অংশে আলাদা করে দিন।","error"); showNotice("ফাইলটি খুব বড় — ভাগ করে ছোট অংশে দিন।","error"); return; }
-  if(!requireKey()) return;
-  var src=audioSrcLang();
-  var langLine = src.auto
+/* ---- বড়/লম্বা ফাইল নিজে নিজে ভাগ করার ব্যবস্থা ----
+   যেকোনো আকারের অডিও/ভিডিও: ৫ মিনিট করে অংশে ভাগ হয়ে একে একে
+   Gemini-তে যায়। MP3 ফ্রেম ধরে ধরে, WAV PCM কেটে, অন্য ফরম্যাট
+   ব্রাউজারে ডিকোড করে (খুব লম্বা হলে ffmpeg দিয়ে) অংশ বানানো হয়।
+   হয়ে-যাওয়া অংশ localStorage-এ সেভ থাকে — থামলে বাকি থেকে শুরু। */
+function audioBlobBase64(blob){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){ var v=String(r.result||""); resolve(v.indexOf(",")>=0?v.split(",")[1]:v); };
+    r.onerror=function(){ reject(new Error("read")); };
+    r.readAsDataURL(blob);
+  });
+}
+function audioEncodeWav16k(samples){
+  var n=samples.length, buf=new ArrayBuffer(44+n*2), v=new DataView(buf);
+  function wstr(off,s){ for(var i=0;i<s.length;i++) v.setUint8(off+i,s.charCodeAt(i)); }
+  wstr(0,"RIFF"); v.setUint32(4,36+n*2,true); wstr(8,"WAVE"); wstr(12,"fmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  wstr(36,"data"); v.setUint32(40,n*2,true);
+  var out=new Int16Array(buf,44,n);
+  for(var i=0;i<n;i++){ var s=samples[i]; if(s>1)s=1; if(s<-1)s=-1; out[i]=s<0?s*32768:s*32767; }
+  return new Blob([buf],{type:"audio/wav"});
+}
+function audioResampleMono(getFrame, frameCount, inRate){
+  var outCount=Math.max(1,Math.round(frameCount*16000/inRate));
+  var out=new Float32Array(outCount), ratio=inRate/16000;
+  for(var i=0;i<outCount;i++){
+    var pos=i*ratio, i0=Math.floor(pos), frac=pos-i0;
+    var a=getFrame(Math.min(i0,frameCount-1));
+    var b=getFrame(Math.min(i0+1,frameCount-1));
+    out[i]=a+(b-a)*frac;
+  }
+  return out;
+}
+/* MP3 ফ্রেম হেডার */
+var MP3_BR_V1=[[0,32,64,96,128,160,192,224,256,288,320,352,384,416,448],[0,32,48,56,64,80,96,112,128,160,192,224,256,320,384],[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]];
+var MP3_BR_V2=[[0,32,48,56,64,80,96,112,128,144,160,176,192,224,256],[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160],[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]];
+function mp3FrameInfo(b0,b1,b2){
+  if(b0!==0xFF||(b1&0xE0)!==0xE0) return null;
+  var ver=(b1>>3)&3, layer=(b1>>1)&3;
+  if(ver===1||layer===0) return null;
+  var brIdx=(b2>>4)&15, srIdx=(b2>>2)&3, pad=(b2>>1)&1;
+  if(brIdx===0||brIdx===15||srIdx===3) return null;
+  var layerNum=4-layer; /* 1,2,3 */
+  var br=(ver===3?MP3_BR_V1:MP3_BR_V2)[layerNum-1][brIdx]*1000;
+  var sr=[44100,48000,32000][srIdx];
+  if(ver===2) sr/=2; else if(ver===0) sr/=4;
+  var len, samples;
+  if(layerNum===1){ len=Math.floor(12*br/sr+pad)*4; samples=384; }
+  else if(layerNum===2){ len=Math.floor(144*br/sr)+pad; samples=1152; }
+  else { len=Math.floor((ver===3?144:72)*br/sr)+pad; samples=ver===3?1152:576; }
+  if(len<24) return null;
+  return { len:len, dur:samples/sr, bitrate:br };
+}
+async function audioScanMp3(file){
+  var offsets=[], times=[], time=0;
+  var SLICE=4*1048576, buf=new Uint8Array(0), bufStart=0, i=0, readPos=0, eof=false;
+  /* ID3v2 ট্যাগ থাকলে বাদ দিন */
+  try{
+    var head=new Uint8Array(await file.slice(0,10).arrayBuffer());
+    if(head.length>=10&&head[0]===0x49&&head[1]===0x44&&head[2]===0x33){
+      var tagSize=10+(((head[6]&127)<<21)|((head[7]&127)<<14)|((head[8]&127)<<7)|(head[9]&127));
+      readPos=Math.min(tagSize,file.size); bufStart=readPos;
+    }
+  }catch(e){}
+  while(true){
+    while(!eof&&(buf.length-i)<262144){
+      if(readPos>=file.size){ eof=true; break; }
+      var chunk=new Uint8Array(await file.slice(readPos,Math.min(file.size,readPos+SLICE)).arrayBuffer());
+      readPos+=chunk.length;
+      if(i>0){ buf=buf.slice(i); bufStart+=i; i=0; }
+      var merged=new Uint8Array(buf.length+chunk.length);
+      merged.set(buf,0); merged.set(chunk,buf.length); buf=merged;
+      if(file.size>30*1048576) audioSetStatus("🔍 ফাইল পরীক্ষা করে অংশ ভাগ করা হচ্ছে… "+bnNum(Math.round(readPos*100/file.size))+"%","info");
+    }
+    var progressed=false;
+    while(i+4<=buf.length){
+      var info=mp3FrameInfo(buf[i],buf[i+1],buf[i+2]);
+      if(info&&i+info.len<=buf.length){
+        /* পরের ফ্রেমটাও মিললে নিশ্চিত ফ্রেম */
+        var nextOk=(i+info.len+4>buf.length&&eof)||(i+info.len+3<=buf.length&&!!mp3FrameInfo(buf[i+info.len],buf[i+info.len+1],buf[i+info.len+2]));
+        if(nextOk||offsets.length>20){
+          offsets.push(bufStart+i); times.push(time); time+=info.dur; i+=info.len; progressed=true; continue;
+        }
+      }
+      if(info&&i+info.len>buf.length&&!eof) break; /* আরো ডেটা লাগবে */
+      i++; progressed=true;
+      while(i<buf.length&&buf[i]!==0xFF) i++;
+    }
+    if(eof) break;
+    if(!progressed&&i+4>buf.length&&readPos>=file.size) break;
+    if(i>1048576){ buf=buf.slice(i); bufStart+=i; i=0; }
+  }
+  if(offsets.length<10||time<=0) return null;
+  return { offsets:offsets, times:times, duration:time };
+}
+function audioFrameIndexAt(scan,t){
+  var lo=0, hi=scan.times.length-1, ans=0;
+  while(lo<=hi){ var mid=(lo+hi)>>1; if(scan.times[mid]<=t){ ans=mid; lo=mid+1; } else hi=mid-1; }
+  return ans;
+}
+/* WAV হেডার পড়া */
+async function audioParseWav(file){
+  try{
+    var headBuf=await file.slice(0,Math.min(file.size,1048576)).arrayBuffer();
+    var v=new DataView(headBuf);
+    function tag(off){ return String.fromCharCode(v.getUint8(off),v.getUint8(off+1),v.getUint8(off+2),v.getUint8(off+3)); }
+    if(headBuf.byteLength<44||tag(0)!=="RIFF"||tag(8)!=="WAVE") return null;
+    var fmt=null, dataOff=-1, dataSize=0, off=12;
+    while(off+8<=headBuf.byteLength){
+      var id=tag(off), size=v.getUint32(off+4,true);
+      if(id==="fmt "&&off+8+16<=headBuf.byteLength){
+        fmt={ format:v.getUint16(off+8,true), channels:v.getUint16(off+10,true),
+              sampleRate:v.getUint32(off+12,true), blockAlign:v.getUint16(off+20,true),
+              bits:v.getUint16(off+22,true) };
+      } else if(id==="data"){ dataOff=off+8; dataSize=size; break; }
+      off+=8+size+(size%2);
+    }
+    if(!fmt||dataOff<0||!fmt.channels||!fmt.sampleRate||!fmt.blockAlign) return null;
+    if(dataSize===0||dataSize===0xFFFFFFFF) dataSize=file.size-dataOff;
+    dataSize=Math.min(dataSize,file.size-dataOff);
+    fmt.dataOff=dataOff; fmt.dataSize=dataSize;
+    fmt.duration=(dataSize/fmt.blockAlign)/fmt.sampleRate;
+    return fmt;
+  }catch(e){ return null; }
+}
+async function audioWavPart(file,fmt,start,end){
+  var startFrame=Math.floor(start*fmt.sampleRate);
+  var endFrame=Math.min(Math.floor(end*fmt.sampleRate),Math.floor(fmt.dataSize/fmt.blockAlign));
+  var byteStart=fmt.dataOff+startFrame*fmt.blockAlign;
+  var byteEnd=fmt.dataOff+endFrame*fmt.blockAlign;
+  var buf=await file.slice(byteStart,byteEnd).arrayBuffer();
+  var frameCount=Math.floor(buf.byteLength/fmt.blockAlign);
+  var ch=fmt.channels, getFrame;
+  if(fmt.format===1&&fmt.bits===16){
+    var i16=new Int16Array(buf,0,Math.floor(buf.byteLength/2));
+    var step=fmt.blockAlign/2;
+    getFrame=function(f){ var s=0; for(var c=0;c<ch;c++) s+=i16[f*step+c]||0; return s/(ch*32768); };
+  } else if(fmt.format===3&&fmt.bits===32){
+    var f32=new Float32Array(buf,0,Math.floor(buf.byteLength/4));
+    var stepF=fmt.blockAlign/4;
+    getFrame=function(f){ var s=0; for(var c=0;c<ch;c++) s+=f32[f*stepF+c]||0; return s/ch; };
+  } else {
+    var v=new DataView(buf), bytesPer=Math.max(1,Math.floor(fmt.bits/8));
+    getFrame=function(f){
+      var s=0;
+      for(var c=0;c<ch;c++){
+        var o=f*fmt.blockAlign+c*bytesPer, val=0;
+        if(fmt.format===3&&fmt.bits===64) val=v.getFloat64(o,true);
+        else if(fmt.bits===8) val=(v.getUint8(o)-128)/128;
+        else if(fmt.bits===24){ var x=v.getUint8(o)|(v.getUint8(o+1)<<8)|(v.getUint8(o+2)<<16); if(x&0x800000)x-=0x1000000; val=x/8388608; }
+        else if(fmt.bits===32) val=v.getInt32(o,true)/2147483648;
+        else val=v.getInt16(o,true)/32768;
+        s+=val;
+      }
+      return s/ch;
+    };
+  }
+  var samples=audioResampleMono(getFrame,frameCount,fmt.sampleRate);
+  return { mime:"audio/wav", data:await audioBlobBase64(audioEncodeWav16k(samples)), actualStart:startFrame/fmt.sampleRate };
+}
+/* ব্রাউজারে ডিকোড করে অংশ বানানো (M4A/MP4/OGG/FLAC ইত্যাদি) */
+async function audioDecodeWhole(file){
+  var buf=await file.arrayBuffer();
+  var Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(Ctx){
+    var off=new Ctx(1,16000,16000);
+    return await off.decodeAudioData(buf);
+  }
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) throw new Error("no-webaudio");
+  var ctx=new AC();
+  try{ return await ctx.decodeAudioData(buf); } finally { try{ ctx.close(); }catch(e){} }
+}
+async function audioDecodedPart(buffer,start,end){
+  var rate=buffer.sampleRate;
+  var startFrame=Math.floor(start*rate);
+  var endFrame=Math.min(Math.floor(end*rate),buffer.length);
+  var frameCount=Math.max(1,endFrame-startFrame);
+  var chans=[];
+  for(var c=0;c<buffer.numberOfChannels;c++) chans.push(buffer.getChannelData(c));
+  var getFrame=function(f){
+    var s=0, idx=startFrame+f;
+    for(var c2=0;c2<chans.length;c2++) s+=chans[c2][idx]||0;
+    return s/chans.length;
+  };
+  var samples=audioResampleMono(getFrame,frameCount,rate);
+  return { mime:"audio/wav", data:await audioBlobBase64(audioEncodeWav16k(samples)), actualStart:startFrame/rate };
+}
+/* খুব লম্বা/বড় অন্য ফরম্যাটের জন্য ffmpeg (CDN থেকে, দরকার হলেই নামে) */
+var audioFfmpegPromise=null;
+function audioLoadScript(src){
+  return new Promise(function(resolve,reject){
+    var s=document.createElement("script");
+    s.src=src; s.onload=function(){ resolve(); }; s.onerror=function(){ reject(new Error("script")); };
+    document.head.appendChild(s);
+  });
+}
+function audioLoadFfmpeg(){
+  if(audioFfmpegPromise) return audioFfmpegPromise;
+  audioFfmpegPromise=(async function(){
+    var base="https://cdn.jsdelivr.net/npm";
+    if(!window.FFmpegWASM) await audioLoadScript(base+"/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js");
+    if(!window.FFmpegUtil) await audioLoadScript(base+"/@ffmpeg/util@0.12.1/dist/umd/index.js");
+    var toBlobURL=window.FFmpegUtil.toBlobURL;
+    var ffmpeg=new window.FFmpegWASM.FFmpeg();
+    await ffmpeg.load({
+      classWorkerURL: await toBlobURL(base+"/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js","text/javascript"),
+      coreURL: await toBlobURL(base+"/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js","text/javascript"),
+      wasmURL: await toBlobURL(base+"/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm","application/wasm")
+    });
+    return ffmpeg;
+  })();
+  audioFfmpegPromise.catch(function(){ audioFfmpegPromise=null; });
+  return audioFfmpegPromise;
+}
+async function audioFfmpegPlan(file,duration){
+  audioSetStatus("🛠 বড় ফাইল প্রস্তুত করা হচ্ছে — প্রথমবার একটু সময় লাগতে পারে, অপেক্ষা করুন…","info");
+  var ffmpeg=await audioLoadFfmpeg();
+  var ext=audioExt(file)||"bin";
+  var inName="input."+ext;
+  await ffmpeg.writeFile(inName,new Uint8Array(await file.arrayBuffer()));
+  if(!duration){
+    var logs=[];
+    var onLog=function(e){ if(e&&e.message) logs.push(e.message); };
+    ffmpeg.on("log",onLog);
+    try{ await ffmpeg.exec(["-i",inName]); }catch(e){}
+    ffmpeg.off("log",onLog);
+    var m=/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(logs.join("\n"));
+    if(m) duration=(+m[1])*3600+(+m[2])*60+parseFloat(m[3]);
+  }
+  if(!duration) throw new Error("duration");
+  var counter=0;
+  return {
+    method:"ffmpeg", duration:duration,
+    makePart:async function(start,end){
+      var outName="part"+(++counter)+".mp3";
+      var code=await ffmpeg.exec(["-ss",String(start),"-t",String(Math.max(1,end-start)),"-i",inName,"-vn","-ac","1","-ar","16000","-b:a","32k","-f","mp3",outName]);
+      if(code!==0) throw new Error("ffmpeg-exec");
+      var data=await ffmpeg.readFile(outName);
+      try{ await ffmpeg.deleteFile(outName); }catch(e){}
+      return { mime:"audio/mpeg", data:await audioBlobBase64(new Blob([data],{type:"audio/mpeg"})), actualStart:start };
+    }
+  };
+}
+/* ফাইল অনুযায়ী অংশ বানানোর পরিকল্পনা */
+async function audioBuildPlan(file,duration){
+  var ext=audioExt(file), mime=audioMime(file);
+  var directOk=/^(audio\/(mpeg|wav|mp4|aac|ogg|flac)|video\/(mp4|quicktime|webm|3gpp))$/.test(mime);
+  if(duration>0&&duration<=420&&file.size<=13*1048576&&directOk){
+    return { method:"direct", duration:duration, chunkSec:Math.ceil(duration),
+      makePart:async function(){ return { mime:mime, data:await readFileBase64(file), actualStart:0 }; } };
+  }
+  if(ext==="mp3"||mime==="audio/mpeg"){
+    var scan=await audioScanMp3(file);
+    if(scan&&(!duration||scan.duration>duration*0.5)){
+      return { method:"mp3frames", duration:scan.duration, chunkSec:AUDIO_CHUNK_SEC,
+        makePart:async function(start,end){
+          var si=audioFrameIndexAt(scan,start);
+          var ei=audioFrameIndexAt(scan,end);
+          var byteStart=scan.offsets[si];
+          var byteEnd=ei+1<scan.offsets.length?scan.offsets[ei+1]:file.size;
+          if(end>=scan.duration-0.5) byteEnd=file.size;
+          if(byteEnd<=byteStart) byteEnd=file.size;
+          return { mime:"audio/mpeg", data:await audioBlobBase64(file.slice(byteStart,byteEnd)), actualStart:scan.times[si] };
+        } };
+    }
+    if(duration>0){
+      return { method:"mp3bytes", duration:duration, chunkSec:AUDIO_CHUNK_SEC,
+        makePart:async function(start,end){
+          var byteStart=Math.floor(file.size*start/duration);
+          var byteEnd=Math.min(file.size,Math.ceil(file.size*end/duration));
+          if(byteStart>0){
+            var probe=new Uint8Array(await file.slice(byteStart,Math.min(file.size,byteStart+65536)).arrayBuffer());
+            for(var k=0;k+3<probe.length;k++){
+              if(mp3FrameInfo(probe[k],probe[k+1],probe[k+2])){ byteStart+=k; break; }
+            }
+          }
+          return { mime:"audio/mpeg", data:await audioBlobBase64(file.slice(byteStart,byteEnd)), actualStart:byteStart/file.size*duration };
+        } };
+    }
+  }
+  if(ext==="wav"||mime==="audio/wav"){
+    var fmt=await audioParseWav(file);
+    if(fmt&&fmt.duration>0){
+      return { method:"wavpcm", duration:fmt.duration, chunkSec:AUDIO_CHUNK_SEC,
+        makePart:function(start,end){ return audioWavPart(file,fmt,start,end); } };
+    }
+  }
+  /* M4A/MP4/ভিডিও/অন্য ফরম্যাট: মাঝারি হলে ব্রাউজারে ডিকোড, খুব লম্বা/বড় হলে ffmpeg */
+  var tryDecodeFirst=!(duration>4500||file.size>160*1048576);
+  var errors=[];
+  for(var attempt=0;attempt<2;attempt++){
+    var useDecode=attempt===0?tryDecodeFirst:!tryDecodeFirst;
+    try{
+      if(useDecode){
+        audioSetStatus("🛠 ফাইলটি পড়ে অংশ ভাগ করা হচ্ছে…","info");
+        var buffer=await audioDecodeWhole(file);
+        if(!buffer||!buffer.duration) throw new Error("decode-empty");
+        return { method:"decoded", duration:buffer.duration, chunkSec:AUDIO_CHUNK_SEC,
+          makePart:function(start,end){ return audioDecodedPart(buffer,start,end); } };
+      }
+      var plan=await audioFfmpegPlan(file,duration);
+      plan.chunkSec=AUDIO_CHUNK_SEC;
+      return plan;
+    }catch(e){ errors.push(e); }
+  }
+  throw new Error("unreadable");
+}
+function audioParseSegsAllowEmpty(text){
+  var t=String(text||"").trim().replace(/```json/gi,"").replace(/```/g,"").trim();
+  var arr=null;
+  try{ arr=JSON.parse(t); }catch(e){ var m=t.match(/\[[\s\S]*\]/); if(m){ try{ arr=JSON.parse(m[0]); }catch(e2){} } }
+  if(!Array.isArray(arr)) return null;
+  var segs=[];
+  arr.forEach(function(it){
+    if(!it) return;
+    var tx=String(it.text||"").trim();
+    if(tx) segs.push({ start:String(it.start||"00:00").trim(), end:String(it.end||it.start||"00:00").trim(), text:tx });
+  });
+  return segs;
+}
+async function audioTranscribePart(plan,start,end,src,depth){
+  var partDur=end-start;
+  var langLine=src.auto
     ? "Detect the spoken language(s) automatically."
     : "The main spoken language is "+src.en+", but the speech may mix in other languages.";
+  var partLine=plan.method==="direct"
+    ? "Cover the WHOLE audio from beginning to end."
+    : "This audio is ONE PART of a longer recording (the part from "+audioFmtClock(start)+" to "+audioFmtClock(end)+" of the full recording, about "+Math.round(partDur)+" seconds long). Transcribe only what is spoken in THIS part, and give timestamps RELATIVE TO THE START OF THIS PART, beginning at 00:00.";
   var prompt=[
     "You are an expert transcriber. Listen to this audio carefully and transcribe EVERYTHING that is spoken, word for word. Do NOT translate.",
     langLine,
     "MIXED LANGUAGE RULE: The speech may mix Bengali, Arabic, Urdu and English. Keep each part in its ORIGINAL language and script exactly as spoken — never convert one language into another.",
     "ARABIC QUOTATIONS: Qur'an verses, hadith texts, duas and other Arabic quotations must stay untranslated, written in Arabic script.",
     "UNCLEAR PARTS: Where speech is unclear or inaudible, write [অস্পষ্ট] in place of that part instead of guessing.",
+    partLine,
     "",
-    "OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary.",
-    "Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken (use HH:MM:SS format if the audio is longer than one hour).",
+    "OUTPUT FORMAT: Return ONLY a valid JSON array, nothing else — no markdown fences, no commentary. If there is no speech at all in this part, return [].",
+    "Each element: {\"start\":\"MM:SS\",\"end\":\"MM:SS\",\"text\":\"...\"} — start/end are the timestamps where that segment is spoken, relative to the start of this audio part.",
     "Split the speech into natural segments of roughly 5–15 seconds each — one sentence or short phrase per segment.",
-    "Cover the WHOLE audio from beginning to end. Do not summarize, do not skip anything, do not add speaker names or descriptions."
+    "Do not summarize, do not skip anything, do not add speaker names or descriptions."
   ].join("\n");
-  audioBusy=true; audioSetBusy(true);
-  audioProgressStart("🎧 অডিও শোনা হচ্ছে");
-  audioSetStatus("🎧 অডিও শোনা হচ্ছে — Gemini পুরো বক্তব্য শুনে লিখছে। লম্বা অডিও হলে কয়েক মিনিট লাগতে পারে; পেজ বন্ধ করবেন না…","info");
-  var data;
-  try{ data=await readFileBase64(audioFile); }
-  catch(e){ audioBusy=false; audioSetBusy(false); audioProgressFinish(false,""); audioSetStatus("✕ অডিও ফাইলটি পড়া যায়নি — আবার সিলেক্ট করে চেষ্টা করুন।","error"); return; }
-  var result=await geminiRawCall([ { text: prompt }, { inlineData:{ mimeType:audioMime(audioFile), data:data } } ], 300000);
-  audioBusy=false; audioSetBusy(false);
-  if(result.error){ audioProgressFinish(false,""); audioSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
-  var segs=parseSegmentsJson(result.text);
-  if(!segs){ audioProgressFinish(false,""); audioSetStatus("✕ Gemini-র উত্তর থেকে ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("ট্রান্সক্রিপ্ট পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
-  audioProgressFinish(true,bnNum(segs.length)+"টি অংশ");
-  audioSegments=segs; audioTranslated=[]; audioProjectId=null;
-  audioProjectId=saveVoiceProject("audio",audioFile.name,audioSegments,audioTranslated,null,"");
-  renderAudioResults();
-  audioSetStatus("✓ ট্রান্সক্রিপ্ট তৈরি — "+bnNum(segs.length)+"টি অংশ পাওয়া গেছে। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
-  showNotice("ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(segs.length)+"টি অংশ।","success");
+  var canSplit=partDur>150&&depth<3;
+  var maxAttempts=canSplit?2:3, lastError="";
+  for(var attempt=0;attempt<maxAttempts;attempt++){
+    if(audioCancel) return { cancelled:true };
+    var part;
+    try{ part=await plan.makePart(start,end); }
+    catch(e){
+      lastError="ফাইলের এই অংশটি পড়া যায়নি।";
+      if(attempt+1<maxAttempts){ await sleep(2000); continue; }
+      break;
+    }
+    var result=await geminiRawCall([ { text: prompt }, { inlineData:{ mimeType:part.mime, data:part.data } } ], 300000);
+    if(audioCancel) return { cancelled:true };
+    if(result.error){
+      if(result.quota||result.allExhausted) return { error:result.error, quota:true };
+      lastError=result.error;
+      if(attempt+1<maxAttempts){ await sleep(3000*(attempt+1)); continue; }
+      break;
+    }
+    var segs=audioParseSegsAllowEmpty(result.text);
+    if(segs){
+      var offset=part.actualStart||start;
+      var out=segs.map(function(sg){
+        var st=Math.min(timeToSeconds(sg.start),partDur+30);
+        var en=Math.min(Math.max(timeToSeconds(sg.end),st),partDur+30);
+        return { start:audioFmtClock(offset+st), end:audioFmtClock(offset+en), text:sg.text };
+      });
+      out.sort(function(a,b){ return timeToSeconds(a.start)-timeToSeconds(b.start); });
+      return { segs:out };
+    }
+    lastError="Gemini-র উত্তর থেকে এই অংশের লেখা পড়া যায়নি।";
+    if(attempt+1<maxAttempts) await sleep(2000);
+  }
+  if(canSplit&&!audioCancel){
+    var mid=start+partDur/2;
+    var left=await audioTranscribePart(plan,start,mid,src,depth+1);
+    if(left.error||left.cancelled) return left;
+    var right=await audioTranscribePart(plan,mid,end,src,depth+1);
+    if(right.error||right.cancelled) return right;
+    return { segs:left.segs.concat(right.segs) };
+  }
+  return { error:lastError||"এই অংশের লেখা বের করা যায়নি।" };
+}
+async function audioDoTranscript(){
+  if(audioBusy) return;
+  if(!audioFile){ audioSetStatus("✕ আগে অডিও/ভিডিও ফাইল দিন।","error"); showNotice("আগে অডিও/ভিডিও ফাইল দিন।","error"); return; }
+  if(!requireKey()) return;
+  var src=audioSrcLang();
+  var file=audioFile;
+  audioBusy=true; audioCancel=false; audioSetBusy(true);
+  audioProgressStart("🎧 ফাইল প্রস্তুত করা হচ্ছে");
+  audioSetStatus("🎧 ফাইল প্রস্তুত করা হচ্ছে — বড়/লম্বা হলে নিজে নিজে অংশে ভাগ হয়ে একে একে যাবে, ভাগ করতে হবে না…","info");
+  try{
+    var duration=audioDuration||await audioProbeDuration(file);
+    if(duration>0) audioDuration=duration;
+    var plan;
+    try{ plan=await audioBuildPlan(file,duration); }
+    catch(e){
+      audioProgressFinish(false,"");
+      audioSetStatus("✕ এই ফাইলটি এই ব্রাউজারে পড়া যায়নি। ইন্টারনেট সংযোগ ঠিক আছে কিনা দেখে আবার চেষ্টা করুন; তবু না হলে ফাইলটি MP3 করে দিলে নিশ্চিতভাবে চলবে।","error");
+      showNotice("ফাইলটি পড়া যায়নি — আবার চেষ্টা করুন।","error");
+      return;
+    }
+    duration=plan.duration;
+    var totalChunks=Math.max(1,Math.ceil(duration/plan.chunkSec));
+    var signature=plan.chunkSec+"|"+totalChunks+"|"+src.en;
+    var fp=audioFingerprint(file);
+    var saved=loadAudioJob();
+    var state;
+    if(saved&&saved.fp===fp&&saved.signature===signature&&saved.chunks){
+      state=saved;
+    } else {
+      state={ fp:fp, name:file.name, signature:signature, totalChunks:totalChunks,
+              chunks:{}, translated:[], translatedTarget:"", projectId:null };
+      audioTranslated=[]; audioTranslatedKey=""; audioProjectId=null;
+    }
+    state.totalChunks=totalChunks;
+    audioSegments=audioFlattenChunks(state);
+    if(Array.isArray(state.translated)&&state.translated.length){
+      audioTranslated=state.translated; audioTranslatedKey=state.translatedTarget||"";
+    }
+    audioProjectId=state.projectId||audioProjectId;
+    renderAudioResults();
+    var done=audioJobDoneCount(state);
+    audioProgressSet(done,totalChunks,totalChunks>1?"মোট দৈর্ঘ্য "+audioFmtClockBn(duration):"");
+    if(done>=totalChunks){
+      audioProgressFinish(true,bnNum(audioSegments.length)+"টি লেখার অংশ");
+      audioSetStatus("✓ এই ফাইলের পুরো ট্রান্সক্রিপ্ট আগেই তৈরি ও সেভ করা আছে — "+bnNum(audioSegments.length)+"টি অংশ নিচে দেখানো হচ্ছে। আবার শুরু থেকে করতে চাইলে “সেভ করা অগ্রগতি মুছে আবার শুরু” চাপুন।","success");
+      showNotice("সেভ করা পুরো ট্রান্সক্রিপ্ট দেখানো হচ্ছে।","success");
+      return;
+    }
+    if(done>0) audioSetStatus("⏸ আগের অগ্রগতি পাওয়া গেছে — "+bnNum(totalChunks)+" অংশের মধ্যে "+bnNum(done)+" অংশ হয়ে গেছে, বাকি অংশ থেকে আবার শুরু হচ্ছে…","info");
+    var failed=[], quotaError="";
+    var queue=[];
+    for(var qi=0;qi<totalChunks;qi++) if(!state.chunks[qi]) queue.push(qi);
+    for(var round=0;round<2&&queue.length&&!audioCancel&&!quotaError;round++){
+      var stillFailed=[];
+      for(var k=0;k<queue.length;k++){
+        if(audioCancel||quotaError) break;
+        var idx=queue[k];
+        var start=idx*plan.chunkSec, end=Math.min(duration,start+plan.chunkSec);
+        audioProgressSet(audioJobDoneCount(state),totalChunks,
+          "এখন "+bnNum(idx+1)+" নম্বর অংশ ("+audioFmtClockBn(start)+"–"+audioFmtClockBn(end)+") শোনা হচ্ছে"+(round>0?" — আবার চেষ্টা":""));
+        audioSetStatus("🎧 "+bnNum(totalChunks)+" অংশের মধ্যে "+bnNum(idx+1)+" নম্বর অংশ শোনা হচ্ছে ("+audioFmtClockBn(start)+"–"+audioFmtClockBn(end)+")"
+          +(round>0?" — ব্যর্থ অংশ আবার চেষ্টা হচ্ছে":"")+"। হয়ে গেছে "+bnNum(audioJobDoneCount(state))+"/"+bnNum(totalChunks)+" অংশ; পেজ বন্ধ করবেন না…","info");
+        var res=await audioTranscribePart(plan,start,end,src,0);
+        if(res.cancelled){ audioCancel=true; stillFailed.push(idx); break; }
+        if(res.quota){ quotaError=res.error; stillFailed.push(idx); break; }
+        if(res.segs){
+          state.chunks[idx]=res.segs;
+          audioSegments=audioFlattenChunks(state);
+          renderAudioResults();
+          if(!saveAudioJob(state)) audioSetStatus("⚠ ডিভাইসে জায়গা কম থাকায় অগ্রগতি সেভ করা যাচ্ছে না — কাজ চলছে, পেজ বন্ধ করবেন না।","error");
+          audioProgressSet(audioJobDoneCount(state),totalChunks,"");
+        } else {
+          stillFailed.push(idx);
+          audioSetStatus("⚠ "+bnNum(idx+1)+" নম্বর অংশটি এবার হয়নি ("+(res.error||"")+") — বাকি অংশ চলছে, শেষে এই অংশ আবার চেষ্টা হবে।","error");
+        }
+      }
+      queue=stillFailed;
+      failed=queue.slice();
+    }
+    saveAudioJob(state);
+    audioSegments=audioFlattenChunks(state);
+    if(audioSegments.length){
+      audioProjectId=saveVoiceProject("audio",file.name,audioSegments,audioTranslated,state.projectId||null,"");
+      state.projectId=audioProjectId; saveAudioJob(state);
+    }
+    renderAudioResults();
+    done=audioJobDoneCount(state);
+    audioProgressSet(done,totalChunks,"");
+    if(quotaError){
+      audioProgressFinish(false,"");
+      audioSetStatus("⏸ "+quotaError+" — হয়ে-যাওয়া "+bnNum(done)+"/"+bnNum(totalChunks)+" অংশ সেভ আছে। কোটা ফিরলে বা নতুন key যোগ করে একই ফাইল দিয়ে আবার বোতাম চাপলেই বাকি অংশ থেকে শুরু হবে।","error");
+      showNotice("কোটা শেষ — অগ্রগতি সেভ আছে, পরে বাকি থেকে শুরু হবে।","error");
+    } else if(audioCancel){
+      audioProgressFinish(false,"");
+      audioSetStatus("⏸ থামানো হয়েছে — "+bnNum(totalChunks)+" অংশের মধ্যে "+bnNum(done)+" অংশ হয়ে সেভ আছে। একই ফাইল দিয়ে আবার “শুনে লেখা বের করুন” চাপলেই বাকি অংশ থেকে শুরু হবে।","info");
+      showNotice("থামানো হয়েছে — অগ্রগতি সেভ আছে।","info");
+    } else if(failed.length){
+      audioProgressFinish(false,"");
+      audioSetStatus("⚠ "+bnNum(totalChunks)+" অংশের মধ্যে "+bnNum(done)+" অংশ হয়ে গেছে ও সেভ আছে; "+bnNum(failed.length)+"টি অংশ হয়নি। আবার “শুনে লেখা বের করুন” চাপলেই শুধু বাকি অংশগুলো আবার চেষ্টা হবে — হয়ে-যাওয়া অংশ আবার হবে না।","error");
+      showNotice(bnNum(failed.length)+"টি অংশ বাকি — আবার চাপলেই শুধু সেগুলো চেষ্টা হবে।","error");
+    } else {
+      audioProgressFinish(true,bnNum(audioSegments.length)+"টি লেখার অংশ");
+      audioSetStatus("✓ পুরো ট্রান্সক্রিপ্ট তৈরি — "+bnNum(totalChunks)+" অংশ জোড়া দিয়ে মোট "+bnNum(audioSegments.length)+"টি লেখার অংশ পাওয়া গেছে। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
+      showNotice("পুরো ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(audioSegments.length)+"টি অংশ।","success");
+    }
+    audioUpdateFileInfo();
+  } finally {
+    audioBusy=false; audioSetBusy(false); renderAudioResults();
+  }
+}
+async function audioTranslateBatch(batch,prompt,depth){
+  var canSplit=batch.length>4&&depth<4;
+  var maxAttempts=canSplit?2:3, lastError="";
+  for(var attempt=0;attempt<maxAttempts;attempt++){
+    if(audioCancel) return { cancelled:true };
+    var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(batch) } ], 240000);
+    if(audioCancel) return { cancelled:true };
+    if(result.error){
+      if(result.quota||result.allExhausted) return { error:result.error, quota:true };
+      lastError=result.error;
+      if(attempt+1<maxAttempts){ await sleep(3000*(attempt+1)); continue; }
+      break;
+    }
+    var segs=parseSegmentsJson(result.text);
+    if(segs&&segs.length===batch.length){
+      return { segs:batch.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; }) };
+    }
+    lastError="Gemini-র উত্তর থেকে অনুবাদ ঠিকমতো পড়া যায়নি।";
+    if(attempt+1<maxAttempts) await sleep(2000);
+  }
+  if(canSplit&&!audioCancel){
+    var mid=Math.floor(batch.length/2);
+    var left=await audioTranslateBatch(batch.slice(0,mid),prompt,depth+1);
+    if(left.error||left.cancelled) return left;
+    var right=await audioTranslateBatch(batch.slice(mid),prompt,depth+1);
+    if(right.error||right.cancelled) return right;
+    return { segs:left.segs.concat(right.segs) };
+  }
+  return { error:lastError||"অনুবাদ করা যায়নি।" };
 }
 async function audioDoTranslate(){
   if(audioBusy) return;
   if(!audioSegments.length){ showNotice("আগে “শুনে লেখা বের করুন” চেপে ট্রান্সক্রিপ্ট বের করুন।","error"); return; }
   if(!requireKey()) return;
   var t=audioTgtLang();
-  audioBusy=true; audioSetBusy(true);
-  audioProgressStart("🌐 অনুবাদ চলছে");
-  audioSetStatus("🌐 অনুবাদ চলছে — "+t.bn+" ভাষায় "+bnNum(audioSegments.length)+"টি অংশ অনুবাদ হচ্ছে। কিছুটা সময় লাগতে পারে…","info");
-  var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en);
-  var result=await geminiRawCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(audioSegments) } ], 240000);
-  audioBusy=false; audioSetBusy(false);
-  if(result.error){ audioProgressFinish(false,""); audioSetStatus("✕ "+result.error,"error"); showNotice(result.error,"error"); return; }
-  var segs=parseSegmentsJson(result.text);
-  if(!segs){ audioProgressFinish(false,""); audioSetStatus("✕ Gemini-র উত্তর থেকে অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); showNotice("অনুবাদ পড়া যায়নি — আবার চেষ্টা করুন।","error"); return; }
-  audioProgressFinish(true,bnNum(segs.length)+"টি অংশ");
-  if(segs.length===audioSegments.length){
-    audioTranslated=audioSegments.map(function(sg,i){ return { start:sg.start, end:sg.end, text:segs[i].text }; });
-  } else {
-    audioTranslated=segs;
+  var key=(audioFile?audioFingerprint(audioFile):"project")+"|"+t.en+"|"+audioSegments.length
+    +"|"+(audioSegments[0]?audioSegments[0].start+audioSegments[0].text.slice(0,40):"");
+  if(audioTranslatedKey!==key||audioTranslated.length>audioSegments.length){
+    audioTranslated=[]; audioTranslatedKey=key;
   }
-  audioProjectId=saveVoiceProject("audio",audioFile?audioFile.name:"অডিও বয়ান",audioSegments,audioTranslated,audioProjectId,"");
-  renderAudioResults();
-  audioSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(audioTranslated.length)+"টি অংশ। নিচে থেকে অনুবাদের .txt বা .srt ডাউনলোড করুন।","success");
-  showNotice("অনুবাদ তৈরি হয়েছে — "+bnNum(audioTranslated.length)+"টি অংশ।","success");
+  var prompt=$("ytTranslatePrompt").value.split("{TARGET}").join(t.en)+glossaryExtraForTarget(t.en)
+    +"\nIMPORTANT: The input is a JSON array of segments. Return a JSON array with EXACTLY the same number of elements, in the same order, each {\"start\":\"...\",\"end\":\"...\",\"text\":\"...\"} with the same start/end as the input element.";
+  audioBusy=true; audioCancel=false; audioSetBusy(true);
+  audioProgressStart("🌐 অনুবাদ চলছে");
+  var total=audioSegments.length;
+  try{
+    if(audioTranslated.length>=total){
+      audioProgressSet(total,total,"");
+      audioProgressFinish(true,bnNum(total)+"টি অংশ");
+      audioSetStatus("✓ অনুবাদ আগেই তৈরি আছে ("+t.bn+") — "+bnNum(total)+"টি অংশ। আবার করতে চাইলে আগে ট্রান্সক্রিপ্ট আবার বের করুন।","success");
+      return;
+    }
+    if(audioTranslated.length>0)
+      audioSetStatus("⏸ আগের অনুবাদ সেভ আছে — "+bnNum(total)+" অংশের মধ্যে "+bnNum(audioTranslated.length)+" অংশ হয়ে গেছে, বাকি থেকে আবার শুরু হচ্ছে…","info");
+    while(audioTranslated.length<total&&!audioCancel){
+      var batch=[], chars=0;
+      for(var i=audioTranslated.length;i<total&&batch.length<40;i++){
+        chars+=audioSegments[i].text.length;
+        if(batch.length&&chars>7000) break;
+        batch.push(audioSegments[i]);
+      }
+      audioProgressSet(audioTranslated.length,total,"অনুবাদ ("+t.bn+")");
+      audioSetStatus("🌐 অনুবাদ চলছে ("+t.bn+") — "+bnNum(total)+" অংশের মধ্যে "+bnNum(audioTranslated.length)+" অংশ হয়ে গেছে, পরের "+bnNum(batch.length)+" অংশ যাচ্ছে…","info");
+      var res=await audioTranslateBatch(batch,prompt,0);
+      if(res.cancelled){ audioCancel=true; break; }
+      if(res.quota){
+        audioProgressFinish(false,"");
+        audioSetStatus("⏸ "+res.error+" — হয়ে-যাওয়া অনুবাদ ("+bnNum(audioTranslated.length)+"/"+bnNum(total)+" অংশ) সেভ আছে। কোটা ফিরলে আবার “অনুবাদ করুন” চাপলেই বাকি থেকে শুরু হবে।","error");
+        showNotice("কোটা শেষ — অনুবাদের অগ্রগতি সেভ আছে।","error");
+        return;
+      }
+      if(res.error){
+        audioProgressFinish(false,"");
+        audioSetStatus("⚠ অনুবাদের এই অংশটি হয়নি ("+res.error+") — হয়ে-যাওয়া "+bnNum(audioTranslated.length)+"/"+bnNum(total)+" অংশ সেভ আছে, আবার “অনুবাদ করুন” চাপলেই বাকি থেকে চেষ্টা হবে।","error");
+        showNotice("অনুবাদের অংশ বাকি — আবার চাপলেই বাকি থেকে হবে।","error");
+        return;
+      }
+      audioTranslated=audioTranslated.concat(res.segs);
+      renderAudioResults();
+      audioProgressSet(audioTranslated.length,total,"অনুবাদ ("+t.bn+")");
+      var job=loadAudioJob();
+      if(job&&audioFile&&job.fp===audioFingerprint(audioFile)){
+        job.translated=audioTranslated; job.translatedTarget=key; saveAudioJob(job);
+      }
+    }
+    if(audioCancel){
+      audioProgressFinish(false,"");
+      audioSetStatus("⏸ অনুবাদ থামানো হয়েছে — "+bnNum(total)+" অংশের মধ্যে "+bnNum(audioTranslated.length)+" অংশ হয়ে সেভ আছে। আবার “অনুবাদ করুন” চাপলেই বাকি থেকে শুরু হবে।","info");
+      showNotice("অনুবাদ থামানো হয়েছে — অগ্রগতি সেভ আছে।","info");
+      return;
+    }
+    audioProjectId=saveVoiceProject("audio",audioFile?audioFile.name:"অডিও বয়ান",audioSegments,audioTranslated,audioProjectId,"");
+    var job2=loadAudioJob();
+    if(job2&&audioFile&&job2.fp===audioFingerprint(audioFile)){
+      job2.translated=audioTranslated; job2.translatedTarget=key; job2.projectId=audioProjectId; saveAudioJob(job2);
+    }
+    renderAudioResults();
+    audioProgressFinish(true,bnNum(audioTranslated.length)+"টি অংশ");
+    audioSetStatus("✓ অনুবাদ তৈরি ("+t.bn+") — "+bnNum(audioTranslated.length)+"টি অংশ। নিচে থেকে অনুবাদের .txt বা .srt ডাউনলোড করুন।","success");
+    showNotice("অনুবাদ তৈরি হয়েছে — "+bnNum(audioTranslated.length)+"টি অংশ।","success");
+  } finally {
+    audioBusy=false; audioSetBusy(false); renderAudioResults();
+  }
 }
 $("audioTranscriptBtn").addEventListener("click", audioDoTranscript);
 $("audioTranslateBtn").addEventListener("click", audioDoTranslate);
+$("audioStopBtn").addEventListener("click",function(){
+  if(!audioBusy) return;
+  audioCancel=true;
+  $("audioStopBtn").disabled=true;
+  audioSetStatus("⏸ থামানো হচ্ছে — চলতি অংশটা শেষ হলেই থামবে, হয়ে-যাওয়া অংশ সেভ থাকবে…","info");
+});
+$("audioResetBtn").addEventListener("click",function(){
+  if(audioBusy||!audioFile) return;
+  var job=loadAudioJob();
+  if(job&&job.fp===audioFingerprint(audioFile)){
+    try{ localStorage.removeItem(AUDIO_JOB_KEY); }catch(e){}
+  }
+  audioSegments=[]; audioTranslated=[]; audioTranslatedKey=""; audioProjectId=null;
+  renderAudioResults(); audioUpdateFileInfo();
+  audioSetStatus("↺ সেভ করা অগ্রগতি মোছা হয়েছে — এবার “শুনে লেখা বের করুন” চাপলে শুরু থেকে হবে।","info");
+  showNotice("সেভ করা অগ্রগতি মোছা হয়েছে।","info");
+});
 $("audioDlTranscriptTxt").addEventListener("click",function(){ if(audioSegments.length){ downloadBlob(audioFileBase()+"_transcript.txt", buildSegTxt(audioSegments)); showNotice("ডাউনলোড তৈরি — ট্রান্সক্রিপ্ট .txt ডাউনলোড হচ্ছে।","success"); } });
 $("audioDlTranslationTxt").addEventListener("click",function(){ if(audioTranslated.length){ downloadBlob(audioFileBase()+"_translation.txt", buildSegTxt(audioTranslated)); showNotice("ডাউনলোড তৈরি — অনুবাদ .txt ডাউনলোড হচ্ছে।","success"); } });
 $("audioDlSrtOrig").addEventListener("click",function(){ if(audioSegments.length){ downloadBlob(audioFileBase()+"_original.srt", buildSrt(audioSegments), "application/x-subrip"); showNotice("ডাউনলোড তৈরি — মূল ভাষার .srt সাবটাইটেল ডাউনলোড হচ্ছে।","success"); } });
