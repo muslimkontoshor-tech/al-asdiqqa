@@ -298,9 +298,10 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .tile .ic{width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:2.15rem;background:var(--tile-soft,#e6f4f1);border:2px solid var(--tile,#0f766e);line-height:1}
 .tile .tt{font-weight:800;font-size:1.08rem;line-height:1.4}
 .tile .ds{color:var(--muted);font-size:.85rem;line-height:1.5}
-.view-bar{position:sticky;top:8px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:14px;box-shadow:0 6px 20px rgba(20,32,28,.12)}
-.view-bar .home-btn{min-height:56px;font-size:1.08rem;border-radius:12px;padding:10px 20px;flex:none}
-.view-bar .vt{font-weight:800;font-size:1.15rem;line-height:1.4;overflow-wrap:anywhere}
+.view-bar{position:sticky;top:8px;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:14px;box-shadow:0 6px 20px rgba(20,32,28,.12)}
+.view-bar .home-btn,.view-bar .back-btn{min-height:56px;font-size:1.08rem;border-radius:12px;padding:10px 18px;flex:none}
+.view-bar .vt{font-weight:800;font-size:1.15rem;line-height:1.4;overflow-wrap:anywhere;flex:1 1 140px}
+#mukaLessonCard,#readerBox,#mukaLessonList,#mukaLiveBox,#mukaAiBox{scroll-margin-top:150px}
 /* ===== download hub ===== */
 .dl-group h3{font-size:1.12rem;margin:4px 0 2px}
 .dl-btn{width:100%;min-height:60px;font-size:1.05rem;justify-content:flex-start;text-align:start;margin-top:8px}
@@ -363,6 +364,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 </div>
 
 <div class="view-bar hidden" id="viewBar">
+  <button type="button" class="btn btn-ghost back-btn" id="backBtn">⬅️ ফিরে যান</button>
   <button type="button" class="btn btn-primary home-btn" id="homeBtn">🏠 হোম</button>
   <div class="vt" id="viewTitle"></div>
 </div>
@@ -924,6 +926,9 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 </section>
 
 <section class="card hidden" id="mukaLessonCard" aria-label="মুকালামা পাঠ">
+  <div class="toolbar" style="margin-bottom:10px">
+    <button type="button" class="btn btn-ghost" id="mukaLessonBackBtn" style="min-height:56px;font-size:1.05rem">⬅️ ফিরে যান</button>
+  </div>
   <div class="learn-line-head">
     <h2 id="mukaLessonTitle" style="font-size:1.25rem;margin:0;flex:1 1 220px"></h2>
     <span class="chip" id="mukaLessonChip"></span>
@@ -1043,7 +1048,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 
 <section class="reader hidden" id="readerBox" aria-label="বই পড়া">
   <div class="reader-top">
-    <button type="button" class="btn btn-ghost" id="readerBackBtn" style="min-height:56px">⬅ তাকে ফিরুন</button>
+    <button type="button" class="btn btn-ghost" id="readerBackBtn" style="min-height:56px;font-size:1.05rem">⬅️ ফিরে যান</button>
     <div class="rt" id="readerTitle"></div>
   </div>
   <p id="readerStatus" class="small" role="status" aria-live="polite" style="font-weight:700"></p>
@@ -1671,8 +1676,123 @@ function viewEl(which){
     download:$("panelDownload"), projects:$("projectsBox"), settings:$("settingsBox") }[which]||null;
 }
 var currentView="home";
-function showTab(which){
+/* ================= back navigation (history) =================
+   Every step inside the app is one history entry, so the phone /
+   browser / APK back button returns to the previous place:
+   home -> section -> book / lesson -> conversation.
+   Back at home has no entry left, so only then the app exits. */
+var navState={view:"home",sub:"",id:"",depth:0};
+/* mirror stack: only used if pushState is refused (some file:// WebViews),
+   so the visible back button still walks back step by step */
+var navStack=[navState], navHistoryBroken=false;
+function navPush(view,sub,id){
+  var st={kitabNav:1,view:view,sub:sub||"",id:id||"",depth:(navState.depth||0)+1};
+  navStack.length=st.depth; navStack.push(st);
+  try{ history.pushState(st,""); }catch(e){ navHistoryBroken=true; }
+  navState=st;
+}
+function navReplace(view,sub,id,depth){
+  var st={kitabNav:1,view:view,sub:sub||"",id:id||"",
+    depth:(typeof depth==="number"?depth:(navState.depth||0))};
+  navStack.length=st.depth; navStack.push(st);
+  try{ history.replaceState(st,""); }catch(e){ navHistoryBroken=true; }
+  navState=st;
+}
+function navSame(view,sub,id){
+  return navState.view===view&&(navState.sub||"")===(sub||"")
+    &&String(navState.id||"")===String(id||"");
+}
+function navGoHome(){
+  if(!navHistoryBroken&&navState.depth>0){ try{ history.go(-navState.depth); return; }catch(e){} }
+  var home={view:"home",sub:"",id:"",depth:0};
+  navStack=[home];
+  applyNavState(home);
+}
+function navGoBack(){
+  if(!navHistoryBroken&&navState.depth>0){ try{ history.back(); return; }catch(e){} }
+  if(navStack.length>1){
+    navStack.pop();
+    applyNavState(navStack[navStack.length-1]);
+    return;
+  }
+  showTab("home",{fromPop:true});
+}
+function navStopConversation(){
+  try{ if(typeof mukaVoiceStop==="function") mukaVoiceStop(true); }catch(e){}
+  try{ if(typeof mukaLiveStop==="function") mukaLiveStop(true); }catch(e){}
+  try{
+    if(typeof mukaPractice!=="undefined"&&mukaPractice){
+      mukaPractice=null;
+      if(typeof mukaStopSpeak==="function") mukaStopSpeak();
+      if(typeof mukaRenderPractice==="function") mukaRenderPractice();
+    }
+  }catch(e){}
+}
+/* entering a mukalama conversation is its own step:
+   conversation -> back -> lesson -> back -> lesson list -> back -> home */
+function navEnterConversation(fromLesson){
+  if(currentView!=="muka"||navState.view!=="muka"||navState.sub==="conv") return;
+  var lessonId="";
+  if(fromLesson||navState.sub==="lesson"){
+    lessonId=navState.id||((typeof mukaCurrent!=="undefined"&&mukaCurrent)?mukaCurrent.id:"");
+  }
+  if(lessonId&&navState.sub!=="lesson") navPush("muka","lesson",lessonId);
+  navPush("muka","conv",lessonId);
+}
+/* manual stop ends the conversation step: back to the lesson / list,
+   so no duplicate entry is left for the next back press */
+function navLeaveConversation(){
+  if(navState.view!=="muka"||navState.sub!=="conv") return;
+  navGoBack();
+}
+function navScrollTo(id){
+  var el=$(id); if(!el) return;
+  try{ el.scrollIntoView({behavior:"auto",block:"start"}); }catch(e){}
+}
+function applyNavState(st){
+  var prev=navState;
+  navState=st;
+  navStack.length=st.depth||0; navStack.push(st);
+  if(prev.sub==="conv"&&st.sub!=="conv") navStopConversation();
+  if(st.view==="home"||!VIEW_TITLES[st.view]){ showTab("home",{fromPop:true}); return; }
+  showTab(st.view,{fromPop:true,keepScroll:prev.view===st.view});
+  if(st.view==="shelf"){
+    if(st.sub==="reader"&&st.id){
+      if(typeof readerOpen==="function") readerOpen(st.id,{fromPop:true});
+    }else if(prev.sub==="reader"&&typeof readerCloseRender==="function"){
+      readerCloseRender();
+      window.scrollTo({top:0});
+    }
+  }
+  if(st.view==="muka"){
+    if((st.sub==="lesson"||st.sub==="conv")&&st.id){
+      if(typeof mukaOpenLesson==="function") mukaOpenLesson(st.id,false,{fromPop:true});
+      navScrollTo(st.sub==="conv"?"mukaAiBox":"mukaLessonCard");
+    }else if(st.sub==="conv"){
+      navScrollTo("mukaLiveBox");
+    }else if(prev.view==="muka"&&prev.sub==="lesson"){
+      if(typeof mukaCloseLessonRender==="function") mukaCloseLessonRender();
+    }else if(prev.view==="muka"&&prev.sub==="conv"&&prev.id){
+      /* conversation was opened from a resumed lesson: back lands on that lesson */
+      navScrollTo("mukaLessonCard");
+    }
+  }
+}
+window.addEventListener("popstate",function(e){
+  var st=e.state;
+  if(!st||!st.kitabNav){
+    applyNavState({view:"home",sub:"",id:"",depth:0});
+    return;
+  }
+  applyNavState({view:st.view,sub:st.sub||"",id:st.id||"",depth:st.depth||0});
+});
+function showTab(which,opts){
+  var fromPop=!!(opts&&opts.fromPop);
   if(which==="home"){
+    if(!fromPop&&navState.depth>0){ navGoHome(); return; }
+    if(!fromPop) navReplace("home","","",0);
+    if(currentView==="muka") navStopConversation();
+    if(currentView==="shelf"&&typeof readerStopSpeak==="function"){ try{ readerStopSpeak(); }catch(e){} }
     currentView="home";
     Object.keys(VIEW_TITLES).forEach(function(k){ var el=viewEl(k); if(el) el.classList.add("hidden"); });
     $("homeView").classList.remove("hidden");
@@ -1681,6 +1801,9 @@ function showTab(which){
     return;
   }
   var target=viewEl(which); if(!target) return;
+  if(!fromPop&&!navSame(which,"","")) navPush(which,"","");
+  if(currentView==="muka"&&which!=="muka") navStopConversation();
+  if(currentView==="shelf"&&which!=="shelf"&&typeof readerStopSpeak==="function"){ try{ readerStopSpeak(); }catch(e){} }
   currentView=which;
   Object.keys(VIEW_TITLES).forEach(function(k){ var el=viewEl(k); if(el) el.classList.toggle("hidden",k!==which); });
   $("homeView").classList.add("hidden");
@@ -1689,7 +1812,7 @@ function showTab(which){
   if(which==="muka"&&typeof mukaRenderAll==="function") mukaRenderAll();
   if(which==="shelf"&&typeof shelfRender==="function") shelfRender();
   if(which==="download") refreshDownloadHub();
-  window.scrollTo({top:0});
+  if(!(opts&&opts.keepScroll)) window.scrollTo({top:0});
 }
 function refreshDownloadHub(){
   document.querySelectorAll("#panelDownload [data-proxy]").forEach(function(btn){
@@ -1736,7 +1859,12 @@ function refreshDownloadHub(){
   document.querySelectorAll(".tile[data-view]").forEach(function(t){
     t.addEventListener("click",function(){ showTab(t.getAttribute("data-view")); });
   });
-  $("homeBtn").addEventListener("click",function(){ showTab("home"); });
+  $("backBtn").addEventListener("click",function(){ navGoBack(); });
+  $("homeBtn").addEventListener("click",function(){ navGoHome(); });
+  $("mukaLessonBackBtn").addEventListener("click",function(){
+    if(navState.view==="muka"&&(navState.sub==="lesson"||navState.sub==="conv")) navGoBack();
+    else if(typeof mukaCloseLessonRender==="function") mukaCloseLessonRender();
+  });
   document.querySelectorAll("[data-goto-view]").forEach(function(b){
     b.addEventListener("click",function(){ showTab(b.getAttribute("data-goto-view")); });
   });
@@ -1748,7 +1876,8 @@ function refreshDownloadHub(){
       else showNotice("এটা এখনো তৈরি হয়নি — উপরের বোতামে ওই বিভাগ খুলে আগে কাজটা শেষ করুন, তারপর এখান থেকে ডাউনলোড হবে।","info");
     });
   });
-  showTab("home");
+  navReplace("home","","",0);
+  showTab("home",{fromPop:true});
 })();
 
 /* ================= Gemini call ================= */
@@ -4433,10 +4562,16 @@ function mukaRenderOwnList(){
       +'</div>';
   }).join("");
 }
-function mukaOpenLesson(id,scroll){
+function mukaOpenLesson(id,scroll,opts){
   var list=mukaAllLessons(), found=null;
   list.forEach(function(l){ if(l.id===id) found=l; });
   if(!found) return;
+  /* explicit open (list tap / next lesson) is one back-step;
+     next lesson replaces the step, so back always lands on the list */
+  if(!(opts&&opts.fromPop)&&scroll!==false&&currentView==="muka"&&navState.view==="muka"){
+    if(navState.sub==="lesson"||navState.sub==="conv") navReplace("muka","lesson",id);
+    else navPush("muka","lesson",id);
+  }
   mukaVoiceStop(true);
   mukaCurrent=found; mukaPractice=null; mukaAiError=""; mukaAiRestartArm=false;
   if(found.vol) mukaState.vol=found.vol;
@@ -4444,6 +4579,15 @@ function mukaOpenLesson(id,scroll){
   mukaRenderLesson();
   mukaRenderList();
   if(scroll!==false){ try{ $("mukaLessonCard").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} }
+}
+/* back from a lesson: close the lesson card, land on the lesson list */
+function mukaCloseLessonRender(){
+  navStopConversation();
+  mukaCurrent=null; mukaPractice=null; mukaAiError=""; mukaAiRestartArm=false;
+  mukaRenderLesson();
+  mukaRenderList();
+  mukaRenderOwnList();
+  navScrollTo("mukaLessonList");
 }
 function mukaRenderLesson(){
   var card=$("mukaLessonCard");
@@ -4509,6 +4653,7 @@ function mukaMicNoteRender(){
 }
 function mukaPracticeStart(){
   if(!mukaCurrent) return;
+  navEnterConversation(true);
   mukaVoiceStop(true);
   mukaPractice={idx:0,scores:[],result:null,error:"",revealed:false,typed:"",finished:false};
   mukaRenderPractice();
@@ -4894,6 +5039,7 @@ async function mukaAiCall(){
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     return;
   }
+  navEnterConversation(true);
   mukaAiBusy=true; mukaAiError="";
   if(mukaVoiceMode){ mukaVoicePhase="thinking"; mukaVoiceRetry=false; }
   mukaAiRender();
@@ -5051,6 +5197,7 @@ function mukaVoiceStart(){
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     return;
   }
+  navEnterConversation(true);
   mukaVoiceMode=true; mukaVoiceRetry=false; mukaVoiceMicBlocked=false; mukaVoiceToken++;
   mukaStopSpeak();
   if(mukaAiRec){ try{ mukaAiRec.stop(); }catch(e){} }
@@ -5194,7 +5341,7 @@ $("mukaGenBox").addEventListener("click",function(e){
   if(e.target.closest("button[data-muka-gen]")) mukaGenerateCurrent();
 });
 $("mukaVoiceStartBtn").addEventListener("click",mukaVoiceStart);
-$("mukaVoiceStopBtn").addEventListener("click",function(){ mukaVoiceStop(); });
+$("mukaVoiceStopBtn").addEventListener("click",function(){ mukaVoiceStop(); navLeaveConversation(); });
 $("mukaVoiceRetryBtn").addEventListener("click",function(){ if(mukaVoiceMode){ mukaVoiceRetry=false; mukaVoiceListen(); } });
 $("mukaAiStartBtn").addEventListener("click",function(){ mukaAiCall(); });
 $("mukaAiRestartBtn").addEventListener("click",function(){
@@ -5249,7 +5396,7 @@ $("mukaOwnList").addEventListener("click",function(e){
 });
 $("mukaPlayAllBtn").addEventListener("click",function(){ mukaPlayAll(false); });
 $("mukaPlaySlowBtn").addEventListener("click",function(){ mukaPlayAll(true); });
-$("mukaStopBtn").addEventListener("click",function(){ if(mukaVoiceMode){ mukaVoiceStop(); return; } mukaStopSpeak(); showToast("শোনা থামানো হয়েছে।","info",{key:"muka-stop",duration:2500}); });
+$("mukaStopBtn").addEventListener("click",function(){ if(mukaVoiceMode){ mukaVoiceStop(); navLeaveConversation(); return; } mukaStopSpeak(); showToast("শোনা থামানো হয়েছে।","info",{key:"muka-stop",duration:2500}); });
 $("mukaChat").addEventListener("click",function(e){
   if(!mukaCurrent) return;
   var say=e.target.closest("button[data-muka-say]"), slow=e.target.closest("button[data-muka-say-slow]");
@@ -5452,7 +5599,7 @@ function mukaLiveErrorBn(code,reason){
   if(code===1011||code===1012||code===1013) return head+"Google-এর সার্ভারে সাময়িক সমস্যা — একটু পরে আবার চেষ্টা করুন।"+tail;
   return head+"Key ও Live মডেলের নাম (“"+model+"”, সেটিংসে আছে) যাচাই করে আবার চেষ্টা করুন।"+tail;
 }
-async function mukaLiveStart(){
+async function mukaLiveStart(fromLesson){
   if(mukaLive.on) return;
   if(!mukaHasKey()){
     mukaLiveStatus("✕ আগে নিজের Gemini API key বসান — key ছাড়া সরাসরি মুকালামা হবে না। নিয়ম: ১) Google AI Studio (aistudio.google.com) খুলুন · ২) “Get API key” থেকে key বানান · ৩) এই পেজের ⚙️ সেটিংস টাইলে key বসান · ৪) এখানে ফিরে আবার বোতাম চাপুন।","error");
@@ -5466,6 +5613,7 @@ async function mukaLiveStart(){
   }
   if(mukaVoiceMode) mukaVoiceStop(true);
   mukaStopSpeak();
+  navEnterConversation(!!fromLesson);
   mukaLive.on=true; mukaLive.userStop=false; mukaLive.attempt=0; mukaLive.reconnects=0;
   mukaLive.resumeHandle=""; mukaLive.setupDone=false; mukaLive.turnMe=""; mukaLive.turnAi="";
   mukaLive.meEl=null; mukaLive.aiEl=null; mukaLive.langKey=mukaLangKey();
@@ -5637,12 +5785,12 @@ function mukaLiveStop(silent){
   mukaLive.on=false; mukaLiveRender();
   if(!silent) mukaLiveStatus("■ সরাসরি মুকালামা থামানো হয়েছে। আবার কথা বলতে বড় বোতামটি চাপুন।","info");
 }
-$("mukaLiveStartBtn").addEventListener("click",mukaLiveStart);
-$("mukaLiveStopBtn").addEventListener("click",function(){ mukaLiveStop(false); });
+$("mukaLiveStartBtn").addEventListener("click",function(){ mukaLiveStart(false); });
+$("mukaLiveStopBtn").addEventListener("click",function(){ mukaLiveStop(false); navLeaveConversation(); });
 $("mukaLiveLessonBtn").addEventListener("click",function(){
   var box=$("mukaLiveBox");
   if(box) box.scrollIntoView({behavior:"smooth",block:"start"});
-  setTimeout(mukaLiveStart,350);
+  setTimeout(function(){ mukaLiveStart(true); },350);
 });
 document.addEventListener("click",function(e){
   if(mukaLive.on && e.target.closest && e.target.closest("[data-muka-lang]")){
@@ -6101,10 +6249,16 @@ function readerChapterStartPage(ci){
 function readerChapterPageCount(ci){
   return reader.pages.filter(function(p){return p.chapter===ci;}).length||1;
 }
-async function readerOpen(id){
+async function readerOpen(id,opts){
+  var openToken=reader.openToken=(reader.openToken||0)+1;
   if(!shelfLoaded) await shelfLoadAll();
+  if(reader.openToken!==openToken) return;
   var book=shelfBooks.filter(function(b){return b.id===id;})[0];
   if(!book) return;
+  /* opening a book is one back-step: reader -> back -> shelf */
+  if(!(opts&&opts.fromPop)&&currentView==="shelf"&&!navSame("shelf","reader",id)){
+    navPush("shelf","reader",id);
+  }
   readerStopSpeak();
   reader.book=book; reader.pdfDoc=null; reader.pdfTexts=null; reader.panel="";
   $("readerPanel").classList.add("hidden");
@@ -6145,18 +6299,25 @@ async function readerOpen(id){
     readerStatus("✕ বই খোলা যায়নি: "+(e&&e.message?e.message:e),"error");
     return;
   }
+  if(reader.openToken!==openToken) return; /* backed out while the book was loading */
   book.lastRead=Date.now();
   shelfPut(book,null).catch(function(){});
   readerStatus(book.note||"","info");
   await readerRender("");
+  if(reader.openToken!==openToken) return;
   $("readerBox").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function readerClose(){
+function readerCloseRender(){
+  reader.openToken=(reader.openToken||0)+1;
   readerStopSpeak();
   if(reader.pdfDoc){ try{ reader.pdfDoc.destroy(); }catch(e){} reader.pdfDoc=null; }
   reader.book=null;
   $("readerBox").classList.add("hidden");
   shelfRender();
+}
+function readerClose(){
+  if(navState.view==="shelf"&&navState.sub==="reader"){ navGoBack(); return; }
+  readerCloseRender();
 }
 $("readerBackBtn").addEventListener("click",readerClose);
 function readerApplyPrefs(){
