@@ -65,6 +65,11 @@ input[type="file"]{width:100%;padding:10px;background:var(--surface);border-radi
 .progress-meta .pct{font-weight:800;color:var(--accent2);font-size:1.05rem}
 .progress-meta .cnt{font-weight:700}
 .progress-meta .state{color:var(--muted);font-size:.88rem}
+.audio-part-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.audio-part-chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:.86rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.audio-part-chip.running{border-color:var(--accent);background:var(--accent-soft);color:var(--accent2)}
+.audio-part-chip.done{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.audio-part-chip.failed{border-color:var(--err);background:var(--err-bg);color:var(--err)}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;white-space:nowrap}
@@ -915,7 +920,7 @@ dialog.seg-edit-dialog::backdrop{background:rgba(10,18,15,.55)}
 <div id="panelAudio" class="hidden">
 <section class="card" aria-label="অডিও ফাইল">
   <h2>অডিও থেকে লেখা — ফাইল দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একে একে যাবে, শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবি হরফে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; মিশ্র বক্তব্যে প্রতিটা অংশ নিজের লিপিতে থাকবে, আরবি কথা বাংলায় লেখা হবে না। সিলেটি বা আঞ্চলিক উচ্চারণ হলেও বুঝে সঠিক বাংলা শব্দ বসবে। আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে — যেমন <b>أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم</b> কখনোই বাংলায় “আউযুবিল্লাহ…” লেখা হবে না; লেখা আসার পর <b>দ্বিতীয় যাচাই ধাপে</b> ভুল লিপির অংশ আবার ঠিক করে নেওয়া হবে। লেখা সবসময় <b>অডিওর একদম শুরু (০:০০) থেকে</b> হবে — শুরুর <b>খুতবা/হামদ/দরুদ বাদ যাবে না</b>, প্রথম অংশটা ছোট করে আলাদাভাবে শোনা হয় যাতে শুরুটা ঠিকমতো আসে। নির্ভুলতার জন্য ডিফল্টে <b>ভালো মডেল (gemini-3.5-flash)</b> ব্যবহার হয়। আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর <b>পুরো লেখা এক বোতামে একসাথে</b> ডাউনলোড হবে।</p>
+  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একসাথে কয়েকটা করে (সমান্তরালে) যাবে — তাই তাড়াতাড়ি হবে, আর কোন অংশ হয়ে গেল তা সাথে সাথে নিচে দেখা যাবে; শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবি হরফে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; মিশ্র বক্তব্যে প্রতিটা অংশ নিজের লিপিতে থাকবে, আরবি কথা বাংলায় লেখা হবে না। সিলেটি বা আঞ্চলিক উচ্চারণ হলেও বুঝে সঠিক বাংলা শব্দ বসবে। আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে — যেমন <b>أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم</b> কখনোই বাংলায় “আউযুবিল্লাহ…” লেখা হবে না; লেখা আসার পর <b>দ্বিতীয় যাচাই ধাপে শুধু সন্দেহজনক/ভুল লিপির লাইনগুলো</b> আবার ঠিক করে নেওয়া হবে (পুরো লেখা আবার যাচাই হয় না, তাই দেরি কম)। লেখা সবসময় <b>অডিওর একদম শুরু (০:০০) থেকে</b> হবে — শুরুর <b>খুতবা/হামদ/দরুদ বাদ যাবে না</b>, প্রথম অংশটা ছোট করে আলাদাভাবে শোনা হয় যাতে শুরুটা ঠিকমতো আসে। নির্ভুলতার জন্য ডিফল্টে <b>ভালো মডেল (gemini-3.5-flash)</b> ব্যবহার হয়। আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর <b>পুরো লেখা এক বোতামে একসাথে</b> ডাউনলোড হবে।</p>
   <div class="drop" id="audioDrop">
     <strong>🎙️ অডিও/ভিডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
     <div style="margin-top:12px;text-align:left"><input type="file" id="audioFileInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.amr,.mp4,.mov,.webm,.mkv,.3gp"></div>
@@ -959,8 +964,9 @@ dialog.seg-edit-dialog::backdrop{background:rgba(10,18,15,.55)}
   <div class="progress-block hidden" id="audioProgressBlock">
     <div class="progress-wrap" id="audioProgressWrap" role="progressbar" aria-label="অডিও থেকে লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" id="audioProgressBar"></div></div>
     <div class="progress-meta"><span class="pct" id="audioProgressLabel"></span><span class="cnt" id="audioProgressCount"></span></div>
+    <div class="audio-part-chips hidden" id="audioPartChips" aria-live="polite" aria-label="কোন অংশ হয়ে গেছে"></div>
   </div>
-  <p class="small" style="margin-top:8px">✅ <b>বড়/লম্বা ফাইলেও সমস্যা নেই:</b> যত বড়ই হোক, প্রথম অংশটা (শুরুর খুতবা) ২.৫ মিনিট, তারপর ৫ মিনিট করে অংশে ভাগ হয়ে একে একে যাবে — কোনো অংশ ব্যর্থ হলে শুধু সেটাই আবার চেষ্টা হবে। হয়ে-যাওয়া প্রতিটি অংশ এই ডিভাইসে সেভ থাকে, তাই মাঝপথে থামলে বা পেজ বন্ধ হলেও একই ফাইল আবার দিয়ে বোতাম চাপলেই বাকি অংশ থেকে আবার শুরু হবে। লম্বা বয়ানে সময় লাগতে পারে; কাজ চলার সময় পেজ বন্ধ করবেন না।</p>
+  <p class="small" style="margin-top:8px">✅ <b>বড়/লম্বা ফাইলেও সমস্যা নেই:</b> যত বড়ই হোক, প্রথম অংশটা (শুরুর খুতবা) ২.৫ মিনিট, তারপর ৫ মিনিট করে অংশে ভাগ হয়ে একসাথে কয়েকটা করে (সমান্তরালে) যাবে — কোনো অংশ ব্যর্থ হলে শুধু সেটাই আবার চেষ্টা হবে। হয়ে-যাওয়া প্রতিটি অংশ এই ডিভাইসে সেভ থাকে, তাই মাঝপথে থামলে বা পেজ বন্ধ হলেও একই ফাইল আবার দিয়ে বোতাম চাপলেই বাকি অংশ থেকে আবার শুরু হবে। লম্বা বয়ানে সময় লাগতে পারে; কাজ চলার সময় পেজ বন্ধ করবেন না।</p>
 </section>
 
 <section class="card" aria-label="অডিও ডাউনলোড">
@@ -2213,12 +2219,17 @@ async function geminiRawCallWithKey(parts, key, timeoutMs, genConfig, modelOverr
   if(lastError) return { error: googleErrorBn(lastError.status, lastError.message, lastError.gstatus), status:lastError.status, quota:lastError.status===429 };
   return { error:"সার্ভারের সাথে যোগাযোগ করা যায়নি — ইন্টারনেট সংযোগ চেক করুন।", status:lastStatus };
 }
-async function geminiRawCall(parts, timeoutMs, genConfig, modelOverride){
+async function geminiRawCall(parts, timeoutMs, genConfig, modelOverride, preferredKeyIdx){
   if(!keyEntries.length) return { error:"আগে নিজের Gemini API Key বসান (সেটিংস অংশে)। Key ছাড়া কাজ শুরু হবে না।", status:0 };
   var tried={}, lastQuotaResult=null;
+  /* সমান্তরাল কাজে প্রতিটা ধারাকে আলাদা key থেকে শুরু করানো যায়,
+     যাতে একই key-তে একসাথে সব চাপ না পড়ে; কোটা শেষ হলে আগের
+     নিয়মেই পরের key-তে নিজে নিজে চলে যায় */
+  var startIdx=(typeof preferredKeyIdx==="number"&&keyEntries.length)
+    ? ((preferredKeyIdx%keyEntries.length)+keyEntries.length)%keyEntries.length : 0;
   while(true){
     var idx=-1;
-    for(var i=0;i<keyEntries.length;i++){ if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
+    for(var n=0;n<keyEntries.length;n++){ var i=(startIdx+n)%keyEntries.length; if(!tried[i]&&keyUsable(i)){ idx=i; break; } }
     if(idx<0){
       if(lastQuotaResult && !allKeysExhausted()) return lastQuotaResult;
       return { error: allExhaustedError(), status:429, quota:true, allExhausted:true };
@@ -2979,14 +2990,14 @@ function audioSelectedModel(){
   var v=sel?sel.value:"gemini-3.5-flash";
   return v==="settings"?getModel():v;
 }
-async function audioGeminiCall(parts,timeoutMs,genConfig){
+async function audioGeminiCall(parts,timeoutMs,genConfig,keyIdx){
   var model=audioSelectedModel();
   if(model&&audioModelUnavailable[model]) model=getModel();
-  var r=await geminiRawCall(parts,timeoutMs,genConfig,model);
+  var r=await geminiRawCall(parts,timeoutMs,genConfig,model,keyIdx);
   if(r&&r.error&&r.status===404&&model!==getModel()){
     audioModelUnavailable[model]=true;
     showNotice("⚠ ভালো মডেল ("+model+") আপনার key-তে পাওয়া যায়নি — আগের মডেল ("+getModel()+") দিয়ে লেখা বের হচ্ছে।","error");
-    r=await geminiRawCall(parts,timeoutMs,genConfig,getModel());
+    r=await geminiRawCall(parts,timeoutMs,genConfig,getModel(),keyIdx);
   }
   return r;
 }
@@ -3018,33 +3029,45 @@ function audioFixKnownArabic(text){
 function audioSegsFixKnown(segs){
   return (segs||[]).map(function(sg){ return { start:sg.start, end:sg.end, text:audioFixKnownArabic(sg.text) }; });
 }
-/* বাংলায় লেখা আরবি/উর্দু/ফার্সি অংশ থাকার সন্দেহ হলে দ্বিতীয় যাচাই লাগবে */
-var AUDIO_SCRIPT_SUSPECT=/আউ[যজ]ু|বিসমিল্লাহ|আলহামদু|আশহাদু|ইনশা|মাশা|সুবহানাল্লাহ|সাল্লাল্লাহু|রহমাতুল্লাহ|রাদিয়াল্লাহু|শাইতান|ইলাহা\s+ইল্লাল্লাহ|ওয়াসাল্লাম|আলাইহিস\s+সালাম|জাল্লা\s+জালালুহু/;
-function audioNeedsScriptVerify(segs,isOpening){
-  if(isOpening) return true; /* শুরুর খুতবা সবসময় যাচাই হবে */
-  return (segs||[]).some(function(sg){ return AUDIO_SCRIPT_SUSPECT.test(sg.text||""); });
+/* বাংলায় লেখা আরবি/উর্দু/ফার্সি অংশ থাকার সন্দেহ হলে দ্বিতীয় যাচাই লাগবে।
+   জানা বাক্যাংশ আগেই audioFixKnownArabic দিয়ে আরবি হরফে বদলে দেওয়া হয়;
+   তারপরও নিচের চিহ্নগুলো বাংলায় থাকলে সেই লাইনটাই সন্দেহজনক। */
+var AUDIO_SCRIPT_SUSPECT=/আউ[যজ]ু|বিসমিল্লাহ|আলহামদু|আশহাদু|ইনশা|মাশা|সুবহানাল্লাহ|সাল্লাল্লাহু|রহমাতুল্লাহ|রাদিয়াল্লাহু|শাইতান|ইলাহা\s+ইল্লাল্লাহ|ওয়াসাল্লাম|আলাইহিস\s+সালাম|জাল্লা\s+জালালুহু|নাহমাদুহু|নুসাল্লি|নাস্তাঈন|নাস্তাগফিরু|আম্মা\s+বাদ|ওয়ালাইকুম|আসসালামু|বারাকাতুহু|জাযাকাল্লাহু|ক্বালাল্লাহু|হাদ্দাসানা|আখবারানা|রাসূলিহিল|বিল্লাহি|লিল্লাহি|আলাইহি|আনহুমা|সালামুন\s+আলা/;
+function audioSegNeedsScriptVerify(sg){
+  return AUDIO_SCRIPT_SUSPECT.test((sg&&sg.text)||"");
 }
-/* দ্বিতীয় যাচাই ধাপ: লেখা আসার পর ভুল লিপির অংশ ঠিক করা হয়।
-   সময়/ক্রম/সংখ্যা বদলায় না; যাচাই ব্যর্থ হলে আসল লেখাই থাকে। */
-async function audioVerifyScriptSegs(segs,isOpening,statusFn){
+function audioNeedsScriptVerify(segs,isOpening){
+  return (segs||[]).some(audioSegNeedsScriptVerify);
+}
+/* দ্বিতীয় যাচাই ধাপ: শুধু সন্দেহজনক/ভুল-লিপির লাইনগুলোই আবার পাঠানো হয়,
+   পুরো অংশ নয় — তাই দেরি অনেক কম, কিন্তু আরবি লিপির নিয়ম আগের মতোই।
+   সময়/ক্রম/সংখ্যা বদলায় না; যাচাই ব্যর্থ হলে আসল লেখাই থাকে।
+   শুরুর খুতবার লাইনও একই নিয়মে: বাংলায় লেখা আরবি থাকলেই যাচাই হবে,
+   ঠিকঠাক আরবি/বাংলা লাইন আবার পাঠানো হবে না। */
+async function audioVerifyScriptSegs(segs,isOpening,statusFn,keyIdx){
   var fixed=audioSegsFixKnown(segs);
-  if(!fixed.length||!audioNeedsScriptVerify(segs,isOpening)) return fixed;
-  if(statusFn) statusFn("🔍 দ্বিতীয় যাচাই চলছে — আরবি অংশ আরবি হরফে আছে কিনা দেখে ভুল লিপি ঠিক করা হচ্ছে…");
+  if(!fixed.length) return fixed;
+  var suspectIdx=[];
+  fixed.forEach(function(sg,i){ if(audioSegNeedsScriptVerify(sg)) suspectIdx.push(i); });
+  if(!suspectIdx.length) return fixed;
+  if(statusFn) statusFn("🔍 দ্বিতীয় যাচাই চলছে — শুধু সন্দেহজনক "+bnNum(suspectIdx.length)+"টি লাইন (মোট "+bnNum(fixed.length)+"টির মধ্যে) আরবি হরফে আছে কিনা দেখে ভুল লিপি ঠিক করা হচ্ছে…");
+  var suspectSegs=suspectIdx.map(function(i){ return fixed[i]; });
   var prompt=[
-    "You are a strict script checker for a transcript. Below is a JSON array of transcript segments. Return the SAME array, corrected ONLY for wrong script/language spelling:",
+    "You are a strict script checker for a transcript. Below is a JSON array containing ONLY the suspect segments of a transcript (the ones that may contain Arabic/Urdu/Persian speech written in the wrong script). Return the SAME array, corrected ONLY for wrong script/language spelling:",
     "- Arabic speech, Qur'an, hadith, dua, dhikr, shahada, salawat and the opening khutba MUST be in Arabic letters: أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم، الحمد لله رب العالمين، أشهد أن لا إله إلا الله وأشهد أن محمدا رسول الله، صلى الله عليه وسلم، إن شاء الله. If any such phrase is written in Bengali letters (e.g. আউযুবিল্লাহি মিনাশ শাইতানির রাজিম, বিসমিল্লাহির রহমানির রাহিম, আশহাদু আল্লা ইলাহা ইল্লাল্লাহ), rewrite that phrase in correct Arabic script.",
     "- Urdu speech in Urdu script, Hindi in Devanagari, Persian in Persian script, Bengali speech in Bengali script (Sylheti dialect understood as correct standard Bengali words).",
     "- Do NOT translate, summarize, add, drop, merge or reorder anything. Keep every segment's start/end EXACTLY as given and keep the same number of segments in the same order. Only fix wrong-script words and obvious sound-alike spelling mistakes where the intended word is certain; otherwise leave the text unchanged.",
     "Return ONLY a valid JSON array of {\"start\":\"...\",\"end\":\"...\",\"text\":\"...\"} objects, nothing else."
   ].join("\n");
   try{
-    var result=await audioGeminiCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(fixed) } ], 180000, { temperature:0 });
+    var result=await audioGeminiCall([ { text: prompt+"\n\n----- SEGMENTS JSON -----\n"+JSON.stringify(suspectSegs) } ], 180000, { temperature:0 }, keyIdx);
     if(!result||result.error) return fixed;
     var checked=audioParseSegsAllowEmpty(result.text);
-    if(!checked||checked.length!==fixed.length) return fixed;
-    var out=fixed.map(function(sg,i){
-      var tx=audioFixKnownArabic(String(checked[i].text||"").trim());
-      return { start:sg.start, end:sg.end, text:tx||sg.text };
+    if(!checked||checked.length!==suspectSegs.length) return fixed;
+    var out=fixed.slice();
+    suspectIdx.forEach(function(segIdx,k){
+      var tx=audioFixKnownArabic(String(checked[k].text||"").trim());
+      if(tx) out[segIdx]={ start:fixed[segIdx].start, end:fixed[segIdx].end, text:tx };
     });
     return out;
   }catch(e){ return fixed; }
@@ -3208,7 +3231,7 @@ function audioUpdateFileInfo(){
     else text+=" ⚠ আগের অগ্রগতি সেভ আছে: "+bnNum(job.totalChunks)+" অংশের মধ্যে "+bnNum(audioJobDoneCount(job))+" অংশ হয়ে গেছে — “শুনে লেখা বের করুন” চাপলে বাকি অংশ থেকে হবে, আর বড় “🔄 আবার নতুন করে লেখা বের করুন” চাপলে পুরনো সেভ মুছে ০:০০ থেকে নতুন করে হবে।";
   } else if(audioDuration>AUDIO_CHUNK_SEC||audioFile.size>13*1048576){
     var est=audioDuration>0?(1+Math.max(0,Math.ceil((audioDuration-AUDIO_FIRST_CHUNK_SEC)/AUDIO_CHUNK_SEC))):Math.ceil(audioFile.size/(10*1048576));
-    text+=" লম্বা/বড় ফাইল — ভাগ করতে হবে না, নিজে নিজে প্রায় "+bnNum(est)+" অংশে ভাগ করে একে একে লেখা বের হবে।";
+    text+=" লম্বা/বড় ফাইল — ভাগ করতে হবে না, নিজে নিজে প্রায় "+bnNum(est)+" অংশে ভাগ করে একসাথে কয়েকটা করে লেখা বের হবে।";
   }
   $("audioFileInfo").textContent=text;
   audioRefreshSavedBanner();
@@ -3219,6 +3242,7 @@ function setAudioFile(file){
     showNotice("অডিও বা ভিডিও ফাইল দিন (MP3, WAV, M4A, MP4 ইত্যাদি)।","error"); return;
   }
   audioFile=file; audioDuration=0; audioFreshDoneFp="";
+  if(typeof audioHidePartChips==="function") audioHidePartChips();
   if(typeof audioSetupPlayer==="function") audioSetupPlayer(file);
   var job=loadAudioJob();
   if(job&&job.fp===audioFingerprint(file)&&audioJobDoneCount(job)>0){
@@ -3315,6 +3339,27 @@ function audioProgressFinish(ok,countText){
   }
   if(cnt) cnt.textContent=countText||(audioProgressState.total>0?bnNum(audioProgressState.done)+"/"+bnNum(audioProgressState.total)+" অংশ":"");
 }
+/* কোন অংশ চলছে / হয়ে গেছে / বাকি — সাথে সাথে চিপে দেখানো হয়।
+   running: {idx:"শোনা হচ্ছে"|"যাচাই"}, failed: {idx:true} */
+function audioRenderPartChips(bounds,state,running,failed){
+  var box=$("audioPartChips"); if(!box) return;
+  if(!bounds||!bounds.length){ box.classList.add("hidden"); box.innerHTML=""; return; }
+  box.classList.remove("hidden");
+  box.innerHTML=bounds.map(function(b,i){
+    var cls="audio-part-chip", icon="⏳", stage="বাকি";
+    if(state&&state.chunks&&state.chunks[i]){ cls+=" done"; icon="✓"; stage="হয়ে গেছে"; }
+    else if(running&&running[i]){ cls+=" running"; icon="🎧"; stage=running[i]; }
+    else if(failed&&failed[i]){ cls+=" failed"; icon="⚠"; stage="হয়নি — আবার চেষ্টা হবে"; }
+    return '<span class="'+cls+'" title="'+bnNum(i+1)+' নম্বর অংশ ('+audioFmtClockBn(b.start)+'–'+audioFmtClockBn(b.end)+') — '+stage+'">'
+      +icon+" "+bnNum(i+1)+" নম্বর অংশ"
+      +(running&&running[i]==="যাচাই"?" · যাচাই":"")
+      +"</span>";
+  }).join("");
+}
+function audioHidePartChips(){
+  var box=$("audioPartChips");
+  if(box){ box.classList.add("hidden"); box.innerHTML=""; }
+}
 function audioFileBase(){
   var n=audioFile?audioFile.name.replace(/\.[^.]+$/,""):"audio_bayan";
   return n.replace(/[\\/:*?"<>|]/g,"_")||"audio_bayan";
@@ -3383,7 +3428,7 @@ function readFileBase64(file){
   });
 }
 /* ---- বড়/লম্বা ফাইল নিজে নিজে ভাগ করার ব্যবস্থা ----
-   যেকোনো আকারের অডিও/ভিডিও: ৫ মিনিট করে অংশে ভাগ হয়ে একে একে
+   যেকোনো আকারের অডিও/ভিডিও: ৫ মিনিট করে অংশে ভাগ হয়ে একসাথে কয়েকটা করে
    Gemini-তে যায়। MP3 ফ্রেম ধরে ধরে, WAV PCM কেটে, অন্য ফরম্যাট
    ব্রাউজারে ডিকোড করে (খুব লম্বা হলে ffmpeg দিয়ে) অংশ বানানো হয়।
    হয়ে-যাওয়া অংশ localStorage-এ সেভ থাকে — থামলে বাকি থেকে শুরু। */
@@ -3616,16 +3661,24 @@ async function audioFfmpegPlan(file,duration){
   }
   if(!duration) throw new Error("duration");
   var counter=0;
-  return {
-    method:"ffmpeg", duration:duration,
-    makePart:async function(start,end){
+  /* একই ffmpeg-এ একসাথে দুটো exec চলে না — অংশ কাটা একে একে হবে,
+     কিন্তু কাটা অংশগুলো Gemini-তে একসাথে কয়েকটা করে যাবে */
+  var cutChain=Promise.resolve();
+  function cutPart(start,end){
+    var run=cutChain.then(async function(){
       var outName="part"+(++counter)+".mp3";
       var code=await ffmpeg.exec(["-ss",String(start),"-t",String(Math.max(1,end-start)),"-i",inName,"-vn","-ac","1","-ar","16000","-b:a","32k","-f","mp3",outName]);
       if(code!==0) throw new Error("ffmpeg-exec");
       var data=await ffmpeg.readFile(outName);
       try{ await ffmpeg.deleteFile(outName); }catch(e){}
       return { mime:"audio/mpeg", data:await audioBlobBase64(new Blob([data],{type:"audio/mpeg"})), actualStart:start };
-    }
+    });
+    cutChain=run.catch(function(){});
+    return run;
+  }
+  return {
+    method:"ffmpeg", duration:duration,
+    makePart:cutPart
   };
 }
 /* ফাইল অনুযায়ী অংশ বানানোর পরিকল্পনা */
@@ -3705,7 +3758,8 @@ function audioParseSegsAllowEmpty(text){
   });
   return segs;
 }
-async function audioTranscribePart(plan,start,end,src,depth,noOpeningRetry){
+async function audioTranscribePart(plan,start,end,src,depth,noOpeningRetry,opts){
+  opts=opts||{};
   var partDur=end-start;
   var langLine=src.auto
     ? "Detect the spoken language(s) automatically, part by part — the language may change from sentence to sentence or even inside a sentence."
@@ -3741,7 +3795,7 @@ async function audioTranscribePart(plan,start,end,src,depth,noOpeningRetry){
       if(attempt+1<maxAttempts){ await sleep(2000); continue; }
       break;
     }
-    var result=await audioGeminiCall([ { text: prompt }, { inlineData:{ mimeType:part.mime, data:part.data } } ], 300000, { temperature:0 });
+    var result=await audioGeminiCall([ { text: prompt }, { inlineData:{ mimeType:part.mime, data:part.data } } ], 300000, { temperature:0 }, opts.keyIdx);
     if(audioCancel) return { cancelled:true };
     if(result.error){
       if(result.quota||result.allExhausted) return { error:result.error, quota:true };
@@ -3758,15 +3812,18 @@ async function audioTranscribePart(plan,start,end,src,depth,noOpeningRetry){
         return { start:audioFmtClock(offset+st), end:audioFmtClock(offset+en), text:sg.text };
       });
       out.sort(function(a,b){ return timeToSeconds(a.start)-timeToSeconds(b.start); });
-      /* দ্বিতীয় যাচাই: ভুল লিপি (বাংলায় লেখা আরবি) ঠিক করা হয় */
-      out=await audioVerifyScriptSegs(out,start===0,function(m){ audioSetStatus(m,"info"); });
+      /* দ্বিতীয় যাচাই: শুধু সন্দেহজনক/ভুল-লিপির লাইন ঠিক করা হয় */
+      out=await audioVerifyScriptSegs(out,start===0,function(m){
+        if(opts.onStage) opts.onStage(m); else audioSetStatus(m,"info");
+      },opts.keyIdx);
       if(audioCancel) return { cancelled:true };
       /* শুরু বাদ গেছে মনে হলে (প্রথম লেখা ২০ সেকেন্ডের পরে) শুরুর
          অংশটা আরেকবার আলাদা করে শুনে আগের কথাগুলো জুড়ে দেওয়া হয় */
       if(start===0&&!noOpeningRetry&&out.length&&timeToSeconds(out[0].start)>20){
         var firstStart=timeToSeconds(out[0].start);
-        audioSetStatus("🔍 লেখা "+audioFmtClockBn(firstStart)+" থেকে শুরু হয়েছে — শুরুর খুতবা বাদ গেছে কিনা ০:০০ থেকে আরেকবার শুনে যাচাই করা হচ্ছে…","info");
-        var opening=await audioTranscribePart(plan,0,Math.min(end,firstStart+5),src,depth,true);
+        var openingMsg="🔍 লেখা "+audioFmtClockBn(firstStart)+" থেকে শুরু হয়েছে — শুরুর খুতবা বাদ গেছে কিনা ০:০০ থেকে আরেকবার শুনে যাচাই করা হচ্ছে…";
+        if(opts.onStage) opts.onStage(openingMsg); else audioSetStatus(openingMsg,"info");
+        var opening=await audioTranscribePart(plan,0,Math.min(end,firstStart+5),src,depth,true,opts);
         if(opening&&opening.segs&&opening.segs.length){
           var early=opening.segs.filter(function(sg){
             return timeToSeconds(sg.start)<firstStart-3&&timeToSeconds(sg.end)<=firstStart+2
@@ -3782,12 +3839,16 @@ async function audioTranscribePart(plan,start,end,src,depth,noOpeningRetry){
     if(attempt+1<maxAttempts) await sleep(2000);
   }
   if(canSplit&&!audioCancel){
+    /* ব্যর্থ অংশ দুই ভাগ হলে দুই ভাগও একসাথে যায় */
     var mid=start+partDur/2;
-    var left=await audioTranscribePart(plan,start,mid,src,depth+1);
-    if(left.error||left.cancelled) return left;
-    var right=await audioTranscribePart(plan,mid,end,src,depth+1);
-    if(right.error||right.cancelled) return right;
-    return { segs:left.segs.concat(right.segs) };
+    var halves=await Promise.all([
+      audioTranscribePart(plan,start,mid,src,depth+1,false,opts),
+      audioTranscribePart(plan,mid,end,src,depth+1,false,
+        { keyIdx:(typeof opts.keyIdx==="number"?opts.keyIdx+1:opts.keyIdx), onStage:opts.onStage })
+    ]);
+    if(halves[0].error||halves[0].cancelled) return halves[0];
+    if(halves[1].error||halves[1].cancelled) return halves[1];
+    return { segs:halves[0].segs.concat(halves[1].segs) };
   }
   return { error:lastError||"এই অংশের লেখা বের করা যায়নি।" };
 }
@@ -3799,7 +3860,7 @@ async function audioDoTranscript(){
   var file=audioFile;
   audioBusy=true; audioCancel=false; audioSetBusy(true);
   audioProgressStart("🎧 ফাইল প্রস্তুত করা হচ্ছে");
-  audioSetStatus("🎧 ফাইল প্রস্তুত করা হচ্ছে — বড়/লম্বা হলে নিজে নিজে অংশে ভাগ হয়ে একে একে যাবে, ভাগ করতে হবে না…","info");
+  audioSetStatus("🎧 ফাইল প্রস্তুত করা হচ্ছে — বড়/লম্বা হলে নিজে নিজে অংশে ভাগ হয়ে একসাথে কয়েকটা করে যাবে, ভাগ করতে হবে না…","info");
   try{
     var duration=audioDuration||await audioProbeDuration(file);
     if(duration>0) audioDuration=duration;
@@ -3839,6 +3900,7 @@ async function audioDoTranscript(){
     var done=audioJobDoneCount(state);
     audioProgressSet(done,totalChunks,totalChunks>1?"মোট দৈর্ঘ্য "+audioFmtClockBn(duration):"");
     if(done>=totalChunks){
+      audioRenderPartChips(bounds,state,{},{});
       audioProgressFinish(true,bnNum(audioSegments.length)+"টি লেখার অংশ");
       audioSetStatus("⚠ এই ফাইলের পুরো লেখা আগেই তৈরি ও সেভ করা আছে — নিচে সেই পুরনো সেভ করা লেখাই দেখানো হচ্ছে, নতুন করে বের করা হয়নি। নতুন করে বের করতে উপরের বড় “🔄 আবার নতুন করে লেখা বের করুন” বোতাম চাপুন — পুরনো সেভ মুছে ০:০০ থেকে খুতবাসহ নতুন করে হবে।","success");
       showNotice("⚠ পুরনো সেভ করা লেখা দেখানো হচ্ছে — নতুন করে বের করতে বড় 🔄 বোতাম চাপুন।","error");
@@ -3852,32 +3914,93 @@ async function audioDoTranscript(){
     var failed=[], quotaError="";
     var queue=[];
     for(var qi=0;qi<totalChunks;qi++) if(!state.chunks[qi]) queue.push(qi);
+    /* ===== সমান্তরাল: অংশগুলো একে একে নয়, একসাথে কয়েকটা করে যায় =====
+       একটা key থাকলে একসাথে ৩টি, একাধিক key থাকলে ৪টি (প্রতিটা ধারা
+       আলাদা key থেকে শুরু করে)। গতি-সীমা (429) এলে ধারা নিজে কমে যায়।
+       কোন অংশ হয়ে গেল সাথে সাথে সেভ + লেখা + চিপে দেখানো হয়। */
+    var usableKeys=[];
+    for(var ki=0;ki<keyEntries.length;ki++) if(keyUsable(ki)) usableKeys.push(ki);
+    if(!usableKeys.length) usableKeys=[0];
+    var parallelLimit=Math.min(queue.length, usableKeys.length>=2?4:3);
+    if(parallelLimit<1) parallelLimit=1;
+    var runningParts={}, failedParts={};
+    var refreshAudioProgress=function(){
+      var runningIdx=Object.keys(runningParts).map(Number).sort(function(a,b){ return a-b; });
+      var detail=runningIdx.length
+        ? "একসাথে চলছে: "+runningIdx.map(function(i){ return bnNum(i+1); }).join(", ")+" নম্বর অংশ"
+        : (totalChunks>1?"মোট দৈর্ঘ্য "+audioFmtClockBn(duration):"");
+      audioProgressSet(audioJobDoneCount(state),totalChunks,detail);
+      audioRenderPartChips(bounds,state,runningParts,failedParts);
+    };
+    refreshAudioProgress();
+    if(queue.length>1){
+      audioSetStatus("🎧 একসাথে "+bnNum(parallelLimit)+"টি করে অংশ পাঠানো হচ্ছে (মোট "+bnNum(totalChunks)+" অংশ, হয়ে গেছে "
+        +bnNum(audioJobDoneCount(state))+"/"+bnNum(totalChunks)+") · মডেল: "+audioSelectedModel()
+        +" — কোন অংশ হয়ে গেল সাথে সাথে নিচের চিপে ✓ দেখা যাবে আর লেখা কার্ডে চলে আসবে; পেজ বন্ধ করবেন না…","info");
+    }
     for(var round=0;round<2&&queue.length&&!audioCancel&&!quotaError;round++){
       var stillFailed=[];
-      for(var k=0;k<queue.length;k++){
-        if(audioCancel||quotaError) break;
-        var idx=queue[k];
-        var start=bounds[idx].start, end=bounds[idx].end;
-        audioProgressSet(audioJobDoneCount(state),totalChunks,
-          "এখন "+bnNum(idx+1)+" নম্বর অংশ ("+audioFmtClockBn(start)+"–"+audioFmtClockBn(end)+") শোনা হচ্ছে"+(round>0?" — আবার চেষ্টা":""));
-        audioSetStatus("🎧 "+bnNum(totalChunks)+" অংশের মধ্যে "+bnNum(idx+1)+" নম্বর অংশ শোনা হচ্ছে ("+audioFmtClockBn(start)+"–"+audioFmtClockBn(end)+")"+(idx===0?" — একদম শুরু থেকে, খুতবাসহ":"")+" · মডেল: "+audioSelectedModel()
-          +(round>0?" — ব্যর্থ অংশ আবার চেষ্টা হচ্ছে":"")+"। হয়ে গেছে "+bnNum(audioJobDoneCount(state))+"/"+bnNum(totalChunks)+" অংশ; পেজ বন্ধ করবেন না…","info");
-        var res=await audioTranscribePart(plan,start,end,src,0);
-        if(res.cancelled){ audioCancel=true; stillFailed.push(idx); break; }
-        if(res.quota){ quotaError=res.error; stillFailed.push(idx); break; }
-        if(res.segs){
-          state.chunks[idx]=res.segs;
-          audioSegments=audioFlattenChunks(state);
-          renderAudioResults();
-          if(!saveAudioJob(state)) audioSetStatus("⚠ ডিভাইসে জায়গা কম থাকায় অগ্রগতি সেভ করা যাচ্ছে না — কাজ চলছে, পেজ বন্ধ করবেন না।","error");
-          audioProgressSet(audioJobDoneCount(state),totalChunks,"");
-        } else {
-          stillFailed.push(idx);
-          audioSetStatus("⚠ "+bnNum(idx+1)+" নম্বর অংশটি এবার হয়নি ("+(res.error||"")+") — বাকি অংশ চলছে, শেষে এই অংশ আবার চেষ্টা হবে।","error");
+      var nextPos={ pos:0 };
+      var runWorker=async function(workerId){
+        while(!audioCancel&&!quotaError){
+          if(workerId>=parallelLimit) return; /* গতি-সীমায় ধারা কমলে বাড়তি ধারা থামে */
+          var pos=nextPos.pos++;
+          if(pos>=queue.length) return;
+          var idx=queue[pos];
+          var start=bounds[idx].start, end=bounds[idx].end;
+          delete failedParts[idx];
+          runningParts[idx]="শোনা হচ্ছে";
+          refreshAudioProgress();
+          audioSetStatus("🎧 "+bnNum(idx+1)+" নম্বর অংশ শোনা হচ্ছে ("+audioFmtClockBn(start)+"–"+audioFmtClockBn(end)+")"
+            +(idx===0?" — একদম শুরু থেকে, খুতবাসহ":"")
+            +(round>0?" — ব্যর্থ অংশ আবার চেষ্টা হচ্ছে":"")
+            +" · হয়ে গেছে "+bnNum(audioJobDoneCount(state))+"/"+bnNum(totalChunks)
+            +" অংশ · একসাথে চলছে "+bnNum(Object.keys(runningParts).length)+"টি অংশ; পেজ বন্ধ করবেন না…","info");
+          var res=await audioTranscribePart(plan,start,end,src,0,false,{
+            keyIdx:usableKeys[workerId%usableKeys.length],
+            onStage:function(m){
+              runningParts[idx]=(m&&m.indexOf("যাচাই")>=0)?"যাচাই":"শোনা হচ্ছে";
+              refreshAudioProgress();
+            }
+          });
+          delete runningParts[idx];
+          if(res.segs){
+            state.chunks[idx]=res.segs;
+            delete failedParts[idx];
+            audioSegments=audioFlattenChunks(state);
+            renderAudioResults();
+            var savedOk=saveAudioJob(state);
+            refreshAudioProgress();
+            audioSetStatus("✓ "+bnNum(idx+1)+" নম্বর অংশ হয়ে গেছে ("+audioFmtClockBn(start)+"–"+audioFmtClockBn(end)+")"
+              +" · মোট হয়ে গেছে "+bnNum(audioJobDoneCount(state))+"/"+bnNum(totalChunks)+" অংশ"
+              +(Object.keys(runningParts).length?" · এখনো চলছে: "+Object.keys(runningParts).map(Number).sort(function(a,b){ return a-b; }).map(function(i){ return bnNum(i+1); }).join(", ")+" নম্বর অংশ":"")
+              +(savedOk?"":" ⚠ ডিভাইসে জায়গা কম থাকায় অগ্রগতি সেভ করা যাচ্ছে না — পেজ বন্ধ করবেন না।"),"success");
+          } else if(res.quota){
+            if(!quotaError) quotaError=res.error;
+            stillFailed.push(idx);
+            failedParts[idx]=true;
+            refreshAudioProgress();
+          } else if(res.cancelled){
+            stillFailed.push(idx);
+            refreshAudioProgress();
+          } else {
+            stillFailed.push(idx);
+            failedParts[idx]=true;
+            if(/429|কোটা/.test(res.error||"")&&parallelLimit>1) parallelLimit--;
+            refreshAudioProgress();
+            audioSetStatus("⚠ "+bnNum(idx+1)+" নম্বর অংশটি এবার হয়নি ("+(res.error||"")+") — বাকি অংশ চলছে, শেষে এই অংশ আবার চেষ্টা হবে।","error");
+          }
         }
-      }
+      };
+      var workers=[];
+      for(var wi=0;wi<parallelLimit;wi++) workers.push(runWorker(wi));
+      await Promise.all(workers);
+      /* থামানো/কোটার কারণে শুরুই হয়নি এমন অংশও বাকির তালিকায় থাকবে */
+      for(var rp=nextPos.pos;rp<queue.length;rp++) stillFailed.push(queue[rp]);
+      stillFailed.sort(function(a,b){ return a-b; });
       queue=stillFailed;
       failed=queue.slice();
+      refreshAudioProgress();
     }
     saveAudioJob(state);
     audioSegments=audioFlattenChunks(state);
@@ -3903,7 +4026,7 @@ async function audioDoTranscript(){
     } else {
       audioProgressFinish(true,bnNum(audioSegments.length)+"টি লেখার অংশ");
       audioFreshDoneFp=fp;
-      audioSetStatus("✓ পুরো ট্রান্সক্রিপ্ট তৈরি — একদম শুরু (০:০০) থেকে খুতবাসহ, "+bnNum(totalChunks)+" অংশ জোড়া দিয়ে মোট "+bnNum(audioSegments.length)+"টি লেখার অংশ পাওয়া গেছে (মডেল: "+audioSelectedModel()+", আরবি লিপি দ্বিতীয় যাচাই করা)। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
+      audioSetStatus("✓ পুরো ট্রান্সক্রিপ্ট তৈরি — একদম শুরু (০:০০) থেকে খুতবাসহ, "+bnNum(totalChunks)+" অংশ জোড়া দিয়ে মোট "+bnNum(audioSegments.length)+"টি লেখার অংশ পাওয়া গেছে (মডেল: "+audioSelectedModel()+", সন্দেহজনক লাইনে আরবি লিপি যাচাই করা)। এবার চাইলে “অনুবাদ করুন” চাপুন, অথবা নিচে থেকে .txt / .srt ডাউনলোড করুন।","success");
       showNotice("পুরো ট্রান্সক্রিপ্ট তৈরি হয়েছে — "+bnNum(audioSegments.length)+"টি অংশ।","success");
     }
     audioUpdateFileInfo();
@@ -4025,7 +4148,7 @@ $("audioStopBtn").addEventListener("click",function(){
   if(!audioBusy) return;
   audioCancel=true;
   $("audioStopBtn").disabled=true;
-  audioSetStatus("⏸ থামানো হচ্ছে — চলতি অংশটা শেষ হলেই থামবে, হয়ে-যাওয়া অংশ সেভ থাকবে…","info");
+  audioSetStatus("⏸ থামানো হচ্ছে — চলতি অংশগুলো শেষ হলেই থামবে, হয়ে-যাওয়া অংশ সেভ থাকবে…","info");
 });
 $("audioRedoBtn").addEventListener("click",function(){
   if(audioBusy) return;
