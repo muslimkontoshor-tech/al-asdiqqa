@@ -222,13 +222,26 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 .muka-ai-input{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .muka-ai-input textarea{flex:2 1 220px}
 .muka-ai-input .btn{flex:1 1 130px;min-height:56px}
+/* ---- voice-to-voice mukalama (AI speaks, mic auto-opens) ---- */
+.muka-voice-start{width:100%;min-height:76px;font-size:1.3rem;border-radius:14px;margin:6px 0 10px}
+.muka-voice-stop{width:100%;min-height:64px;font-size:1.15rem;border-radius:14px;margin:0 0 10px}
+.muka-voice-retry{width:100%;min-height:64px;font-size:1.15rem;border-radius:14px;margin:0 0 10px}
+.muka-voice-banner{border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent2);border-radius:14px;padding:16px 14px;margin:10px 0;text-align:center;font-size:1.45rem;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.muka-voice-banner.listening{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.muka-voice-banner.thinking{border-color:var(--line);background:var(--surface2);color:var(--text)}
+.muka-voice-dot{display:inline-block;width:14px;height:14px;border-radius:999px;background:currentColor;margin-inline-end:10px;vertical-align:middle;animation:muka-voice-pulse 1s ease-in-out infinite}
+@keyframes muka-voice-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.muka-voice-heard{border:1.5px dashed var(--accent);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface);font-size:1.25rem;line-height:1.9;overflow-wrap:anywhere}
+.muka-voice-heard .tag{display:inline-block;font-weight:800;color:var(--accent2);background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.82rem;margin-inline-end:8px;vertical-align:middle}
+@media (prefers-reduced-motion: reduce){.muka-voice-dot{animation:none}}
+@media(max-width:560px){.muka-voice-banner{font-size:1.25rem}.muka-voice-start{font-size:1.15rem;min-height:70px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
-<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। আর আছে <b>🗣️ মুকালামা প্র্যাকটিস</b> — তিন খণ্ডে ৯০টি ধারাবাহিক পাঠে আরবি, ইংরেজি, উর্দূ, বাংলাসহ যেকোনো ভাষায় শুনে ও বলে কথোপকথনের অনুশীলন, প্রতিটা পাঠে <b>🤖 AI-এর সাথে মুকালামা</b>সহ। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
+<p class="lead">এক জায়গাতেই সব সুবিধা: <b>PDF অনুবাদক</b>, <b>HTML / লেখা অনুবাদক</b> (শামেলাসহ যেকোনো কিতাবের HTML), <b>YouTube বয়ান</b> ও <b>অডিও থেকে লেখা</b> — লিংক বা অডিও ফাইল দিলে বয়ান শুনে লেখা (ট্রান্সক্রিপ্ট), অনুবাদ ও SRT সাবটাইটেল পাবেন। YouTube ট্যাবেই আছে <b>🎧 ভিডিও থেকে ভাষা শিখুন</b> — ভিডিও দেখতে দেখতে আরবি/ইংরেজি শব্দ, Listening Practice ও কথা বলার অনুশীলন। আর আছে <b>🗣️ মুকালামা প্র্যাকটিস</b> — তিন খণ্ডে ৯০টি ধারাবাহিক পাঠে আরবি, ইংরেজি, উর্দূ, বাংলাসহ যেকোনো ভাষায় শুনে ও বলে কথোপকথনের অনুশীলন, প্রতিটা পাঠে <b>🤖 AI-এর সাথে মুকালামা</b>সহ — <b>🎙️ কণ্ঠে মুকালামা</b>য় AI পুরুষ কণ্ঠে বলবে, আপনি মুখে উত্তর দেবেন, এভাবে পাঠ অনুযায়ী কথোপকথন আগাবে। যেকোনো ভাষা থেকে যেকোনো ভাষায় অনুবাদ হয় — ডিফল্ট আরবি/উর্দূ → বাংলা।</p>
 
 <!-- ============ key-less translators (inside Gemini) ============ -->
 <section class="card" aria-label="Key ছাড়া অনুবাদ" style="border:2px solid var(--accent);background:var(--accent-soft)">
@@ -718,7 +731,7 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
 <div id="panelMuka" class="hidden">
 <section class="card" aria-label="মুকালামা প্র্যাকটিস" style="border:2px solid var(--accent)">
   <h2 style="font-size:1.35rem">🗣️ মুকালামা প্র্যাকটিস</h2>
-  <p class="hint">মুকালামা (কথোপকথন) কিতাবের আদলে <b>তিন খণ্ডে মোট ৯০টি ধারাবাহিক পাঠ</b> — খণ্ড ১ প্রাথমিক, খণ্ড ২ মাঝারি, খণ্ড ৩ উচ্চ; প্রতিটা খণ্ডে ৩০টি পাঠ, সহজ থেকে কঠিন ক্রমে। প্রতিটা পাঠে দুইজনের কথোপকথন লাইন ধরে ধরে: মূল ভাষা, বাংলা অর্থ ও উচ্চারণ। প্রথমে <b>শুনুন</b> (স্বাভাবিক ও ধীরে), তারপর এক পক্ষ হয়ে নিজে <b>বলুন</b>। যেসব পাঠের লেখা বসানো নেই, আপনার নিজের Gemini key দিয়ে AI ওই পাঠের বিষয় অনুযায়ী কথোপকথন তৈরি করে দেবে এবং তৈরি পাঠ এই ডিভাইসে সেভ থাকবে। আর প্রতিটা পাঠেই <b>🤖 AI-এর সাথে মুকালামা</b> করা যাবে — AI সঙ্গী হয়ে এক লাইন বলবে, আপনি মাইকে বা লিখে উত্তর দেবেন। কোন পাঠ শেষ, কোনটা বাকি — সব এই ডিভাইসেই সেভ থাকবে।</p>
+  <p class="hint">মুকালামা (কথোপকথন) কিতাবের আদলে <b>তিন খণ্ডে মোট ৯০টি ধারাবাহিক পাঠ</b> — খণ্ড ১ প্রাথমিক, খণ্ড ২ মাঝারি, খণ্ড ৩ উচ্চ; প্রতিটা খণ্ডে ৩০টি পাঠ, সহজ থেকে কঠিন ক্রমে। প্রতিটা পাঠে দুইজনের কথোপকথন লাইন ধরে ধরে: মূল ভাষা, বাংলা অর্থ ও উচ্চারণ। প্রথমে <b>শুনুন</b> (স্বাভাবিক ও ধীরে), তারপর এক পক্ষ হয়ে নিজে <b>বলুন</b>। যেসব পাঠের লেখা বসানো নেই, আপনার নিজের Gemini key দিয়ে AI ওই পাঠের বিষয় অনুযায়ী কথোপকথন তৈরি করে দেবে এবং তৈরি পাঠ এই ডিভাইসে সেভ থাকবে। আর প্রতিটা পাঠেই <b>🤖 AI-এর সাথে মুকালামা</b> করা যাবে — <b>🎙️ কণ্ঠে মুকালামা</b> শুরু করলে AI পুরুষ কণ্ঠে এক লাইন বলবে, বলা শেষ হলেই মাইক নিজে চালু হবে, আপনি মুখে উত্তর দেবেন, তারপর AI পরের লাইন বলবে; চাইলে লিখেও উত্তর দেওয়া যাবে। কোন পাঠ শেষ, কোনটা বাকি — সব এই ডিভাইসেই সেভ থাকবে।</p>
 
   <label id="mukaLangLabel">১) কোন ভাষায় প্র্যাকটিস করবেন?</label>
   <div class="muka-lang-row" role="group" aria-labelledby="mukaLangLabel">
@@ -790,6 +803,13 @@ dialog.word-dialog::backdrop{background:rgba(10,18,15,.55)}
   <div class="muka-ai-box" id="mukaAiBox">
     <h3 style="margin-top:0;font-size:1.15rem">🤖 AI-এর সাথে মুকালামা</h3>
     <p class="hint" id="mukaAiHint">এই পাঠের বিষয় ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে। AI এক লাইন বলবে (কণ্ঠে শোনা যাবে), আপনি মাইকে বা লিখে উত্তর দেবেন, AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে দেবে। কথোপকথন এই ডিভাইসে সেভ থাকবে — পরে এসে আবার চালিয়ে যেতে পারবেন। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।</p>
+    <button type="button" class="btn btn-primary muka-voice-start" id="mukaVoiceStartBtn">🎙️ কণ্ঠে মুকালামা শুরু করুন</button>
+    <button type="button" class="btn btn-danger muka-voice-stop hidden" id="mukaVoiceStopBtn">■ কণ্ঠে মুকালামা থামান</button>
+    <div class="muka-voice-banner hidden" id="mukaVoiceBanner" role="status" aria-live="polite"></div>
+    <div class="muka-voice-heard hidden" id="mukaVoiceHeard" aria-live="polite"></div>
+    <button type="button" class="btn btn-primary muka-voice-retry hidden" id="mukaVoiceRetryBtn">🎙️ আবার বলুন</button>
+    <p id="mukaVoiceAiNote" class="small" role="status" style="font-weight:700"></p>
+    <p class="small">কণ্ঠে মুকালামায় AI পুরুষ কণ্ঠে এক লাইন বলবে (যেমন: “তুমি কেমন আছো?”), বলা শেষ হলেই মাইক নিজে চালু হবে — আপনি মুখে উত্তর দিলে (যেমন: “আমি ভালো আছি”) লেখা হয়ে পর্দায় দেখাবে, তারপর AI পাঠ অনুযায়ী পরের লাইন বলবে। ভুল হলে AI নরমভাবে ঠিক করে আবার বলবে। মাইক না থাকলে বা অনুমতি না দিলে নিচে লিখে উত্তর দেওয়া যাবে।</p>
     <div class="toolbar">
       <button type="button" class="btn btn-primary" id="mukaAiStartBtn" style="min-height:60px;font-size:1.1rem">🤖 AI-এর সাথে মুকালামা শুরু করুন</button>
       <button type="button" class="btn btn-ghost hidden" id="mukaAiRestartBtn" style="min-height:56px">↻ নতুন করে শুরু করুন</button>
@@ -3756,6 +3776,7 @@ var mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:"",vol:1,gen
 var mukaCurrent=null; /* {id,vol,num,title,desc,lines:[{s,text,bn,pron}],custom:bool,src:"builtin"|"ai"|"own"|""} */
 var mukaRole="B", mukaPractice=null, mukaPlaying=false, mukaRecognition=null, mukaRecognizing=false, mukaOwnBusy=false, mukaDeleteId=null;
 var mukaGenBusy=false, mukaAiBusy=false, mukaAiRec=null, mukaAiRecognizing=false, mukaAiError="", mukaAiRestartArm=false;
+var mukaVoiceMode=false, mukaVoicePhase="", mukaVoiceRec=null, mukaVoiceListening=false, mukaVoiceMicBlocked=false, mukaVoiceToken=0, mukaVoiceHeardText="", mukaVoiceRetry=false;
 function mukaLoadState(){
   try{
     var raw=localStorage.getItem("kitab_mukalama_v1");
@@ -3774,7 +3795,7 @@ function mukaLoadState(){
 function mukaSaveState(){ try{ localStorage.setItem("kitab_mukalama_v1",JSON.stringify(mukaState)); }catch(e){} }
 function mukaResetAll(){
   mukaState={lang:"arabic",customName:"",done:{},custom:[],lastId:"",vol:1,gen:{},aiChats:{},aiShowBn:true};
-  mukaCurrent=null; mukaPractice=null; mukaAiError=""; mukaStopSpeak();
+  mukaCurrent=null; mukaPractice=null; mukaAiError=""; mukaVoiceStop(true);
   if(mukaAiRec){ try{ mukaAiRec.stop(); }catch(e){} mukaAiRec=null; mukaAiRecognizing=false; }
   mukaRenderAll();
 }
@@ -3908,8 +3929,59 @@ function mukaStopSpeak(){
   var chat=$("mukaChat");
   if(chat){ var els=chat.querySelectorAll(".muka-line.playing"); for(var i=0;i<els.length;i++) els[i].classList.remove("playing"); }
 }
+/* ---- AI partner voice: prefer a male voice on this device ---- */
+var MUKA_MALE_TOKENS={male:1,david:1,daniel:1,alex:1,fred:1,george:1,james:1,john:1,mark:1,paul:1,richard:1,thomas:1,guy:1,christopher:1,eric:1,ryan:1,brian:1,matthew:1,andrew:1,steven:1,stephen:1,michael:1,william:1,robert:1,oliver:1,arthur:1,tom:1,aaron:1,adam:1,alan:1,albert:1,anthony:1,benjamin:1,bruce:1,carl:1,charles:1,chris:1,colin:1,craig:1,derek:1,edward:1,frank:1,gary:1,gordon:1,graham:1,harry:1,henry:1,ian:1,jack:1,jacob:1,jason:1,jeremy:1,joe:1,jonathan:1,joseph:1,joshua:1,justin:1,keith:1,kenneth:1,kevin:1,larry:1,lee:1,liam:1,luke:1,marcus:1,martin:1,max:1,miguel:1,majed:1,naayf:1,hamed:1,hamid:1,shakir:1,tarik:1,tariq:1,omar:1,yusuf:1,karim:1,hassan:1,ahmed:1,ali:1,khalid:1,ibrahim:1,ismail:1,mustafa:1,osman:1,murat:1,ahmet:1,mehmet:1,emre:1,asad:1,bashkar:1,pradeep:1,arjun:1,rohan:1,kabir:1,ravi:1,amit:1,hemant:1,prabhat:1,raj:1,vikram:1,suresh:1,ramesh:1,anil:1,sunil:1,manoj:1,sanjay:1,deepak:1,nikhil:1,varun:1,aditya:1,rahul:1,rohit:1,karan:1,krishna:1,dmitri:1,ivan:1,pavel:1,yuri:1,hans:1,stefan:1,klaus:1,pierre:1,jean:1,louis:1,carlos:1,jorge:1,diego:1,fernando:1,luca:1,marco:1,giuseppe:1,kenji:1,hiroshi:1,takashi:1};
+var MUKA_FEMALE_TOKENS={female:1,woman:1,zira:1,samantha:1,karen:1,moira:1,fiona:1,tessa:1,veena:1,lekha:1,heera:1,kalpana:1,swara:1,aarohi:1,tanishaa:1,nabanita:1,salma:1,laila:1,layla:1,hoda:1,amira:1,amina:1,zariyah:1,fatima:1,maryam:1,uzma:1,aria:1,jenny:1,michelle:1,ana:1,emma:1,ava:1,allison:1,susan:1,catherine:1,kate:1,serena:1,stephanie:1,vicki:1,victoria:1,maria:1,elena:1,irina:1,katya:1,milena:1,yelda:1,emel:1,sevim:1,filiz:1,damla:1,zeynep:1,elif:1,aisha:1,ayesha:1,zainab:1,khadija:1,hana:1,sara:1,sarah:1,laura:1,julia:1,anna:1,eva:1,sofia:1,isabella:1,mia:1,olivia:1,charlotte:1,amelia:1,harper:1,evelyn:1,abigail:1,ella:1,grace:1,chloe:1,lily:1,nora:1,hannah:1,natalie:1,luna:1,leah:1,zoe:1,stella:1,hazel:1,violet:1,aurora:1,riley:1,priya:1,ananya:1,kavya:1,meera:1,divya:1,sneha:1,pooja:1,neha:1,shreya:1,ishita:1,aditi:1,kiara:1,myra:1,anika:1,navya:1};
+function mukaVoiceGender(name){
+  var toks=String(name||"").toLowerCase().split(/[^a-z]+/), male=false, female=false;
+  toks.forEach(function(t){ if(MUKA_MALE_TOKENS[t]) male=true; if(MUKA_FEMALE_TOKENS[t]) female=true; });
+  if(female) return "female";
+  if(male) return "male";
+  return "";
+}
+function mukaPickMaleVoice(code){
+  var out={voice:null,isMale:false,hasLangVoice:false};
+  if(!("speechSynthesis" in window)||!code) return out;
+  var voices=[];
+  try{ voices=window.speechSynthesis.getVoices()||[]; }catch(e){}
+  var pref=code.split("-")[0].toLowerCase(), best=null, bestScore=-999;
+  voices.forEach(function(v){
+    var vl=String(v.lang||"").toLowerCase().replace("_","-");
+    if(vl.split("-")[0]!==pref) return;
+    out.hasLangVoice=true;
+    var score=(vl===code.toLowerCase()?40:20);
+    var g=mukaVoiceGender(v.name);
+    if(g==="male") score+=30; else if(g==="female") score-=30;
+    if(v.default) score+=4;
+    if(v.localService) score+=2;
+    if(score>bestScore){ bestScore=score; best=v; }
+  });
+  out.voice=best;
+  out.isMale=!!best&&mukaVoiceGender(best.name)==="male";
+  return out;
+}
+function mukaSpeakAiLine(text,slow,onEnd,code){
+  /* AI partner always speaks in the closest male voice, low pitch */
+  if(!("speechSynthesis" in window)){ if(onEnd) setTimeout(onEnd,600); return; }
+  try{
+    var c=code||mukaLangMeta().code;
+    var u=new SpeechSynthesisUtterance(String(text||""));
+    if(c) u.lang=c;
+    var pick=mukaPickMaleVoice(c);
+    if(pick.voice) u.voice=pick.voice;
+    u.rate=slow?0.6:0.92;
+    u.pitch=0.85;
+    var done=false;
+    var finish=function(){ if(done) return; done=true; clearTimeout(timer); clearInterval(resumeTimer); if(onEnd) onEnd(); };
+    var timer=setTimeout(finish,Math.min(45000,5000+String(text||"").length*220));
+    var resumeTimer=setInterval(function(){ try{ if(window.speechSynthesis.speaking&&window.speechSynthesis.paused) window.speechSynthesis.resume(); }catch(e){} },5000);
+    u.onend=finish; u.onerror=finish;
+    window.speechSynthesis.speak(u);
+  }catch(e){ if(onEnd) onEnd(); }
+}
 function mukaPlayAll(slow){
   if(!mukaCurrent) return;
+  if(mukaVoiceMode) mukaVoiceStop(true);
   if(!("speechSynthesis" in window)){ showNotice("এই ব্রাউজারে কণ্ঠে পড়ে শোনানোর সুবিধা নেই।","error"); return; }
   mukaStopSpeak();
   mukaPlaying=true;
@@ -4009,7 +4081,7 @@ function mukaOpenLesson(id,scroll){
   var list=mukaAllLessons(), found=null;
   list.forEach(function(l){ if(l.id===id) found=l; });
   if(!found) return;
-  mukaStopSpeak();
+  mukaVoiceStop(true);
   mukaCurrent=found; mukaPractice=null; mukaAiError=""; mukaAiRestartArm=false;
   if(found.vol) mukaState.vol=found.vol;
   mukaState.lastId=id; mukaSaveState();
@@ -4058,7 +4130,7 @@ function mukaRenderLesson(){
 }
 function mukaRenderAll(){ mukaRenderLang(); mukaRenderList(); mukaRenderOwnList(); mukaRenderLesson(); }
 function mukaSetLang(lang,customName){
-  mukaStopSpeak();
+  mukaVoiceStop(true);
   mukaState.lang=lang;
   if(lang==="custom") mukaState.customName=(customName||"").trim();
   mukaCurrent=null; mukaPractice=null; mukaDeleteId=null; mukaAiError=""; mukaAiRestartArm=false;
@@ -4081,7 +4153,7 @@ function mukaMicNoteRender(){
 }
 function mukaPracticeStart(){
   if(!mukaCurrent) return;
-  mukaStopSpeak();
+  mukaVoiceStop(true);
   mukaPractice={idx:0,scores:[],result:null,error:"",revealed:false,typed:"",finished:false};
   mukaRenderPractice();
   mukaPracticeAdvance();
@@ -4385,7 +4457,7 @@ function mukaAiRender(){
   if(!mukaCurrent){ box.innerHTML=""; return; }
   var meta=mukaLangMeta(), msgs=mukaAiMsgs();
   var isBn=meta.key==="bn";
-  $("mukaAiHint").textContent="এই পাঠের বিষয় (“"+mukaCurrent.title+"”) ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে — "+meta.bn+" ভাষায়। AI এক লাইন বলবে (কণ্ঠে শোনা যাবে), আপনি মাইকে বা লিখে উত্তর দেবেন, AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে দেবে। কথোপকথন এই ডিভাইসে সেভ থাকবে — পরে এসে আবার চালিয়ে যেতে পারবেন। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।";
+  $("mukaAiHint").textContent="এই পাঠের বিষয় (“"+mukaCurrent.title+"”) ও স্তর অনুযায়ী AI আপনার কথোপকথনের সঙ্গী হবে — "+meta.bn+" ভাষায়। “🎙️ কণ্ঠে মুকালামা শুরু করুন” চাপলে AI পুরুষ কণ্ঠে এক লাইন বলবে, বলা শেষ হলেই মাইক নিজে চালু হবে, আপনি মুখে উত্তর দেবেন, তারপর AI পরের লাইন বলবে। ভুল হলে নরমভাবে ঠিক করে আবার বলবে। চাইলে লিখেও উত্তর দেওয়া যাবে। কথোপকথন এই ডিভাইসে সেভ থাকবে। আপনার নিজের Gemini key লাগবে (উপরের সেটিংসে বসানো থাকে)।";
   var bnBtn=$("mukaAiBnToggle");
   bnBtn.textContent=mukaState.aiShowBn?"👁 বাংলা অর্থ: দেখানো হচ্ছে":"🙈 বাংলা অর্থ: লুকানো আছে";
   bnBtn.setAttribute("aria-pressed",mukaState.aiShowBn?"true":"false");
@@ -4410,8 +4482,9 @@ function mukaAiRender(){
   input.placeholder=meta.bn+"তে উত্তর লিখুন…";
   if(!msgs.length){
     box.innerHTML=mukaHasKey()
-      ? '<div class="empty"><strong>এখনো AI-এর সাথে কথা শুরু হয়নি</strong>উপরের বোতাম চাপুন — AI সালাম দিয়ে এই পাঠের বিষয়ে প্রথম লাইন বলবে, আপনি উত্তর দেবেন।</div>'
+      ? '<div class="empty"><strong>এখনো AI-এর সাথে কথা শুরু হয়নি</strong>উপরের “🎙️ কণ্ঠে মুকালামা শুরু করুন” বড় বোতাম চাপুন — AI পুরুষ কণ্ঠে সালাম দিয়ে এই পাঠের বিষয়ে প্রথম লাইন বলবে, তারপর মাইক নিজে চালু হবে, আপনি মুখে উত্তর দেবেন। লিখে কথা বলতে চাইলে নিচের বোতাম চাপুন।</div>'
       : '<div class="empty" style="text-align:left"><strong>AI মুকালামার জন্য key লাগবে</strong>'+mukaKeyNoteHtml()+'</div>';
+    mukaVoiceRender();
     return;
   }
   box.innerHTML=msgs.map(function(m,i){
@@ -4432,6 +4505,7 @@ function mukaAiRender(){
   +(mukaAiBusy?'<div class="muka-line a"><span class="muka-speaker">🤖 AI সঙ্গী</span><p class="muka-meaning">⏳ AI উত্তর লিখছে…</p></div>':"")
   +(mukaAiError?'<div class="muka-line a"><p class="muka-meaning" style="color:var(--err);font-weight:700">✕ '+esc(mukaAiError)+'</p>'
     +'<div class="muka-line-btns"><button type="button" class="btn btn-primary" data-ai-retry="1" style="min-height:52px">↻ আবার চেষ্টা করুন</button></div></div>':"");
+  mukaVoiceRender();
 }
 function mukaAiPrompt(){
   var meta=mukaLangMeta(), lesson=mukaCurrent;
@@ -4446,6 +4520,7 @@ function mukaAiPrompt(){
     "- Match the student level: simple words and short sentences for a beginner; richer discussion for an advanced student.",
     "- If the student's last message has a mistake, gently correct it in the \"correction\" field IN BENGALI: show the correct form and a very short reason. If there is no mistake, or there is no student message yet, \"correction\" must be an empty string. Never scold; encourage warmly.",
     "- If there is no conversation yet, you speak first: greet with salam (when natural) and open the lesson topic with an easy question.",
+    "- Your reply will be spoken aloud by text-to-speech in a male voice, and the student answers by voice: keep it natural spoken language, no emoji, no markdown, no brackets or stage directions.",
     "- Keep the tone warm, Islamic manners, everyday and practical. Do not copy any existing book.",
     "OUTPUT FORMAT: Return ONLY a valid JSON object, nothing else — no markdown fences, no commentary:",
     "{\"reply\":\"your next line in "+meta.en+"\",\"bn\":\"simple Bengali meaning of your reply\",\"pronunciation\":\"pronunciation of your reply written in Bengali script\",\"correction\":\"gentle Bengali correction of the student's last message, or empty string\"}",
@@ -4457,12 +4532,14 @@ async function mukaAiCall(){
   if(!mukaCurrent||mukaAiBusy) return;
   if(!mukaHasKey()){
     mukaAiError="";
+    if(mukaVoiceMode) mukaVoicePhase="error";
     mukaAiRender();
     mukaAiStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
     showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
     return;
   }
   mukaAiBusy=true; mukaAiError="";
+  if(mukaVoiceMode){ mukaVoicePhase="thinking"; mukaVoiceRetry=false; }
   mukaAiRender();
   mukaAiStatus("🤖 AI উত্তর দিচ্ছে…","info");
   var lessonId=mukaCurrent.id, langKey=mukaLangKey();
@@ -4471,7 +4548,7 @@ async function mukaAiCall(){
   /* if the user switched lesson/language meanwhile, still save to the right chat */
   if(result.error){
     if(mukaCurrent&&mukaCurrent.id===lessonId&&mukaLangKey()===langKey){
-      mukaAiError=result.error; mukaAiRender();
+      mukaAiError=result.error; if(mukaVoiceMode) mukaVoicePhase="error"; mukaAiRender();
       mukaAiStatus("✕ AI উত্তর দিতে পারেনি — নিচে “আবার চেষ্টা করুন” চাপুন। আপনার কথা সেভ আছে।","error");
     }
     return;
@@ -4481,6 +4558,7 @@ async function mukaAiCall(){
   if(!reply){
     if(mukaCurrent&&mukaCurrent.id===lessonId&&mukaLangKey()===langKey){
       mukaAiError="AI-এর উত্তর পড়া যায়নি — আবার চেষ্টা করুন।";
+      if(mukaVoiceMode) mukaVoicePhase="error";
       mukaAiRender();
       mukaAiStatus("✕ AI-এর উত্তর পড়া যায়নি — “আবার চেষ্টা করুন” চাপুন।","error");
     }
@@ -4499,8 +4577,8 @@ async function mukaAiCall(){
     mukaAiRender();
     var turns=mukaAiMsgs().filter(function(m){ return m.role==="me"; }).length;
     mukaAiStatus("✓ AI বলেছে — শুনুন, তারপর মাইকে বা লিখে উত্তর দিন। এ পর্যন্ত আপনার উত্তর: "+bnNum(turns)+"টি · কথোপকথন সেভ আছে।","success");
-    mukaStopSpeak();
-    mukaSpeakLine(reply,"A",false);
+    if(mukaVoiceMode){ mukaVoiceSpeakAi(msg); }
+    else{ mukaStopSpeak(); mukaSpeakAiLine(reply,false); }
     var msgsBox=$("mukaAiMsgs");
     if(msgsBox&&msgsBox.lastElementChild){ try{ msgsBox.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){} }
   }
@@ -4509,6 +4587,7 @@ function mukaAiSend(){
   if(!mukaCurrent||mukaAiBusy) return;
   var input=$("mukaAiInput"), text=input.value.trim();
   if(!text){ mukaAiStatus("আগে উত্তর লিখুন — অথবা মাইকে বলে লেখা এনে “পাঠান” চাপুন।","warn"); input.focus(); return; }
+  if(mukaVoiceMode){ mukaVoiceToken++; mukaVoiceRetry=false; if(mukaVoiceRec){ try{ mukaVoiceRec.abort?mukaVoiceRec.abort():mukaVoiceRec.stop(); }catch(e){} mukaVoiceRec=null; mukaVoiceListening=false; } }
   mukaStopSpeak();
   mukaAiMsgs().push({role:"me",text:text,at:Date.now()});
   mukaAiSave();
@@ -4516,6 +4595,7 @@ function mukaAiSend(){
   mukaAiCall();
 }
 function mukaAiRecognize(){
+  if(mukaVoiceMode){ mukaAiStatus("🎙️ কণ্ঠে মুকালামা চলছে — AI বলা শেষ হলেই মাইক নিজে চালু হবে, তখন বলুন। থামাতে উপরের “■ কণ্ঠে মুকালামা থামান” বোতাম চাপুন।","info"); return; }
   var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Ctor){
     mukaAiStatus("⚠ সৎ নোট: এই ব্রাউজারে মাইক দিয়ে কথা শোনার সুবিধা (SpeechRecognition) নেই — Chrome ব্রাউজারে সাধারণত থাকে। এখানে লিখে উত্তর দিন, AI ঠিকই উত্তর দেবে।","warn");
@@ -4550,6 +4630,189 @@ function mukaAiRecognize(){
   catch(e){ mukaAiRecognizing=false; mukaAiStatus("মাইক চালু করা যায়নি — লিখে উত্তর দিন।","error"); mukaAiRender(); }
 }
 
+/* ---- voice-to-voice mukalama: AI speaks (male voice), mic auto-opens,
+   user answers by voice, AI speaks the next line, per lesson ---- */
+function mukaVoiceAiNoteRender(){
+  var el=$("mukaVoiceAiNote"); if(!el) return;
+  var meta=mukaLangMeta();
+  if(!("speechSynthesis" in window)){
+    el.textContent="⚠ সৎ নোট: এই ব্রাউজারে কণ্ঠে পড়ে শোনানোর সুবিধা (Text-to-Speech) নেই — AI-এর লাইন লেখা আকারে দেখা যাবে, আপনি মাইকে বা লিখে উত্তর দিতে পারবেন। Chrome ব্রাউজারে সাধারণত এই সুবিধা থাকে।";
+    el.style.color="var(--warn)"; return;
+  }
+  if(!meta.code){
+    el.textContent="⚠ সৎ নোট: “"+meta.bn+"” ভাষার কণ্ঠের কোড জানা নেই — সবচেয়ে কাছের কণ্ঠে নিচু (পুরুষের মতো) সুরে বলার চেষ্টা করা হবে। ঠিকমতো না বাজলে ফোনের সেটিংসে ওই ভাষার voice যোগ করুন।";
+    el.style.color="var(--warn)"; return;
+  }
+  var pick=mukaPickMaleVoice(meta.code);
+  if(pick.isMale){
+    el.textContent="🔊 এই ডিভাইসে "+meta.bn+" পুরুষ কণ্ঠ পাওয়া গেছে ("+pick.voice.name+") — AI ওই কণ্ঠেই বলবে ইনশাআল্লাহ।";
+    el.style.color="var(--ok)";
+  }else if(pick.hasLangVoice){
+    el.textContent="⚠ সৎ নোট: এই ডিভাইসে "+meta.bn+" পুরুষ কণ্ঠ পাওয়া যায়নি — সবচেয়ে কাছের "+meta.bn+" কণ্ঠে নিচু (পুরুষের মতো) সুরে AI বলবে। ফোনের সেটিংসে পুরুষ voice যোগ করলে সেটাই বেছে নেওয়া হবে।";
+    el.style.color="var(--warn)";
+  }else{
+    el.textContent="⚠ সৎ নোট: এই ডিভাইসে "+meta.bn+" কণ্ঠ (voice) পাওয়া যায়নি — সবচেয়ে কাছের কণ্ঠে নিচু সুরে বলার চেষ্টা করা হবে, তবে কণ্ঠ অন্য ভাষার হতে পারে বা নাও বাজতে পারে। ফোনের সেটিংসে "+meta.bn+" voice যোগ করলে ঠিকমতো শোনা যাবে।";
+    el.style.color="var(--warn)";
+  }
+}
+function mukaVoiceRender(){
+  var startBtn=$("mukaVoiceStartBtn"); if(!startBtn) return;
+  var stopBtn=$("mukaVoiceStopBtn"), banner=$("mukaVoiceBanner"), heard=$("mukaVoiceHeard"), retry=$("mukaVoiceRetryBtn");
+  startBtn.classList.toggle("hidden",mukaVoiceMode);
+  startBtn.disabled=mukaAiBusy;
+  startBtn.textContent=(mukaCurrent&&mukaAiMsgs().length)?"🎙️ কণ্ঠে মুকালামা আবার শুরু করুন":"🎙️ কণ্ঠে মুকালামা শুরু করুন";
+  stopBtn.classList.toggle("hidden",!mukaVoiceMode);
+  retry.classList.toggle("hidden",!(mukaVoiceMode&&mukaVoiceRetry&&!mukaVoiceListening&&!mukaAiBusy));
+  if(!mukaVoiceMode){
+    banner.classList.add("hidden");
+  }else{
+    banner.classList.remove("hidden");
+    banner.classList.toggle("listening",mukaVoicePhase==="listening");
+    banner.classList.toggle("thinking",mukaVoicePhase==="thinking");
+    var label="🎙️ কণ্ঠে মুকালামা চলছে";
+    if(mukaVoicePhase==="ai-speaking") label="🤖 AI বলছে — শুনুন…";
+    else if(mukaVoicePhase==="listening") label="🎙️ আপনি বলুন — মাইক চালু আছে";
+    else if(mukaVoicePhase==="thinking") label="⏳ AI ভাবছে…";
+    else if(mukaVoicePhase==="type") label="✍️ এবার আপনি লিখে উত্তর দিন";
+    else if(mukaVoicePhase==="error") label="✕ AI উত্তর দিতে পারেনি — নিচে আবার চেষ্টা করুন";
+    else if(mukaVoicePhase==="idle") label="🎙️ আবার বলতে নিচের বোতাম চাপুন";
+    banner.innerHTML='<span class="muka-voice-dot" aria-hidden="true"></span>'+esc(label);
+  }
+  if(mukaVoiceHeardText){
+    var meta=mukaLangMeta();
+    heard.classList.remove("hidden");
+    heard.innerHTML='<span class="tag">আপনি বললেন</span><span dir="'+meta.dir+'" lang="'+(meta.code||"")+'" style="font-family:'+mukaFontStack()+'">'+esc(mukaVoiceHeardText)+'</span>';
+  }else heard.classList.add("hidden");
+  mukaVoiceAiNoteRender();
+}
+function mukaVoiceSetPhase(phase){ mukaVoicePhase=phase; mukaVoiceRender(); }
+function mukaVoiceStart(){
+  if(!mukaCurrent||mukaAiBusy) return;
+  if(!mukaHasKey()){
+    mukaAiError=""; mukaAiRender();
+    mukaAiStatus("✕ আগে উপরের সেটিংসে নিজের Gemini API key বসান — key ছাড়া AI-এর সাথে মুকালামা হবে না।","error");
+    showNotice("আগে নিজের Gemini API Key বসান (সেটিংস অংশে)।","error");
+    return;
+  }
+  mukaVoiceMode=true; mukaVoiceRetry=false; mukaVoiceMicBlocked=false; mukaVoiceToken++;
+  mukaStopSpeak();
+  if(mukaAiRec){ try{ mukaAiRec.stop(); }catch(e){} }
+  mukaVoiceRender();
+  if(!mukaMicSupported()){
+    mukaAiStatus("⚠ সৎ নোট: এই ব্রাউজারে মাইক দিয়ে কথা শোনার সুবিধা (SpeechRecognition) নেই — Chrome ব্রাউজারে সাধারণত থাকে। AI পুরুষ কণ্ঠে বলবে, আপনি নিচে লিখে উত্তর দিন, AI আবার কণ্ঠে পরের লাইন বলবে।","warn");
+  }
+  var msgs=mukaAiMsgs();
+  if(!msgs.length){ mukaVoiceSetPhase("thinking"); mukaAiCall(); return; }
+  var last=msgs[msgs.length-1];
+  if(last.role==="ai") mukaVoiceSpeakAi(last);
+  else{ mukaVoiceSetPhase("thinking"); mukaAiCall(); }
+}
+function mukaVoiceSpeakAi(msg){
+  if(!mukaVoiceMode||!mukaCurrent||!msg) return;
+  var token=++mukaVoiceToken;
+  var lessonId=mukaCurrent.id, langKey=mukaLangKey();
+  mukaVoiceRetry=false;
+  mukaVoiceSetPhase("ai-speaking");
+  mukaAiStatus("🤖 AI বলছে — শুনুন। বলা শেষ হলেই মাইক নিজে চালু হবে, তখন আপনি মুখে উত্তর বলবেন।","info");
+  mukaStopSpeak();
+  var speakReply=function(){
+    if(!mukaVoiceMode||token!==mukaVoiceToken) return;
+    mukaSpeakAiLine(msg.text,false,function(){
+      if(!mukaVoiceMode||token!==mukaVoiceToken) return;
+      if(!mukaCurrent||mukaCurrent.id!==lessonId||mukaLangKey()!==langKey) return;
+      setTimeout(function(){
+        if(!mukaVoiceMode||token!==mukaVoiceToken) return;
+        mukaVoiceListen();
+      },350);
+    });
+  };
+  if(msg.fix){
+    /* ভুল হলে নরম সংশোধন বাংলায় বলে, তারপর মূল লাইন আবার বলবে */
+    mukaSpeakAiLine(msg.fix,false,speakReply,"bn-BD");
+  }else speakReply();
+}
+function mukaVoiceListen(){
+  if(!mukaVoiceMode||!mukaCurrent||mukaAiBusy) return;
+  mukaVoiceHeardText="";
+  var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Ctor||mukaVoiceMicBlocked){
+    mukaVoiceSetPhase("type");
+    mukaAiStatus("✍️ এবার আপনি লিখে উত্তর দিন — নিচের ঘরে লিখে “পাঠান” চাপুন, AI পুরুষ কণ্ঠে পরের লাইন বলবে।","warn");
+    var input=$("mukaAiInput"); if(input) input.focus();
+    return;
+  }
+  var token=mukaVoiceToken;
+  var lessonId=mukaCurrent.id, langKey=mukaLangKey();
+  var rec;
+  try{ rec=new Ctor(); }
+  catch(e){ mukaVoiceMicBlocked=true; mukaVoiceListen(); return; }
+  mukaVoiceRec=rec;
+  rec.lang=mukaLangMeta().code||"bn-BD";
+  rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  var finalText="", interimText="", errorCode="";
+  rec.onresult=function(e){
+    interimText="";
+    for(var i=0;i<e.results.length;i++){
+      var r=e.results[i];
+      if(r&&r[0]){ if(r.isFinal) finalText+=r[0].transcript; else interimText+=r[0].transcript; }
+    }
+    var shown=(finalText+interimText).trim();
+    if(shown){ mukaVoiceHeardText=shown; mukaVoiceRender(); }
+  };
+  rec.onerror=function(e){ errorCode=(e&&e.error)||""; };
+  rec.onend=function(){
+    mukaVoiceListening=false; if(mukaVoiceRec===rec) mukaVoiceRec=null;
+    if(!mukaVoiceMode||token!==mukaVoiceToken){ mukaVoiceRender(); return; }
+    if(!mukaCurrent||mukaCurrent.id!==lessonId||mukaLangKey()!==langKey) return;
+    var text=(finalText||interimText).trim();
+    if(text){
+      mukaVoiceHeardText=text;
+      mukaVoiceRetry=false;
+      mukaAiMsgs().push({role:"me",text:text,at:Date.now()});
+      mukaAiSave();
+      mukaVoiceSetPhase("thinking");
+      mukaAiStatus("🎙️ আপনার কথা শোনা গেছে — উপরে লেখা আকারে দেখানো হয়েছে। AI উত্তর দিচ্ছে…","success");
+      mukaAiCall();
+      return;
+    }
+    if(errorCode==="not-allowed"||errorCode==="service-not-allowed"){
+      mukaVoiceMicBlocked=true; mukaVoiceRetry=false;
+      mukaVoiceSetPhase("type");
+      mukaAiStatus("⚠ সৎ নোট: মাইকের অনুমতি দেওয়া হয়নি — তাই মুখে উত্তর নেওয়া যাচ্ছে না। নিচে লিখে উত্তর দিন, AI কণ্ঠে পরের লাইন বলবে। মাইক চাইলে ব্রাউজারের অনুমতি (Allow) দিয়ে “🎙️ কণ্ঠে মুকালামা” আবার শুরু করুন।","warn");
+      var input=$("mukaAiInput"); if(input) input.focus();
+      return;
+    }
+    mukaVoiceRetry=true;
+    mukaVoiceSetPhase("idle");
+    if(errorCode==="audio-capture") mukaAiStatus("⚠ মাইক পাওয়া যাচ্ছে না — ডিভাইসের মাইক চেক করে “🎙️ আবার বলুন” চাপুন, অথবা নিচে লিখে উত্তর দিন।","error");
+    else if(errorCode==="network") mukaAiStatus("⚠ ইন্টারনেট সমস্যার কারণে কথা শোনা যায়নি — “🎙️ আবার বলুন” চাপুন, অথবা নিচে লিখে উত্তর দিন।","error");
+    else if(errorCode==="aborted") mukaAiStatus("শোনা থামানো হয়েছে — “🎙️ আবার বলুন” চেপে উত্তর বলুন, অথবা নিচে লিখে উত্তর দিন।","warn");
+    else if(errorCode==="no-speech"||!errorCode) mukaAiStatus("কোনো কথা শোনা যায়নি — “🎙️ আবার বলুন” চেপে জোরে উত্তর বলুন, অথবা নিচে লিখে উত্তর দিন।","warn");
+    else mukaAiStatus("কথা শুনতে সমস্যা হয়েছে — “🎙️ আবার বলুন” চাপুন, অথবা নিচে লিখে উত্তর দিন।","error");
+    mukaVoiceRender();
+  };
+  try{
+    rec.start();
+    mukaVoiceListening=true; mukaVoiceRetry=false;
+    mukaVoiceSetPhase("listening");
+    mukaAiStatus("🎙️ আপনি বলুন — "+mukaLangMeta().bn+"তে উত্তর বলুন। বলা শেষ হলে একটু থামুন, AI পরের লাইন বলবে।"+(mukaLangMeta().code?"":" ⚠ সৎ নোট: এই ভাষার মাইক-কোড জানা নেই, তাই শোনা লেখা ভুল হতে পারে — ভুল হলে নিচে লিখে উত্তর দিন।"),"info");
+  }catch(e){
+    mukaVoiceListening=false; mukaVoiceRec=null; mukaVoiceRetry=true;
+    mukaVoiceSetPhase("idle");
+    mukaAiStatus("মাইক চালু করা যায়নি — “🎙️ আবার বলুন” চাপুন, অথবা নিচে লিখে উত্তর দিন।","error");
+  }
+}
+function mukaVoiceStop(silent){
+  var was=mukaVoiceMode;
+  mukaVoiceMode=false; mukaVoicePhase=""; mukaVoiceRetry=false; mukaVoiceToken++;
+  if(mukaVoiceRec){ try{ mukaVoiceRec.abort?mukaVoiceRec.abort():mukaVoiceRec.stop(); }catch(e){} mukaVoiceRec=null; }
+  mukaVoiceListening=false;
+  if(silent) mukaVoiceHeardText="";
+  mukaStopSpeak();
+  mukaVoiceRender();
+  if(was&&!silent) mukaAiStatus("■ কণ্ঠে মুকালামা থামানো হয়েছে। আবার শুরু করতে “🎙️ কণ্ঠে মুকালামা শুরু করুন” চাপুন, অথবা লিখে উত্তর দিন।","info");
+}
+
 /* ---- mukalama events + init ---- */
 document.querySelectorAll("[data-muka-lang]").forEach(function(btn){
   btn.addEventListener("click",function(){ mukaSetLang(btn.getAttribute("data-muka-lang")); });
@@ -4573,13 +4836,18 @@ $("mukaGenBox").addEventListener("click",function(e){
   if(e.target.closest("button[data-muka-goto-key]")){ mukaGotoKey(); return; }
   if(e.target.closest("button[data-muka-gen]")) mukaGenerateCurrent();
 });
+$("mukaVoiceStartBtn").addEventListener("click",mukaVoiceStart);
+$("mukaVoiceStopBtn").addEventListener("click",function(){ mukaVoiceStop(); });
+$("mukaVoiceRetryBtn").addEventListener("click",function(){ if(mukaVoiceMode){ mukaVoiceRetry=false; mukaVoiceListen(); } });
 $("mukaAiStartBtn").addEventListener("click",function(){ mukaAiCall(); });
 $("mukaAiRestartBtn").addEventListener("click",function(){
   if(!mukaCurrent||mukaAiBusy) return;
   if(!mukaAiRestartArm){ mukaAiRestartArm=true; mukaAiRender(); return; }
   mukaAiRestartArm=false;
   mukaState.aiChats[mukaAiKey()]=[];
-  mukaAiError=""; mukaAiSave(); mukaStopSpeak();
+  mukaAiError=""; mukaAiSave();
+  if(mukaVoiceMode){ mukaVoiceToken++; mukaVoiceRetry=false; mukaVoiceHeardText=""; if(mukaVoiceRec){ try{ mukaVoiceRec.abort?mukaVoiceRec.abort():mukaVoiceRec.stop(); }catch(e){} mukaVoiceRec=null; mukaVoiceListening=false; } }
+  mukaStopSpeak();
   mukaAiRender();
   mukaAiStatus("↻ নতুন কথোপকথন শুরু হচ্ছে…","info");
   mukaAiCall();
@@ -4600,8 +4868,10 @@ $("mukaAiMsgs").addEventListener("click",function(e){
   var btn=say||slow; if(!btn) return;
   var i=parseInt(btn.getAttribute(say?"data-ai-say":"data-ai-say-slow"),10);
   var m=mukaAiMsgs()[i]; if(!m) return;
+  if(mukaVoiceMode){ mukaVoiceToken++; mukaVoicePhase="idle"; mukaVoiceRetry=mukaMicSupported()&&!mukaVoiceMicBlocked; if(mukaVoiceRec){ try{ mukaVoiceRec.abort?mukaVoiceRec.abort():mukaVoiceRec.stop(); }catch(e){} mukaVoiceRec=null; mukaVoiceListening=false; } }
   mukaStopSpeak();
-  mukaSpeakLine(m.text,"A",!!slow);
+  mukaSpeakAiLine(m.text,!!slow,function(){ if(mukaVoiceMode) mukaVoiceRender(); });
+  mukaVoiceRender();
 });
 $("mukaLessonList").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-muka-open]"); if(btn) mukaOpenLesson(btn.getAttribute("data-muka-open"));
@@ -4622,13 +4892,14 @@ $("mukaOwnList").addEventListener("click",function(e){
 });
 $("mukaPlayAllBtn").addEventListener("click",function(){ mukaPlayAll(false); });
 $("mukaPlaySlowBtn").addEventListener("click",function(){ mukaPlayAll(true); });
-$("mukaStopBtn").addEventListener("click",function(){ mukaStopSpeak(); showToast("শোনা থামানো হয়েছে।","info",{key:"muka-stop",duration:2500}); });
+$("mukaStopBtn").addEventListener("click",function(){ if(mukaVoiceMode){ mukaVoiceStop(); return; } mukaStopSpeak(); showToast("শোনা থামানো হয়েছে।","info",{key:"muka-stop",duration:2500}); });
 $("mukaChat").addEventListener("click",function(e){
   if(!mukaCurrent) return;
   var say=e.target.closest("button[data-muka-say]"), slow=e.target.closest("button[data-muka-say-slow]");
   var btn=say||slow; if(!btn) return;
   var i=parseInt(btn.getAttribute(say?"data-muka-say":"data-muka-say-slow"),10);
   var line=mukaCurrent.lines[i]; if(!line) return;
+  if(mukaVoiceMode) mukaVoiceStop(true);
   mukaStopSpeak();
   var el=$("mukaChat").querySelector('[data-muka-line="'+i+'"]');
   if(el) el.classList.add("playing");
@@ -4649,8 +4920,8 @@ $("mukaPracticeBox").addEventListener("click",function(e){
   else if(act==="next"){ mukaStopSpeak(); mukaPracticeNext(); }
   else if(act==="retry"){ mukaPractice.result=null; mukaPractice.error=""; mukaPractice.revealed=false; mukaRenderPractice(); }
   else if(act==="reveal"){ mukaPractice.revealed=!mukaPractice.revealed; mukaRenderPractice(); }
-  else if(act==="hear"&&line){ mukaStopSpeak(); mukaSpeakLine(line.text,line.s,false); }
-  else if(act==="hear-slow"&&line){ mukaStopSpeak(); mukaSpeakLine(line.text,line.s,true); }
+  else if(act==="hear"&&line){ mukaVoiceStop(true); mukaSpeakLine(line.text,line.s,false); }
+  else if(act==="hear-slow"&&line){ mukaVoiceStop(true); mukaSpeakLine(line.text,line.s,true); }
   else if(act==="mic"){ mukaRecognize(); }
   else if(act==="check-typed"&&line){
     var t=(mukaPractice.typed||"").trim();
@@ -4694,7 +4965,7 @@ $("mukaTopicBtn").addEventListener("click",function(){
   mukaGeminiLesson(prompt,topic);
 });
 if("speechSynthesis" in window && window.speechSynthesis.addEventListener){
-  try{ window.speechSynthesis.addEventListener("voiceschanged",function(){ mukaVoiceNote(); }); }catch(e){}
+  try{ window.speechSynthesis.addEventListener("voiceschanged",function(){ mukaVoiceNote(); mukaVoiceAiNoteRender(); }); }catch(e){}
 }
 mukaLoadState();
 mukaRenderAll();
@@ -4706,7 +4977,7 @@ mukaRenderAll();
 })();
 
 /* warn only while a batch is actively running; saved work itself survives reload */
-window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||learnBusy||learnVocabBusy||mukaOwnBusy||mukaGenBusy||mukaAiBusy){ e.preventDefault(); e.returnValue=""; } });
+window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTranslating||ytBusy||audioBusy||learnBusy||learnVocabBusy||mukaOwnBusy||mukaGenBusy||mukaAiBusy||mukaVoiceListening){ e.preventDefault(); e.returnValue=""; } });
 
 renderPdfStats(); renderTextStats();
 })();
