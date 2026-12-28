@@ -477,15 +477,23 @@ dialog.seg-edit-dialog::backdrop{background:rgba(10,18,15,.55)}
 .audio-qbtns .btn.q-wide{flex:2 1 170px}
 @media(max-width:560px){.audio-qbtns .btn{flex:1 1 100px}.audio-queue{padding:12px}}
 @media (prefers-reduced-motion: reduce){.audio-queue-bar>div{transition:none}}
-/* ===== পেছনে চলমান অডিও কাজের বার: যেকোনো টাইলে থাকলেও দেখা যাবে ===== */
-.audio-run-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:130;max-width:980px;margin:0 auto;background:var(--surface);border:2px solid var(--accent);border-radius:16px;box-shadow:0 12px 36px rgba(20,32,28,.28);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.audio-run-banner .arb-text{flex:1 1 260px;min-width:0;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
-.audio-run-banner .btn{flex:none;min-height:52px}
-body.audio-player-on .audio-run-banner{bottom:calc(var(--abp-h,150px) + 12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.audio-running #toastStack{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* ===== পেছনে চলমান অডিও কাজের বার: ছোট এক লাইনের পিল, পর্দা ঢাকবে না।
+   বারে চাপ দিলে চলমান ফাইলে যাবে; থামান ছোট; ✕ দিয়ে লুকানো যাবে, কাজ চলতেই থাকবে ===== */
+.audio-run-banner{position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:130;max-width:980px;margin:0 auto;background:var(--surface);border:1.5px solid var(--accent);border-radius:999px;box-shadow:0 8px 26px rgba(20,32,28,.24);padding:5px 6px 5px 8px;display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.audio-run-banner .arb-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 8px;min-height:40px;cursor:pointer;text-align:start;color:var(--text);border-radius:999px}
+.audio-run-banner .arb-main:hover{background:var(--accent-soft)}
+.audio-run-banner .arb-text{display:block;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:.93rem;line-height:1.4}
+.audio-run-banner .arb-go{flex:none;color:var(--accent2);font-weight:800;font-size:.86rem;white-space:nowrap}
+.audio-run-banner .arb-stop{flex:none;min-height:40px;padding:6px 13px;font-size:.9rem;border-radius:999px}
+.audio-run-banner .arb-hide{flex:none;width:40px;height:40px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:1rem;line-height:1;cursor:pointer;padding:0}
+.audio-run-banner .arb-hide:hover{color:var(--text);border-color:var(--accent)}
+body.audio-player-on .audio-run-banner{bottom:calc(var(--abp-h,150px) + 10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.audio-running #toastStack{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .audio-model-now{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent2);border-radius:12px;padding:10px 14px;font-weight:800;line-height:1.65;overflow-wrap:anywhere}
-@media(max-width:560px){.audio-run-banner{left:8px;right:8px;padding:10px}.audio-run-banner .btn{flex:1 1 130px}}
+.audio-qitem{scroll-margin-top:104px}
+.audio-qitem.arb-flash{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){.audio-run-banner{left:8px;right:8px}.audio-run-banner .arb-text{font-size:.88rem}.audio-run-banner .arb-stop{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -494,10 +502,13 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 <h1>কিতাব অনুবাদক — আরবি/উর্দূ থেকে বাংলা</h1>
 <p class="lead">নিচের বড় চিহ্নগুলোতে চাপ দিন — প্রতিটা কাজ নিজের জায়গায় আলাদা করে সাজানো আছে।</p>
 
-<div id="audioRunBanner" class="audio-run-banner hidden" role="status" aria-live="polite">
-  <span class="arb-text" id="audioRunBannerText"></span>
-  <button type="button" class="btn btn-primary" id="audioRunBannerGo">🎧 চলমান ফাইলে যান</button>
-  <button type="button" class="btn btn-ghost" id="audioRunBannerStop">⏸ থামান</button>
+<div id="audioRunBanner" class="audio-run-banner hidden" role="region" aria-label="পেছনে চলমান কাজ">
+  <button type="button" class="arb-main" id="audioRunBannerGo" title="চলমান ফাইলে যেতে চাপ দিন">
+    <span class="arb-text" id="audioRunBannerText"></span>
+    <span class="arb-go">যান ›</span>
+  </button>
+  <button type="button" class="btn btn-ghost arb-stop" id="audioRunBannerStop">⏸ থামান</button>
+  <button type="button" class="arb-hide" id="audioRunBannerHide" aria-label="বার লুকান — কাজ পেছনে চলতেই থাকবে" title="বার লুকান — কাজ পেছনে চলতেই থাকবে">✕</button>
 </div>
 
 <!-- ============ icon-tile home ============ -->
@@ -991,7 +1002,7 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 <div id="panelAudio" class="hidden">
 <section class="card" aria-label="অডিও ফাইল">
   <h2>অডিও থেকে লেখা — ফাইল দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
-  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একসাথে কয়েকটা করে (সমান্তরালে) যাবে — তাই তাড়াতাড়ি হবে, আর কোন অংশ হয়ে গেল তা সাথে সাথে নিচে দেখা যাবে; শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবি হরফে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; মিশ্র বক্তব্যে প্রতিটা অংশ নিজের লিপিতে থাকবে, আরবি কথা বাংলায় লেখা হবে না। সিলেটি বা আঞ্চলিক উচ্চারণ হলেও বুঝে সঠিক বাংলা শব্দ বসবে। আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে — যেমন <b>أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم</b> কখনোই বাংলায় “আউযুবিল্লাহ…” লেখা হবে না; লেখা আসার পর <b>দ্বিতীয় যাচাই ধাপে পুরো অংশটা আবার শুনে প্রতিটা শব্দ যাচাই</b> করা হবে — ভুল শব্দ, ভুল লিপি (আরবি/উর্দু/হিন্দি/ফার্সি নিজ নিজ হরফে আছে কিনা), নাম ও পরিভাষা ঠিক করে নেওয়া হবে; শুধু সন্দেহজনক লাইন নয়, <b>সব লাইনই</b> যাচাই হবে, আর অংশগুলো সমান্তরালে চলায় গতি থেমে যাবে না। লেখা সবসময় <b>অডিওর একদম শুরু (০:০০) থেকে</b> হবে — শুরুর <b>খুতবা/হামদ/দরুদ বাদ যাবে না</b>, প্রথম অংশটা ছোট করে আলাদাভাবে শোনা হয় যাতে শুরুটা ঠিকমতো আসে। বিশুদ্ধতার জন্য ডিফল্টে <b>সবচেয়ে শক্তিশালী মডেল (gemini-4-carbon)</b> ব্যবহার হয়; পাঠানোর আগে অডিও <b>mono করে আওয়াজ সমান (loudness normalize)</b> করা হয়, অতিরিক্ত সংকোচন করা হয় না, আর বড় ফাইলের অংশের মাঝে <b>১২ সেকেন্ড overlap</b> রেখে জোড়া দেওয়া হয় যাতে সীমানায় কোনো শব্দ হারিয়ে না যায়। আওয়াজ অস্পষ্ট হলেও মন দিয়ে শুনে স্পষ্ট বুঝে লেখা হবে, কিন্তু <b>বানানো কথা কখনো নয়</b> — শোনা না গেলে [অস্পষ্ট] থাকবে — কোন মডেলে চলছে পর্দায় দেখা যাবে, নিচে মডেল বদলানোর অপশনও আছে। আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর পুরো লেখা <b>📦 ZIP, 📄 PDF ও 📝 Word</b> — তিনভাবেই ডাউনলোড হবে; চাইলে <b>মিনিট/সময়সহ</b>, চাইলে <b>মিনিট ছাড়া শুধু লেখা</b>। <b>একসাথে একাধিক ফাইলও দেওয়া যাবে</b> — Choose file-এ অনেকগুলো বয়ান একসাথে বেছে নিন, পরে আরও যোগও করা যাবে; শুরু করলে ফাইলগুলো <b>একে একে নিজে নিজে</b> ট্রান্সক্রাইব ও অনুবাদ হয়ে যাবে — ১০টা দিলে ১০টাই হবে, মাঝে থামবে না। <b>অন্য টাইলে বা অন্য কাজে গেলেও পেছনে কাজ চলতে থাকবে</b> (শুধু এই পেজটা খোলা রাখুন); কোন ফাইল চলছে আর কয়টার কয়টা হলো পর্দার নিচের বারে সবসময় দেখা যাবে, ফিরে এলে অগ্রগতি দেখবেন। <b>একটা ফাইল শেষ হয়ে দ্বিতীয়টার কাজ চলার সময় শেষ হওয়াটা খুলে কার্ড/প্লেয়ার/✏️ কলমে ঠিক করা ও ডাউনলোড করা যাবে</b> — পেছনের কাজে বাধা পড়বে না। একটা ব্যর্থ হলে বাকিগুলো চলবে। প্রতিটা ফাইলের লেখা আলাদা করে দেখা ও আলাদা ZIP/PDF/Word ডাউনলোড করা যাবে, সব ফাইলের লেখা একসাথেও ডাউনলোড হবে।</p>
+  <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একসাথে কয়েকটা করে (সমান্তরালে) যাবে — তাই তাড়াতাড়ি হবে, আর কোন অংশ হয়ে গেল তা সাথে সাথে নিচে দেখা যাবে; শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবি হরফে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; মিশ্র বক্তব্যে প্রতিটা অংশ নিজের লিপিতে থাকবে, আরবি কথা বাংলায় লেখা হবে না। সিলেটি বা আঞ্চলিক উচ্চারণ হলেও বুঝে সঠিক বাংলা শব্দ বসবে। আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে — যেমন <b>أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم</b> কখনোই বাংলায় “আউযুবিল্লাহ…” লেখা হবে না; লেখা আসার পর <b>দ্বিতীয় যাচাই ধাপে পুরো অংশটা আবার শুনে প্রতিটা শব্দ যাচাই</b> করা হবে — ভুল শব্দ, ভুল লিপি (আরবি/উর্দু/হিন্দি/ফার্সি নিজ নিজ হরফে আছে কিনা), নাম ও পরিভাষা ঠিক করে নেওয়া হবে; শুধু সন্দেহজনক লাইন নয়, <b>সব লাইনই</b> যাচাই হবে, আর অংশগুলো সমান্তরালে চলায় গতি থেমে যাবে না। লেখা সবসময় <b>অডিওর একদম শুরু (০:০০) থেকে</b> হবে — শুরুর <b>খুতবা/হামদ/দরুদ বাদ যাবে না</b>, প্রথম অংশটা ছোট করে আলাদাভাবে শোনা হয় যাতে শুরুটা ঠিকমতো আসে। বিশুদ্ধতার জন্য ডিফল্টে <b>সবচেয়ে শক্তিশালী মডেল (gemini-4-carbon)</b> ব্যবহার হয়; পাঠানোর আগে অডিও <b>mono করে আওয়াজ সমান (loudness normalize)</b> করা হয়, অতিরিক্ত সংকোচন করা হয় না, আর বড় ফাইলের অংশের মাঝে <b>১২ সেকেন্ড overlap</b> রেখে জোড়া দেওয়া হয় যাতে সীমানায় কোনো শব্দ হারিয়ে না যায়। আওয়াজ অস্পষ্ট হলেও মন দিয়ে শুনে স্পষ্ট বুঝে লেখা হবে, কিন্তু <b>বানানো কথা কখনো নয়</b> — শোনা না গেলে [অস্পষ্ট] থাকবে — কোন মডেলে চলছে পর্দায় দেখা যাবে, নিচে মডেল বদলানোর অপশনও আছে। আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর পুরো লেখা <b>📦 ZIP, 📄 PDF ও 📝 Word</b> — তিনভাবেই ডাউনলোড হবে; চাইলে <b>মিনিট/সময়সহ</b>, চাইলে <b>মিনিট ছাড়া শুধু লেখা</b>। <b>একসাথে একাধিক ফাইলও দেওয়া যাবে</b> — Choose file-এ অনেকগুলো বয়ান একসাথে বেছে নিন, পরে আরও যোগও করা যাবে; শুরু করলে ফাইলগুলো <b>একে একে নিজে নিজে</b> ট্রান্সক্রাইব ও অনুবাদ হয়ে যাবে — ১০টা দিলে ১০টাই হবে, মাঝে থামবে না। <b>অন্য টাইলে বা অন্য কাজে গেলেও পেছনে কাজ চলতে থাকবে</b> (শুধু এই পেজটা খোলা রাখুন); কোন ফাইল চলছে আর কয়টার কয়টা হলো পর্দার নিচের ছোট বারে দেখা যাবে — বারে চাপ দিলে চলমান ফাইলে যাবেন, ✕ চাপলে বার লুকাবে কিন্তু কাজ চলতেই থাকবে। <b>একটা ফাইল শেষ হয়ে দ্বিতীয়টার কাজ চলার সময় শেষ হওয়াটা খুলে কার্ড/প্লেয়ার/✏️ কলমে ঠিক করা ও ডাউনলোড করা যাবে</b> — পেছনের কাজে বাধা পড়বে না। একটা ব্যর্থ হলে বাকিগুলো চলবে। প্রতিটা ফাইলের লেখা আলাদা করে দেখা ও আলাদা ZIP/PDF/Word ডাউনলোড করা যাবে, সব ফাইলের লেখা একসাথেও ডাউনলোড হবে।</p>
   <div class="drop" id="audioDrop">
     <strong>🎙️ এক বা একাধিক অডিও/ভিডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
     <div style="margin-top:12px;text-align:left"><input type="file" id="audioFileInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.amr,.mp4,.mov,.webm,.mkv,.3gp" multiple aria-label="এক বা একাধিক অডিও/ভিডিও ফাইল বেছে নিন"></div>
@@ -1038,7 +1049,7 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
       </select>
       <input type="text" id="audioModelCustom" class="hidden" placeholder="মডেলের নাম লিখুন (যেমন gemini-4-carbon)" autocomplete="off" spellcheck="false" style="margin-top:8px" aria-label="নিজে মডেলের নাম লিখুন">
       <p class="audio-model-now" id="audioModelNow" role="status" aria-live="polite"></p>
-      <p class="small">সবচেয়ে শক্তিশালী মডেলটা আপনার key-তে না পাওয়া গেলে কাজ থামবে না — নিজে নিজে তার পরের শক্তিশালী মডেলে নেমে লেখা বের হবে, আর কোন মডেলে চলছে তা উপরে ও পর্দার নিচের বারে দেখা যাবে। শক্তিশালী মডেলে সময় ও কোটা বেশি লাগতে পারে; গতি চাইলে এখান থেকে হালকা মডেল বেছে নিন। মডেল বদলালে পুরনো সেভ করা অংশ ব্যবহার হবে না, শুরু থেকে নতুন করে হবে।</p>
+      <p class="small">সবচেয়ে শক্তিশালী মডেলটা আপনার key-তে না পাওয়া গেলে কাজ থামবে না — নিজে নিজে তার পরের শক্তিশালী মডেলে নেমে লেখা বের হবে, আর কোন মডেলে চলছে তা উপরে দেখা যাবে। শক্তিশালী মডেলে সময় ও কোটা বেশি লাগতে পারে; গতি চাইলে এখান থেকে হালকা মডেল বেছে নিন। মডেল বদলালে পুরনো সেভ করা অংশ ব্যবহার হবে না, শুরু থেকে নতুন করে হবে।</p>
     </div>
   </div>
   <div class="toolbar" style="margin-top:14px">
@@ -3213,6 +3224,7 @@ var audioQueue=[], audioActiveId=null, audioQueueRunning=false, audioQueueSeq=0;
    audioFollowRunning চালু থাকলে পর্দা চলমান ফাইলকে অনুসরণ করে;
    নিজে অন্য ফাইল খুললেই অনুসরণ বন্ধ হয়ে সেই ফাইলেই আটকে থাকে। */
 var audioRunningId=null, audioFollowRunning=true, audioActualModel="", audioWakeLock=null;
+var audioRunBannerHidden=false; /* ✕ চাপলে বার লুকাবে, পেছনের কাজ চলতেই থাকবে; নতুন সারি শুরু হলে আবার দেখাবে */
 var audioProjectName=""; /* প্রজেক্ট থেকে খুললে ফাইল ছাড়াই নামটা থাকে */
 var audioPlayerUrl="", audioActiveIdx=-1, audioAutoScroll=true, audioEditingIdx=-1, audioSegStarts=[];
 var audioWordTimer=null, audioPaintedIdx=-1, audioWordIdx=-1, audioWordWeights=[], audioSeekDragging=false;
@@ -3986,24 +3998,60 @@ function audioSetBusy(busy){
   if(typeof audioUpdateModelNow==="function") audioUpdateModelNow();
   audioQueueRender();
 }
-/* পেছনে চলমান কাজের বার — যেকোনো টাইলে থাকলেও নিচে দেখা যাবে */
+/* পেছনে চলমান কাজের বার — ছোট এক লাইন, যেকোনো টাইলে থাকলেও নিচে দেখা যাবে।
+   লম্বা ফাইলের নাম কেটে ছোট করে দেখায়, বার কখনো বড় বাক্স হয় না। */
+function audioShortName(name,max){
+  var n=String(name||"");
+  max=max||30;
+  return n.length>max ? n.slice(0,max-1)+"…" : n;
+}
 function audioUpdateRunBanner(){
   var banner=$("audioRunBanner"), txt=$("audioRunBannerText");
   if(!banner||!txt) return;
   var running=audioBusy||audioQueueRunning;
   var it=audioQueueFind(audioRunningId);
-  if(!running||!it){ banner.classList.add("hidden"); return; }
+  if(!running||!it){ banner.classList.add("hidden"); audioRunBannerHidden=false; return; }
+  if(audioRunBannerHidden){ banner.classList.add("hidden"); return; }
   var total=audioQueue.length;
-  var done=audioQueue.filter(function(x){ return audioQueueItemDone(x); }).length;
   var idx=audioQueue.indexOf(it);
   var detail=(typeof audioProgressState!=="undefined"&&audioProgressState.total>0)
     ? " · অংশ "+bnNum(audioProgressState.done)+"/"+bnNum(audioProgressState.total) : "";
-  txt.textContent="🎧 পেছনে কাজ চলছে: "+bnNum(idx+1)+"/"+bnNum(total)+" নম্বর ফাইল — "+it.name
-    +(it.runningStage?" · "+it.runningStage:"")+detail
-    +" · হয়ে গেছে "+bnNum(done)+"টি, বাকি "+bnNum(total-done)+"টি"
-    +" · মডেল: "+(audioActualModel||audioSelectedModel())
-    +" — অন্য টাইলে গেলেও চলবে, পেজ বন্ধ করবেন না।";
+  txt.textContent="🎧 "+(total>1?bnNum(idx+1)+"/"+bnNum(total)+" ফাইল চলছে":"ফাইল চলছে")
+    +detail
+    +(it.runningStage?" · "+it.runningStage:"")
+    +" · ⁨"+audioShortName(it.name,30)+"⁩";
+  var go=$("audioRunBannerGo");
+  if(go){
+    go.title="চলমান ফাইলে যান: "+it.name;
+    go.setAttribute("aria-label","চলমান ফাইলে যান: "+it.name);
+  }
   banner.classList.remove("hidden");
+}
+/* বারে চাপ দিলে সত্যি চলমান ফাইলে যাবে: অডিও টাইল খুলবে, চলমান
+   ফাইলটাই দেখাবে, আর তালিকায় সেই ফাইলের কার্ডে স্ক্রল করে চিহ্ন দেবে */
+function audioGoToRunningFile(){
+  var it=audioQueueFind(audioRunningId);
+  showTab("audio",{keepScroll:true});
+  if(it){
+    audioFollowRunning=true;
+    if(audioActiveId!==it.id) audioQueueActivate(it,{manual:true});
+    else audioQueueRender();
+  }
+  setTimeout(function(){
+    var el=null;
+    if(it){
+      var btn=document.querySelector('#audioQueueList [data-q-id="'+it.id+'"]');
+      if(btn) el=btn.closest?btn.closest(".audio-qitem"):btn;
+    }
+    if(!el) el=$("audioQueueBox");
+    if(el&&!el.classList.contains("hidden")){
+      try{ el.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); }
+      if(el.classList.contains("audio-qitem")){
+        el.classList.add("arb-flash");
+        setTimeout(function(){ el.classList.remove("arb-flash"); },1800);
+      }
+    }
+  },80);
 }
 function audioRequestStop(){
   if(!audioBusy&&!audioQueueRunning) return;
@@ -5091,6 +5139,7 @@ async function audioRunQueue(onlyId,translateOnly){
     return;
   }
   audioQueueRunning=true; audioCancel=false; audioFollowRunning=true;
+  audioRunBannerHidden=false; /* নতুন সারি শুরু — ছোট বারটা আবার দেখাবে */
   var bStop=$("audioRunBannerStop"); if(bStop) bStop.disabled=false;
   audioAcquireWakeLock();
   audioSetBusy(false);
@@ -5194,12 +5243,11 @@ $("audioTranslateBtn").addEventListener("click",function(){
 });
 $("audioStopBtn").addEventListener("click",audioRequestStop);
 $("audioRunBannerStop").addEventListener("click",audioRequestStop);
-$("audioRunBannerGo").addEventListener("click",function(){
-  showTab("audio");
-  var it=audioQueueFind(audioRunningId);
-  if(it&&audioActiveId!==it.id) audioQueueActivate(it,{manual:true});
-  var box=$("audioQueueBox");
-  if(box) box.scrollIntoView({behavior:"smooth",block:"start"});
+$("audioRunBannerGo").addEventListener("click",audioGoToRunningFile);
+$("audioRunBannerHide").addEventListener("click",function(){
+  audioRunBannerHidden=true;
+  var banner=$("audioRunBanner"); if(banner) banner.classList.add("hidden");
+  showNotice("বার লুকানো হয়েছে — পেছনে কাজ চলতেই থাকবে।","info");
 });
 $("audioRedoBtn").addEventListener("click",function(){
   if((audioBusy||audioQueueRunning)&&audioActiveId===audioRunningId){
