@@ -206,6 +206,16 @@ footer.site a{font-weight:700}
   }
   window.addEventListener('hashchange', route);
   route();
+  // Instant publish: newest posts come from the blog worker (save in admin panel -> live in seconds).
+  // Embedded JSON above is only an offline fallback; evening sync must keep this fetch.
+  fetch('https://al-asdiqqa-blog.al-asdiqqa.workers.dev/posts?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && Array.isArray(d.posts)){
+        posts = d.posts;
+        route();
+      }
+    }).catch(function(){});
 })();
 </script>
 </body>
