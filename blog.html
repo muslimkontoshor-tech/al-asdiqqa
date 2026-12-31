@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>কলমের আলো — ব্লগ | আল আছদিক্বা — Al Asdiqqa</title>
+<meta name="description" content="কলমের আলো — আল আছদিক্বা (Al Asdiqqa / الأصدقاء) ওয়েবসাইটের ব্লগ। দ্বীনি ভাবনা, আত্মশুদ্ধি, পরিবার ও সমাজ নিয়ে লেখা।" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root{color-scheme:light dark;--bg:#f3f7f1;--surface:#ffffff;--surface-2:#e9f2e7;--ink:#12241a;--ink-soft:#3f5245;--line:#d3e0d0;--green:#0e4d2e;--green-2:#177a47;--green-deep:#093a22;--gold:#a97b12;--gold-bright:#d4a017;--gold-soft:#f6ecd2;--chip:#e2efe0;--shadow:0 1px 3px rgba(9,58,34,.09),0 10px 28px rgba(9,58,34,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b140e;--surface:#152219;--surface-2:#1a2c20;--ink:#eef5ec;--ink-soft:#aebfae;--line:#2a4030;--green:#7cc894;--green-2:#9fd8ae;--green-deep:#0d1f15;--gold:#e3b84e;--gold-bright:#e9c45e;--gold-soft:#2e2a16;--chip:#1d3123;--shadow:0 1px 3px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+.ar{font-family:"Noto Naskh Arabic","Noto Sans Bengali",serif}
+a{color:var(--green-2)}
+.wrap{max-width:820px;margin:0 auto;padding:0 1.1rem}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.3;text-decoration:none;color:var(--ink)}
+.brand .bn{font-size:1.35rem;font-weight:800;color:var(--green)}
+.brand .sub{font-size:.8rem;color:var(--ink-soft);letter-spacing:.02em}
+nav.main{display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+nav.main a{display:inline-flex;align-items:center;min-height:2.25rem;color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;padding:.3rem .2rem}
+nav.main a:hover,nav.main a[aria-current]{color:var(--green-2);text-decoration:underline;text-underline-offset:4px}
+.hero{padding:2.6rem 1.4rem 2.2rem;text-align:center;margin-top:1.4rem;background:linear-gradient(160deg,var(--green-deep),var(--green) 130%);border-radius:20px;color:#f2f7f0;box-shadow:var(--shadow)}
+.hero .ar-big{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:700;color:var(--gold-bright);line-height:1.5}
+.hero h1{font-size:clamp(2rem,6.5vw,3rem);margin:.3rem 0 .2rem;font-weight:800;color:#fff}
+.hero .en{font-size:.95rem;color:#cfe3d2;font-weight:600;letter-spacing:.06em}
+.hero p{max-width:34rem;margin:.8rem auto 0;color:#e6f0e4;font-size:1.05rem}
+.rule{width:64px;height:4px;border-radius:2px;background:var(--gold-bright);margin:2rem auto .6rem}
+h2.sec{text-align:center;margin:.2rem 0 1.2rem;font-size:1.5rem;color:var(--green)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1.4rem}
+.filters button{font-family:inherit;font-weight:700;font-size:.95rem;min-height:2.6rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.post-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.4rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.post-card h3{margin:.35rem 0 .4rem;font-size:1.35rem;line-height:1.55}
+.post-card h3 a{color:var(--ink);text-decoration:none}
+.post-card h3 a:hover{color:var(--green-2)}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;color:var(--ink-soft);font-size:.92rem}
+.chip{background:var(--chip);color:var(--green);font-weight:700;border-radius:999px;padding:.08rem .7rem;font-size:.85rem}
+.sample-chip{background:var(--gold-soft);color:var(--gold);font-weight:800;border-radius:999px;padding:.08rem .7rem;font-size:.85rem}
+.excerpt{color:var(--ink-soft);margin:.3rem 0 .8rem}
+.read-btn{display:inline-flex;align-items:center;min-height:2.6rem;padding:.45rem 1.1rem;border-radius:10px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:2rem 1.4rem;text-align:center;color:var(--ink-soft)}
+.empty .big{font-size:1.25rem;font-weight:800;color:var(--ink)}
+article.post{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.6rem;box-shadow:var(--shadow);margin:1.6rem 0}
+article.post h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.55;margin:.4rem 0 .6rem;color:var(--green)}
+article.post .body{font-size:1.13rem}
+article.post .body p{margin:0 0 1.1rem;text-align:justify}
+.share{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.share span{font-weight:800;align-self:center}
+.share a,.share button{font-family:inherit;display:inline-flex;align-items:center;min-height:2.6rem;padding:.45rem 1rem;border-radius:10px;border:1px solid var(--green-2);background:var(--surface-2);color:var(--green-2);font-weight:800;text-decoration:none;cursor:pointer;font-size:.95rem}
+.back{display:inline-flex;align-items:center;min-height:2.6rem;font-weight:800;text-decoration:none;margin-top:1.4rem}
+footer.site{margin-top:3rem;border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;text-align:center;color:var(--ink-soft)}
+footer.site .bn{font-weight:800;color:var(--green);font-size:1.15rem}
+footer.site a{font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(90px);background:var(--ink);color:var(--bg);padding:.8rem 1.5rem;border-radius:12px;font-weight:700;z-index:50;transition:transform .25s;max-width:92vw;text-align:center;visibility:hidden}
+.toast.show{transform:translateX(-50%);visibility:visible}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="আল আছদিক্বা — Al Asdiqqa">
+      <span class="bn">আল আছদিক্বা</span>
+      <span class="sub">Al Asdiqqa · <span class="ar">الأصدقاء</span></span>
+    </a>
+    <nav class="main" aria-label="প্রধান মেনু">
+      <a href="./">হোম</a>
+      <a href="./#fatwa">ফতোয়া ও লেখা</a>
+      <a href="blog.html" aria-current="page">কলমের আলো</a>
+      <a href="./#contact">যোগাযোগ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="ar ar-big">الأصدقاء</div>
+    <h1>কলমের আলো</h1>
+    <div class="en">আল আছদিক্বা / Al Asdiqqa / <span class="ar">الأصدقاء</span></div>
+    <p>দ্বীনি ভাবনা, আত্মশুদ্ধি, পরিবার ও সমাজ নিয়ে লেখা — কলমের আলোয় পথ চলা।</p>
+  </div>
+
+  <div id="app" aria-live="polite"></div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="bn">আল আছদিক্বা</div>
+    <div>Al Asdiqqa · <span class="ar">الأصدقاء</span></div>
+    <p>কোনো লেখা নিয়ে মতামত বা প্রশ্ন থাকলে <a href="https://m.me/61571624134643" target="_blank" rel="noopener">Messenger-এ যোগাযোগ করুন</a>।</p>
+    <p><a href="./">← আল আছদিক্বা ওয়েবসাইটে ফিরুন</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- BLOG-POSTS-START: evening sync regenerates this JSON from admin panel category "কলমের আলো" (title, description=body, subcategory=বিষয়, badge=তারিখ). Do not hand-edit between markers. -->
+<script type="application/json" id="blog-posts">
+[
+  {
+    "id": "welcome",
+    "title": "কলমের আলোতে স্বাগতম",
+    "category": "ঘোষণা",
+    "date": "৩১ ডিসেম্বর ২০২৬",
+    "sample": true,
+    "body": "আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ।\n\nআল আছদিক্বা ওয়েবসাইটের নতুন ব্লগ ‘কলমের আলো’-তে আপনাদের স্বাগতম। এখানে দ্বীনি ভাবনা, আত্মশুদ্ধি, পরিবার ও সমাজ নিয়ে লেখা প্রকাশিত হবে, ইনশাআল্লাহ।\n\nএটি একটি নমুনা লেখা — প্রথম আসল লেখাটি শীঘ্রই আসছে। দোয়ায় মনে রাখবেন।"
+  }
+]
+</script>
+<!-- BLOG-POSTS-END -->
+
+<script>
+(function(){
+  var posts = [];
+  try { posts = JSON.parse(document.getElementById('blog-posts').textContent) || []; } catch(e){ posts = []; }
+  var app = document.getElementById('app');
+  var toast = document.getElementById('toast');
+  var activeCat = '';
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function excerpt(body){
+    var t = String(body||'').replace(/\s+/g,' ').trim();
+    return t.length > 180 ? t.slice(0,180).trim() + '…' : t;
+  }
+  function metaHtml(p){
+    var h = '<div class="meta">';
+    if(p.category) h += '<span class="chip">' + esc(p.category) + '</span>';
+    if(p.date) h += '<span>📅 ' + esc(p.date) + '</span>';
+    if(p.sample) h += '<span class="sample-chip">নমুনা লেখা</span>';
+    return h + '</div>';
+  }
+  function shareHtml(p){
+    var url = location.origin + location.pathname + '#post-' + encodeURIComponent(p.id);
+    var text = p.title + ' | কলমের আলো — আল আছদিক্বা';
+    return '<div class="share"><span>শেয়ার করুন:</span>'
+      + '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '">Facebook</a>'
+      + '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text + '\n' + url) + '">WhatsApp</a>'
+      + '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url) + '">X</a>'
+      + '<button type="button" data-copy="' + esc(url) + '">লিংক কপি করুন</button>'
+      + '<a target="_blank" rel="noopener" href="https://m.me/61571624134643">Messenger</a>'
+      + '</div>';
+  }
+  function bindCopy(){
+    var btns = app.querySelectorAll('[data-copy]');
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener('click', function(){
+        var url = this.getAttribute('data-copy');
+        function done(){ toast.textContent = 'লিংক কপি হয়েছে ✅'; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show');},2200); }
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, done); }
+        else { var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+      });
+    }
+  }
+  function renderList(){
+    document.title = 'কলমের আলো — ব্লগ | আল আছদিক্বা — Al Asdiqqa';
+    var cats = [];
+    posts.forEach(function(p){ if(p.category && cats.indexOf(p.category)<0) cats.push(p.category); });
+    var h = '<div class="rule"></div><h2 class="sec">সব লেখা</h2>';
+    if(cats.length > 1){
+      h += '<div class="filters"><button type="button" data-cat="" class="' + (activeCat===''?'on':'') + '">সব</button>';
+      cats.forEach(function(c){ h += '<button type="button" data-cat="' + esc(c) + '" class="' + (activeCat===c?'on':'') + '">' + esc(c) + '</button>'; });
+      h += '</div>';
+    }
+    var list = posts.filter(function(p){ return !activeCat || p.category === activeCat; });
+    if(!list.length){
+      h += '<div class="empty"><p class="big">এখনো কোনো লেখা প্রকাশিত হয়নি</p><p>প্রথম লেখাটি শীঘ্রই আসছে, ইনশাআল্লাহ।</p></div>';
+    } else {
+      list.forEach(function(p){
+        h += '<div class="post-card">' + metaHtml(p)
+          + '<h3><a href="#post-' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a></h3>'
+          + '<p class="excerpt">' + esc(excerpt(p.body)) + '</p>'
+          + '<a class="read-btn" href="#post-' + encodeURIComponent(p.id) + '">পুরোটা পড়ুন →</a></div>';
+      });
+    }
+    app.innerHTML = h;
+    var fbtns = app.querySelectorAll('[data-cat]');
+    for(var i=0;i<fbtns.length;i++){
+      fbtns[i].addEventListener('click', function(){ activeCat = this.getAttribute('data-cat'); renderList(); });
+    }
+    window.scrollTo(0,0);
+  }
+  function renderPost(p){
+    document.title = p.title + ' | কলমের আলো — আল আছদিক্বা';
+    var paras = String(p.body||'').split(/\n\s*\n/).filter(function(s){return s.trim();})
+      .map(function(s){ return '<p>' + esc(s.trim()).replace(/\n/g,'<br>') + '</p>'; }).join('');
+    app.innerHTML = '<a class="back" href="#list">← সব লেখায় ফিরুন</a>'
+      + '<article class="post">' + metaHtml(p) + '<h1>' + esc(p.title) + '</h1>'
+      + '<div class="body">' + paras + '</div>' + shareHtml(p) + '</article>'
+      + '<a class="back" href="#list">← সব লেখায় ফিরুন</a>';
+    bindCopy();
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var m = /^#post-(.+)$/.exec(location.hash || '');
+    if(m){
+      var id = decodeURIComponent(m[1]);
+      for(var i=0;i<posts.length;i++){ if(String(posts[i].id) === id){ renderPost(posts[i]); return; } }
+    }
+    renderList();
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
