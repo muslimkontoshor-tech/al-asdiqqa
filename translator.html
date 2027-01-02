@@ -520,6 +520,9 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 .off-seg textarea{font-size:1.32rem;line-height:1.95;font-weight:600;border:0;padding:2px;min-height:0;background:transparent}
 .off-seg textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
 .off-note{border:2px solid var(--warn);background:var(--warn-bg);border-radius:14px;padding:14px;margin:12px 0;line-height:1.7;font-weight:600}
+.off-rep-warn{border:2px solid var(--warn);background:var(--warn-bg);border-radius:14px;padding:14px;margin:12px 0;line-height:1.7;font-weight:700}
+.off-rep-warn p{margin:0 0 12px}
+.off-rep-warn .btn{width:100%;min-height:64px;font-size:1.15rem;border-radius:12px}
 .off-rec-dot{display:inline-block;width:14px;height:14px;border-radius:999px;background:var(--err);margin-inline-end:10px;vertical-align:middle;animation:muka-voice-pulse 1s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.off-rec-dot{animation:none}.mode-btn{box-shadow:none}}
 </style>
@@ -1220,8 +1223,8 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 
   <label id="offModelLabel">২) মডেল বাছুন (প্রথমবার ডাউনলোড হবে, তারপর অফলাইন)</label>
   <div class="off-model-row" role="group" aria-labelledby="offModelLabel">
-    <button type="button" class="off-model" data-off-model="Xenova/whisper-tiny" aria-pressed="false">🐇 ছোট মডেল — দ্রুত<small>প্রথমবার ডাউনলোড প্রায় ৪৩ MB · ফোনে দ্রুত চলবে, ভুল একটু বেশি হতে পারে</small></button>
-    <button type="button" class="off-model active" data-off-model="Xenova/whisper-base" aria-pressed="true">🏆 বড় মডেল — ভালো<small>প্রথমবার ডাউনলোড প্রায় ৭৭ MB · লেখা তুলনামূলক ভালো, সময় একটু বেশি লাগবে</small></button>
+    <button type="button" class="off-model" data-off-model="Xenova/whisper-tiny" aria-pressed="false">🐇 ছোট মডেল — দ্রুত<small>প্রথমবার ডাউনলোড প্রায় ৪৩ MB · ফোনে দ্রুত চলবে, কিন্তু ভুল বেশি হতে পারে, একই কথা বারবার ঘোরার ভুলও বেশি হয়</small></button>
+    <button type="button" class="off-model active" data-off-model="Xenova/whisper-base" aria-pressed="true">🏆 বড় মডেল — ভালো (ডিফল্ট)<small>প্রথমবার ডাউনলোড প্রায় ৭৭ MB · লেখা ভালো হয়, একই কথা ঘোরার ভুল কম — এটাই ডিফল্ট রাখা হয়েছে, সময় একটু বেশি লাগতে পারে</small></button>
   </div>
   <button type="button" class="btn btn-ghost off-big-btn" id="offModelBtn">⬇ মডেল ডাউনলোড করে তৈরি রাখুন (প্রথমবার)</button>
   <p class="small" id="offModelStatus" role="status" aria-live="polite" style="font-weight:700"></p>
@@ -1242,12 +1245,16 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
   </div>
   <button type="button" class="btn btn-danger off-big-btn hidden" id="offStopBtn">⏸ থামান</button>
 
-  <p class="small" style="margin-top:12px">⚠ <b>সৎ সীমা:</b> অফলাইন লেখা Gemini-র মতো নিখুঁত নাও হতে পারে — কিছু শব্দ ভুল আসতে পারে, বিশেষ করে আওয়াজ অস্পষ্ট হলে বা আঞ্চলিক উচ্চারণে। মডেল যা শুনবে তাই লিখবে; আমরা নিজে থেকে বানিয়ে কিছু যোগ করব না। লেখা এলে শুনে যাচাই করে কার্ডেই ঠিক করে নিন।</p>
+  <p class="small" style="margin-top:12px">⚠ <b>সৎ সীমা:</b> অফলাইন লেখা Gemini-র মতো নিখুঁত নাও হতে পারে — কিছু শব্দ ভুল আসতে পারে, বিশেষ করে আওয়াজ অস্পষ্ট হলে বা আঞ্চলিক উচ্চারণে। মডেল যা শুনবে তাই লিখবে; আমরা নিজে থেকে বানিয়ে কিছু যোগ করব না। লেখা এলে শুনে যাচাই করে কার্ডেই ঠিক করে নিন। নীরব অংশ নিজে ছেঁটে ফেলা হয়, যাতে নীরবতায় বানিয়ে লেখা না আসে; তবু একই কথা বারবার ঘুরলে তা কেটে সতর্ক লেখা দেখানো হবে।</p>
 </section>
 
 <section class="card" aria-label="অফলাইন লেখার ফলাফল">
   <h2>📝 লেখা</h2>
   <p class="hint">লেখা বড় স্পষ্ট অক্ষরে কার্ডে কার্ডে আসবে। যেকোনো কার্ডে চাপ দিয়ে <b>নিজে ঠিক/সম্পাদনা</b> করা যাবে — কপি ও ডাউনলোডে ঠিক করাটাই যাবে। লেখা এই পেজ খোলা থাকা পর্যন্তই থাকবে, তাই শেষ হলে কপি বা ডাউনলোড করে রাখুন।</p>
+  <div class="off-rep-warn hidden" id="offRepWarn" role="alert">
+    <p>⚠ একই কথা বারবার ঘুরেছে অথবা আওয়াজ ঠিকমতো বোঝা যায়নি — ঘোরা অংশ কেটে দেওয়া হয়েছে। আওয়াজ অস্পষ্ট হলে এমন হতে পারে, অনলাইন (Gemini) দিয়ে আবার চেষ্টা করুন। সেখানে একই ফাইলটা আবার দিন, অথবা মাইকে আবার বলুন।</p>
+    <button type="button" class="btn btn-primary" id="offOnlineBtn">🌐 অনলাইন (Gemini) দিয়ে আবার চেষ্টা করুন</button>
+  </div>
   <div class="toolbar">
     <button type="button" class="btn btn-primary" id="offCopyBtn" disabled>📋 লেখা কপি করুন</button>
     <button type="button" class="btn btn-ghost" id="offDlTxt" disabled>⬇ লেখা ডাউনলোড (.txt)</button>
@@ -10628,7 +10635,7 @@ var state={
   pipe:null, pipeModel:"",
   busy:false, stop:false,
   recording:false, recorder:null, recStream:null, recChunks:[], recTimer:null, recStart:0,
-  segments:[], sourceName:""
+  segments:[], sourceName:"", panel:"audio", repWarn:false
 };
 
 /* ---------- অনলাইন / অফলাইন বাছাই ---------- */
@@ -10657,6 +10664,7 @@ setupPanel("yt");
 
 function setMode(key,mode){
   var p=panels[key]; if(!p.el) return;
+  state.panel=key;
   document.querySelectorAll('.mode-btn[data-mode-panel="'+key+'"]').forEach(function(b){
     var on=b.getAttribute("data-mode")===mode;
     b.classList.toggle("active",on);
@@ -10730,6 +10738,120 @@ function setBusy(on,showStop){
   var stop=$("offStopBtn"); if(stop) stop.classList.toggle("hidden",!(on&&showStop));
   document.querySelectorAll("[data-off-lang],[data-off-model]").forEach(function(b){ b.disabled=on; });
 }
+
+/* ---------- নীরবতা ছাঁটা (শক্তি-ভিত্তিক VAD) ----------
+   নীরব/অস্পষ্ট অংশে Whisper বানিয়ে লেখে ও একই কথা ঘোরায় — তাই শুধু
+   আওয়াজ আছে এমন অংশই মডেলকে দেওয়া হয়, ছোট ছোট অংশে (সর্বোচ্চ ১৫ সেকেন্ড)। */
+function prepareSpeech(samples){
+  var SR=16000, total=samples.length/SR, peak=0, i, f;
+  for(i=0;i<samples.length;i++){ var a=Math.abs(samples[i]); if(a>peak) peak=a; }
+  var gain=1;
+  if(peak>0.003 && peak<0.7) gain=Math.min(0.9/peak,6);
+  var FRAME=320; /* ২০ মিলিসেকেন্ড */
+  var frames=Math.max(1,Math.floor(samples.length/FRAME));
+  var rms=new Float32Array(frames);
+  for(f=0;f<frames;f++){
+    var sum=0, base=f*FRAME;
+    for(i=0;i<FRAME;i++){ var v=samples[base+i]*gain; sum+=v*v; }
+    rms[f]=Math.sqrt(sum/FRAME);
+  }
+  var sorted=Array.prototype.slice.call(rms).sort(function(x,y){ return x-y; });
+  function pct(q){ return sorted[Math.min(frames-1,Math.max(0,Math.floor(frames*q)))]; }
+  var noise=pct(0.10), loud=pct(0.95);
+  var thr=Math.max(0.008,noise*2.5);
+  if(loud>0.03) thr=Math.min(thr,loud*0.5);
+  /* আওয়াজওয়ালা টানা অংশ বের করা; ০.৭ সেকেন্ড পর্যন্ত ফাঁক জোড়া লাগে */
+  var regions=[], cur=null;
+  for(f=0;f<frames;f++){
+    if(rms[f]>=thr){
+      if(!cur) cur={ start:f*0.02, end:(f+1)*0.02, voiced:1 };
+      else { cur.end=(f+1)*0.02; cur.voiced++; }
+    }else if(cur && (f+1)*0.02-cur.end>0.7){
+      regions.push(cur); cur=null;
+    }
+  }
+  if(cur) regions.push(cur);
+  /* খটখট শব্দের মতো খুব ছোট টুকরো বাদ; দুই পাশে ০.২৫ সেকেন্ড বাড়তি */
+  var padded=[];
+  regions.forEach(function(r){
+    if(r.voiced*0.02<0.18) return;
+    var s2=Math.max(0,r.start-0.25), e2=Math.min(total,r.end+0.25);
+    var last=padded[padded.length-1];
+    if(last && s2<=last.end) last.end=Math.max(last.end,e2);
+    else padded.push({ start:s2, end:e2 });
+  });
+  var voicedSec=0;
+  padded.forEach(function(r){ voicedSec+=r.end-r.start; });
+  /* লম্বা অংশ সর্বোচ্চ ১৫ সেকেন্ডের টুকরোয়; কাটা হয় কাছের সবচেয়ে নীরব জায়গায় */
+  var pieces=[];
+  padded.forEach(function(r){
+    var s3=r.start;
+    while(r.end-s3>15){
+      var target=s3+15, best=target, bestVal=Infinity;
+      for(var t=s3+10;t<=Math.min(r.end-2,target+1.5);t+=0.1){
+        var fr=Math.floor(t/0.02), val=0, c=0;
+        for(var j=-2;j<=2;j++){ var idx=fr+j; if(idx>=0&&idx<frames){ val+=rms[idx]; c++; } }
+        val=c?val/c:0;
+        if(val<bestVal){ bestVal=val; best=t; }
+      }
+      pieces.push({ start:s3, end:best });
+      s3=best;
+    }
+    if(r.end-s3>=0.3) pieces.push({ start:s3, end:r.end });
+    else if(pieces.length) pieces[pieces.length-1].end=r.end;
+  });
+  return { gain:gain, pieces:pieces, voicedSec:voicedSec, totalSec:total };
+}
+
+/* ---------- একই কথা ঘোরা কেটে ফেলা ---------- */
+function normWord(w){
+  return String(w||"").toLowerCase().replace(/[.,!?।,;:()\[\]{}"'“”‘’«»\-–—…·•|/\\]+/g,"");
+}
+function cleanRepetition(text){
+  var cut=false;
+  var t=String(text||"").trim();
+  t=t.replace(/(.)\1{7,}/g,function(m,c){ cut=true; return c+c; });
+  var words=t.split(/\s+/).filter(function(w){ return w; });
+  var keys=words.map(normWord);
+  var out=[], i=0;
+  while(i<words.length){
+    var found=null;
+    for(var n=1;n<=8 && i+n<=words.length;n++){
+      if(!keys[i]) continue;
+      var phrase=keys.slice(i,i+n).join("\u0001");
+      if(!phrase.replace(/\u0001/g,"")) continue;
+      var reps=1;
+      while(i+(reps+1)*n<=words.length &&
+            keys.slice(i+reps*n,i+(reps+1)*n).join("\u0001")===phrase) reps++;
+      if(reps>=(n===1?5:3)){ found={ n:n, reps:reps }; break; }
+    }
+    if(found){
+      for(var k=0;k<2*found.n;k++) out.push(words[i+k]);
+      i+=found.reps*found.n;
+      cut=true;
+    }else{
+      out.push(words[i]);
+      i++;
+    }
+  }
+  t=out.join(" ").trim();
+  if(t && !/[A-Za-z\u0980-\u09FF\u0600-\u06FF0-9]/.test(t)) t="";
+  return { text:t, cut:cut };
+}
+function scriptMismatch(text){
+  var bn=(text.match(/[\u0980-\u09FF]/g)||[]).length;
+  var ar=(text.match(/[\u0600-\u06FF]/g)||[]).length;
+  var la=(text.match(/[A-Za-z]/g)||[]).length;
+  var tot=bn+ar+la;
+  if(tot<24) return false;
+  if(state.lang==="bengali") return bn/tot<0.3;
+  if(state.lang==="english") return la/tot<0.3;
+  return ar/tot<0.3;
+}
+$("offOnlineBtn").addEventListener("click",function(){
+  setMode(state.panel||"audio","online");
+  window.scrollTo({ top:0 });
+});
 
 /* ---------- Whisper লাইব্রেরি + মডেল ---------- */
 function loadLib(){
@@ -10845,6 +10967,7 @@ function renderSegments(){
     });
   });
   $("offEmptyState").classList.toggle("hidden",state.segments.length>0);
+  var warn=$("offRepWarn"); if(warn) warn.classList.toggle("hidden",!state.repWarn);
   refreshResultButtons();
 }
 function fullText(){
@@ -10853,9 +10976,10 @@ function fullText(){
 }
 function refreshResultButtons(){
   var has=!!fullText();
-  ["offCopyBtn","offDlTxt","offDlSrt","offClearBtn"].forEach(function(id){
+  ["offCopyBtn","offDlTxt","offDlSrt"].forEach(function(id){
     var el=$(id); if(el) el.disabled=!has;
   });
+  var clr=$("offClearBtn"); if(clr) clr.disabled=!(has||state.repWarn);
   var info=$("offResultInfo");
   if(info) info.textContent=has
     ? "✓ লেখা তৈরি"+(state.sourceName?" — "+state.sourceName:"")+" · "+bn(state.segments.length)+" অংশ · ভাষা: "+LANG_BN[state.lang]+"। ভুল থাকলে কার্ডেই ঠিক করুন, তারপর কপি/ডাউনলোড করুন।"
@@ -10863,49 +10987,76 @@ function refreshResultButtons(){
 }
 function transcribe(samples,duration,name){
   state.stop=false;
-  state.segments=[]; state.sourceName=name||"";
+  state.segments=[]; state.sourceName=name||""; state.repWarn=false;
   renderSegments();
   setBusy(true,true);
-  var CHUNK=30, STEP=25, SR=16000;
-  var total=samples.length/SR;
-  var starts=[];
-  for(var t=0;t<total;t+=STEP){ starts.push(t); if(t+CHUNK>=total) break; }
-  if(!starts.length) starts=[0];
-  setStatus("মডেল তৈরি হচ্ছে…");
+  var SR=16000;
+  /* আগে নীরবতা ছাঁটা — নীরব অংশ মডেলকে দিলেই বানিয়ে লেখা ও একই কথা ঘোরে */
+  var prep=prepareSpeech(samples);
+  var pieces=prep.pieces, total=prep.totalSec;
+  if(!pieces.length){
+    state.repWarn=true;
+    renderSegments();
+    setBusy(false);
+    setStatus("কোনো স্পষ্ট আওয়াজ পাওয়া যায়নি — নীরব বা খুব অস্পষ্ট অংশে বানিয়ে লেখা হয়নি। আওয়াজ বাড়িয়ে বা মাইকের কাছে থেকে আবার চেষ্টা করুন, অথবা নিচের বোতামে অনলাইন (Gemini) দিয়ে চেষ্টা করুন।");
+    return Promise.resolve();
+  }
+  var trimNote=(prep.voicedSec<total-3)
+    ? "নীরব অংশ ছেঁটে "+fmtTime(prep.voicedSec)+" আওয়াজ শোনা হচ্ছে। "
+    : "";
+  setStatus(trimNote+"মডেল তৈরি হচ্ছে…");
   return getPipeline().then(function(pipe){
     var chain=Promise.resolve();
-    starts.forEach(function(start,idx){
+    pieces.forEach(function(piece,idx){
       chain=chain.then(function(){
         if(state.stop) return null;
-        var end=Math.min(total,start+CHUNK);
+        var start=piece.start, end=Math.min(total,piece.end);
         var part=samples.slice(Math.floor(start*SR),Math.floor(end*SR));
-        setProgress(idx/starts.length*100,"",
-          "অংশ "+bn(idx+1)+" / "+bn(starts.length)+" · "+fmtTime(start)+" থেকে "+fmtTime(end)+" শোনা হচ্ছে…");
-        setStatus("🎧 শুনে লেখা বের হচ্ছে ("+LANG_BN[state.lang]+")… পেজটা খোলা রাখুন।");
+        if(prep.gain!==1){
+          for(var i=0;i<part.length;i++) part[i]*=prep.gain;
+        }
+        setProgress(idx/pieces.length*100,"",
+          "অংশ "+bn(idx+1)+" / "+bn(pieces.length)+" · "+fmtTime(start)+" থেকে "+fmtTime(end)+" শোনা হচ্ছে…");
+        setStatus("🎧 "+trimNote+"শুনে লেখা বের হচ্ছে ("+LANG_BN[state.lang]+")… পেজটা খোলা রাখুন।");
         return pipe(part,{
           language:state.lang,
           task:"transcribe",
-          return_timestamps:true
+          return_timestamps:true,
+          /* একই কথা ঘোরা আটকানো: greedy (temperature 0) + repetition শাস্তি */
+          do_sample:false,
+          temperature:0,
+          repetition_penalty:1.1,
+          no_repeat_ngram_size:3,
+          max_new_tokens:Math.min(320,Math.max(96,Math.round((end-start)*14)))
         }).then(function(out){
           var chunks=(out&&out.chunks&&out.chunks.length)
             ? out.chunks
             : [{ timestamp:[0,end-start], text:(out&&out.text)||"" }];
-          var isLast=(idx===starts.length-1);
           chunks.forEach(function(c){
             var ts=c.timestamp||[0,null];
-            var s=start+(ts[0]||0);
-            var e=start+(ts[1]!=null?ts[1]:Math.min(CHUNK,(ts[0]||0)+2));
-            if(e>total) e=total;
-            /* overlap অংশের লেখা পরের অংশে আবার আসবে — এখানে বাদ */
-            if(!isLast && s>=start+STEP) return;
-            var text=String(c.text||"").trim();
+            var s2=start+(ts[0]||0);
+            var e2=start+(ts[1]!=null?ts[1]:Math.min(end-start,(ts[0]||0)+2));
+            if(e2>end) e2=end;
+            if(s2>=end) return;
+            var cleaned=cleanRepetition(c.text);
+            if(cleaned.cut) state.repWarn=true;
+            var text=cleaned.text;
             if(!text) return;
-            state.segments.push({ start:s, end:Math.max(e,s+0.5), text:text });
+            /* পরপর একই লেখা তিনবার এলে তৃতীয়টা থেকে বাদ — ঘোরার লক্ষণ */
+            var key=text.split(/\s+/).map(normWord).join(" ");
+            var same=0;
+            for(var j=state.segments.length-1;j>=0;j--){
+              var k2=state.segments[j].text.split(/\s+/).map(normWord).join(" ");
+              if(k2===key) same++; else break;
+            }
+            if(same>=2){ state.repWarn=true; return; }
+            state.segments.push({ start:s2, end:Math.max(e2,s2+0.5), text:text });
           });
+          if(scriptMismatch(fullText())) state.repWarn=true;
           state.segments.sort(function(a,b){ return a.start-b.start; });
           renderSegments();
-          setProgress((idx+1)/starts.length*100,"",
-            "অংশ "+bn(idx+1)+" / "+bn(starts.length)+" হয়ে গেছে");
+          setProgress((idx+1)/pieces.length*100,"",
+            "অংশ "+bn(idx+1)+" / "+bn(pieces.length)+" হয়ে গেছে");
           return sleep(10);
         });
       });
@@ -10915,10 +11066,14 @@ function transcribe(samples,duration,name){
     setProgress(null);
     if(state.stop){
       setStatus("⏸ থামানো হয়েছে। যতটুকু লেখা হয়েছে নিচে আছে — কপি/ডাউনলোড করা যাবে।");
+    }else if(fullText() && state.repWarn){
+      setStatus("✅ লেখা বের হয়েছে, তবে একই কথা ঘোরা অংশ কেটে দেওয়া হয়েছে — নিচের সতর্ক লেখাটা দেখুন। শুনে যাচাই করে ভুল থাকলে কার্ডেই ঠিক করুন।");
     }else if(fullText()){
       setStatus("✅ লেখা বের হয়ে গেছে। শুনে যাচাই করে ভুল থাকলে কার্ডেই ঠিক করুন।");
     }else{
-      setStatus("কোনো কথা শোনা যায়নি — আওয়াজ স্পষ্ট ছিল কিনা, আর ভাষা ঠিক বাছা হয়েছে কিনা দেখে আবার চেষ্টা করুন।");
+      state.repWarn=true;
+      renderSegments();
+      setStatus("কোনো কথা ঠিকমতো শোনা যায়নি — আওয়াজ স্পষ্ট ছিল কিনা, আর ভাষা ঠিক বাছা হয়েছে কিনা দেখে আবার চেষ্টা করুন, অথবা অনলাইন (Gemini) দিয়ে চেষ্টা করুন।");
     }
   }).catch(function(e){
     setProgress(null);
@@ -11071,7 +11226,7 @@ $("offDlSrt").addEventListener("click",function(){
 });
 $("offClearBtn").addEventListener("click",function(){
   if(state.busy) return;
-  state.segments=[]; state.sourceName="";
+  state.segments=[]; state.sourceName=""; state.repWarn=false;
   renderSegments(); setStatus("");
 });
 
