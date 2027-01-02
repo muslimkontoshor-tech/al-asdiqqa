@@ -494,6 +494,34 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 .audio-qitem{scroll-margin-top:104px}
 .audio-qitem.arb-flash{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:560px){.audio-run-banner{left:8px;right:8px}.audio-run-banner .arb-text{font-size:.88rem}.audio-run-banner .arb-stop{padding:6px 10px}}
+/* ===== অনলাইন (Gemini) / অফলাইন বাংলা বাছাই — অডিও ও YouTube বিভাগের ভিতরে ===== */
+.mode-switch{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.mode-btn{flex:1 1 170px;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 12px;font-weight:800;cursor:pointer;min-height:84px;font-size:1.22rem;line-height:1.45;color:var(--text);box-shadow:0 3px 10px rgba(20,32,28,.07)}
+.mode-btn small{display:block;font-weight:600;font-size:.88rem;color:var(--muted);margin-top:3px;line-height:1.55}
+.mode-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mode-btn.active small{color:inherit;opacity:.88}
+@media (prefers-color-scheme: dark){.mode-btn.active{color:#06231f}}
+.off-lang-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 4px}
+@media(max-width:560px){.off-lang-row{grid-template-columns:1fr 1fr}}
+.off-lang{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 8px;font-weight:800;cursor:pointer;min-height:78px;font-size:1.18rem;line-height:1.45;color:var(--text)}
+.off-lang small{display:block;font-weight:600;font-size:.95rem;color:var(--muted)}
+.off-lang.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.off-lang.active small{color:inherit;opacity:.88}
+@media (prefers-color-scheme: dark){.off-lang.active{color:#06231f}}
+.off-model-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.off-model{flex:1 1 200px;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 12px;font-weight:800;cursor:pointer;min-height:80px;font-size:1.1rem;line-height:1.5;color:var(--text);text-align:start}
+.off-model small{display:block;font-weight:600;font-size:.9rem;color:var(--muted)}
+.off-model.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent2)}
+.off-model.active small{color:inherit;opacity:.85}
+.off-big-btn{width:100%;min-height:70px;font-size:1.22rem;border-radius:14px;margin:8px 0}
+.off-seg{background:#ffffff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(20,32,28,.07)}
+@media (prefers-color-scheme: dark){.off-seg{background:var(--surface)}}
+.off-seg-time{display:inline-block;font-weight:800;color:var(--accent2);background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:999px;padding:4px 14px;font-size:.98rem;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.off-seg textarea{font-size:1.32rem;line-height:1.95;font-weight:600;border:0;padding:2px;min-height:0;background:transparent}
+.off-seg textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.off-note{border:2px solid var(--warn);background:var(--warn-bg);border-radius:14px;padding:14px;margin:12px 0;line-height:1.7;font-weight:600}
+.off-rec-dot{display:inline-block;width:14px;height:14px;border-radius:999px;background:var(--err);margin-inline-end:10px;vertical-align:middle;animation:muka-voice-pulse 1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.off-rec-dot{animation:none}.mode-btn{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -520,8 +548,8 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
   <button type="button" class="tile" data-view="muka" style="--tile:#0f766e;--tile-soft:#e6f4f1"><span class="ic">🗣️</span><span class="tt">মুকালামা প্র্যাকটিস</span><span class="ds">তিন খণ্ডের পাঠ + Gemini Live</span></button>
   <button type="button" class="tile" data-view="shelf" style="--tile:#854d0e;--tile-soft:#fef3c7"><span class="ic">📚</span><span class="tt">বইয়ের তাক</span><span class="ds">আসল বইয়ের মতো পৃষ্ঠা উল্টে পড়ুন</span></button>
   <button type="button" class="tile" data-view="learn" style="--tile:#1d4ed8;--tile-soft:#dbeafe"><span class="ic">🎧</span><span class="tt">ভিডিও থেকে ভাষা শিখুন</span><span class="ds">সাবটাইটেল, শব্দের অর্থ, শোনা ও বলা</span></button>
-  <button type="button" class="tile" data-view="yt" style="--tile:#be123c;--tile-soft:#ffe4e6"><span class="ic">▶️</span><span class="tt">YouTube বয়ান</span><span class="ds">লিংক থেকে লেখা, অনুবাদ, সাবটাইটেল</span></button>
-  <button type="button" class="tile" data-view="audio" style="--tile:#7c3aed;--tile-soft:#ede9fe"><span class="ic">🎙️</span><span class="tt">অডিও থেকে লেখা</span><span class="ds">একসাথে একাধিক অডিও/ভিডিও থেকে লেখা ও অনুবাদ</span></button>
+  <button type="button" class="tile" data-view="yt" style="--tile:#be123c;--tile-soft:#ffe4e6"><span class="ic">▶️</span><span class="tt">YouTube বয়ান</span><span class="ds">ভিতরে দুটো অপশন: 🌐 অনলাইন (Gemini) · 📴 অফলাইন বাংলা</span></button>
+  <button type="button" class="tile" data-view="audio" style="--tile:#7c3aed;--tile-soft:#ede9fe"><span class="ic">🎙️</span><span class="tt">অডিও থেকে লেখা</span><span class="ds">ভিতরে দুটো অপশন: 🌐 অনলাইন (Gemini) · 📴 অফলাইন বাংলা</span></button>
   <button type="button" class="tile" data-view="text" style="--tile:#0369a1;--tile-soft:#e0f2fe"><span class="ic">📝</span><span class="tt">লেখা / HTML অনুবাদ</span><span class="ds">শামেলা HTML ও পেস্ট করা লেখা</span></button>
   <button type="button" class="tile" data-view="projects" style="--tile:#a16207;--tile-soft:#fef9c3"><span class="ic">📁</span><span class="tt">আমার প্রজেক্ট</span><span class="ds">সংরক্ষিত সব কাজ</span></button>
   <button type="button" class="tile" data-view="settings" style="--tile:#475569;--tile-soft:#e2e8f0"><span class="ic">⚙️</span><span class="tt">সেটিংস / Key</span><span class="ds">Gemini key, ভাষা ও ফন্ট</span></button>
@@ -826,6 +854,10 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 
 <!-- ============ MODE 3: YouTube ============ -->
 <div id="panelYt" class="hidden">
+<div class="mode-switch" role="group" aria-label="YouTube বিভাগে কোন সিস্টেমে লেখা বের করবেন বাছুন">
+  <button type="button" class="mode-btn active" data-mode-panel="yt" data-mode="online" aria-pressed="true">🌐 অনলাইন (Gemini)<small>YouTube লিংক থেকে লেখা · ইন্টারনেট + key লাগবে · আগের সিস্টেম</small></button>
+  <button type="button" class="mode-btn" data-mode-panel="yt" data-mode="offline" aria-pressed="false">📴 অফলাইন বাংলা<small>নতুন · ইন্টারনেট/key ছাড়া · বাংলা, উর্দু, ইংরেজি, আরবি</small></button>
+</div>
 
 <!-- ===== video language learning (on top of the YouTube tab) ===== -->
 <section class="card" id="learnSection" aria-label="ভিডিও থেকে ভাষা শিখুন" style="border:2px solid var(--accent)">
@@ -1000,6 +1032,10 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
 
 <!-- ============ MODE 4: Audio ============ -->
 <div id="panelAudio" class="hidden">
+<div class="mode-switch" role="group" aria-label="অডিও বিভাগে কোন সিস্টেমে লেখা বের করবেন বাছুন">
+  <button type="button" class="mode-btn active" data-mode-panel="audio" data-mode="online" aria-pressed="true">🌐 অনলাইন (Gemini)<small>অডিও/ভিডিও ফাইল থেকে লেখা ও অনুবাদ · ইন্টারনেট + key লাগবে · আগের সিস্টেম</small></button>
+  <button type="button" class="mode-btn" data-mode-panel="audio" data-mode="offline" aria-pressed="false">📴 অফলাইন বাংলা<small>নতুন · ইন্টারনেট/key ছাড়া · বাংলা, উর্দু, ইংরেজি, আরবি</small></button>
+</div>
 <section class="card" aria-label="অডিও ফাইল">
   <h2>অডিও থেকে লেখা — ফাইল দিন, লেখা / অনুবাদ / সাবটাইটেল নিন</h2>
   <p class="hint">বয়ান/ওয়াজ/লেকচারের অডিও বা ভিডিও ফাইল (MP3, WAV, M4A, MP4সহ যেকোনো ফরম্যাট, <b>যেকোনো আকারের — ২–৩ ঘণ্টার লম্বা বয়ানও</b>) দিলে Gemini শুনে পুরো কথা লিখে দেবে (ট্রান্সক্রিপ্ট, সময়সহ)। <b>ফাইল ভাগ করতে হবে না</b> — বড়/লম্বা ফাইল নিজে নিজে ছোট ছোট অংশে ভাগ হয়ে একসাথে কয়েকটা করে (সমান্তরালে) যাবে — তাই তাড়াতাড়ি হবে, আর কোন অংশ হয়ে গেল তা সাথে সাথে নিচে দেখা যাবে; শেষে সব অংশের লেখা সময়সহ জোড়া লেগে পুরো ট্রান্সক্রিপ্ট হবে। যে ভাষায় বলা হয়েছে লেখা সেই ভাষার হরফেই থাকবে — <b>আরবি আরবি হরফে, বাংলা বাংলায়, উর্দু উর্দুতে, হিন্দি দেবনাগরীতে, ফার্সি ফার্সিতে</b>; মিশ্র বক্তব্যে প্রতিটা অংশ নিজের লিপিতে থাকবে, আরবি কথা বাংলায় লেখা হবে না। সিলেটি বা আঞ্চলিক উচ্চারণ হলেও বুঝে সঠিক বাংলা শব্দ বসবে। আরবি উদ্ধৃতি (কুরআন/হাদিস/দোয়া) অনুবাদ না করে আরবিতেই থাকবে — যেমন <b>أعوذ بالله من الشيطان الرجيم، بسم الله الرحمن الرحيم</b> কখনোই বাংলায় “আউযুবিল্লাহ…” লেখা হবে না; লেখা আসার পর <b>দ্বিতীয় যাচাই ধাপে পুরো অংশটা আবার শুনে প্রতিটা শব্দ যাচাই</b> করা হবে — ভুল শব্দ, ভুল লিপি (আরবি/উর্দু/হিন্দি/ফার্সি নিজ নিজ হরফে আছে কিনা), নাম ও পরিভাষা ঠিক করে নেওয়া হবে; শুধু সন্দেহজনক লাইন নয়, <b>সব লাইনই</b> যাচাই হবে, আর অংশগুলো সমান্তরালে চলায় গতি থেমে যাবে না। লেখা সবসময় <b>অডিওর একদম শুরু (০:০০) থেকে</b> হবে — শুরুর <b>খুতবা/হামদ/দরুদ বাদ যাবে না</b>, প্রথম অংশটা ছোট করে আলাদাভাবে শোনা হয় যাতে শুরুটা ঠিকমতো আসে। বিশুদ্ধতার জন্য ডিফল্টে <b>সবচেয়ে শক্তিশালী মডেল (gemini-4-carbon)</b> ব্যবহার হয়; পাঠানোর আগে অডিও <b>mono করে আওয়াজ সমান (loudness normalize)</b> করা হয়, অতিরিক্ত সংকোচন করা হয় না, আর বড় ফাইলের অংশের মাঝে <b>১২ সেকেন্ড overlap</b> রেখে জোড়া দেওয়া হয় যাতে সীমানায় কোনো শব্দ হারিয়ে না যায়। আওয়াজ অস্পষ্ট হলেও মন দিয়ে শুনে স্পষ্ট বুঝে লেখা হবে, কিন্তু <b>বানানো কথা কখনো নয়</b> — শোনা না গেলে [অস্পষ্ট] থাকবে — কোন মডেলে চলছে পর্দায় দেখা যাবে, নিচে মডেল বদলানোর অপশনও আছে। আর অস্পষ্ট জায়গায় <b>[অস্পষ্ট]</b> লেখা আসবে। তারপর চাইলে অনুবাদ ও SRT সাবটাইটেল ডাউনলোড করা যাবে। লেখা <b>সাদা কার্ডে কার্ডে বড় স্পষ্ট অক্ষরে</b> সাজানো থাকবে (একই কার্ডে মূল লেখা ও নিচে অনুবাদ); নিচে আটকানো <b>প্লেয়ারে শুনে যাচাই</b> করা যাবে — বাজতে থাকলে চলতি কার্ড হালকা রঙের হবে আর চলতি শব্দটা <b>হলুদ রঙে জ্বলে</b> শব্দে শব্দে এগোবে, কার্ডের ▶ সময়ে চাপ দিলে সেখান থেকে বাজবে, ভুল থাকলে ✏️ কলমের চিহ্নে ঠিক করা যাবে; আর পুরো লেখা <b>📦 ZIP, 📄 PDF ও 📝 Word</b> — তিনভাবেই ডাউনলোড হবে; চাইলে <b>মিনিট/সময়সহ</b>, চাইলে <b>মিনিট ছাড়া শুধু লেখা</b>। <b>একসাথে একাধিক ফাইলও দেওয়া যাবে</b> — Choose file-এ অনেকগুলো বয়ান একসাথে বেছে নিন, পরে আরও যোগও করা যাবে; শুরু করলে ফাইলগুলো <b>একে একে নিজে নিজে</b> ট্রান্সক্রাইব ও অনুবাদ হয়ে যাবে — ১০টা দিলে ১০টাই হবে, মাঝে থামবে না। <b>অন্য টাইলে বা অন্য কাজে গেলেও পেছনে কাজ চলতে থাকবে</b> (শুধু এই পেজটা খোলা রাখুন); কোন ফাইল চলছে আর কয়টার কয়টা হলো পর্দার নিচের ছোট বারে দেখা যাবে — বারে চাপ দিলে চলমান ফাইলে যাবেন, ✕ চাপলে বার লুকাবে কিন্তু কাজ চলতেই থাকবে। <b>একটা ফাইল শেষ হয়ে দ্বিতীয়টার কাজ চলার সময় শেষ হওয়াটা খুলে কার্ড/প্লেয়ার/✏️ কলমে ঠিক করা ও ডাউনলোড করা যাবে</b> — পেছনের কাজে বাধা পড়বে না। একটা ব্যর্থ হলে বাকিগুলো চলবে। প্রতিটা ফাইলের লেখা আলাদা করে দেখা ও আলাদা ZIP/PDF/Word ডাউনলোড করা যাবে, সব ফাইলের লেখা একসাথেও ডাউনলোড হবে।</p>
@@ -1164,6 +1200,64 @@ body.audio-running.audio-player-on #toastStack{bottom:calc(var(--abp-h,150px) + 
     </div>
   </div>
 </dialog>
+</div>
+
+<!-- ============ অফলাইন বাংলা (অডিও ও YouTube — দুই বিভাগেই একই জায়গা) ============ -->
+<div id="offlineShared" class="hidden">
+<section class="card" aria-label="অফলাইন বাংলা লেখা" style="border:2px solid var(--accent)">
+  <h2 style="font-size:1.35rem">📴 অফলাইন বাংলা — ইন্টারনেট ছাড়া শুনে লেখা</h2>
+  <p class="hint" style="color:var(--text);font-size:1rem">এটা <b>নতুন যুক্ত করা</b> সিস্টেম। <b>প্রথমবার</b> শুধু একটা মডেল ডাউনলোড হবে (আকার নিচে MB-তে লেখা আছে, তখন ইন্টারনেট লাগবে)। মডেলটা এই ফোন/কম্পিউটারের ব্রাউজারেই সেভ থাকবে — <b>তারপর ইন্টারনেট ছাড়াই চলবে</b>। আওয়াজ এই ডিভাইসেই থাকে, <b>বাইরে কোথাও যায় না</b>, আর <b>কোনো key লাগে না</b>। মাইকে বলে অথবা অডিও/ভিডিও ফাইল দিয়ে লেখা বের করা যাবে।</p>
+  <div class="off-note hidden" id="offYtNote">▶️ <b>YouTube নিয়ে সৎ কথা:</b> YouTube-এর ভিডিও আনতে <b>ইন্টারনেট লাগবেই</b> — অফলাইনে YouTube লিংক চলবে না, ব্রাউজার YouTube থেকে সরাসরি আওয়াজ নামাতেও পারে না। YouTube লিংকের জন্য উপরের <b>🌐 অনলাইন (Gemini)</b> অপশনটাই ব্যবহার করুন। আর ভিডিওটা যদি ফাইল হিসেবে আপনার কাছে থাকে, সেই <b>ফাইলটা এখানে দিলে অফলাইনেই</b> লেখা বের হবে; মাইকে বললেও অফলাইনে চলবে।</div>
+
+  <label id="offLangLabel">১) কোন ভাষায় বলা হবে? ভাষা বাছুন</label>
+  <div class="off-lang-row" role="group" aria-labelledby="offLangLabel">
+    <button type="button" class="off-lang active" data-off-lang="bengali" aria-pressed="true">🇧🇩 বাংলা<small>বাংলা · ডিফল্ট</small></button>
+    <button type="button" class="off-lang" data-off-lang="urdu" aria-pressed="false">📜 উর্দু<small>اردو</small></button>
+    <button type="button" class="off-lang" data-off-lang="english" aria-pressed="false">🇬🇧 ইংরেজি<small>English</small></button>
+    <button type="button" class="off-lang" data-off-lang="arabic" aria-pressed="false">🕌 আরবি<small>العربية</small></button>
+  </div>
+  <p class="small" id="offLangNow" role="status" aria-live="polite" style="font-weight:700"></p>
+
+  <label id="offModelLabel">২) মডেল বাছুন (প্রথমবার ডাউনলোড হবে, তারপর অফলাইন)</label>
+  <div class="off-model-row" role="group" aria-labelledby="offModelLabel">
+    <button type="button" class="off-model" data-off-model="Xenova/whisper-tiny" aria-pressed="false">🐇 ছোট মডেল — দ্রুত<small>প্রথমবার ডাউনলোড প্রায় ৪৩ MB · ফোনে দ্রুত চলবে, ভুল একটু বেশি হতে পারে</small></button>
+    <button type="button" class="off-model active" data-off-model="Xenova/whisper-base" aria-pressed="true">🏆 বড় মডেল — ভালো<small>প্রথমবার ডাউনলোড প্রায় ৭৭ MB · লেখা তুলনামূলক ভালো, সময় একটু বেশি লাগবে</small></button>
+  </div>
+  <button type="button" class="btn btn-ghost off-big-btn" id="offModelBtn">⬇ মডেল ডাউনলোড করে তৈরি রাখুন (প্রথমবার)</button>
+  <p class="small" id="offModelStatus" role="status" aria-live="polite" style="font-weight:700"></p>
+
+  <label>৩) আওয়াজ দিন — মাইকে বলুন, অথবা ফাইল দিন</label>
+  <button type="button" class="btn btn-primary off-big-btn" id="offMicBtn">🎙️ মাইকে বলে লেখা শুরু করুন</button>
+  <p class="small hidden" id="offRecStatus" role="status" aria-live="polite" style="font-weight:800;font-size:1.05rem"></p>
+  <div class="drop" id="offDrop">
+    <strong>🎧 অডিও/ভিডিও ফাইল এখানে টেনে এনে ছাড়ুন, অথবা নিচে সিলেক্ট করুন</strong>
+    <div style="margin-top:12px;text-align:left"><input type="file" id="offFileInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.amr,.mp4,.mov,.webm,.mkv,.3gp" aria-label="অফলাইনে লেখা বের করার জন্য অডিও/ভিডিও ফাইল বেছে নিন"></div>
+    <p class="small" style="margin-top:10px">ফাইল দিলেই লেখা বের করা শুরু হবে। লম্বা ফাইল নিজে নিজে অংশে ভাগ হয়ে লেখা জোড়া লাগবে, অগ্রগতি নিচে দেখা যাবে, মাঝপথে থামানোও যাবে — থামালে যতটুকু হয়েছে ততটুকু লেখা থেকে যাবে। খুব লম্বা বয়ান (ঘণ্টার পর ঘণ্টা) ফোনে ধীর হতে পারে বা মেমোরিতে আটকাতে পারে; সেক্ষেত্রে উপরের অনলাইন (Gemini) অপশনটা ভালো হবে।</p>
+  </div>
+
+  <p id="offStatus" class="small" role="status" aria-live="polite" style="font-weight:700;margin-top:12px;font-size:1rem"></p>
+  <div class="progress-block hidden" id="offProgressBlock">
+    <div class="progress-wrap" id="offProgressWrap" role="progressbar" aria-label="অফলাইন লেখার অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar" id="offProgressBar"></div></div>
+    <div class="progress-meta"><span class="pct" id="offProgressPct"></span><span class="cnt" id="offProgressCount"></span></div>
+  </div>
+  <button type="button" class="btn btn-danger off-big-btn hidden" id="offStopBtn">⏸ থামান</button>
+
+  <p class="small" style="margin-top:12px">⚠ <b>সৎ সীমা:</b> অফলাইন লেখা Gemini-র মতো নিখুঁত নাও হতে পারে — কিছু শব্দ ভুল আসতে পারে, বিশেষ করে আওয়াজ অস্পষ্ট হলে বা আঞ্চলিক উচ্চারণে। মডেল যা শুনবে তাই লিখবে; আমরা নিজে থেকে বানিয়ে কিছু যোগ করব না। লেখা এলে শুনে যাচাই করে কার্ডেই ঠিক করে নিন।</p>
+</section>
+
+<section class="card" aria-label="অফলাইন লেখার ফলাফল">
+  <h2>📝 লেখা</h2>
+  <p class="hint">লেখা বড় স্পষ্ট অক্ষরে কার্ডে কার্ডে আসবে। যেকোনো কার্ডে চাপ দিয়ে <b>নিজে ঠিক/সম্পাদনা</b> করা যাবে — কপি ও ডাউনলোডে ঠিক করাটাই যাবে। লেখা এই পেজ খোলা থাকা পর্যন্তই থাকবে, তাই শেষ হলে কপি বা ডাউনলোড করে রাখুন।</p>
+  <div class="toolbar">
+    <button type="button" class="btn btn-primary" id="offCopyBtn" disabled>📋 লেখা কপি করুন</button>
+    <button type="button" class="btn btn-ghost" id="offDlTxt" disabled>⬇ লেখা ডাউনলোড (.txt)</button>
+    <button type="button" class="btn btn-ghost" id="offDlSrt" disabled>⬇ সাবটাইটেল (.srt)</button>
+    <button type="button" class="btn btn-ghost" id="offClearBtn" disabled>🗑 মুছে নতুন করে শুরু</button>
+  </div>
+  <p class="small" id="offResultInfo" role="status" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+  <div id="offSegList" style="margin-top:12px"></div>
+  <div id="offEmptyState" class="empty"><strong>এখনো লেখা আসেনি</strong>ভাষা বাছুন, তারপর 🎙️ মাইকে বলুন অথবা অডিও/ভিডিও ফাইল দিন — লেখা এখানেই আসবে ইনশাআল্লাহ।</div>
+</section>
 </div>
 
 <!-- ============ MODE 5: Mukalama practice ============ -->
@@ -10501,5 +10595,492 @@ window.addEventListener("beforeunload",function(e){ if(pdfTranslating||textTrans
 renderPdfStats(); renderTextStats();
 })();
 </script>
+<script>
+/* ================= 📴 অফলাইন বাংলা (Whisper, ব্রাউজারেই) =================
+   অডিও ও YouTube — দুই বিভাগের ভিতরেই দুটো অপশন:
+   🌐 অনলাইন (Gemini) = আগের সিস্টেম হুবহু, 📴 অফলাইন বাংলা = এই অংশ।
+   মডেল প্রথমবার CDN থেকে নেমে browser cache-এ থাকে; তারপর অফলাইন।
+   আওয়াজ ডিভাইস ছেড়ে বাইরে যায় না, key লাগে না। */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function bn(n){ return String(n).replace(/[0-9]/g,function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; }); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function fmtTime(sec){
+  sec=Math.max(0,Math.round(sec||0));
+  var m=Math.floor(sec/60), s=sec%60;
+  return bn(m)+"m "+bn(s<10?"0"+s:s)+"s";
+}
+function fmtClock(sec){
+  sec=Math.max(0,Math.floor(sec||0));
+  var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
+  function p(x){ return (x<10?"0":"")+x; }
+  return bn(p(h))+":"+bn(p(m))+":"+bn(p(s));
+}
+
+var LANG_BN={ bengali:"বাংলা", urdu:"উর্দু", english:"ইংরেজি", arabic:"আরবি" };
+var MODEL_MB={ "Xenova/whisper-tiny":43, "Xenova/whisper-base":77 };
+var state={
+  lang:"bengali",
+  model:"Xenova/whisper-base",
+  lib:null, libLoading:null,
+  pipe:null, pipeModel:"",
+  busy:false, stop:false,
+  recording:false, recorder:null, recStream:null, recChunks:[], recTimer:null, recStart:0,
+  segments:[], sourceName:""
+};
+
+/* ---------- অনলাইন / অফলাইন বাছাই ---------- */
+var panels={
+  audio:{ el:$("panelAudio"), wrap:null, slot:null },
+  yt:{ el:$("panelYt"), wrap:null, slot:null }
+};
+var offlineEl=$("offlineShared");
+function setupPanel(key){
+  var p=panels[key]; if(!p.el) return;
+  var wrap=document.createElement("div");
+  wrap.className="online-wrap";
+  var kids=Array.prototype.slice.call(p.el.childNodes);
+  kids.forEach(function(n){
+    if(n.nodeType===1 && n.classList && n.classList.contains("mode-switch")) return;
+    wrap.appendChild(n);
+  });
+  p.el.appendChild(wrap);
+  var slot=document.createElement("div");
+  slot.className="offline-slot hidden";
+  p.el.appendChild(slot);
+  p.wrap=wrap; p.slot=slot;
+}
+setupPanel("audio");
+setupPanel("yt");
+
+function setMode(key,mode){
+  var p=panels[key]; if(!p.el) return;
+  document.querySelectorAll('.mode-btn[data-mode-panel="'+key+'"]').forEach(function(b){
+    var on=b.getAttribute("data-mode")===mode;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  if(mode==="offline"){
+    if(offlineEl && p.slot && offlineEl.parentNode!==p.slot) p.slot.appendChild(offlineEl);
+    if(offlineEl) offlineEl.classList.remove("hidden");
+    var note=$("offYtNote"); if(note) note.classList.toggle("hidden",key!=="yt");
+    p.wrap.classList.add("hidden");
+    p.slot.classList.remove("hidden");
+  }else{
+    p.wrap.classList.remove("hidden");
+    p.slot.classList.add("hidden");
+  }
+}
+document.querySelectorAll(".mode-btn[data-mode-panel]").forEach(function(b){
+  b.addEventListener("click",function(){
+    setMode(b.getAttribute("data-mode-panel"),b.getAttribute("data-mode"));
+    window.scrollTo({top:0});
+  });
+});
+
+/* ---------- ভাষা ও মডেল বাছাই ---------- */
+function refreshLangNow(){
+  var el=$("offLangNow");
+  if(el) el.textContent="✓ এখন বাছা ভাষা: "+LANG_BN[state.lang]+" — এই ভাষায় বললেই লেখা সেই ভাষাতেই আসবে।";
+}
+document.querySelectorAll("[data-off-lang]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(state.busy||state.recording) return;
+    state.lang=b.getAttribute("data-off-lang");
+    document.querySelectorAll("[data-off-lang]").forEach(function(x){
+      var on=x===b; x.classList.toggle("active",on); x.setAttribute("aria-pressed",on?"true":"false");
+    });
+    refreshLangNow();
+  });
+});
+document.querySelectorAll("[data-off-model]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(state.busy||state.recording) return;
+    state.model=b.getAttribute("data-off-model");
+    document.querySelectorAll("[data-off-model]").forEach(function(x){
+      var on=x===b; x.classList.toggle("active",on); x.setAttribute("aria-pressed",on?"true":"false");
+    });
+    setModelStatus(state.pipeModel===state.model
+      ? "✓ এই মডেলটা তৈরি আছে — এখন ইন্টারনেট ছাড়াই চলবে।"
+      : "এই মডেলটা প্রথমবার ডাউনলোড হবে (প্রায় "+bn(MODEL_MB[state.model])+" MB)। নিচের বোতাম চাপুন, অথবা সরাসরি মাইক/ফাইল দিন — ডাউনলোড নিজে নিজে হবে।");
+  });
+});
+refreshLangNow();
+
+/* ---------- অবস্থা / অগ্রগতি ---------- */
+function setStatus(msg){ var el=$("offStatus"); if(el) el.textContent=msg||""; }
+function setModelStatus(msg){ var el=$("offModelStatus"); if(el) el.textContent=msg||""; }
+function setProgress(pct,label,count){
+  var block=$("offProgressBlock"); if(!block) return;
+  if(pct==null){ block.classList.add("hidden"); return; }
+  block.classList.remove("hidden");
+  pct=Math.max(0,Math.min(100,Math.round(pct)));
+  $("offProgressBar").style.width=pct+"%";
+  $("offProgressWrap").setAttribute("aria-valuenow",String(pct));
+  $("offProgressPct").textContent=bn(pct)+"%";
+  $("offProgressCount").textContent=count||label||"";
+}
+function setBusy(on,showStop){
+  state.busy=on;
+  ["offMicBtn","offFileInput","offModelBtn"].forEach(function(id){
+    var el=$(id); if(el) el.disabled=on;
+  });
+  var stop=$("offStopBtn"); if(stop) stop.classList.toggle("hidden",!(on&&showStop));
+  document.querySelectorAll("[data-off-lang],[data-off-model]").forEach(function(b){ b.disabled=on; });
+}
+
+/* ---------- Whisper লাইব্রেরি + মডেল ---------- */
+function loadLib(){
+  if(state.lib) return Promise.resolve(state.lib);
+  if(state.libLoading) return state.libLoading;
+  state.libLoading=import("https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js")
+    .then(function(mod){
+      var env=mod.env;
+      env.allowLocalModels=false;
+      env.useBrowserCache=("caches" in window);
+      if(env.backends && env.backends.onnx && env.backends.onnx.wasm){
+        env.backends.onnx.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/";
+        env.backends.onnx.wasm.numThreads=window.crossOriginIsolated
+          ? Math.min(4,navigator.hardwareConcurrency||1) : 1;
+      }
+      state.lib=mod;
+      return mod;
+    })
+    .catch(function(e){ state.libLoading=null; throw e; });
+  return state.libLoading;
+}
+function getPipeline(){
+  if(state.pipe && state.pipeModel===state.model) return Promise.resolve(state.pipe);
+  var files={};
+  setModelStatus("মডেল তৈরি হচ্ছে… প্রথমবার হলে ডাউনলোড হবে (প্রায় "+bn(MODEL_MB[state.model])+" MB), ইন্টারনেট লাগবে।");
+  setProgress(0,"","মডেল ডাউনলোড শুরু হচ্ছে…");
+  return loadLib().then(function(mod){
+    return mod.pipeline("automatic-speech-recognition",state.model,{
+      quantized:true,
+      progress_callback:function(ev){
+        if(!ev) return;
+        if(ev.status==="progress" && ev.file){
+          files[ev.file]={ loaded:ev.loaded||0, total:ev.total||0 };
+          var loaded=0,total=0;
+          Object.keys(files).forEach(function(k){ loaded+=files[k].loaded; total+=files[k].total; });
+          if(total>0){
+            var pct=loaded/total*100;
+            setProgress(pct,"","মডেল ডাউনলোড: "+bn((loaded/1048576).toFixed(1))+" / "+bn((total/1048576).toFixed(1))+" MB");
+            setModelStatus("মডেল ডাউনলোড হচ্ছে… "+bn(Math.round(pct))+"% — পেজটা খোলা রাখুন।");
+          }
+        }else if(ev.status==="ready"){
+          setProgress(100,"","মডেল তৈরি ✓");
+        }
+      }
+    });
+  }).then(function(pipe){
+    if(state.pipe && state.pipe!==pipe && state.pipe.dispose){
+      try{ state.pipe.dispose(); }catch(e){}
+    }
+    state.pipe=pipe; state.pipeModel=state.model;
+    setProgress(null);
+    setModelStatus("✓ মডেল তৈরি আছে (প্রায় "+bn(MODEL_MB[state.model])+" MB, এই ডিভাইসের ব্রাউজারে সেভ)। এখন ইন্টারনেট ছাড়াই চলবে ইনশাআল্লাহ।");
+    var btn=$("offModelBtn");
+    if(btn) btn.textContent="✓ মডেল তৈরি আছে — আবার ডাউনলোড লাগবে না";
+    return pipe;
+  });
+}
+$("offModelBtn").addEventListener("click",function(){
+  if(state.busy) return;
+  setBusy(true); state.stop=false;
+  getPipeline().then(function(){
+    setStatus("✓ তৈরি। এখন 🎙️ মাইকে বলুন অথবা অডিও/ভিডিও ফাইল দিন।");
+  }).catch(function(e){
+    setProgress(null);
+    setModelStatus("মডেল ডাউনলোড হয়নি। ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করুন। ("+((e&&e.message)||e)+")");
+  }).then(function(){ setBusy(false); });
+});
+
+/* ---------- আওয়াজ পড়া (16kHz mono) ---------- */
+function decodeTo16k(blob){
+  return blob.arrayBuffer().then(function(buf){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) throw new Error("এই ব্রাউজারে আওয়াজ পড়া যাচ্ছে না");
+    var ctx=new AC();
+    return ctx.decodeAudioData(buf).then(function(audio){
+      var dur=audio.duration;
+      var len=Math.max(1,Math.ceil(dur*16000));
+      var off=new OfflineAudioContext(1,len,16000);
+      var src=off.createBufferSource();
+      src.buffer=audio;
+      src.connect(off.destination);
+      src.start(0);
+      return off.startRendering().then(function(rendered){
+        try{ ctx.close(); }catch(e){}
+        return { samples:rendered.getChannelData(0), duration:dur };
+      });
+    },function(err){
+      try{ ctx.close(); }catch(e){}
+      throw err;
+    });
+  });
+}
+
+/* ---------- লেখা বের করা (অংশে অংশে) ---------- */
+function renderSegments(){
+  var list=$("offSegList"); if(!list) return;
+  var rtl=(state.lang==="arabic"||state.lang==="urdu");
+  list.innerHTML=state.segments.map(function(s,i){
+    return '<div class="off-seg"><span class="off-seg-time">'+esc(fmtTime(s.start))+" – "+esc(fmtTime(s.end))+'</span>'
+      +'<textarea rows="2" dir="'+(rtl?"rtl":"auto")+'" data-off-seg="'+i+'" aria-label="লেখার অংশ '+(i+1)+' — ঠিক করতে চাপ দিন">'
+      +esc(s.text)+"</textarea></div>";
+  }).join("");
+  list.querySelectorAll("[data-off-seg]").forEach(function(ta){
+    ta.addEventListener("input",function(){
+      var i=+ta.getAttribute("data-off-seg");
+      if(state.segments[i]) state.segments[i].text=ta.value;
+      refreshResultButtons();
+    });
+    /* লেখা অনুযায়ী বাক্সের উচ্চতা */
+    ta.style.height="auto"; ta.style.height=Math.max(56,ta.scrollHeight)+"px";
+    ta.addEventListener("input",function(){
+      ta.style.height="auto"; ta.style.height=Math.max(56,ta.scrollHeight)+"px";
+    });
+  });
+  $("offEmptyState").classList.toggle("hidden",state.segments.length>0);
+  refreshResultButtons();
+}
+function fullText(){
+  return state.segments.map(function(s){ return String(s.text||"").trim(); })
+    .filter(function(t){ return t; }).join("\n");
+}
+function refreshResultButtons(){
+  var has=!!fullText();
+  ["offCopyBtn","offDlTxt","offDlSrt","offClearBtn"].forEach(function(id){
+    var el=$(id); if(el) el.disabled=!has;
+  });
+  var info=$("offResultInfo");
+  if(info) info.textContent=has
+    ? "✓ লেখা তৈরি"+(state.sourceName?" — "+state.sourceName:"")+" · "+bn(state.segments.length)+" অংশ · ভাষা: "+LANG_BN[state.lang]+"। ভুল থাকলে কার্ডেই ঠিক করুন, তারপর কপি/ডাউনলোড করুন।"
+    : "";
+}
+function transcribe(samples,duration,name){
+  state.stop=false;
+  state.segments=[]; state.sourceName=name||"";
+  renderSegments();
+  setBusy(true,true);
+  var CHUNK=30, STEP=25, SR=16000;
+  var total=samples.length/SR;
+  var starts=[];
+  for(var t=0;t<total;t+=STEP){ starts.push(t); if(t+CHUNK>=total) break; }
+  if(!starts.length) starts=[0];
+  setStatus("মডেল তৈরি হচ্ছে…");
+  return getPipeline().then(function(pipe){
+    var chain=Promise.resolve();
+    starts.forEach(function(start,idx){
+      chain=chain.then(function(){
+        if(state.stop) return null;
+        var end=Math.min(total,start+CHUNK);
+        var part=samples.slice(Math.floor(start*SR),Math.floor(end*SR));
+        setProgress(idx/starts.length*100,"",
+          "অংশ "+bn(idx+1)+" / "+bn(starts.length)+" · "+fmtTime(start)+" থেকে "+fmtTime(end)+" শোনা হচ্ছে…");
+        setStatus("🎧 শুনে লেখা বের হচ্ছে ("+LANG_BN[state.lang]+")… পেজটা খোলা রাখুন।");
+        return pipe(part,{
+          language:state.lang,
+          task:"transcribe",
+          return_timestamps:true
+        }).then(function(out){
+          var chunks=(out&&out.chunks&&out.chunks.length)
+            ? out.chunks
+            : [{ timestamp:[0,end-start], text:(out&&out.text)||"" }];
+          var isLast=(idx===starts.length-1);
+          chunks.forEach(function(c){
+            var ts=c.timestamp||[0,null];
+            var s=start+(ts[0]||0);
+            var e=start+(ts[1]!=null?ts[1]:Math.min(CHUNK,(ts[0]||0)+2));
+            if(e>total) e=total;
+            /* overlap অংশের লেখা পরের অংশে আবার আসবে — এখানে বাদ */
+            if(!isLast && s>=start+STEP) return;
+            var text=String(c.text||"").trim();
+            if(!text) return;
+            state.segments.push({ start:s, end:Math.max(e,s+0.5), text:text });
+          });
+          state.segments.sort(function(a,b){ return a.start-b.start; });
+          renderSegments();
+          setProgress((idx+1)/starts.length*100,"",
+            "অংশ "+bn(idx+1)+" / "+bn(starts.length)+" হয়ে গেছে");
+          return sleep(10);
+        });
+      });
+    });
+    return chain;
+  }).then(function(){
+    setProgress(null);
+    if(state.stop){
+      setStatus("⏸ থামানো হয়েছে। যতটুকু লেখা হয়েছে নিচে আছে — কপি/ডাউনলোড করা যাবে।");
+    }else if(fullText()){
+      setStatus("✅ লেখা বের হয়ে গেছে। শুনে যাচাই করে ভুল থাকলে কার্ডেই ঠিক করুন।");
+    }else{
+      setStatus("কোনো কথা শোনা যায়নি — আওয়াজ স্পষ্ট ছিল কিনা, আর ভাষা ঠিক বাছা হয়েছে কিনা দেখে আবার চেষ্টা করুন।");
+    }
+  }).catch(function(e){
+    setProgress(null);
+    setStatus("লেখা বের করা যায়নি: "+((e&&e.message)||e)+" — প্রথমবার হলে ইন্টারনেট চালু রেখে মডেল ডাউনলোড করুন, তারপর আবার চেষ্টা করুন।");
+  }).then(function(){ setBusy(false); });
+}
+function handleBlob(blob,name){
+  if(state.busy) return;
+  setBusy(true);
+  setStatus("ফাইল পড়া হচ্ছে…");
+  decodeTo16k(blob).then(function(r){
+    setBusy(false);
+    if(r.duration<0.3){ setStatus("আওয়াজ খুব ছোট — আরেকটু লম্বা করে বলুন/ফাইল দিন।"); return null; }
+    return transcribe(r.samples,r.duration,name);
+  }).catch(function(e){
+    setBusy(false);
+    setStatus("এই ফাইলের আওয়াজ পড়া যায়নি। অন্য ফরম্যাটে (MP3/WAV/M4A/MP4) দিয়ে আবার চেষ্টা করুন। ("+((e&&e.message)||e)+")");
+  });
+}
+$("offStopBtn").addEventListener("click",function(){
+  state.stop=true;
+  setStatus("⏸ থামানো হচ্ছে… চলতি অংশটা শেষ হলেই থামবে।");
+});
+
+/* ---------- ফাইল ---------- */
+$("offFileInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0];
+  this.value="";
+  if(f) handleBlob(f,f.name);
+});
+var drop=$("offDrop");
+if(drop){
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("dragover"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("dragover"); });
+  });
+  drop.addEventListener("drop",function(e){
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(f) handleBlob(f,f.name);
+  });
+}
+
+/* ---------- মাইক ---------- */
+function stopRecordingUI(){
+  state.recording=false;
+  clearInterval(state.recTimer);
+  var btn=$("offMicBtn");
+  if(btn){ btn.disabled=false; btn.textContent="🎙️ মাইকে বলে লেখা শুরু করুন"; }
+  var st=$("offRecStatus"); if(st) st.classList.add("hidden");
+  if(state.recStream){
+    state.recStream.getTracks().forEach(function(t){ try{ t.stop(); }catch(e){} });
+    state.recStream=null;
+  }
+}
+$("offMicBtn").addEventListener("click",function(){
+  if(state.recording){
+    if(state.recorder && state.recorder.state!=="inactive") state.recorder.stop();
+    return;
+  }
+  if(state.busy) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==="undefined"){
+    setStatus("এই ব্রাউজারে মাইক চালু করা যাচ্ছে না। অডিও/ভিডিও ফাইল দিয়ে লেখা বের করুন।");
+    return;
+  }
+  setStatus("মাইকের অনুমতি চাওয়া হচ্ছে… অনুমতি চাইলে “Allow / অনুমতি দিন” চাপুন।");
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+    state.recStream=stream; state.recChunks=[];
+    var rec;
+    try{ rec=new MediaRecorder(stream); }
+    catch(e){ stopRecordingUI(); setStatus("মাইক রেকর্ড শুরু করা যায়নি। ফাইল দিয়ে চেষ্টা করুন।"); return; }
+    state.recorder=rec; state.recording=true; state.recStart=Date.now();
+    rec.addEventListener("dataavailable",function(e){
+      if(e.data && e.data.size) state.recChunks.push(e.data);
+    });
+    rec.addEventListener("stop",function(){
+      var blob=new Blob(state.recChunks,{ type:rec.mimeType||"audio/webm" });
+      stopRecordingUI();
+      if(blob.size<1000){ setStatus("রেকর্ড খুব ছোট হয়েছে — আবার বলে থামান।"); return; }
+      handleBlob(blob,"মাইকে বলা কথা");
+    });
+    rec.start();
+    var btn=$("offMicBtn");
+    btn.textContent="■ বলা থামান — থামালেই লেখা আসবে";
+    var st=$("offRecStatus");
+    st.classList.remove("hidden");
+    function tick(){
+      var sec=(Date.now()-state.recStart)/1000;
+      st.innerHTML='<span class="off-rec-dot" aria-hidden="true"></span>রেকর্ড হচ্ছে… '
+        +esc(fmtClock(sec))+" — বলা শেষ হলে উপরের ■ বোতাম চাপুন।";
+    }
+    tick();
+    state.recTimer=setInterval(tick,500);
+    setStatus("");
+  }).catch(function(){
+    setStatus("মাইকের অনুমতি পাওয়া যায়নি। অনুমতি দিয়ে আবার চেষ্টা করুন, অথবা অডিও/ভিডিও ফাইল দিয়ে লেখা বের করুন।");
+  });
+});
+
+/* ---------- কপি / ডাউনলোড ---------- */
+function download(name,content,mime){
+  var blob=new Blob(["\ufeff"+content],{ type:(mime||"text/plain")+";charset=utf-8" });
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },400);
+}
+function baseName(){
+  var n=String(state.sourceName||"offline-bangla").replace(/\.[^.]+$/,"").trim();
+  return (n||"offline-bangla")+"-অফলাইন-লেখা";
+}
+$("offCopyBtn").addEventListener("click",function(){
+  var text=fullText(); if(!text) return;
+  function done(){ setStatus("✅ লেখা কপি হয়ে গেছে — যেখানে খুশি পেস্ট করুন।"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ setStatus("কপি করা যায়নি — লেখা সিলেক্ট করে নিজে কপি করুন, অথবা .txt ডাউনলোড করুন।"); }
+    ta.remove();
+  }
+});
+$("offDlTxt").addEventListener("click",function(){
+  var text=fullText(); if(!text) return;
+  download(baseName()+".txt",text+"\n");
+});
+function srtTime(sec){
+  sec=Math.max(0,sec||0);
+  var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=Math.floor(sec%60);
+  var ms=Math.round((sec-Math.floor(sec))*1000);
+  if(ms===1000){ ms=0; s+=1; }
+  function p(x,n){ x=String(x); while(x.length<(n||2)) x="0"+x; return x; }
+  return p(h)+":"+p(m)+":"+p(s)+","+p(ms,3);
+}
+$("offDlSrt").addEventListener("click",function(){
+  var segs=state.segments.filter(function(s){ return String(s.text||"").trim(); });
+  if(!segs.length) return;
+  var out=segs.map(function(s,i){
+    var end=s.end>s.start?s.end:s.start+2;
+    if(i+1<segs.length && end>segs[i+1].start) end=Math.max(s.start+0.5,segs[i+1].start);
+    return (i+1)+"\n"+srtTime(s.start)+" --> "+srtTime(end)+"\n"+String(s.text).trim()+"\n";
+  }).join("\n");
+  download(baseName()+".srt",out);
+});
+$("offClearBtn").addEventListener("click",function(){
+  if(state.busy) return;
+  state.segments=[]; state.sourceName="";
+  renderSegments(); setStatus("");
+});
+
+window.addEventListener("beforeunload",function(e){
+  if(state.busy||state.recording){ e.preventDefault(); e.returnValue=""; }
+});
+renderSegments();
+})();
+</script>
+
 </body>
 </html>
